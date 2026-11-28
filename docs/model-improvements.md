@@ -1,6 +1,6 @@
 # Scratch improvements, round 2
 
-Written Nov 28, 2026, while the first 17.4M BPE run was training (31,864 steps, about 204M unique tokens). Round 1 (BPE, data rebuild, validation, binary weights, sampling) is in git history: `git log -- docs/model-improvements.md`.
+Written Nov 28, 2026, while the first 17.4M BPE run was training (31,864 steps, about 204M unique tokens). Round 1 (BPE, data rebuild, validation, binary weights, sampling) is in git history: `git log -- docs/model-improvements.md`. `docs/smarter-model.md` is the plan for model quality now that cloud training is cheap.
 
 ## Summary
 
@@ -83,7 +83,7 @@ Add `trainer/eval.py` with about 50 fixed prompts across greetings, identity, fe
 
 `LR`, `BATCH`, warmup, and weight decay were set by judgment. With `MAX_STEPS=3000`, compare validation loss for a few learning rates (1e-3, 2e-3, 3e-3) before a long run. Twenty minutes each on this Mac.
 
-### 13. A cloud training script (low)
+### 13. A cloud training script (guide written Nov 28, 2026: `docs/cloud-training.md`)
 
 `train.py` already supports CUDA with bf16 and `torch.compile`, but there is no script to run it. Add a short guide or script: create the venv on the machine, copy `trainer/data/`, run with a larger `BATCH`, and copy back `best.pt`. Makes a larger model or longer context practical.
 

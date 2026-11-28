@@ -64,6 +64,10 @@ Every 500 steps it prints the "conversation" loss (validation rows whose main so
 
 Export the result with `npm run model:export -- --source trainer/checkpoints/finetuned.pt`. Read the table before shipping it: conversation loss should fall, and stories loss should rise only a little. Rows are labeled by the source that supplies most of their tokens, so wiki and qa rows are few (their documents mostly share rows with stories).
 
+## Cloud GPU
+
+`npm run cloud:train -- root@HOST -p PORT [--finetune]` (`scripts/cloud-train.sh`) does the whole cloud run over SSH: setup, data upload, smoke test, training in `tmux` on the pod, and copying checkpoints to `trainer/checkpoints/cloud/`. It is safe to rerun: it reattaches to a running session or resumes from the pod's `latest.pt`. An RTX 4090 does about 380k tok/s, a full run in about 9 minutes. `docs/cloud-training.md` is the step-by-step guide: GPU choice (Ampere or newer for bf16), copying `trainer/data/` with `scp`, a smoke test, the run in `tmux`, resuming a Mac run, and bringing checkpoints back to `trainer/checkpoints/cloud/` for export with `--source`. `COMPILE=0` turns off `torch.compile` if it fails on a new machine.
+
 ## Reading a run
 
 ```

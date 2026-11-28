@@ -6,7 +6,7 @@ Validation loss is measured every EVAL_EVERY steps. The best one is saved to
 checkpoints/best.pt, and training stops early after PATIENCE evaluations
 without improvement. Export with `npm run model:export`, which reads best.pt.
 
-Environment: BATCH (default 32), MAX_STEPS (cap for smoke tests).
+Environment: BATCH (default 32), MAX_STEPS (cap for smoke tests), COMPILE=0 (skip torch.compile on CUDA).
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ LATEST = CHECKPOINTS / "latest.pt"
 BEST = CHECKPOINTS / "best.pt"
 BATCH = int(os.environ.get("BATCH", 32))
 MAX_STEPS = int(os.environ.get("MAX_STEPS", 0))
+COMPILE = os.environ.get("COMPILE", "1") != "0"
 LR = 2e-3
 WARMUP = 300
 EVAL_EVERY = 1000
@@ -139,7 +140,7 @@ def main() -> None:
     config["vocabSize"] = len(tokenizer.pieces)
     raw_model = ScratchGPT(config).to(dev)
     raw_model.use_fast_attention(True)
-    model: torch.nn.Module = torch.compile(raw_model) if dev.type == "cuda" else raw_model
+    model: torch.nn.Module = torch.compile(raw_model) if dev.type == "cuda" and COMPILE else raw_model
     autocast = torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda")
     tokens_per_pass = int((train_rows != PAD).sum())
     print(

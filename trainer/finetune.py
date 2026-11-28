@@ -13,7 +13,7 @@ source is conversational ("conversation loss"). Loss on story rows is printed be
 forgetting is visible. Both losses cover only supervised reply tokens, like train.py.
 
 Environment: FT_STEPS (cap), BATCH (default 32), MIN_SHARE (default 0.5, the smallest share of
-a row's tokens that must come from the fine-tune sources), SOURCE (checkpoint to start from),
+a row's tokens that must come from the fine-tune sources), SOURCE (checkpoint to start from), COMPILE=0 (skip torch.compile on CUDA),
 FORCE=1 (run even if train.py is running; do not do that).
 
 Usage: finetune.py [--eval-only]   reports best.pt per source and exits
@@ -35,7 +35,7 @@ import torch.nn.functional as F
 
 from model import CONFIG, ScratchGPT, count_parameters
 from text import BOS, BOT, EOS, PAD, USER, Tokenizer
-from train import BATCH, CHECKPOINTS, DATA, PROMPTS, device, reply_targets
+from train import BATCH, CHECKPOINTS, COMPILE, DATA, PROMPTS, device, reply_targets
 
 SOURCE = Path(os.environ.get("SOURCE", CHECKPOINTS / "best.pt"))
 OUTPUT = CHECKPOINTS / "finetuned.pt"
@@ -138,7 +138,10 @@ def sample(model: ScratchGPT, tokenizer: Tokenizer, prompt: str, dev: torch.devi
 
 
 def training_running() -> bool:
-    found = subprocess.run(["pgrep", "-f", r"trainer/train\.py"], capture_output=True, text=True)
+    try:
+        found = subprocess.run(["pgrep", "-f", r"train\.py"], capture_output=True, text=True)
+    except FileNotFoundError:
+        return False
     return found.returncode == 0 and bool(found.stdout.strip())
 
 
@@ -162,7 +165,7 @@ def main() -> None:
     raw_model.load_state_dict(saved["model"])
     raw_model.to(dev)
     raw_model.use_fast_attention(True)
-    model: torch.nn.Module = torch.compile(raw_model) if dev.type == "cuda" else raw_model
+    model: torch.nn.Module = torch.compile(raw_model) if dev.type == "cuda" and COMPILE else raw_model
     autocast = torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda")
     print(
         f"{count_parameters(raw_model)} parameters from {SOURCE.name} "
