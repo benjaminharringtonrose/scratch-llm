@@ -37,7 +37,8 @@ WARMUP = 300
 EVAL_EVERY = 1000
 EVAL_ROWS = 4096
 PATIENCE = 6
-PASSES = {"stories": 1, "continue": 1, "chat": 2, "assistant": 3, "qa": 3, "wiki": 2, "identity": 100}
+# Long stories yield about as many continuation tokens as whole stories, so continuations are down-weighted.
+PASSES = {"stories": 1, "continue": 0.3, "chat": 2, "assistant": 3, "qa": 3, "wiki": 2, "identity": 100}
 PROMPTS = [
     "hello",
     "how are you?",

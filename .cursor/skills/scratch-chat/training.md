@@ -49,7 +49,7 @@ Outputs in `trainer/data/` (gitignored): `train.npy`, `val.npy` (uint16 rows), `
 
 ## Training loop
 
-- Row sampling: `torch.multinomial` over `row_weight = mix · PASSES / tokens`. `PASSES` is the expected number of times a row is seen: stories 1, continue 1, chat 2, assistant 3, qa 3, wiki 2, identity 100.
+- Row sampling: `torch.multinomial` over `row_weight = mix · PASSES / tokens`. `PASSES` is the expected number of times a row is seen: stories 1, continue 0.3 (the full build has as many continuation tokens as story tokens), chat 2, assistant 3, qa 3, wiki 2, identity 100.
 - `steps_total = ceil(sum(row_weight) / BATCH)`, capped by `MAX_STEPS`. Cosine schedule over that, warmup 300, peak LR 2e-3, floor 10%.
 - Loss: bot tokens and their closing eos only (`reply_targets`). The target after an eos, at a bos, user words, and pad are ignored.
 - Every `EVAL_EVERY` (1000) steps: val loss on up to 4096 val rows, greedy samples for `PROMPTS`, `latest.pt` saved. `best.pt` is saved when val improves. `PATIENCE` (6) evaluations without improvement stops the run.
