@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MenuButton } from '@/components/MenuButton';
 import { useStoryEngine } from '@/llm/engine';
 import { generateReply, type GenerateOptions } from '@/llm/generate';
 import type { ChatTurn } from '@/llm/tokenizer';
@@ -120,6 +121,7 @@ export function ChatScreen() {
       >
         <View style={[styles.header, { paddingTop: Math.max(insets.top, 16) }]}>
           <View style={styles.headerRow}>
+            <MenuButton />
             <View style={styles.mark} />
             <View style={styles.headerText}>
               <Text style={styles.title}>Scratch</Text>

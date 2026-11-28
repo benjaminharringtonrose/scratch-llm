@@ -4,7 +4,7 @@
 
 `index.ts` is the entry. Its first import is `react-native-gesture-handler`, then it registers `App.tsx`.
 
-`App.tsx` wraps `GestureHandlerRootView`, `SafeAreaProvider`, and `NavigationContainer`. `src/navigation/RootNavigator.tsx` is a native stack with one screen, `Chat`. `@react-navigation/drawer` is installed and not mounted yet. Add a drawer there. Do not bring back Expo Router or `src/app/`.
+`App.tsx` wraps `GestureHandlerRootView`, `SafeAreaProvider`, and `NavigationContainer`. `src/navigation/RootNavigator.tsx` is a left drawer. `Chat` is the conversation. `HowItWorks` is the explanation screen, labeled "How it works". Do not bring back Expo Router or `src/app/`.
 
 `src/components/ChatScreen.tsx` renders the thread and calls `useStoryEngine()` from `@/llm/engine`. Metro resolves that import:
 

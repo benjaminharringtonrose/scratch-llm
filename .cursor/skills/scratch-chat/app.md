@@ -23,9 +23,7 @@ Dispose tensors and the model on unmount. A second dispose throws. The cleanup a
 
 ## Navigation
 
-Screens are components under `src/`. Register them on the navigator in `src/navigation/RootNavigator.tsx`.
-
-Drawer gestures need the handler that `index.ts` imports first and the `GestureHandlerRootView` in `App.tsx`. Mount `createDrawerNavigator` from `@react-navigation/drawer` when the drawer UI is added. `react-native-gesture-handler` is `~3.3.0` to match the Expo SDK 58 pin. A native version change requires `npm run ios` again.
+Screens are components under `src/`. The left drawer in `src/navigation/RootNavigator.tsx` registers `Chat` and `HowItWorks`. Open it with `DrawerActions.openDrawer()` from the menu button.
 
 ## Checks
 
