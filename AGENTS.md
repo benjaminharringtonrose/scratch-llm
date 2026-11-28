@@ -32,9 +32,9 @@ Before changing the model, trainer, data, ExecuTorch export, or chat runtime, re
 Model commands (Python lives in `trainer/.venv`):
 
 ```bash
-npm run prepare:stories   # build training data and tokenizer
-npm run train:stories     # train (hours); resumable; never run two at once
-npm run export:pte        # best checkpoint -> scratch.pte, weights.bin, story.json, vocab.json
+npm run model:data        # build training data and tokenizer
+npm run model:train       # train (hours); resumable; never run two at once
+npm run model:export      # best checkpoint -> scratch.pte, weights.bin, story.json, vocab.json
 npm run check             # TypeScript autodiff and generation self-test
 npm run check:forward     # TypeScript forward == PyTorch
 npm run check:tokenizer   # TypeScript BPE == Python BPE

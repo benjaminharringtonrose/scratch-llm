@@ -225,7 +225,7 @@ export function HowItWorksScreen() {
               steps={[
                 "prepare.py trains the tokenizer and packs every source into rows",
                 "train.py keeps the checkpoint with the best validation loss",
-                "export:pte rounds it to float16",
+                "export_pte.py rounds it to float16",
                 "It writes the phone program, weights.bin, the vocabulary, and this table",
               ]}
             />

@@ -12,7 +12,7 @@ function halfToFloat(bits: number): number {
 
 export function paramsFromHalves(story: StoryFile, halves: Uint16Array): Record<string, Float64Array> {
   if (!story.params || story.dtype !== 'float16') {
-    throw new Error('story.json does not describe weights.bin. Run npm run export:pte.');
+    throw new Error('story.json does not describe weights.bin. Run npm run model:export.');
   }
   const expected = story.params.reduce((sum, [, length]) => sum + length, 0);
   if (halves.length !== expected) throw new Error(`weights.bin has ${halves.length} values, expected ${expected}`);

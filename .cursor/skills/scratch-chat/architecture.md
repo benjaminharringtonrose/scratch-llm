@@ -47,7 +47,7 @@ trainer/prepare.py          (STORIES, WIKI, SMOLTALK env caps)
 trainer/train.py            (BATCH, MAX_STEPS env)
   -> trainer/checkpoints/latest.pt  (resume, every eval)  (gitignored)
   -> trainer/checkpoints/best.pt    (best val loss)       (gitignored)
-npm run export:pte          (reads best.pt, or --source a .pt, assets/weights.bin, or legacy weights.json)
+npm run model:export        (reads best.pt, or --source a .pt, assets/weights.bin, or legacy weights.json)
   -> assets/scratch.pte, assets/weights.bin, src/llm/vocab.json, src/llm/story.json
 ```
 

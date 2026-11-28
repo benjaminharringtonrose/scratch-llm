@@ -4,7 +4,7 @@ Rows are sampled by source. PASSES is the expected number of times each row of
 a source is seen; a row that mixes sources gets the token-weighted average.
 Validation loss is measured every EVAL_EVERY steps. The best one is saved to
 checkpoints/best.pt, and training stops early after PATIENCE evaluations
-without improvement. Export with `npm run export:pte`, which reads best.pt.
+without improvement. Export with `npm run model:export`, which reads best.pt.
 
 Environment: BATCH (default 32), MAX_STEPS (cap for smoke tests).
 """
@@ -232,7 +232,7 @@ def main() -> None:
             if stale_evals >= PATIENCE:
                 print(f"no improvement in {PATIENCE} evaluations, stopping at step {step}", flush=True)
                 break
-    print(f"best val {best_val:.3f} saved to {BEST}. Run npm run export:pte to ship it.", flush=True)
+    print(f"best val {best_val:.3f} saved to {BEST}. Run npm run model:export to ship it.", flush=True)
 
 
 if __name__ == "__main__":

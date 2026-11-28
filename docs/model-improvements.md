@@ -9,9 +9,9 @@ Implemented: all eight bugs, every conversation item, data items 1–2 of "More 
 The shipped app still runs the 6.9M word-vocab model, re-exported in the new format (`assets/weights.bin`). The new pipeline was checked end to end with a 300-step smoke run. A full `prepare` plus training run is still needed before the app gets the better model:
 
 ```bash
-npm run prepare:stories   # about 15-30 min, downloads the new datasets
-npm run train:stories     # about 4-5 h on this Mac, stops early if validation loss plateaus
-npm run export:pte        # writes all four app files from trainer/checkpoints/best.pt
+npm run model:data        # about 15-30 min, downloads the new datasets
+npm run model:train       # about 4-5 h on this Mac, stops early if validation loss plateaus
+npm run model:export      # writes all four app files from trainer/checkpoints/best.pt
 ```
 
 ## Summary

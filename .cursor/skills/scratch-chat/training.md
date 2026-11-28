@@ -3,9 +3,9 @@
 ## Commands
 
 ```bash
-npm run prepare:stories   # trainer/prepare.py: download, train tokenizer, pack rows (15-30 min full size)
-npm run train:stories     # trainer/train.py: hours on MPS; resumable; stops early on a val plateau
-npm run export:pte        # trainer/export_pte.py: best.pt -> all four app files
+npm run model:data        # trainer/prepare.py: download, train tokenizer, pack rows (15-30 min full size)
+npm run model:train       # trainer/train.py: hours on MPS; resumable; stops early on a val plateau
+npm run model:export      # trainer/export_pte.py: best.pt -> all four app files
 ```
 
 Smoke test the whole pipeline in about 5 minutes before a long run. Back up the four app files first, because export overwrites them:

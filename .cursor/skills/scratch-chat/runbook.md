@@ -4,8 +4,8 @@ Step-by-step recipes. Read [training.md](training.md) for the details behind the
 
 ## Ship a newly trained model
 
-1. Confirm the run finished or stopped and `trainer/checkpoints/best.pt` is the one you want (`export:pte` prints its step and val loss).
-2. `npm run export:pte`
+1. Confirm the run finished or stopped and `trainer/checkpoints/best.pt` is the one you want (`model:export` prints its step and val loss).
+2. `npm run model:export`
 3. `npm run check:weights` and read the greedy reply.
 4. Phone: rebuild (`npm run ios` or `npm run ios:release`). A Metro reload alone does not replace `scratch.pte` in an installed Release build.
 5. Commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/story.json`, `src/llm/vocab.json` together. `.pte` above 100 MB will not push to GitHub; above 50 MB it warns.
@@ -13,8 +13,8 @@ Step-by-step recipes. Read [training.md](training.md) for the details behind the
 ## Retrain from scratch
 
 1. Optional: smoke test (see training.md). Back up the four app files first.
-2. `npm run prepare:stories`, then read `trainer/data/info.json` (source counts, pad fraction near 0.02).
-3. `npm run train:stories` in a background terminal. Do not start a second one.
+2. `npm run model:data`, then read `trainer/data/info.json` (source counts, pad fraction near 0.02).
+3. `npm run model:train` in a background terminal. Do not start a second one.
 4. Ship as above.
 
 ## Re-export without a checkpoint (fresh clone)

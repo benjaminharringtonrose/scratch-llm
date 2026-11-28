@@ -10,7 +10,7 @@ Run the ones that match what changed. Each takes seconds unless noted. Fixture J
 | `npm run check:forward` | `src/llm/model.ts` forward equals `trainer/model.py` on a random tiny model (diff about 1e-8) | Either forward pass, layer layout, init names |
 | `npm run check:tokenizer` | TypeScript BPE encode and decode equal Python's on 11 edge cases (unicode, emoji, typed specials, whitespace) | `trainer/text.py`, `src/llm/tokenizer.ts`. Uses `trainer/data/tokenizer.json` when present, else trains a throwaway BPE |
 | `npm run check:weights` | The shipped `assets/weights.bin` + `story.json` + `vocab.json` give the same logits in TypeScript as in PyTorch (diff about 1e-5), and prints a greedy reply to "hello" | After every export, `weightsBin.ts`, `load.ts`, `read_binary`/`write_binary` |
-| `npm run export:pte` | Itself verifies the `.pte` against PyTorch (rejects diff above 1e-3) and rejects an XNNPACK delegate before replacing anything | Every new checkpoint (30 s to a few minutes) |
+| `npm run model:export` | Itself verifies the `.pte` against PyTorch (rejects diff above 1e-3) and rejects an XNNPACK delegate before replacing anything | Every new checkpoint (30 s to a few minutes) |
 
 `check:weights` is the fastest way to answer "what does the shipped model say?" without a device.
 

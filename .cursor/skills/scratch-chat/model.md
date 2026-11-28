@@ -11,7 +11,7 @@
 - MLP activation is GELU with the tanh approximation.
 - `dModel` must divide evenly by `nHeads`.
 
-`trainer/model.py` `CONFIG` is the training run. The app's live shape is `src/llm/story.json` until `export:pte` rewrites it.
+`trainer/model.py` `CONFIG` is the training run. The app's live shape is `src/llm/story.json` until `npm run model:export` rewrites it.
 
 ## Tokenizer
 

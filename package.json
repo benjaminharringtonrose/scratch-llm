@@ -13,9 +13,9 @@
     "check:tokenizer": "trainer/.venv/bin/python trainer/match_tokenizer.py && tsx scripts/match_tokenizer.ts",
     "check:weights": "trainer/.venv/bin/python trainer/match_weights.py && tsx scripts/match_weights.ts",
     "train": "tsx scripts/train.ts",
-    "prepare:stories": "trainer/.venv/bin/python trainer/prepare.py",
-    "train:stories": "trainer/.venv/bin/python trainer/train.py",
-    "export:pte": "trainer/.venv/bin/python trainer/export_pte.py",
+    "model:data": "trainer/.venv/bin/python trainer/prepare.py",
+    "model:train": "trainer/.venv/bin/python trainer/train.py",
+    "model:export": "trainer/.venv/bin/python trainer/export_pte.py",
     "lint": "expo lint"
   },
   "dependencies": {

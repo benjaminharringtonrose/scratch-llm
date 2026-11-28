@@ -30,7 +30,7 @@ Training logs live in whichever terminal started the run. A run is safe to leave
 | File | Role |
 | --- | --- |
 | `trainer/model.py` `CONFIG` | Shape of the run `trainer/train.py` is training. Not what the app loads until export. |
-| `trainer/checkpoints/best.pt` | Best-validation weights and tokenizer. What `export:pte` reads. |
+| `trainer/checkpoints/best.pt` | Best-validation weights and tokenizer. What `model:export` reads. |
 | `assets/weights.bin` | Float16 weights the web app fetches. |
 | `src/llm/story.json` | Config, parameter count, and the `weights.bin` layout. Both runtimes read it. |
 | `src/llm/vocab.json` | Tokenizer both runtimes install (BPE object, or a word list from older exports). |
@@ -42,7 +42,7 @@ Training logs live in whichever terminal started the run. A run is safe to leave
 
 Do not gitignore it. `src/llm/engine.native.ts` imports it, and a clone without the file cannot bundle the native app. `trainer/data/` and `trainer/checkpoints/` are the regenerable local files and are already ignored.
 
-After `npm run export:pte`, commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/vocab.json`, and `src/llm/story.json` together. Export reads `trainer/checkpoints/best.pt`, so it can run while training continues or after a stopped run.
+After `npm run model:export`, commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/vocab.json`, and `src/llm/story.json` together. Export reads `trainer/checkpoints/best.pt`, so it can run while training continues or after a stopped run.
 
 ## Do not
 
