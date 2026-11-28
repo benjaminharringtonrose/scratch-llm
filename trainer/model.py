@@ -9,6 +9,8 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from text import BOS
+
 CONFIG = {
     "vocabSize": 8192,
     "dModel": 384,
@@ -42,7 +44,8 @@ class Block(nn.Module):
         self.w2 = nn.Parameter(torch.empty(d_ff, d_model))
         self.b2 = nn.Parameter(torch.zeros(d_model))
 
-    def forward(self, hidden: torch.Tensor) -> torch.Tensor:
+    def forward(self, hidden: torch.Tensor, allowed: torch.Tensor | None = None) -> torch.Tensor:
+        """`allowed` ([batch, 1, time, time], True where attention is allowed) replaces the causal mask."""
         batch, time, width = hidden.shape
         heads = self.n_heads
         head_dim = width // heads
@@ -50,10 +53,12 @@ class Block(nn.Module):
         query = self._heads(normed @ self.wq + self.bq, batch, time, heads, head_dim)
         key = self._heads(normed @ self.wk + self.bk, batch, time, heads, head_dim)
         value = self._heads(normed @ self.wv + self.bv, batch, time, heads, head_dim)
-        if self.fast_attention:
+        if self.fast_attention and allowed is not None:
+            attended = F.scaled_dot_product_attention(query, key, value, attn_mask=allowed)
+        elif self.fast_attention:
             attended = F.scaled_dot_product_attention(query, key, value, is_causal=True)
         else:
-            attended = self._attention(query, key, value)
+            attended = self._attention(query, key, value, allowed)
         mixed = self._merge(attended, batch, time, heads, head_dim)
         hidden = hidden + mixed @ self.wo + self.bo
         mid = F.layer_norm(hidden, (width,), self.ln2_g, self.ln2_b, 1e-5)
@@ -69,12 +74,17 @@ class Block(nn.Module):
         return tensor.permute(0, 2, 1, 3).contiguous().view(batch, time, heads * head_dim)
 
     @staticmethod
-    def _attention(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
+    def _attention(
+        query: torch.Tensor, key: torch.Tensor, value: torch.Tensor, allowed: torch.Tensor | None = None
+    ) -> torch.Tensor:
         head_dim = query.shape[-1]
         time = query.shape[-2]
         scores = (query @ key.transpose(-2, -1)) / math.sqrt(head_dim)
-        causal = torch.triu(torch.ones(time, time, device=query.device, dtype=torch.bool), diagonal=1)
-        scores = scores.masked_fill(causal, -1e9)
+        if allowed is None:
+            causal = torch.triu(torch.ones(time, time, device=query.device, dtype=torch.bool), diagonal=1)
+            scores = scores.masked_fill(causal, -1e9)
+        else:
+            scores = scores.masked_fill(~allowed, -1e9)
         return torch.softmax(scores, dim=-1) @ value
 
 
@@ -112,13 +122,26 @@ class ScratchGPT(nn.Module):
         for block in self.blocks:
             block.fast_attention = enabled
 
-    def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
+    def forward(self, token_ids: torch.Tensor, segmented: bool = False) -> torch.Tensor:
+        """With `segmented`, a packed row is treated as separate documents, each starting at a bos:
+        positions restart at 0 and attention stays inside the document. That matches the app, where
+        every conversation starts at position 0 with nothing before it. Training only."""
         time = token_ids.shape[1]
         if time > self.config["maxSeq"]:
             raise ValueError(f"sequence length {time}")
-        hidden = self.tok[token_ids] + self.pos[:time]
+        allowed = None
+        if segmented:
+            index = torch.arange(time, device=token_ids.device).expand_as(token_ids)
+            is_bos = token_ids == BOS
+            start = torch.cummax(torch.where(is_bos, index, torch.zeros_like(index)), dim=1).values
+            hidden = self.tok[token_ids] + self.pos[index - start]
+            document = torch.cumsum(is_bos.int(), dim=1)
+            causal = torch.ones(time, time, device=token_ids.device, dtype=torch.bool).tril()
+            allowed = ((document[:, :, None] == document[:, None, :]) & causal).unsqueeze(1)
+        else:
+            hidden = self.tok[token_ids] + self.pos[:time]
         for block in self.blocks:
-            hidden = block(hidden)
+            hidden = block(hidden, allowed)
         hidden = F.layer_norm(hidden, (hidden.shape[-1],), self.ln_f_g, self.ln_f_b, 1e-5)
         return hidden @ self.tok.T
 

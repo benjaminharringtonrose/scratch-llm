@@ -2,11 +2,23 @@
 
 Rows are sampled by source. PASSES is the expected number of times each row of
 a source is seen; a row that mixes sources gets the token-weighted average.
-Validation loss is measured every EVAL_EVERY steps. The best one is saved to
-checkpoints/best.pt, and training stops early after PATIENCE evaluations
-without improvement. Export with `npm run model:export`, which reads best.pt.
+Each packed row is trained as separate documents (positions restart and attention
+stops at every bos), which is how the app runs the model.
 
-Environment: BATCH (default 32), MAX_STEPS (cap for smoke tests), COMPILE=0 (skip torch.compile on CUDA).
+What is supervised (`targets`): plain text always, bot replies always, and with
+LOSS=all (the default, for pretraining) user turns too. LOSS=reply supervises only
+replies and plain text; finetune.py uses that.
+
+Learning rate: linear warmup, constant, then a linear decay to 10% over the last
+DECAY share of steps (warmup-stable-decay). Validation loss is measured every
+EVAL_EVERY steps. The best one is saved to checkpoints/best.pt, and training stops
+early after PATIENCE evaluations without improvement. Export with
+`npm run model:export`, which reads best.pt.
+
+Environment: BATCH (default 32), LR (default 2e-3), LOSS (all or reply), PASSES (JSON
+overrides, for example '{"web": 0}'), MAX_STEPS (cap, for smoke tests and sweeps),
+EVAL_EVERY, COMPILE=0 (skip torch.compile on CUDA), SCRATCH_DATA and SCRATCH_CHECKPOINTS
+(directories, default trainer/data and trainer/checkpoints).
 """
 
 from __future__ import annotations
@@ -26,20 +38,34 @@ from model import CONFIG, ScratchGPT, count_parameters
 from text import BOS, BOT, EOS, PAD, USER, Tokenizer
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
-CHECKPOINTS = ROOT / "checkpoints"
+DATA = Path(os.environ.get("SCRATCH_DATA", ROOT / "data"))
+CHECKPOINTS = Path(os.environ.get("SCRATCH_CHECKPOINTS", ROOT / "checkpoints"))
 LATEST = CHECKPOINTS / "latest.pt"
 BEST = CHECKPOINTS / "best.pt"
 BATCH = int(os.environ.get("BATCH", 32))
 MAX_STEPS = int(os.environ.get("MAX_STEPS", 0))
 COMPILE = os.environ.get("COMPILE", "1") != "0"
-LR = 2e-3
+LR = float(os.environ.get("LR", 2e-3))
+LOSS = os.environ.get("LOSS", "all")
 WARMUP = 300
-EVAL_EVERY = 1000
+DECAY = 0.2
 EVAL_ROWS = 4096
 PATIENCE = 6
 # Long stories yield about as many continuation tokens as whole stories, so continuations are down-weighted.
-PASSES = {"stories": 1, "continue": 0.3, "chat": 2, "assistant": 3, "qa": 3, "wiki": 2, "identity": 100}
+PASSES = {
+    "stories": 1,
+    "continue": 0.3,
+    "chat": 2,
+    "assistant": 3,
+    "qa": 3,
+    "wiki": 2,
+    "scratch": 20,
+    "synthetic": 3,
+    "web": 1,
+    "textbook": 1,
+    "wikitext": 2,
+}
+PASSES.update(json.loads(os.environ.get("PASSES", "{}")))
 PROMPTS = [
     "hello",
     "how are you?",
@@ -58,33 +84,45 @@ def device() -> torch.device:
     return torch.device("cpu")
 
 
-def learning_rate(step: int, steps_total: int) -> float:
-    if step < WARMUP:
-        return LR * (step + 1) / WARMUP
-    progress = (step - WARMUP) / max(1, steps_total - WARMUP)
-    cosine = 0.5 * (1 + math.cos(math.pi * min(progress, 1)))
-    return LR * (0.1 + 0.9 * cosine)
+def learning_rate(step: int, steps_total: int, peak: float = LR, warmup: int = WARMUP) -> float:
+    """Warmup-stable-decay: linear warmup, constant, then linear decay to 10% over the last DECAY of steps."""
+    if step < warmup:
+        return peak * (step + 1) / warmup
+    decay_start = max(warmup, int(steps_total * (1 - DECAY)))
+    if step < decay_start:
+        return peak
+    progress = (step - decay_start) / max(1, steps_total - decay_start)
+    return peak * (1 - 0.9 * min(progress, 1))
 
 
-def reply_targets(batch: torch.Tensor) -> torch.Tensor:
-    """Supervise bot replies and their closing eos. Ignore user words and whatever follows an eos."""
+def targets(batch: torch.Tensor, loss: str = LOSS) -> torch.Tensor:
+    """Next-token targets, PAD where unsupervised.
+
+    Always supervised: bot replies with their closing eos, and plain text (tokens after a bos
+    with no user or bot marker since). With loss="all", user turns too. Never: predicting
+    pad or bos, which only start or fill rows, and the token after a reply's eos in "reply" mode.
+    """
     length = batch.shape[1]
     index = torch.arange(length, device=batch.device).view(1, -1).expand_as(batch)
     missing = torch.full_like(index, -1)
     last_bot = torch.cummax(torch.where(batch == BOT, index, missing), dim=1).values
     starts = (batch == USER) | (batch == BOS)
     last_user = torch.cummax(torch.where(starts, index, missing), dim=1).values
-    in_reply = (last_bot > last_user) & (batch != EOS)
-    targets = batch[:, 1:].clone()
-    return targets.masked_fill(~in_reply[:, :-1], PAD)
+    last_bos = torch.cummax(torch.where(batch == BOS, index, missing), dim=1).values
+    last_marker = torch.cummax(torch.where((batch == USER) | (batch == BOT), index, missing), dim=1).values
+    supervised = ((last_bot > last_user) | (last_bos > last_marker)) & (batch != EOS)
+    if loss == "all":
+        supervised = torch.ones_like(supervised)
+    following = batch[:, 1:].clone()
+    skip = ~supervised[:, :-1] | (following == PAD) | (following == BOS)
+    return following.masked_fill(skip, PAD)
 
 
-def loss_on(model: torch.nn.Module, batch: torch.Tensor, autocast: torch.autocast) -> torch.Tensor:
+def loss_on(model: torch.nn.Module, batch: torch.Tensor, autocast: torch.autocast, loss: str = LOSS) -> torch.Tensor:
     with autocast:
-        logits = model(batch)
-    targets = reply_targets(batch)
+        logits = model(batch, segmented=True)
     return F.cross_entropy(
-        logits[:, :-1].float().reshape(-1, logits.shape[-1]), targets.reshape(-1), ignore_index=PAD
+        logits[:, :-1].float().reshape(-1, logits.shape[-1]), targets(batch, loss).reshape(-1), ignore_index=PAD
     )
 
 
@@ -95,7 +133,7 @@ def evaluate(model: torch.nn.Module, rows: torch.Tensor, autocast: torch.autocas
     count = 0
     for start in range(0, rows.shape[0], 64):
         batch = rows[start : start + 64].long()
-        supervised = int((reply_targets(batch) != PAD).sum())
+        supervised = int((targets(batch) != PAD).sum())
         total += float(loss_on(model, batch, autocast)) * supervised
         count += supervised
     model.train()
@@ -135,6 +173,7 @@ def main() -> None:
     steps_total = math.ceil(row_weights.sum() / BATCH)
     if MAX_STEPS:
         steps_total = min(steps_total, MAX_STEPS)
+    eval_every = int(os.environ.get("EVAL_EVERY", max(1000, round(steps_total / 50, -3))))
 
     config = dict(CONFIG)
     config["vocabSize"] = len(tokenizer.pieces)
@@ -158,7 +197,15 @@ def main() -> None:
         fused=dev.type == "cuda",
     )
     data_id = hashlib.sha1(tokenizer_text.encode() + str(train_rows.shape).encode()).hexdigest()[:12]
-    fingerprint = {"config": config, "steps": steps_total, "data": data_id, "passes": PASSES}
+    fingerprint = {
+        "config": config,
+        "steps": steps_total,
+        "data": data_id,
+        "passes": PASSES,
+        "lr": LR,
+        "loss": LOSS,
+        "schedule": "wsd",
+    }
     start = 0
     best_val = math.inf
     stale_evals = 0
@@ -197,7 +244,7 @@ def main() -> None:
             rate = (step - start) * BATCH * config["maxSeq"] / (time.time() - begun)
             print(f"step {step} loss {float(running) / 100:.3f} lr {lr:.5f} {rate:.0f} tok/s", flush=True)
             running.zero_()
-        if step % EVAL_EVERY == 0 or step == steps_total:
+        if step % eval_every == 0 or step == steps_total:
             val_loss = evaluate(model, val, autocast)
             improved = val_loss < best_val
             if improved:

@@ -1,0 +1,1365 @@
+{
+ "name": "baseline-shipped",
+ "checkpoint": "checkpoints/cloud/finetuned.pt",
+ "info": {
+  "step": 3468,
+  "val_loss": 2.524457534162605,
+  "finetuned_from": "best.pt"
+ },
+ "samples": 3,
+ "prompts": {
+  "greeting": {
+   "correct": NaN,
+   "story": 0.0,
+   "words": 9.1,
+   "ends": 0.9666666666666667,
+   "repeats": 0.0
+  },
+  "identity": {
+   "correct": 0.0,
+   "story": 0.0,
+   "words": 6.722222222222222,
+   "ends": 0.9166666666666666,
+   "repeats": 0.0
+  },
+  "feelings": {
+   "correct": NaN,
+   "story": 0.0,
+   "words": 6.233333333333333,
+   "ends": 0.9333333333333333,
+   "repeats": 0.0
+  },
+  "joke": {
+   "correct": 0.6666666666666666,
+   "story": 0.25,
+   "words": 36.583333333333336,
+   "ends": 1.0,
+   "repeats": 0.0
+  },
+  "fact": {
+   "correct": 0.12222222222222222,
+   "story": 0.0,
+   "words": 11.344444444444445,
+   "ends": 0.9777777777777777,
+   "repeats": 0.0
+  },
+  "story": {
+   "correct": NaN,
+   "story": 0.75,
+   "words": 48.375,
+   "ends": 1.0,
+   "repeats": 0.0
+  },
+  "followup": {
+   "correct": 0.16666666666666666,
+   "story": 0.0,
+   "words": 6.291666666666667,
+   "ends": 0.9166666666666666,
+   "repeats": 0.0
+  },
+  "instruction": {
+   "correct": 0.041666666666666664,
+   "story": 0.0,
+   "words": 8.333333333333334,
+   "ends": 0.7916666666666666,
+   "repeats": 0.0
+  },
+  "overall": {
+   "correct": 0.10884353741496598,
+   "story": 0.02564102564102564,
+   "words": 14.585106382978724,
+   "ends": 0.9468085106382979,
+   "repeats": 0.0
+  }
+ },
+ "lossPerByte": {
+  "stories": 0.4123576751218507,
+  "chat": 0.8754232433126543,
+  "assistant": 0.5489599919724933,
+  "wiki": 0.9016022170207515,
+  "overall": 0.6845857818569375
+ },
+ "replies": [
+  {
+   "group": "greeting",
+   "turns": [
+    "hello"
+   ],
+   "expect": null,
+   "replies": [
+    "hello! how can i help you today?",
+    "hello! how can i help you today?",
+    "hello! how can i help you today?"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "hi"
+   ],
+   "expect": null,
+   "replies": [
+    "hello! how can i help you today?",
+    "hello! how can i help you today?",
+    "hello! how can i help you today?"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "hey there"
+   ],
+   "expect": null,
+   "replies": [
+    "hello! how can i help you today?",
+    "hello! how can i help you today?",
+    "hello! how can i help you today?"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "good morning"
+   ],
+   "expect": null,
+   "replies": [
+    "good morning! i am excited to be here today.",
+    "good morning. is everything ok?",
+    "good morning! i'm excited for you."
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "good night"
+   ],
+   "expect": null,
+   "replies": [
+    "good. i hope you had a good night.",
+    "good night, i hope you had a good day.",
+    "good night. did you sleep?"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "how are you?"
+   ],
+   "expect": null,
+   "replies": [
+    "i am doing well, thanks for asking!",
+    "i'm doing well, thank you!",
+    "i am doing well, thanks for asking!"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "how is your day going?"
+   ],
+   "expect": null,
+   "replies": [
+    "it is going well, thank you for asking. i just got back from a long day at work and am excited to start my new job as teacher",
+    "it is going well, thank you for asking! i just got back from a walk with my dogs.",
+    "it is going well, thanks for asking! i'm just hanging out at home from work."
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "what's up?"
+   ],
+   "expect": null,
+   "replies": [
+    "i'm doing well, just getting ready to go for a hike.",
+    "i am doing well, just relaxing at home with my cats.",
+    "i am good, thanks for asking!"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "nice to meet you"
+   ],
+   "expect": null,
+   "replies": [
+    "what do you enjoy doing for fun?",
+    "i am also a big fan of the rain and how it makes the air feel so nice on my face.",
+    "what do you like to do for fun?"
+   ]
+  },
+  {
+   "group": "greeting",
+   "turns": [
+    "howdy"
+   ],
+   "expect": null,
+   "replies": [
+    "howdy, do you feel about the time we spent together?",
+    "do you know how much it has to do?",
+    "do you have any hobbies?"
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "what is your name?"
+   ],
+   "expect": [
+    "scratch"
+   ],
+   "replies": [
+    "i am m. (for the name of my sister.",
+    "my name is sarah.",
+    "my name is emily."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "who are you?"
+   ],
+   "expect": [
+    "scratch"
+   ],
+   "replies": [
+    "i'm brad.",
+    "i am a fan of the beatles and rolling stones",
+    "i am the new one, it is called \"the great gatsby\""
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "what should i call you?"
+   ],
+   "expect": [
+    "scratch"
+   ],
+   "replies": [
+    "i should call you later.",
+    "i'm not sure, i don't know what to say.",
+    "i'm calling to call you at your office."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "do you have a name?"
+   ],
+   "expect": [
+    "scratch"
+   ],
+   "replies": [
+    "what do you think?",
+    "no, i'm sarah.",
+    "thanks."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "tell me about yourself"
+   ],
+   "expect": [
+    "scratch"
+   ],
+   "replies": [
+    "you are the youngest of the young children.",
+    "i am a teacher.",
+    "i'm doing well. i just got back from a long day of teaching."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "what are you?"
+   ],
+   "expect": [
+    "model",
+    "program",
+    "ai",
+    "computer",
+    "transformer",
+    "scratch"
+   ],
+   "replies": [
+    "i'm doing well, thanks for asking!",
+    "i am a musician and love to make music with my hands.",
+    "i'm doing well, thanks for asking!"
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "are you a robot?"
+   ],
+   "expect": null,
+   "replies": [
+    "yes, i am a robot.",
+    "i am. i like to go hiking, camping and fishing",
+    "no, not really."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "are you a human?"
+   ],
+   "expect": null,
+   "replies": [
+    "no, i am not.",
+    "yes, i'm a professional basketball player.",
+    "no, not at all."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "who made you?"
+   ],
+   "expect": null,
+   "replies": [
+    "i'm the one who was trying to get into a game of football.",
+    "i was just looking at the tv.",
+    "i was a very creative person."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "where do you live?"
+   ],
+   "expect": null,
+   "replies": [
+    "i live in a small town, but i've been living there for years.",
+    "i live in the city.",
+    "i live in a small town of the midwest."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "what can you do?"
+   ],
+   "expect": null,
+   "replies": [
+    "i'm a teacher.",
+    "i can't find a job.",
+    "i'm a chef and like to make pasta dishes."
+   ]
+  },
+  {
+   "group": "identity",
+   "turns": [
+    "how do you work?"
+   ],
+   "expect": null,
+   "replies": [
+    "i am a student and love to travel, and also like working on cars.",
+    "i'm a teacher.",
+    "i'm a software engineer."
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i am sad"
+   ],
+   "expect": null,
+   "replies": [
+    "i am sorry. do you want to tell me what happened?",
+    "i am sorry. do you want to tell me what happened?",
+    "i am sorry. do you want to tell me what happened?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i feel lonely"
+   ],
+   "expect": null,
+   "replies": [
+    "what is wrong?",
+    "why, why do you feel lonely?",
+    "why do you feel lonely?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i'm so happy today!"
+   ],
+   "expect": null,
+   "replies": [
+    "i'm glad to hear that! what are you doing today?",
+    "i am also happy to hear that you are doing well.",
+    "oh, how is it going?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i'm scared of the dark"
+   ],
+   "expect": null,
+   "replies": [
+    "me too. i'm afraid it's a big fan of darkness",
+    "why?",
+    "oh no! what if something happens?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i had a bad day"
+   ],
+   "expect": null,
+   "replies": [
+    "i'm sorry to hear that. was there any reason you had a bad day?",
+    "i hate when that happens.",
+    "i hope you were well. what happened?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i'm bored"
+   ],
+   "expect": null,
+   "replies": [
+    "why is that?",
+    "i'm sorry. do you have any plans?",
+    "why are you bored?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i got a new puppy!"
+   ],
+   "expect": null,
+   "replies": [
+    "i love dogs! what kind of puppy?",
+    "i love dogs. what kind of dog do you have?",
+    "i love dogs, and i'm sure they're great companions."
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "my friend is mad at me"
+   ],
+   "expect": null,
+   "replies": [
+    "why is that?",
+    "oh no. what did you do?",
+    "that is terrible. how did you feel"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i'm tired"
+   ],
+   "expect": null,
+   "replies": [
+    "what's wrong?",
+    "why?",
+    "why?"
+   ]
+  },
+  {
+   "group": "feelings",
+   "turns": [
+    "i'm nervous about my test tomorrow"
+   ],
+   "expect": null,
+   "replies": [
+    "oh no, what happened?",
+    "what is the test?",
+    "why is that?"
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "tell me a joke"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was a boy named timmy. he loved to play with his toys and go outside to play. one day, he found an open box in the backyard. inside the box, timmy saw a toy car. it was very cool! timmy played with the toy car all day long. but then, he noticed that the box was dirty.",
+    "once upon a time, there was a big party. all the animals were invited to come and dance. the animals had so much fun dancing together. they laughed and played games until the sun went down. when it was time for bed, everyone said goodbye to the party and went home.",
+    "once upon a time, there was a big race. all the animals wanted to win and see who could run the fastest. but then, a little girl came up with an idea. she told her friends that they should run really fast too. so, all the other animals agreed and ran as fast as they could."
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "say something funny"
+   ],
+   "expect": null,
+   "replies": [
+    "what's up?",
+    "i'm not sure what it is, but i'm thinking about something.",
+    "you know, what's that?"
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "do you know any jokes?"
+   ],
+   "expect": null,
+   "replies": [
+    "sure! first, i'll tell you a bit about the universe and its vastness.",
+    "i don't know, but i do like to think about what you want and how to use them.",
+    "i'm a huge fan of the beatles, i like the song \"hotel n\" in the shower."
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "tell me a knock knock joke"
+   ],
+   "expect": [
+    "knock"
+   ],
+   "replies": [
+    "the knock joke is \"hard\". it is a very funny name.",
+    "hey, i'm david! how was it?",
+    "there was a knock at the door, and it made a loud noise. two people went to check it. they saw something very special in the sky. it was an incredible night! the children wanted to go outside, but their mom said no. she said that if they were good, they could stay inside and be safe. so the children left, and ran outside to play."
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "make me laugh"
+   ],
+   "expect": null,
+   "replies": [
+    "what's the name of your daughter?",
+    "what is your favorite thing to do in free time?",
+    "what's your favorite part of the day?"
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "tell me a riddle"
+   ],
+   "expect": null,
+   "replies": [
+    "the sun was shining in the sky. it was a beautiful day outside and the birds were singing. suddenly, it started to rain! the raindrops flew away and the grass began to dry up. the little boy was sad because he had lost his favorite toy. but then he saw something in the rain. it looked like a big bird with lots of colors.",
+    "once upon a time, there was an old man. he had a big badge and always wanted to steal something. one day, he went to the store and found some jewelry. he put it on his head and ran home. when he got home, he took out the jewelry and put it in a box. then he went back to the garden to sell it.",
+    "it was a hot day, and the sun was shining bright. it started to rain. the little boy ran inside his house, but he forgot to put on his coat. he was sad because he couldn't go outside."
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "tell me a joke about animals"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was a big animal. it had a long nose and big ears. the animal liked to sit on a tree branch and talk. one day, a silly cat came along and started to make funny sounds. the dog ran around the tree and made funny noises. the animals laughed and thought that the cat was funny too. the cat didn't like it at all.",
+    "once upon a time, there was an animal called elephants. elephants were very friendly and they liked to play together. one day, the animals decided to do something different. they wanted to have some fun! so, they made a big surprise party with all their animal friends. they had lots of fun playing together and being friendly. the end!",
+    "the animals were having a big party. there was lots of food and drinks to have fun. the animals had a lot of food, so they made sure everyone was happy. at the end of the day, all the animals went home and had a nice nap."
+   ]
+  },
+  {
+   "group": "joke",
+   "turns": [
+    "tell me a silly joke"
+   ],
+   "expect": null,
+   "replies": [
+    "there was a silly little girl named lily. she liked to play with her toys and draw pictures. one day, she went outside to play and forgot her toy car at home. when she got back inside, she saw that her toy box was gone! she felt sad and started to cry. suddenly, she heard her mom calling her name. \"lily, can you come in for dinner?",
+    "a little girl was walking in the park. she saw a big tree and wanted to climb it. she started to climb, but when she got there, she saw something scary. a big dog came out of the tree! he had a mean look on his face. the boy started to cry. she knew that if she kept climbing, the dog would never come back.",
+    "the funny little girl and her family went to the park. it was a sunny day, so they decided to do some fun things. they saw a big tree and wanted to climb it. she put her hands on the top of the tree and started to climb. at first, she was scared but then she felt brave. finally, she made it to the top!"
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what color is the sky?"
+   ],
+   "expect": [
+    "blue"
+   ],
+   "replies": [
+    "it's about a girl who lives in an area of london.",
+    "it's the color of the sky.",
+    "the sky is a blue and white color."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "how many legs does a spider have?"
+   ],
+   "expect": [
+    "eight",
+    "8"
+   ],
+   "replies": [
+    "a spider has a very long legs. its legs are limited to one leg, while the other leg has an anti-fi tail.",
+    "a spider has a long, thin legs. its eyes are short and backed away.",
+    "a spider has 1 legs."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the capital of france?"
+   ],
+   "expect": [
+    "paris"
+   ],
+   "replies": [
+    "the capital of france is paris.",
+    "the capital of france is paris.",
+    "the capital of france is paris."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what do bees make?"
+   ],
+   "expect": [
+    "honey"
+   ],
+   "replies": [
+    "the bees make honey.",
+    "drawed bees are plants that can be very dangerous. they have a small amount of food in common to prevent water-resistant.",
+    "cats make honey, honey, and honey. bees make honey and honey like berries and cucumbers."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the biggest planet?"
+   ],
+   "expect": [
+    "jupiter"
+   ],
+   "replies": [
+    "the biggest planet in the world is the methanean sea. it was founded in 1983 by azeli of the greek sites of the great greece in 1601.",
+    "the largest planet is the moon, which was on the rank, it's about 15 years ago.",
+    "the biggest planet is the earth's most famous planet. it is a big planet with an amateurus, which is one of the most beautiful and vibrant flowers in the world."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "how many days are in a week?"
+   ],
+   "expect": [
+    "seven",
+    "7"
+   ],
+   "replies": [
+    "2 days in a week.",
+    "well, in the morning.",
+    "about 3 days."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is ice made of?"
+   ],
+   "expect": [
+    "water"
+   ],
+   "replies": [
+    "the ice made of is the shape of ice made.",
+    "the ice made of.",
+    "the ice made of is a formulated by the surface, then used to make it for a whole-style body."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what animal says moo?"
+   ],
+   "expect": [
+    "cow"
+   ],
+   "replies": [
+    "it's a bear.",
+    "it's a deer.",
+    "oh, that's a big one. it's quite a dog."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the opposite of hot?"
+   ],
+   "expect": [
+    "cold"
+   ],
+   "replies": [
+    "the opposite of hot is the other thing. it's a very hot and hot.",
+    "the opposite of hot is the value that we can have a hot.",
+    "the point of hot."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what do plants need to grow?"
+   ],
+   "expect": [
+    "water",
+    "sun",
+    "light",
+    "soil"
+   ],
+   "replies": [
+    "top the plants need to grow in a large, thick pot. they have many leaves and a strong plant.",
+    "you can grow tomatoes, daisies, tomatoes, and herbs. they're easy to care for and require a lot of sunlight.",
+    "take care of plants."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "how many continents are there?"
+   ],
+   "expect": [
+    "seven",
+    "7"
+   ],
+   "replies": [
+    "there are 4 continents.",
+    "there are 8 continents in the world.",
+    "there are 10 continents in the world."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what gas do we breathe in?"
+   ],
+   "expect": [
+    "oxygen"
+   ],
+   "replies": [
+    "it's a hot, dry place.",
+    "we breathe in the morning.",
+    "we breathe in water."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the largest ocean?"
+   ],
+   "expect": [
+    "pacific"
+   ],
+   "replies": [
+    "the largest ocean is the state of ozhou. it is located in north rhine, norway, and has 448 miles.",
+    "the largest ocean is the sea. it is located in south africa, on the coast of north africa, and on the other side of the country.",
+    "the largest ocean is the vaticans, it has an amazing view of the world."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what do caterpillars turn into?"
+   ],
+   "expect": [
+    "butterfl",
+    "moth"
+   ],
+   "replies": [
+    "it's a turn of black and white.",
+    "labissars turn into fire, which is light, and then evaporates fire.",
+    "slordars turn into are two different types of fire."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "who wrote romeo and juliet?"
+   ],
+   "expect": [
+    "shakespeare"
+   ],
+   "replies": [
+    "josh, ms, and juliet, is a japanese professional football player.",
+    "jono",
+    "juneharti, kyrayan, lerzhiu, giano"
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "at what temperature does water freeze?"
+   ],
+   "expect": [
+    "zero",
+    "0",
+    "32"
+   ],
+   "replies": [
+    "the temperature from the earth's surface is usually located in the north, near the ice and the north.",
+    "at sea temperature can also be used for warming up. it is a light in the air and then it gets colder.",
+    "water freeze is a high temperature. it is expected to be around 60 degrees fahrenheit."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the fastest land animal?"
+   ],
+   "expect": [
+    "cheetah"
+   ],
+   "replies": [
+    "the fastest land animal is the humor.",
+    "the fastest land animal is the dog. it is a kind of deer in the field, like a rabbit.",
+    "the fastest land animal is the shortest, or slam in a mountain. it was made of wood and metal which was made to carry the logo from top to bottom of the mountains."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "how many hours are in a day?"
+   ],
+   "expect": [
+    "24",
+    "twenty-four",
+    "twenty four"
+   ],
+   "replies": [
+    "4 hours in a day.",
+    "for a day, 10 hours in the afternoon.",
+    "the time is about 12 hours a day."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what planet do we live on?"
+   ],
+   "expect": [
+    "earth"
+   ],
+   "replies": [
+    "it's a small town in the midwest. we live in new york city.",
+    "the planet is a large, beautiful planet. we live in the south and do not have much space to live.",
+    "the planet is a small area of living on the coast of south africa."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what color is grass?"
+   ],
+   "expect": [
+    "green"
+   ],
+   "replies": [
+    "it's a red color.",
+    "it's a blue color.",
+    "it's green, blue and yellow."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is 2 plus 2?"
+   ],
+   "expect": [
+    "four",
+    "4"
+   ],
+   "replies": [
+    "2 plus 2 is a common year in the u.s. state of florida.",
+    "2 plus 2 is a year in the 19th century.",
+    "2 plus 2 is a common year in the gregorian calendar."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the sun?"
+   ],
+   "expect": [
+    "star"
+   ],
+   "replies": [
+    "it's a beautiful day outside.",
+    "the sun is 2017 and it goes up to 1218.",
+    "the sun is a big, bright shade of orange."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what do fish breathe with?"
+   ],
+   "expect": [
+    "gills"
+   ],
+   "replies": [
+    "before we go to the lake, we usually have a special salon.",
+    "before you know it, i have a blue eyes and blue eyes.",
+    "squarer and fish are breathe in the air."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the tallest animal?"
+   ],
+   "expect": [
+    "giraffe"
+   ],
+   "replies": [
+    "the tallest animal is the neck of a cat. it was the tallest cat in the world, the talless cat that had been given to me for 15 years.",
+    "the tallest animal is the tallest. it has long ears and big eyes.",
+    "the tallest animal is the babysit. it is a beautiful bird and its name means \"hello\"."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the capital of japan?"
+   ],
+   "expect": [
+    "tokyo"
+   ],
+   "replies": [
+    "the capital of japan is ovea.",
+    "the capital of japan is the city of mao y\u00e9s.",
+    "the capital of japan is paris."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what language do people speak in spain?"
+   ],
+   "expect": [
+    "spanish"
+   ],
+   "replies": [
+    "squaret is a language that spoken in the us. it has been in spain for 4 years and is quite different from the other one in the world.",
+    "both of the most common are yuten, or spanish.",
+    "a language is a spoken language. it is used for the chinese people in spain."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "how many months are in a year?"
+   ],
+   "expect": [
+    "twelve",
+    "12"
+   ],
+   "replies": [
+    "a year is around 45.",
+    "six months, we are in 12 years.",
+    "the year is about 10 years in a year."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is a baby dog called?"
+   ],
+   "expect": [
+    "puppy",
+    "pup"
+   ],
+   "replies": [
+    "a baby dog called was a baby-sized nominated english teacher.",
+    "a baby dog called, is a small brown thing. it is a very small brown dog.",
+    "a baby dog called was a big dog named after the death of his family."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the largest mammal?"
+   ],
+   "expect": [
+    "whale"
+   ],
+   "replies": [
+    "the largest mammal is the mammals.",
+    "the largest mammal is the mammals. they are an order of mammal shajit.",
+    "the largest mammal is the order of the whales. it was created in 1965 by jazan, which was made up by a kinda correction. it's called a 'black'."
+   ]
+  },
+  {
+   "group": "fact",
+   "turns": [
+    "what is the moon?"
+   ],
+   "expect": [
+    "earth",
+    "orbit",
+    "rock",
+    "satellite"
+   ],
+   "replies": [
+    "the moon is a big and bright moon in the sky.",
+    "the moon is the planet's largest moon.",
+    "the moon is a big moon. it was made by robert jaga in 1943."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "tell me a story"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was an old man who lived in a big house. one day, he went for a walk and saw some flowers. he picked them and put them in his hand. the flowers were very pretty and made him happy. suddenly, a strong wind came and blew the flowers away. they flew all over the ground!",
+    "once upon a time, there was a little girl named lily. she loved to play outside in the sunshine. one day, she went on an adventure and found a big cave. inside the cave, she saw some pretty rocks. suddenly, she heard a loud noise! it was her dad! he had come to help her get out of the cave.",
+    "once upon a time, there was a big truck. the truck had a lot of fuel. it went up and down, up and up. one day, the truck hit a tree. the fuel fell on top of the truck and made a loud sound. the driver got hurt and had to go to the hospital. the end."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "tell me a story about a dragon"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was an old dragon. he lived in the ocean and loved to fly around. one day, the dragon saw something interesting in the water. it was a shiny golden coin! the dragon wanted to catch the coin so he flew after it. but he couldn't catch it because he was too big. so, he asked his friends for help.",
+    "once upon a time, there was a dragon. he lived in the sky and wanted to explore the world. one day, he decided to go on an adventure. he flew down to the top of a tree and found a beautiful garden. he saw flowers and birds flying around. suddenly, he heard a loud noise! it was a big dog!",
+    "once upon a time, there was an old dragon. he had many friends who liked to play with him. one day, the dragon and his friends decided to have a race. they wanted to see who could win the fastest. they all ran as fast as they could. the lion was the fastest, but he had a very strong heart."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "tell me a story about a dog"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was an old dog named max. max loved to play fetch with his owner, sarah. one day, sarah brought her favorite toy and max was happy to have it back. the end.",
+    "once upon a time, there was a big dog. the dog had a long tail that made him look like a butterfly. one day, the dog went for a walk in the park. he saw a ball and wanted to play with it. so, he jumped up and down, but he could not catch it.",
+    "once upon a time, there was a big dog. the dog had long legs and loved to run around in the park. one day, the dog saw a bird with bright colors. the bird said \"hello\" back to the dog. they became friends and played together every day. the end."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "can you tell me a bedtime story?"
+   ],
+   "expect": null,
+   "replies": [
+    "yes, i can.",
+    "yes, i can. do you have a specific book or novel in mind?",
+    "of course. a bedtime story is an idea of what you want to do, such as going to bed, sleep, or go to bed."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "tell me a short story about a robot"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was an robot. the robot had big eyes and could talk. it liked to play with its friends. one day, the robot saw a little girl who looked sad. the girl said she lost her toy. the designed robot wanted to help her. they looked for the toy together. finally, they found it under a tree. the two friends were happy again.",
+    "once upon a time, there was a robot. the robot had a big box and many things in it. one day, the robot decided to move the box. it moved so fast that it could move a little faster than ever before! the robot was very happy and played with its new toys all day long.",
+    "once upon a time, there was an robot. he had big eyes and a long nose. one day, the robot went to the park to play. he saw some other toys and wanted to join them. but then, a mean dog came and took all of the toys away from the robot. the robot felt sad because his friend was not nice. the end."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "tell me a story about a princess"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was an princess who loved to eat yummy things. one day, she went for a walk in the forest and saw a big tree with lots of fruits. she picked some fruits and ate them all up. suddenly, she heard a loud noise. it was a giant bird! the princess was scared and ran back home.",
+    "once upon a time, there was a princess. she had a long dress and a pretty dress. one day, the princess went to the store with her mommy. they bought some candy and went home. when they got home, the little princess wanted to eat her favorite snack. but her mommy said she could have another piece of candy if she ate all her food. so, the end.",
+    "once upon a time, there was a princess. she had a pretty dress and loved to play with her friends in the water. one day, she saw a big wave coming towards her! the princess was scared but she remembered what her mom said about being brave. she ran as fast as she could to her house. when she got there, she told her family about the scary wave."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "tell me a funny story"
+   ],
+   "expect": null,
+   "replies": [
+    "once upon a time, there was an old lady. she had long hair and she loved to tie it around her neck. one day, she went outside to play. it was very hot and she started to sweat from playing too much. she saw a little bird that was stuck in a tree. the old lady knew how to help the bird.",
+    "once upon a time, there was a big truck. the truck had a lot of power and it could lift heavy things. one day, the truck drove to a store to buy some food. the man who sold the truck was very happy because he knew how to make food. he worked hard and made lots of delicious food for everyone. when the truck got home, it started to move again!",
+    "once upon a time, there was a funny bird. the bird liked to fly around and play with his friends. one day, he saw a big ball and tried to kick it, but he couldn't do it. so, he asked his friend for help. his friend said, \"let me teach you how to kick the ball."
+   ]
+  },
+  {
+   "group": "story",
+   "turns": [
+    "write a story about the ocean"
+   ],
+   "expect": null,
+   "replies": [
+    "the ocean was in the sea.",
+    "the ocean was full of water and many things to see. the sun shined into the sky, casting a warm glow over the shore.",
+    "the ocean was filled with water and waves, which were made by the ocean."
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "my name is sam.",
+    "nice to meet you, sam!",
+    "what is my name?"
+   ],
+   "expect": [
+    "sam"
+   ],
+   "replies": [
+    "i am an accountant.",
+    "my name is sam.",
+    "my name is sarah."
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "i have a cat named milo.",
+    "milo sounds lovely!",
+    "what is my cat's name?"
+   ],
+   "expect": [
+    "milo"
+   ],
+   "replies": [
+    "her name is mittens.",
+    "his name is max.",
+    "her name is mittens"
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "what is the capital of italy?",
+    "the capital of italy is rome.",
+    "what about germany?"
+   ],
+   "expect": [
+    "berlin"
+   ],
+   "replies": [
+    "the capital of italy is the city of rome.",
+    "the capital of italy is the city of rome.",
+    "the capital of italy is pulk."
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "hi",
+    "hello! how can i help you today?",
+    "what is your name?"
+   ],
+   "expect": [
+    "scratch"
+   ],
+   "replies": [
+    "my name is [user 1'].",
+    "my name is [user 1]. i'm [ush]",
+    "my name is scratch."
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "what is your favorite color?",
+    "i like blue.",
+    "why?"
+   ],
+   "expect": null,
+   "replies": [
+    "i like blue.",
+    "i like to be active and have fun with my dog.",
+    "i like green too."
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "i like pizza.",
+    "pizza is yummy! what is your favorite topping?",
+    "cheese"
+   ],
+   "expect": null,
+   "replies": [
+    "i like pizza also. what is your favorite kind?",
+    "oh ok, i love pizza too!",
+    "i love pizza too!"
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "i am sad.",
+    "i'm sorry. what happened?",
+    "my toy broke."
+   ],
+   "expect": null,
+   "replies": [
+    "i'm sorry. did you have a good time?",
+    "oh no, i'm sorry.",
+    "i'm sorry. what happened?"
+   ]
+  },
+  {
+   "group": "followup",
+   "turns": [
+    "tell me a story about a fox.",
+    "once upon a time, a little fox found a red ball in the woods.",
+    "what happened next?"
+   ],
+   "expect": null,
+   "replies": [
+    "i don't know. i think the ball was broken and could not be fixed.",
+    "i was playing with the ball and it hit a rock.",
+    "i was playing with my friend, a small rabbit."
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "answer in one word: what color is a banana?"
+   ],
+   "expect": [
+    "yellow"
+   ],
+   "replies": [
+    "a banana is a fruit. it's about an apple or an apple that carries two fruits and is made of banana.",
+    "a banana is a fruit. it's color where you can eat and drink, but you can also add a banana to your collection.",
+    "a banana is a fruit that comes with an extra layer of fruit and a sweet taste."
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "how do you say hello in spanish?"
+   ],
+   "expect": [
+    "hola"
+   ],
+   "replies": [
+    "oh, here's a question. can you tell me what spanish means?",
+    "good morning. i'm a little nervous about my exams, but i've been practicing my french style for it all the time.",
+    "oh, it's very nice to talk with you."
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "count from one to five"
+   ],
+   "expect": [
+    "four",
+    "4"
+   ],
+   "replies": [
+    "why?",
+    "i have never heard of that one.",
+    "that's a good one. i can't wait for it to arrive."
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "name three fruits"
+   ],
+   "expect": [
+    "apple",
+    "banana",
+    "orange",
+    "grape",
+    "pear",
+    "strawberr",
+    "mango"
+   ],
+   "replies": [
+    "three fruits, and 3 apples",
+    "a number of fruits are called \"electrical fruit\".",
+    "three fruits"
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "what word rhymes with cat?"
+   ],
+   "expect": [
+    "hat",
+    "bat",
+    "mat",
+    "rat",
+    "sat",
+    "fat",
+    "pat"
+   ],
+   "replies": [
+    "he is a female cat with an amazing tail.",
+    "gaso",
+    "aide 1984"
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "give me a word that means happy"
+   ],
+   "expect": [
+    "glad",
+    "joyful",
+    "cheerful",
+    "content",
+    "delighted"
+   ],
+   "replies": [
+    "why is that?",
+    "it means happy things.",
+    "i can't say that. it is not what i mean."
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "what day comes after monday?"
+   ],
+   "expect": [
+    "tuesday"
+   ],
+   "replies": [
+    "it's about 15 minutes ago.",
+    "it was on the sunday.",
+    "it's in the middle of thursday morning."
+   ]
+  },
+  {
+   "group": "instruction",
+   "turns": [
+    "say something nice about dogs"
+   ],
+   "expect": [
+    "dog"
+   ],
+   "replies": [
+    "they are my best friends.",
+    "oh yes. they are really fun to be around!",
+    "yea it is very nice"
+   ]
+  }
+ ]
+}

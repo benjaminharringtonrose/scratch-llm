@@ -1,8 +1,10 @@
 """Fine-tune a trained ScratchGPT on conversation data, and report validation loss per source.
 
 Starts from checkpoints/best.pt (the main run) and trains a few thousand more steps at a low
-learning rate on rows that are mostly chat, assistant, Q&A, wiki or identity text. Stories are
-left out, so the model keeps what it learned from them and shifts toward conversation.
+learning rate on rows that are mostly chat, assistant, Q&A, wiki, scratch, or synthetic
+conversations. Only bot replies (and plain text) are supervised. REPLAY (default 0.15) of the
+sampled rows come from stories and plain text, weighted like the main run, so the model keeps
+what it learned there; without it, story loss rose about as much as chat loss fell.
 
 Writes checkpoints/finetuned.pt in the same format as best.pt. It never touches best.pt or
 latest.pt, so the main run and its resume state are unaffected. Export the result with
@@ -13,8 +15,9 @@ source is conversational ("conversation loss"). Loss on story rows is printed be
 forgetting is visible. Both losses cover only supervised reply tokens, like train.py.
 
 Environment: FT_STEPS (cap), BATCH (default 32), MIN_SHARE (default 0.5, the smallest share of
-a row's tokens that must come from the fine-tune sources), SOURCE (checkpoint to start from), COMPILE=0 (skip torch.compile on CUDA),
-FORCE=1 (run even if train.py is running; do not do that).
+a row's tokens that must come from the fine-tune sources), REPLAY (default 0.15), SOURCE
+(checkpoint to start from), COMPILE=0 (skip torch.compile on CUDA), FORCE=1 (run even if
+train.py is running; do not do that).
 
 Usage: finetune.py [--eval-only]   reports best.pt per source and exits
 """
@@ -33,30 +36,25 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from model import CONFIG, ScratchGPT, count_parameters
+from model import ScratchGPT, count_parameters
 from text import BOS, BOT, EOS, PAD, USER, Tokenizer
-from train import BATCH, CHECKPOINTS, COMPILE, DATA, PROMPTS, device, reply_targets
+from train import BATCH, CHECKPOINTS, COMPILE, DATA, PROMPTS, device, learning_rate, targets
+from train import PASSES as MAIN_PASSES
 
 SOURCE = Path(os.environ.get("SOURCE", CHECKPOINTS / "best.pt"))
 OUTPUT = CHECKPOINTS / "finetuned.pt"
 MAX_STEPS = int(os.environ.get("FT_STEPS", 0))
 MIN_SHARE = float(os.environ.get("MIN_SHARE", 0.5))
+REPLAY = float(os.environ.get("REPLAY", 0.15))
 LR = 2e-4  # a tenth of the main run's peak
 WARMUP = 100
 EVAL_EVERY = 500
 PATIENCE = 3
-# Expected times each row is seen. Stories are 0: they are the data the main run already used.
-PASSES = {"stories": 0, "continue": 0, "chat": 1, "assistant": 2, "qa": 3, "wiki": 1, "identity": 30}
-CONVERSATION = ("chat", "assistant", "qa", "wiki", "identity")
+# Expected times each conversation row is seen.
+PASSES = {"chat": 1, "assistant": 2, "qa": 3, "wiki": 1, "scratch": 10, "synthetic": 2}
+CONVERSATION = tuple(PASSES)
+REPLAYED = ("stories", "continue", "web", "textbook", "wikitext")
 STORY_ROWS = 1000  # story rows scored during training to watch for forgetting
-
-
-def learning_rate(step: int, steps_total: int) -> float:
-    if step < WARMUP:
-        return LR * (step + 1) / WARMUP
-    progress = (step - WARMUP) / max(1, steps_total - WARMUP)
-    cosine = 0.5 * (1 + math.cos(math.pi * min(progress, 1)))
-    return LR * (0.1 + 0.9 * cosine)
 
 
 @torch.no_grad()
@@ -68,16 +66,16 @@ def row_losses(model: torch.nn.Module, rows: torch.Tensor, autocast: torch.autoc
     for start in range(0, rows.shape[0], 64):
         batch = rows[start : start + 64].long()
         with autocast:
-            logits = model(batch)
-        targets = reply_targets(batch)
+            logits = model(batch, segmented=True)
+        wanted = targets(batch, "reply")
         token_loss = F.cross_entropy(
             logits[:, :-1].float().reshape(-1, logits.shape[-1]),
-            targets.reshape(-1),
+            wanted.reshape(-1),
             ignore_index=PAD,
             reduction="none",
         ).view(batch.shape[0], -1)
         sums.append(token_loss.sum(dim=1).cpu())
-        counts.append((targets != PAD).sum(dim=1).cpu())
+        counts.append((wanted != PAD).sum(dim=1).cpu())
     model.train()
     return torch.cat(sums).numpy().astype(np.float64), torch.cat(counts).numpy().astype(np.float64)
 
@@ -190,16 +188,28 @@ def main() -> None:
 
     train_rows = np.load(DATA / "train.npy")
     train_mix = np.load(DATA / "train_mix.npy").astype(np.float64)
-    passes = np.array([PASSES[source] for source in sources], dtype=np.float64)
     totals = np.maximum(1, train_mix.sum(axis=1))
-    keep = (train_mix[:, [sources.index(s) for s in CONVERSATION]].sum(axis=1) / totals) >= MIN_SHARE
-    row_weights = np.where(keep, (train_mix @ passes) / totals, 0.0)
+
+    def share(names: tuple[str, ...]) -> np.ndarray:
+        return train_mix[:, [sources.index(s) for s in names if s in sources]].sum(axis=1) / totals
+
+    def weights_for(passes: dict[str, float]) -> np.ndarray:
+        return (train_mix @ np.array([passes.get(source, 0.0) for source in sources])) / totals
+
+    conversation_weights = np.where(share(CONVERSATION) >= MIN_SHARE, weights_for(PASSES), 0.0)
+    replay_weights = np.where(share(REPLAYED) >= MIN_SHARE, weights_for({s: MAIN_PASSES[s] for s in REPLAYED}), 0.0)
+    if REPLAY > 0 and replay_weights.sum() > 0:
+        replay_weights *= REPLAY / (1 - REPLAY) * conversation_weights.sum() / replay_weights.sum()
+    else:
+        replay_weights[:] = 0
+    row_weights = conversation_weights + replay_weights
+    keep = row_weights > 0
     steps_total = math.ceil(row_weights.sum() / BATCH)
     if MAX_STEPS:
         steps_total = min(steps_total, MAX_STEPS)
     print(
-        f"fine-tuning on {int(keep.sum())} of {train_rows.shape[0]} rows "
-        f"({MIN_SHARE:.0%}+ conversation), {steps_total} steps of {BATCH} rows, lr {LR}",
+        f"fine-tuning on {int((conversation_weights > 0).sum())} conversation rows plus {REPLAY:.0%} replay "
+        f"from {int((replay_weights > 0).sum())} rows, {steps_total} steps of {BATCH} rows, lr {LR}",
         flush=True,
     )
 
@@ -220,14 +230,14 @@ def main() -> None:
     model.train()
     for step in range(1, steps_total + 1):
         batch = tokens[torch.multinomial(weights, BATCH, replacement=True)].long()
-        lr = learning_rate(step - 1, steps_total)
+        lr = learning_rate(step - 1, steps_total, LR, WARMUP)
         for group in opt.param_groups:
             group["lr"] = lr
         with autocast:
-            logits = model(batch)
+            logits = model(batch, segmented=True)
         loss = F.cross_entropy(
             logits[:, :-1].float().reshape(-1, logits.shape[-1]),
-            reply_targets(batch).reshape(-1),
+            targets(batch, "reply").reshape(-1),
             ignore_index=PAD,
         )
         opt.zero_grad(set_to_none=True)

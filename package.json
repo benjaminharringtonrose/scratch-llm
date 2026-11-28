@@ -17,6 +17,7 @@
     "model:train": "trainer/.venv/bin/python trainer/train.py",
     "model:finetune": "trainer/.venv/bin/python trainer/finetune.py",
     "cloud:train": "bash scripts/cloud-train.sh",
+    "model:eval": "trainer/.venv/bin/python trainer/eval.py",
     "model:export": "trainer/.venv/bin/python trainer/export_pte.py",
     "lint": "expo lint"
   },

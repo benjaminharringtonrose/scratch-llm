@@ -14,9 +14,21 @@ Written Nov 28, 2026, for the 17.4M-parameter model (`trainer/model.py` `CONFIG`
 npm run cloud:train -- root@103.196.86.125 -p 19364 -i ~/.ssh/id_ed25519
 ```
 
-Add `--finetune` at the end to also run the conversation fine-tune on the pod. `BATCH=128 npm run cloud:train -- ...` passes a batch size through.
+Options go at the end:
 
-`scripts/cloud-train.sh` checks the GPU, clones the repo, installs the Python packages, uploads your current `trainer/*.py` and `trainer/data/`, and runs a 300-step smoke test. It then trains in a `tmux` session on the pod, prints the validation loss as it goes, and copies the checkpoints and logs to `trainer/checkpoints/cloud/`. Training continues on the pod if your Mac sleeps or the connection drops: rerun the same command to reattach and collect the results.
+- `--prepare` builds the training data on the pod instead of uploading `trainer/data/`, then downloads it to `trainer/data/` (the old build moves to `trainer/data.prev/`). Use it whenever `prepare.py` or the mix changed. The full build downloads about 10GB of datasets, so give the pod at least 60GB of container disk; it takes about an hour on 16 CPU cores.
+- `--finetune` also runs the conversation fine-tune.
+- `--no-eval` skips `eval.py` (useful for short sweeps).
+
+Settings pass through as environment variables in front of the command, for example `LR=3e-3 MAX_STEPS=3000 RUN=sweep-3e-3 npm run cloud:train -- ...`. The script forwards `BATCH LR LOSS PASSES REPLAY FT_STEPS MAX_STEPS` and the `prepare.py` sizes (`STORIES WIKI SMOLTALK SMOLTALK_FULL WEB_CHARS TEXTBOOK_CHARS`) to the pod in `trainer/run.env`. `RUN` names the evaluation files.
+
+`scripts/cloud-train.sh` checks the GPU, clones the repo, installs the Python packages, uploads your current `trainer/` code, and runs a 300-step smoke test. It then trains in a `tmux` session on the pod, prints the validation loss as it goes, evaluates `best.pt` and `finetuned.pt` into `trainer/evals/$RUN-best.json` and `$RUN-finetuned.json`, and copies the checkpoints and logs to `trainer/checkpoints/cloud/` (the previous copy moves to `trainer/checkpoints/cloud.prev/`, and the one before that is deleted). Training continues on the pod if your Mac sleeps or the connection drops: rerun the same command to reattach and collect the results.
+
+Compare with the shipped model before shipping anything:
+
+```bash
+trainer/.venv/bin/python trainer/eval.py --compare trainer/evals/baseline-shipped.json trainer/evals/$RUN-finetuned.json
+```
 
 4. Terminate the pod in the Runpod console (Pods, the trash icon). The checkpoints are already on your Mac, and a pod bills until it is terminated.
 5. Ship: `npm run model:export -- --source trainer/checkpoints/cloud/best.pt` (or `finetuned.pt`), `npm run check:weights`, `npm run ios:release`.

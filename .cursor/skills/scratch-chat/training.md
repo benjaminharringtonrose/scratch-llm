@@ -3,94 +3,117 @@
 ## Commands
 
 ```bash
-npm run model:data        # trainer/prepare.py: download, train tokenizer, pack rows (15-30 min full size)
-npm run model:train       # trainer/train.py: hours on MPS; resumable; stops early on a val plateau
-npm run model:finetune    # trainer/finetune.py: best.pt -> finetuned.pt on conversation rows (~30 min); refuses to run while train.py is running
+npm run model:data        # trainer/prepare.py: download, train tokenizer, pack rows (an hour or more at full size; build it on a pod with cloud:train --prepare)
+npm run model:train       # trainer/train.py: resumable; stops early on a val plateau
+npm run model:finetune    # trainer/finetune.py: best.pt -> finetuned.pt on conversation rows plus replay; refuses to run while train.py is running
+npm run model:eval -- trainer/checkpoints/cloud/finetuned.pt   # trainer/eval.py: fixed prompts and held-out text
 npm run model:export      # trainer/export_pte.py: best.pt (or --source finetuned.pt) -> all four app files
+npm run cloud:train -- root@HOST -p PORT --prepare --finetune  # all of the above on a GPU pod
 ```
 
-Smoke test the whole pipeline in about 5 minutes before a long run. Back up the four app files first, because export overwrites them:
+Smoke test the whole pipeline on small data in a separate directory, so `trainer/data/` and `trainer/checkpoints/` are untouched (about 6 minutes on the Mac):
 
 ```bash
 cd trainer
-STORIES=5000 WIKI=2000 SMOLTALK=3000 .venv/bin/python prepare.py
-MAX_STEPS=300 PYTHONUNBUFFERED=1 .venv/bin/python train.py
+export SCRATCH_DATA=/tmp/scratch-smoke/data SCRATCH_CHECKPOINTS=/tmp/scratch-smoke/ckpt
+STORIES=20000 WIKI=3000 SMOLTALK=20000 SMOLTALK_FULL=5000 WEB_CHARS=4e6 TEXTBOOK_CHARS=2e6 .venv/bin/python prepare.py
+MAX_STEPS=300 EVAL_EVERY=150 .venv/bin/python train.py
+FT_STEPS=100 .venv/bin/python finetune.py
+.venv/bin/python eval.py /tmp/scratch-smoke/ckpt/finetuned.pt --name smoke   # then delete trainer/evals/smoke.json
 ```
 
-A smoke `prepare` overwrites `trainer/data/` and a smoke `train` overwrites `checkpoints/best.pt` and `latest.pt`. Re-run full `prepare` before a real run. The fingerprint (config, steps, data hash, passes) stops a full run from resuming a smoke checkpoint.
+The fingerprint (config, steps, data hash, passes, LR, loss mode, schedule) stops a run from resuming a checkpoint made with different settings.
 
 Python output piped through `grep` is block-buffered. Use `PYTHONUNBUFFERED=1` and `grep --line-buffered`, or the log looks empty for minutes.
 
 ## Sources
 
-`prepare.py` builds documents per source. Each document is `bos (user … bot … eos)+` and fits in `maxSeq`.
+`prepare.py` builds documents per source. Chat documents are `bos (user … bot … eos)+`: every bot turn closes with eos, the same layout as `encodePrompt` in `src/llm/tokenizer.ts`. Plain-text documents are `bos text`, with eos only where the original document ends. Every document fits in `maxSeq`.
 
 | Source | From | Shape |
 | --- | --- | --- |
-| `stories` | TinyStories (`STORIES`, default 600k) | "tell me a story" / "tell me a story about a {topic}" -> as many whole sentences as fit |
+| `stories` | TinyStories (`STORIES`, default 1.2M) | "tell me a story" / "tell me a story about a {topic}" -> as many whole sentences as fit |
 | `continue` | The rest of long stories | "continue this story: {previous ≤80 tokens}" -> next ≤80 tokens, whole sentences |
 | `chat` | DailyDialog, EmpatheticDialogues, PersonaChat, BlendedSkillTalk | Both speaker offsets, consecutive turns filling `maxSeq`, windows overlap by one turn |
-| `assistant` | everyday-conversations, smol-smoltalk (`SMOLTALK` rows scanned), oasst1 rank-0 English | Stops at the first reply over 70 words, with markup, or under 97% ASCII |
+| `assistant` | everyday-conversations, smol-smoltalk (`SMOLTALK`), smoltalk (`SMOLTALK_FULL` rows scanned), oasst1 rank-0 English | Stops at the first reply over 70 words, with markup, under 97% ASCII, or failing `clean_turn` |
 | `qa` | Dolly `open_qa`, `general_qa`, `closed_qa` (context prepended) | Single turn, short answers |
-| `wiki` | Simple English Wikipedia 20231101 (`WIKI`, default 120k) | "what is {title}?" or "tell me about {title}." -> first two lead sentences, parentheticals removed |
-| `identity` | `IDENTITY` in `prepare.py` | The Scratch persona. Edit here to change what it says about itself |
+| `wiki` | Simple English Wikipedia 20231101 (`WIKI` articles, default 300k) | "what is {title}?" or "tell me about {title}." -> first two lead sentences |
+| `scratch` | `trainer/scratch_data.json` | Hand-written identity (every question × every answer in a group), jokes, knock-knock jokes, riddles, facts, "I don't know" answers |
+| `synthetic` | `trainer/synthetic/*.jsonl` from `synth.py` | Conversations in Scratch's voice from a hosted model; empty until an API key is set |
+| `web` | FineWeb-Edu `sample-10BT` (`WEB_CHARS`, default 1e9) | Plain text, cut at sentence ends |
+| `textbook` | Cosmopedia v2 in `smollm-corpus`, audiences young children to general (`TEXTBOOK_CHARS`, default 6e8) | Plain text |
+| `wikitext` | The same Simple Wikipedia articles, whole | Plain text |
 
-`clean()` fixes DailyDialog spacing (`word , word` -> `word, word`, `it ' s` -> `it's`) and EmpatheticDialogues `_comma_` placeholders. Everything is lowercased by the tokenizer.
+Cleaning: `clean()` fixes DailyDialog spacing and EmpatheticDialogues `_comma_` placeholders. Human dialogues with leftover placeholders (`[user 1]`, `<name>`, `_word_`) are dropped. In chat, assistant, and qa conversations, a turn whose reply names another assistant or persona ("my name is", ChatGPT, Llama), or opens with "once upon a time", splits the conversation and is dropped. Everything is lowercased by the tokenizer.
 
-Licenses: Wikipedia and Dolly are CC BY-SA; smol-smoltalk, everyday-conversations, and oasst1 are Apache 2.0. Some of the human dialogue sets are non-commercial (DailyDialog is CC BY-NC-SA). Read each dataset card before shipping commercially.
+Edit `scratch_data.json` to change what Scratch says about itself. Keep its questions different from `trainer/evalset/prompts.json`.
+
+Licenses: Wikipedia and Dolly are CC BY-SA; smol-smoltalk, smoltalk, everyday-conversations, and oasst1 are Apache 2.0; FineWeb-Edu is ODC-By; Cosmopedia is Apache 2.0. Some of the human dialogue sets are non-commercial (DailyDialog is CC BY-NC-SA). Read each dataset card before shipping commercially.
 
 ## Split, dedupe, pack
 
-- Validation: `crc32("{group}:{document index}") % 100 < 1`. `continue` hashes as `stories` so a story never straddles the split. Windows are cut after the split, so no conversation leaks. Identity is never in val.
+- Validation: `crc32("{group}:{document index}") % 100 < 1`, capped at `VAL_DOCS` (3000) documents per source. `continue` hashes as `stories` so a story never straddles the split. `scratch` is never in val.
+- Simple Wikipedia articles with `heldout_title` (crc32 of the title % 500 == 0) are skipped entirely; `build_heldout.py` uses them in `evalset/heldout.json`.
 - Exact duplicate documents are dropped, and any train document identical to a val document is removed.
-- Best-fit decreasing packing. Every source except identity shares rows; identity rows are packed alone so `PASSES` can weight them without dilution. Padding is about 2%.
-- `train_mix.npy` stores, per row, how many tokens came from each source. That is how training weights a mixed row.
+- Each source is packed into its own rows (best-fit decreasing), then all rows are shuffled. A row's sampling weight is exactly its source's `PASSES`.
+- `train_mix.npy` stores, per row, how many tokens came from each source.
 
-Outputs in `trainer/data/` (gitignored): `train.npy`, `val.npy` (uint16 rows), `train_mix.npy`, `val_mix.npy`, `tokenizer.json`, `info.json` (per-source counts, pad fraction). `info.json` is the first thing to read when a run looks wrong.
+Outputs in `$SCRATCH_DATA` (default `trainer/data/`, gitignored): `train.npy`, `val.npy` (uint16 rows), `train_mix.npy`, `val_mix.npy`, `tokenizer.json`, `info.json` (per-source counts, pad fraction). `info.json` is the first thing to read when a run looks wrong.
 
 ## Training loop
 
-- Row sampling: `torch.multinomial` over `row_weight = mix · PASSES / tokens`. `PASSES` is the expected number of times a row is seen: stories 1, continue 0.3 (the full build has as many continuation tokens as story tokens), chat 2, assistant 3, qa 3, wiki 2, identity 100.
-- `steps_total = ceil(sum(row_weight) / BATCH)`, capped by `MAX_STEPS`. Cosine schedule over that, warmup 300, peak LR 2e-3, floor 10%.
-- Loss: bot tokens and their closing eos only (`reply_targets`). The target after an eos, at a bos, user words, and pad are ignored.
-- Every `EVAL_EVERY` (1000) steps: val loss on up to 4096 val rows, greedy samples for `PROMPTS`, `latest.pt` saved. `best.pt` is saved when val improves. `PATIENCE` (6) evaluations without improvement stops the run.
+- Row sampling: `torch.multinomial` over `row_weight = mix · PASSES / tokens`. Defaults: stories 1, continue 0.3, chat 2, assistant 3, qa 3, wiki 2, scratch 20, synthetic 3, web 1, textbook 1, wikitext 2. Override with `PASSES='{"web": 0}'`.
+- `steps_total = ceil(sum(row_weight) / BATCH)`, capped by `MAX_STEPS`. Warmup-stable-decay: 300 warmup steps, constant `LR` (default 2e-3), then a linear decay to 10% over the last 20% of steps.
+- Documents: each packed row is run with `segmented=True`, so positions restart at every bos and attention never crosses into another document. That matches the app, where a conversation starts at position 0 with nothing before it. Export and the app never use it.
+- Loss (`targets`): with `LOSS=all` (default) every token except predicting pad or bos. With `LOSS=reply`, bot replies with their closing eos plus plain-text documents.
+- Every `EVAL_EVERY` steps (default about 2% of the run, at least 1000): val loss on up to 4096 val rows, greedy samples for `PROMPTS`, `latest.pt` saved. `best.pt` is saved when val improves. `PATIENCE` (6) evaluations without improvement stops the run.
 - Devices: CUDA gets bf16 autocast, `torch.compile`, fused AdamW. MPS and CPU run float32. All use `F.scaled_dot_product_attention` for training only.
 
 ## Fine-tuning
 
-`finetune.py` starts from `best.pt` and trains on rows that are at least `MIN_SHARE` (0.5) chat, assistant, qa, wiki, or identity tokens, with `PASSES` chat 1, assistant 2, qa 3, wiki 1, identity 30, and stories and continue 0. Peak LR is 2e-4 (a tenth of the main run), warmup 100, cosine to 10%. In the full build that is about 98k rows and about 3,900 steps. It writes `checkpoints/finetuned.pt` in the `best.pt` format and never touches `best.pt` or `latest.pt`, so it cannot disturb the main run's resume state. It exits if `trainer/train.py` is running (`FORCE=1` overrides; do not).
+`finetune.py` starts from `best.pt` and trains with `LOSS=reply` on rows that are at least `MIN_SHARE` (0.5) conversation tokens, with `PASSES` chat 1, assistant 2, qa 3, wiki 1, scratch 10, synthetic 2. `REPLAY` (0.15) of the sampled rows come from stories, continue, web, textbook, and wikitext, weighted like the main run, so the model does not forget them. Without replay, story loss rose about as much as chat loss fell. Peak LR is 2e-4, warmup 100, the same warmup-stable-decay shape. It writes `checkpoints/finetuned.pt` in the `best.pt` format and never touches `best.pt` or `latest.pt`. It exits if `trainer/train.py` is running (`FORCE=1` overrides; do not).
 
-Every 500 steps it prints the "conversation" loss (validation rows whose main source is conversational) beside the stories loss, and keeps the checkpoint with the best conversation loss. It stops after 3 evaluations without improvement. It ends with a table of validation loss per source, with the change from `best.pt`. `python trainer/finetune.py --eval-only` prints that table for `best.pt` alone.
+Every 500 steps it prints the "conversation" loss (validation rows whose main source is conversational) beside the stories loss, and keeps the checkpoint with the best conversation loss. It stops after 3 evaluations without improvement, and ends with validation loss per source and the change from `best.pt`. `finetune.py --eval-only` prints that table for `best.pt` alone.
 
-Export the result with `npm run model:export -- --source trainer/checkpoints/finetuned.pt`. Read the table before shipping it: conversation loss should fall, and stories loss should rise only a little. Rows are labeled by the source that supplies most of their tokens, so wiki and qa rows are few (their documents mostly share rows with stories).
+## Evaluation
+
+`eval.py CHECKPOINT [--name NAME]` writes `trainer/evals/<name>.json` and prints a table. It samples 3 replies per prompt in `evalset/prompts.json` (about 95 prompts in 8 groups) with the app's sampling settings, and reports per group: `correct` (a reply contains an expected word), `story` (opens with "once upon a time"), words, ends with punctuation, repeated 3-grams. It also reports loss per byte on `evalset/heldout.json` (stories, chat, assistant, wiki from splits training never sees), which is comparable across tokenizers and data builds, unlike validation loss. `eval.py --compare A.json B.json` puts runs side by side. `--judge` adds 1–5 ratings from a hosted model (`JUDGE_MODEL` and an API key, see `llm_api.py`).
+
+`trainer/evals/baseline-shipped.json` is the model the app shipped on Nov 28, 2026: 11% correct overall, 0% identity, 12% facts. Ship a new model only when it beats the current one here, not only on validation loss.
+
+`build_heldout.py` wrote `heldout.json`; do not rerun it unless you mean to reset every comparison.
+
+## Synthetic data
+
+`synth.py` asks a hosted model (`SYNTH_MODEL`, plus `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the environment or `trainer/.env`, which is gitignored) for conversations in eight categories (identity, jokes, facts, feelings, follow-ups, unsure, instructions, stories), drops any whose question is in the eval prompts, and appends to `trainer/synthetic/<category>.jsonl`. `--dry-run` prints a request without calling anything. Rebuild the data afterwards.
 
 ## Cloud GPU
 
-`npm run cloud:train -- root@HOST -p PORT [--finetune]` (`scripts/cloud-train.sh`) does the whole cloud run over SSH: setup, data upload, smoke test, training in `tmux` on the pod, and copying checkpoints to `trainer/checkpoints/cloud/`. It is safe to rerun: it reattaches to a running session or resumes from the pod's `latest.pt`. An RTX 4090 does about 380k tok/s, a full run in about 9 minutes. `docs/cloud-training.md` is the step-by-step guide: GPU choice (Ampere or newer for bf16), copying `trainer/data/` with `scp`, a smoke test, the run in `tmux`, resuming a Mac run, and bringing checkpoints back to `trainer/checkpoints/cloud/` for export with `--source`. `COMPILE=0` turns off `torch.compile` if it fails on a new machine.
+`npm run cloud:train -- root@HOST -p PORT [--prepare] [--finetune] [--no-eval]` (`scripts/cloud-train.sh`) runs everything over SSH. `--prepare` builds the data on the pod and downloads it to `trainer/data/` (the old build moves to `trainer/data.prev/`); otherwise `trainer/data/` is uploaded. It uploads `trainer/` code and data files, writes settings (`BATCH LR LOSS PASSES REPLAY FT_STEPS MAX_STEPS` and the prepare sizes) to `run.env` on the pod, smoke-tests, trains in `tmux`, optionally fine-tunes, runs `eval.py` on `best.pt` and `finetuned.pt` as `$RUN-best` and `$RUN-finetuned`, and copies checkpoints to `trainer/checkpoints/cloud/` and evaluations to `trainer/evals/`. Rerunning reattaches to running sessions. `docs/cloud-training.md` is the step-by-step guide. `COMPILE=0` turns off `torch.compile` if it fails on a new machine.
 
 ## Reading a run
 
 ```
-17415936 parameters on mps, 88870 rows (16667249 real tokens), 856 val rows, 300 steps
-step 100 loss 6.093 lr 0.00067 13222 tok/s
-step 1000 val 3.912 (best)
+17415936 parameters on cuda, 1247316 rows (203773589 real tokens), 4096 val rows, 31864 steps
+step 100 loss 6.053 lr 0.00067 42726 tok/s
+step 1000 val 3.011 (best)
   [hello] ...
 ```
 
-- Train loss is printed every 100 steps; val loss at each eval. Val is the number that matters. A train loss far below val means memorization; raise data or lower `PASSES`.
+- Train loss is printed every 100 steps; val loss at each eval. Val is the number that matters during a run; `eval.py` decides what ships. A train loss far below val means memorization; raise data or lower `PASSES`.
 - Greedy samples here are deterministic and blander than the app, which samples.
-- Losses from different tokenizers are not comparable. The old word-vocab model's 2.0 and a BPE model's loss measure different units.
+- Validation losses from different tokenizers, data builds, or `LOSS` modes are not comparable. Use `eval.py` loss per byte across them.
 
-Reference numbers on this Mac (Apple MPS):
+Reference speeds:
 
-| Model | Tokens/s |
-| --- | --- |
-| 6.9M (dModel 256, 6 layers) | about 25k |
-| 17.4M (dModel 384, 8 layers) | about 13k |
+| Model | Machine | Tokens/s |
+| --- | --- | --- |
+| 17.4M | Mac (Apple MPS) | about 12k |
+| 17.4M | RTX 4090 (bf16, compiled) | about 380k |
 
 ## Changing things
 
 - Model shape: edit `CONFIG` in `trainer/model.py`, then re-run `prepare` (the row length is `maxSeq`) and train. The app follows `story.json` after export; no app code changes for a new shape.
 - Tokenizer or vocab size: re-run `prepare`; it retrains the tokenizer. Then `npm run check:tokenizer`.
-- Mix: add a loader to `prepare.py`, add the source name to `SOURCES` (append at the end so labels stay stable) and to `PASSES` in `train.py`.
+- Mix: add a loader to `prepare.py`, append the source name to `SOURCES`, and add it to `PASSES` in `train.py` (and to `PASSES` or `REPLAYED` in `finetune.py`).
 - Stopping and resuming: Ctrl-C is safe. Re-running `train.py` resumes from `latest.pt` when the fingerprint matches, including `best_val` and the patience counter.
