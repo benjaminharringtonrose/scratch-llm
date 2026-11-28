@@ -4,7 +4,7 @@
 
 `index.ts` is the entry. Its first import is `react-native-gesture-handler`, then it registers `App.tsx`.
 
-`App.tsx` wraps `GestureHandlerRootView`, `SafeAreaProvider`, and `NavigationContainer`. `src/navigation/RootNavigator.tsx` is a left drawer. `Chat` is the conversation. `HowItWorks` is the explanation screen, labeled "How it works". Do not bring back Expo Router or `src/app/`.
+`App.tsx` wraps `GestureHandlerRootView`, `SafeAreaProvider`, and `NavigationContainer`. `src/navigation/RootNavigator.tsx` is a native stack with one screen, and that screen is the left drawer. The stack header is transparent, has no title, and leaves `scrollEdgeEffects` at the default `automatic`. Do not put a stack inside each drawer screen, and do not replace the header with a custom bar. `Chat` is the conversation. `HowItWorks` is the explanation screen, labeled "How it works". Do not bring back Expo Router or `src/app/`.
 
 `src/components/ChatScreen.tsx` renders the thread and calls `useStoryEngine()` from `@/llm/engine`. Metro resolves that import:
 

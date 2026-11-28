@@ -1,4 +1,6 @@
-import { type ReactNode } from "react";
+import { useHeaderHeight } from "@react-navigation/elements";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useCallback, type ReactNode } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -7,33 +9,38 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { MenuButton } from "@/components/MenuButton";
 import story from "@/llm/story.json";
 import { colors } from "@/theme";
 
 const config = story.config;
 
 export function HowItWorksScreen() {
+  const navigation = useNavigation();
+  const headerHeight = useHeaderHeight();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const columnWidth = Math.min(width, 760);
 
+  useFocusEffect(
+    useCallback(() => {
+      navigation.getParent()?.setOptions({
+        headerRight: () => null,
+      });
+    }, [navigation]),
+  );
+
   return (
     <View style={styles.root}>
       <View style={[styles.column, { width: columnWidth }]}>
-        <View style={[styles.header, { paddingTop: Math.max(insets.top, 16) }]}>
-          <MenuButton />
-          <View style={styles.headerText}>
-            <Text style={styles.title}>How it works</Text>
-            <Text style={styles.subtitle}>
-              The model in this app, from a message to the next word
-            </Text>
-          </View>
-        </View>
         <ScrollView
+          contentInsetAdjustmentBehavior="never"
+          scrollIndicatorInsets={{ top: headerHeight }}
           contentContainerStyle={[
             styles.body,
-            { paddingBottom: Math.max(insets.bottom, 24) },
+            {
+              paddingTop: headerHeight + 20,
+              paddingBottom: Math.max(insets.bottom, 24),
+            },
           ]}
           showsVerticalScrollIndicator={false}
         >
@@ -344,29 +351,6 @@ const styles = StyleSheet.create({
   column: {
     flex: 1,
     maxWidth: 760,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    paddingHorizontal: 20,
-    paddingBottom: 14,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.hairline,
-  },
-  headerText: {
-    flex: 1,
-    gap: 2,
-  },
-  title: {
-    color: colors.ink,
-    fontSize: 22,
-    fontWeight: "600",
-    letterSpacing: -0.3,
-  },
-  subtitle: {
-    color: colors.muted,
-    fontSize: 13,
   },
   body: {
     paddingHorizontal: 20,

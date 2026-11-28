@@ -23,7 +23,7 @@ Dispose tensors and the model on unmount. A second dispose throws. The cleanup a
 
 ## Navigation
 
-Screens are components under `src/`. The left drawer in `src/navigation/RootNavigator.tsx` registers `Chat` and `HowItWorks`. Open it with `DrawerActions.openDrawer()` from the menu button. Colors come from `src/theme/colors.ts`. Use those names in styles and in `navigationTheme`. Do not add a new hex value in a component.
+Screens are components under `src/`. The root navigator is a native stack. Its only screen is the left drawer, which registers `Chat` and `HowItWorks`. The stack header is transparent and has no title. `scrollEdgeEffects` stays at the default. The menu button calls the opener the drawer registers, because the button sits on the parent stack. Chat sets the new-chat button through `navigation.getParent().setOptions` while focused. Lists pad their content by `useHeaderHeight()` so the first screenful starts below the bar and later scrolls under it. Colors come from `src/theme/colors.ts`. Use those names in styles and in `navigationTheme`. Do not add a new hex value in a component.
 
 ## Checks
 

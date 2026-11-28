@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useHeaderHeight } from "@react-navigation/elements";
+import { SymbolView } from "expo-symbols";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -9,29 +12,30 @@ import {
   TextInput,
   useWindowDimensions,
   View,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MenuButton } from '@/components/MenuButton';
-import { useStoryEngine } from '@/llm/engine';
-import { colors } from '@/theme';
-import { generateReply, type GenerateOptions } from '@/llm/generate';
-import type { ChatTurn } from '@/llm/tokenizer';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useStoryEngine } from "@/llm/engine";
+import { colors } from "@/theme";
+import { generateReply, type GenerateOptions } from "@/llm/generate";
+import type { ChatTurn } from "@/llm/tokenizer";
 
-type Message = { id: string; role: 'user' | 'bot'; text: string };
+type Message = { id: string; role: "user" | "bot"; text: string };
 
 const SUGGESTIONS = [
-  'Hello',
-  'How are you?',
-  'What is your name?',
-  'Tell me a story about a cat',
+  "Hello",
+  "How are you?",
+  "What is your name?",
+  "Tell me a story about a cat",
 ];
 
 export function ChatScreen() {
+  const navigation = useNavigation();
+  const headerHeight = useHeaderHeight();
   const { engine, status, error } = useStoryEngine();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [messages, setMessages] = useState<Message[]>([]);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const listRef = useRef<FlatList<Message>>(null);
   const messageCount = useRef(0);
@@ -54,11 +58,24 @@ export function ChatScreen() {
     scrollToLatest(true);
   }, [messages.length]);
 
-  const stop = () => {
+  const stop = useCallback(() => {
     generation.current += 1;
     busyRef.current = false;
     setBusy(false);
-  };
+  }, []);
+
+  const clear = useCallback(() => {
+    stop();
+    setMessages([]);
+  }, [stop]);
+
+  useFocusEffect(
+    useCallback(() => {
+      navigation.getParent()?.setOptions({
+        headerRight: () => <NewChatButton onPress={clear} />,
+      });
+    }, [navigation, clear]),
+  );
 
   const send = async (raw: string) => {
     const text = raw.trim();
@@ -68,13 +85,16 @@ export function ChatScreen() {
     busyRef.current = true;
     const userId = String(nextId.current++);
     const botId = String(nextId.current++);
-    const history: ChatTurn[] = [...messages.map(({ role, text: prior }) => ({ role, text: prior })), { role: 'user', text }];
+    const history: ChatTurn[] = [
+      ...messages.map(({ role, text: prior }) => ({ role, text: prior })),
+      { role: "user", text },
+    ];
     setMessages((current) => [
       ...current,
-      { id: userId, role: 'user', text },
-      { id: botId, role: 'bot', text: '' },
+      { id: userId, role: "user", text },
+      { id: botId, role: "bot", text: "" },
     ]);
-    setDraft('');
+    setDraft("");
     setBusy(true);
 
     const options: GenerateOptions = {
@@ -83,7 +103,9 @@ export function ChatScreen() {
       onPartial: (partial) => {
         if (generation.current !== token) return;
         setMessages((current) =>
-          current.map((message) => (message.id === botId ? { ...message, text: partial } : message)),
+          current.map((message) =>
+            message.id === botId ? { ...message, text: partial } : message,
+          ),
         );
       },
     };
@@ -94,7 +116,10 @@ export function ChatScreen() {
       setMessages((current) =>
         current.map((message) =>
           message.id === botId
-            ? { ...message, text: reply || 'I do not have a reply for that yet.' }
+            ? {
+                ...message,
+                text: reply || "I do not have a reply for that yet.",
+              }
             : message,
         ),
       );
@@ -103,7 +128,12 @@ export function ChatScreen() {
       if (generation.current !== token) return;
       setMessages((current) =>
         current.map((message) =>
-          message.id === botId ? { ...message, text: 'Something went wrong while generating that.' } : message,
+          message.id === botId
+            ? {
+                ...message,
+                text: "Something went wrong while generating that.",
+              }
+            : message,
         ),
       );
     } finally {
@@ -118,52 +148,50 @@ export function ChatScreen() {
     <View style={styles.root}>
       <KeyboardAvoidingView
         style={[styles.column, { width: columnWidth }]}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <View style={[styles.header, { paddingTop: Math.max(insets.top, 16) }]}>
-          <View style={styles.headerRow}>
-            <MenuButton />
-            <View style={styles.mark} />
-            <View style={styles.headerText}>
-              <Text style={styles.title}>Scratch</Text>
-              <Text style={styles.subtitle}>
-                {engine
-                  ? `${engine.config.nLayers} layers · ${engine.config.nHeads} heads · ${engine.paramCount.toLocaleString()} weights · ${engine.runtime === 'executorch' ? 'ExecuTorch' : 'JavaScript'}`
-                  : status === 'error'
-                    ? 'Model unavailable'
-                    : 'Loading the model…'}
-              </Text>
-            </View>
-            <Pressable onPress={() => { stop(); setMessages([]); }} hitSlop={8} accessibilityRole="button">
-              <Text style={styles.clear}>New</Text>
-            </Pressable>
-          </View>
-        </View>
-
         <FlatList
           ref={listRef}
           data={messages}
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
           automaticallyAdjustKeyboardInsets
-          contentContainerStyle={[styles.transcript, messages.length === 0 && styles.transcriptEmpty]}
+          contentInsetAdjustmentBehavior="never"
+          scrollIndicatorInsets={{ top: headerHeight }}
+          contentContainerStyle={[
+            styles.transcript,
+            { paddingTop: headerHeight + 18 },
+            messages.length === 0 && styles.transcriptEmpty,
+          ]}
           onContentSizeChange={() => scrollToLatest(false)}
           onLayout={() => scrollToLatest(false)}
           ListEmptyComponent={
             <View style={styles.empty}>
               <Text style={styles.emptyTitle}>
-                {status === 'error' ? 'The model did not load.' : 'A tiny story model, on this device.'}
+                {status === "error"
+                  ? "The model did not load."
+                  : "A tiny story model, on this device."}
               </Text>
               <Text style={styles.emptyBody}>
-                {status === 'error'
+                {status === "error"
                   ? error
-                  : status === 'loading'
-                    ? 'Loading the story model…'
-                    : 'Scratch is a small transformer trained from scratch on everyday conversations and TinyStories. It answers on this device, one word at a time.'}
+                  : status === "loading"
+                    ? "Loading the story model…"
+                    : "Scratch is a small transformer trained from scratch on everyday conversations and TinyStories. It answers on this device, one word at a time."}
               </Text>
+              {engine ? (
+                <Text style={styles.emptyMeta}>
+                  {`${engine.config.nLayers} layers · ${engine.config.nHeads} heads · ${engine.paramCount.toLocaleString()} weights · ${engine.runtime === "executorch" ? "ExecuTorch" : "JavaScript"}`}
+                </Text>
+              ) : null}
             </View>
           }
-          renderItem={({ item }) => <Bubble message={item} pending={item.role === 'bot' && item.text === '' && busy} />}
+          renderItem={({ item }) => (
+            <Bubble
+              message={item}
+              pending={item.role === "bot" && item.text === "" && busy}
+            />
+          )}
         />
 
         {messages.length === 0 ? (
@@ -182,7 +210,12 @@ export function ChatScreen() {
           </View>
         ) : null}
 
-        <View style={[styles.composer, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+        <View
+          style={[
+            styles.composer,
+            { paddingBottom: Math.max(insets.bottom, 12) },
+          ]}
+        >
           <TextInput
             value={draft}
             onChangeText={setDraft}
@@ -195,12 +228,15 @@ export function ChatScreen() {
             accessibilityLabel="Message"
           />
           <Pressable
-            style={[styles.send, (!draft.trim() || !engine) && !busy && styles.sendDisabled]}
+            style={[
+              styles.send,
+              (!draft.trim() || !engine) && !busy && styles.sendDisabled,
+            ]}
             onPress={() => (busy ? stop() : send(draft))}
             accessibilityRole="button"
-            accessibilityLabel={busy ? 'Stop generating' : 'Send message'}
+            accessibilityLabel={busy ? "Stop generating" : "Send message"}
           >
-            <Text style={styles.sendLabel}>{busy ? '■' : '↑'}</Text>
+            <Text style={styles.sendLabel}>{busy ? "■" : "↑"}</Text>
           </Pressable>
         </View>
       </KeyboardAvoidingView>
@@ -208,13 +244,36 @@ export function ChatScreen() {
   );
 }
 
+function NewChatButton({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel="New chat"
+    >
+      <SymbolView
+        name={{ ios: "plus", android: "add", web: "add" }}
+        tintColor={colors.accent}
+        size={22}
+      />
+    </Pressable>
+  );
+}
+
 function Bubble({ message, pending }: { message: Message; pending: boolean }) {
-  const mine = message.role === 'user';
+  const mine = message.role === "user";
   return (
     <View style={[styles.bubbleRow, mine && styles.bubbleRowMine]}>
-      {!mine ? <View style={styles.avatar}><Text style={styles.avatarLabel}>S</Text></View> : null}
-      <View style={[styles.bubble, mine ? styles.userBubble : styles.botBubble]}>
-        <Text style={styles.bubbleText}>{pending ? '…' : message.text}</Text>
+      {!mine ? (
+        <View style={styles.avatar}>
+          <Text style={styles.avatarLabel}>S</Text>
+        </View>
+      ) : null}
+      <View
+        style={[styles.bubble, mine ? styles.userBubble : styles.botBubble]}
+      >
+        <Text style={styles.bubbleText}>{pending ? "…" : message.text}</Text>
       </View>
     </View>
   );
@@ -224,47 +283,11 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: colors.canvas,
-    alignItems: 'center',
+    alignItems: "center",
   },
   column: {
     flex: 1,
     maxWidth: 760,
-  },
-  header: {
-    paddingHorizontal: 20,
-    paddingBottom: 14,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.hairline,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  mark: {
-    width: 14,
-    height: 14,
-    borderRadius: 3,
-    backgroundColor: colors.accent,
-  },
-  headerText: {
-    flex: 1,
-    gap: 2,
-  },
-  title: {
-    color: colors.ink,
-    fontSize: 22,
-    fontWeight: '600',
-    letterSpacing: -0.3,
-  },
-  subtitle: {
-    color: colors.muted,
-    fontSize: 13,
-  },
-  clear: {
-    color: colors.accent,
-    fontSize: 15,
-    fontWeight: '600',
   },
   transcript: {
     paddingHorizontal: 16,
@@ -276,7 +299,7 @@ const styles = StyleSheet.create({
   },
   empty: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 12,
     paddingVertical: 48,
     gap: 10,
@@ -285,7 +308,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontSize: 28,
     lineHeight: 34,
-    fontWeight: '600',
+    fontWeight: "600",
     letterSpacing: -0.6,
   },
   emptyBody: {
@@ -293,29 +316,34 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
   },
+  emptyMeta: {
+    color: colors.muted,
+    fontSize: 13,
+    lineHeight: 18,
+  },
   bubbleRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     gap: 8,
   },
   bubbleRowMine: {
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
   },
   avatar: {
     width: 26,
     height: 26,
     borderRadius: 6,
     backgroundColor: colors.chip,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   avatarLabel: {
     color: colors.accent,
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   bubble: {
-    maxWidth: '82%',
+    maxWidth: "82%",
     borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -334,8 +362,8 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   suggestions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 8,
     paddingHorizontal: 16,
     paddingBottom: 10,
@@ -352,8 +380,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   composer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     gap: 8,
     paddingHorizontal: 12,
     paddingTop: 8,
@@ -376,8 +404,8 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   sendDisabled: {
     backgroundColor: colors.accentDisabled,
@@ -385,6 +413,6 @@ const styles = StyleSheet.create({
   sendLabel: {
     color: colors.accentInk,
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });

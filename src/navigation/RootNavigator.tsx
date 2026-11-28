@@ -1,6 +1,13 @@
-import { createDrawerNavigator } from "@react-navigation/drawer";
+import {
+  createDrawerNavigator,
+  DrawerContent,
+  type DrawerContentComponentProps,
+} from "@react-navigation/drawer";
+import { DrawerActions } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { ChatScreen } from "@/components/ChatScreen";
 import { HowItWorksScreen } from "@/components/HowItWorksScreen";
+import { MenuButton, setOpenDrawer } from "@/components/MenuButton";
 import { colors } from "@/theme";
 
 export type RootDrawerParamList = {
@@ -8,12 +15,23 @@ export type RootDrawerParamList = {
   HowItWorks: undefined;
 };
 
+export type RootStackParamList = {
+  Main: undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 const Drawer = createDrawerNavigator<RootDrawerParamList>();
 
-export function RootNavigator() {
+function ConnectedDrawerContent(props: DrawerContentComponentProps) {
+  setOpenDrawer(() => props.navigation.dispatch(DrawerActions.openDrawer()));
+  return <DrawerContent {...props} />;
+}
+
+function DrawerNavigator() {
   return (
     <Drawer.Navigator
       initialRouteName="Chat"
+      drawerContent={(props) => <ConnectedDrawerContent {...props} />}
       screenOptions={{
         headerShown: false,
         drawerPosition: "left",
@@ -47,5 +65,23 @@ export function RootNavigator() {
         options={{ title: "How it works" }}
       />
     </Drawer.Navigator>
+  );
+}
+
+export function RootNavigator() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="Main"
+        component={DrawerNavigator}
+        options={{
+          title: "",
+          headerTransparent: true,
+          headerShadowVisible: false,
+          headerTintColor: colors.ink,
+          headerLeft: () => <MenuButton />,
+        }}
+      />
+    </Stack.Navigator>
   );
 }

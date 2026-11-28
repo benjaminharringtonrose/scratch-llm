@@ -1,12 +1,17 @@
-import { DrawerActions, useNavigation } from '@react-navigation/native';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { colors } from '@/theme';
+import { Pressable, StyleSheet, View } from "react-native";
+import { colors } from "@/theme";
+
+let openDrawer: (() => void) | null = null;
+
+/** The menu lives on the parent stack, so the drawer registers the opener here. */
+export function setOpenDrawer(opener: () => void) {
+  openDrawer = opener;
+}
 
 export function MenuButton() {
-  const navigation = useNavigation();
   return (
     <Pressable
-      onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+      onPress={() => openDrawer?.()}
       hitSlop={10}
       accessibilityRole="button"
       accessibilityLabel="Open menu"
@@ -23,12 +28,14 @@ const styles = StyleSheet.create({
   button: {
     width: 32,
     height: 32,
-    justifyContent: 'center',
-    gap: 5,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
   },
   bar: {
     height: 2,
     borderRadius: 1,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.accent,
+    width: 20,
   },
 });
