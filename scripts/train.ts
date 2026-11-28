@@ -39,7 +39,7 @@ async function evaluate(model: GPT): Promise<boolean> {
   const infer = GPT.fromJSON(model.toJSON(), false);
   let passed = true;
   for (const item of PROMPTS) {
-    const reply = (await generateReply(infer, [{ role: 'user', text: item.prompt }])).toLowerCase();
+    const reply = (await generateReply(infer, [{ role: 'user', text: item.prompt }], { temperature: 0 })).toLowerCase();
     const ok = reply.includes(item.expect);
     if (!ok) passed = false;
     console.log(`  ${ok ? 'ok' : 'miss'} "${item.prompt}" -> ${reply}`);

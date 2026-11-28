@@ -102,7 +102,7 @@ async function checkOverfit(): Promise<void> {
   }
   if (!(loss < 0.05)) throw new Error(`overfit loss stayed at ${loss}`);
   const infer = GPT.fromJSON(model.toJSON(), false);
-  const reply = await generateReply(infer, [{ role: 'user', text: 'ab' }]);
+  const reply = await generateReply(infer, [{ role: 'user', text: 'ab' }], { temperature: 0 });
   if (reply.toLowerCase() !== 'cd') throw new Error(`overfit reply was "${reply}"`);
   console.log(`overfit ok (loss ${loss.toFixed(4)})`);
 }

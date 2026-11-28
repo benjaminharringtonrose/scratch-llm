@@ -1,160 +1,238 @@
-"""Train the from-scratch transformer on packed TinyStories blocks."""
+"""Train ScratchGPT on the packed rows from prepare.py.
+
+Rows are sampled by source. PASSES is the expected number of times each row of
+a source is seen; a row that mixes sources gets the token-weighted average.
+Validation loss is measured every EVAL_EVERY steps. The best one is saved to
+checkpoints/best.pt, and training stops early after PATIENCE evaluations
+without improvement. Export with `npm run export:pte`, which reads best.pt.
+
+Environment: BATCH (default 32), MAX_STEPS (cap for smoke tests).
+"""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import os
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
+import torch.nn.functional as F
 
-from model import CONFIG, ScratchGPT, count_parameters, export_weights
-from text import BOS, BOT, EOS, PAD, USER, decode_tokens
+from model import CONFIG, ScratchGPT, count_parameters
+from text import BOS, BOT, EOS, PAD, USER, Tokenizer
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-CHECKPOINT = ROOT / "checkpoints" / "latest.pt"
-EXPORT = ROOT.parent / "src" / "llm" / "weights.json"
-BATCH = 32
-LR = 3e-3
+CHECKPOINTS = ROOT / "checkpoints"
+LATEST = CHECKPOINTS / "latest.pt"
+BEST = CHECKPOINTS / "best.pt"
+BATCH = int(os.environ.get("BATCH", 32))
+MAX_STEPS = int(os.environ.get("MAX_STEPS", 0))
+LR = 2e-3
+WARMUP = 300
+EVAL_EVERY = 1000
+EVAL_ROWS = 4096
+PATIENCE = 6
+PASSES = {"stories": 1, "continue": 1, "chat": 2, "assistant": 3, "qa": 3, "wiki": 2, "identity": 100}
 PROMPTS = [
     "hello",
     "how are you?",
     "what is your name?",
     "tell me a joke",
     "tell me a story about a cat",
+    "what is the sun?",
 ]
 
 
 def device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
 
 
 def learning_rate(step: int, steps_total: int) -> float:
-    warmup = 200
-    if step < warmup:
-        return LR * (step + 1) / warmup
-    progress = (step - warmup) / max(1, steps_total - warmup)
+    if step < WARMUP:
+        return LR * (step + 1) / WARMUP
+    progress = (step - WARMUP) / max(1, steps_total - WARMUP)
     cosine = 0.5 * (1 + math.cos(math.pi * min(progress, 1)))
     return LR * (0.1 + 0.9 * cosine)
 
 
-@torch.no_grad()
-def sample(model: ScratchGPT, vocab: list[str], prompt: str, dev: torch.device) -> str:
-    from text import encode_words
-
-    lookup = {token: index for index, token in enumerate(vocab)}
-    ids = [BOS, USER, *encode_words(prompt, lookup), BOT]
-    model.eval()
-    for _ in range(48):
-        window = ids[-model.config["maxSeq"] :]
-        if window[0] != BOS:
-            window[0] = BOS
-        tokens = torch.tensor([window], dtype=torch.long, device=dev)
-        logits = model(tokens)[0, -1]
-        logits[PAD] = -1e9
-        logits[BOS] = -1e9
-        logits[USER] = -1e9
-        logits[5] = -1e9
-        nxt = int(torch.argmax(logits).item())
-        if nxt == EOS:
-            break
-        ids.append(nxt)
-        if len(ids) >= 12 and ids[-4:] == ids[-8:-4]:
-            break
-    reply = ids[ids.index(BOT) + 1 :]
-    model.train()
-    return decode_tokens(reply, vocab)
-
-
 def reply_targets(batch: torch.Tensor) -> torch.Tensor:
-    """Supervise bot replies, including the closing eos, and ignore the user's words."""
+    """Supervise bot replies and their closing eos. Ignore user words and whatever follows an eos."""
     length = batch.shape[1]
     index = torch.arange(length, device=batch.device).view(1, -1).expand_as(batch)
     missing = torch.full_like(index, -1)
     last_bot = torch.cummax(torch.where(batch == BOT, index, missing), dim=1).values
-    last_user = torch.cummax(torch.where(batch == USER, index, missing), dim=1).values
-    in_reply = last_bot > last_user
+    starts = (batch == USER) | (batch == BOS)
+    last_user = torch.cummax(torch.where(starts, index, missing), dim=1).values
+    in_reply = (last_bot > last_user) & (batch != EOS)
     targets = batch[:, 1:].clone()
     return targets.masked_fill(~in_reply[:, :-1], PAD)
 
 
+def loss_on(model: torch.nn.Module, batch: torch.Tensor, autocast: torch.autocast) -> torch.Tensor:
+    with autocast:
+        logits = model(batch)
+    targets = reply_targets(batch)
+    return F.cross_entropy(
+        logits[:, :-1].float().reshape(-1, logits.shape[-1]), targets.reshape(-1), ignore_index=PAD
+    )
+
+
+@torch.no_grad()
+def evaluate(model: torch.nn.Module, rows: torch.Tensor, autocast: torch.autocast) -> float:
+    model.eval()
+    total = 0.0
+    count = 0
+    for start in range(0, rows.shape[0], 64):
+        batch = rows[start : start + 64].long()
+        supervised = int((reply_targets(batch) != PAD).sum())
+        total += float(loss_on(model, batch, autocast)) * supervised
+        count += supervised
+    model.train()
+    return total / max(1, count)
+
+
+@torch.no_grad()
+def sample(model: ScratchGPT, tokenizer: Tokenizer, prompt: str, dev: torch.device) -> str:
+    ids = [BOS, USER, *tokenizer.encode(prompt), BOT]
+    start = len(ids)
+    model.eval()
+    for _ in range(64):
+        window = ids[-model.config["maxSeq"] :]
+        window[0] = BOS
+        logits = model(torch.tensor([window], dtype=torch.long, device=dev))[0, -1].float()
+        logits[[PAD, BOS, USER, 5]] = -1e9
+        nxt = int(torch.argmax(logits).item())
+        if nxt == EOS:
+            break
+        ids.append(nxt)
+    model.train()
+    return tokenizer.decode(ids[start:]).strip()
+
+
 def main() -> None:
-    vocab = json.loads((DATA / "vocab.json").read_text(encoding="utf-8"))
-    blocks = np.load(DATA / "blocks.npy")
+    info = json.loads((DATA / "info.json").read_text(encoding="utf-8"))
+    tokenizer_text = (DATA / "tokenizer.json").read_text(encoding="utf-8")
+    tokenizer = Tokenizer.from_payload(json.loads(tokenizer_text))
+    sources: list[str] = info["sources"]
     dev = device()
+
+    train_rows = np.load(DATA / "train.npy")
+    train_mix = np.load(DATA / "train_mix.npy").astype(np.float64)
+    val_rows = np.load(DATA / "val.npy")[:EVAL_ROWS]
+    passes = np.array([PASSES[source] for source in sources], dtype=np.float64)
+    row_weights = (train_mix @ passes) / np.maximum(1, train_mix.sum(axis=1))
+    steps_total = math.ceil(row_weights.sum() / BATCH)
+    if MAX_STEPS:
+        steps_total = min(steps_total, MAX_STEPS)
+
     config = dict(CONFIG)
-    config["vocabSize"] = len(vocab)
-    steps_total = max(24_000, min(48_000, 3 * blocks.shape[0] // BATCH))
-    model = ScratchGPT(config).to(dev)
+    config["vocabSize"] = len(tokenizer.pieces)
+    raw_model = ScratchGPT(config).to(dev)
+    raw_model.use_fast_attention(True)
+    model: torch.nn.Module = torch.compile(raw_model) if dev.type == "cuda" else raw_model
+    autocast = torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda")
+    tokens_per_pass = int((train_rows != PAD).sum())
     print(
-        f"{count_parameters(model)} parameters on {dev}, {blocks.shape[0]} blocks, {steps_total} steps",
+        f"{count_parameters(raw_model)} parameters on {dev}, {train_rows.shape[0]} rows "
+        f"({tokens_per_pass} real tokens), {val_rows.shape[0]} val rows, {steps_total} steps",
         flush=True,
     )
-    decay = [param for name, param in model.named_parameters() if param.ndim >= 2]
-    no_decay = [param for name, param in model.named_parameters() if param.ndim < 2]
+
+    decay = [param for param in raw_model.parameters() if param.ndim >= 2]
+    no_decay = [param for param in raw_model.parameters() if param.ndim < 2]
     opt = torch.optim.AdamW(
         [{"params": decay, "weight_decay": 0.1}, {"params": no_decay, "weight_decay": 0.0}],
         lr=LR,
         betas=(0.9, 0.95),
+        fused=dev.type == "cuda",
     )
-    fingerprint = {"config": config, "steps": steps_total}
+    data_id = hashlib.sha1(tokenizer_text.encode() + str(train_rows.shape).encode()).hexdigest()[:12]
+    fingerprint = {"config": config, "steps": steps_total, "data": data_id, "passes": PASSES}
     start = 0
-    if CHECKPOINT.exists():
-        saved = torch.load(CHECKPOINT, map_location=dev, weights_only=False)
+    best_val = math.inf
+    stale_evals = 0
+    if LATEST.exists():
+        saved = torch.load(LATEST, map_location=dev, weights_only=False)
         if saved.get("fingerprint") == fingerprint:
-            model.load_state_dict(saved["model"])
+            raw_model.load_state_dict(saved["model"])
             opt.load_state_dict(saved["opt"])
             start = int(saved["step"])
-            print(f"resuming at step {start}", flush=True)
+            best_val = float(saved.get("best_val", math.inf))
+            stale_evals = int(saved.get("stale_evals", 0))
+            print(f"resuming at step {start}, best val {best_val:.3f}", flush=True)
         else:
             print("checkpoint is from another run, starting over", flush=True)
 
-    tokens = torch.from_numpy(blocks.astype(np.int64))
-    loss_fn = nn.CrossEntropyLoss(ignore_index=PAD)
+    tokens = torch.from_numpy(train_rows.astype(np.int32)).to(dev)
+    weights = torch.from_numpy(row_weights).float().to(dev)
+    val = torch.from_numpy(val_rows.astype(np.int32)).to(dev)
+    running = torch.zeros((), device=dev)
     step = start
-    running = 0.0
     begun = time.time()
     model.train()
     while step < steps_total:
-        batch_index = torch.randint(0, tokens.shape[0], (BATCH,))
-        batch = tokens[batch_index].to(dev)
+        batch = tokens[torch.multinomial(weights, BATCH, replacement=True)].long()
         lr = learning_rate(step, steps_total)
         for group in opt.param_groups:
             group["lr"] = lr
-        logits = model(batch)
-        targets = reply_targets(batch)
-        loss = loss_fn(logits[:, :-1].reshape(-1, logits.shape[-1]), targets.reshape(-1))
+        loss = loss_on(model, batch, autocast)
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
         opt.step()
-        running += float(loss.item())
+        running += loss.detach()
         step += 1
         if step % 100 == 0:
-            elapsed = time.time() - begun
-            rate = (step - start) * BATCH * model.config["maxSeq"] / elapsed
-            print(
-                f"step {step} loss {running / 100:.3f} lr {lr:.5f} {rate:.0f} tok/s",
-                flush=True,
-            )
-            running = 0.0
-        if step % 2000 == 0 or step == steps_total:
-            CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
-            torch.save(
-                {"model": model.state_dict(), "opt": opt.state_dict(), "step": step, "fingerprint": fingerprint},
-                CHECKPOINT,
-            )
+            rate = (step - start) * BATCH * config["maxSeq"] / (time.time() - begun)
+            print(f"step {step} loss {float(running) / 100:.3f} lr {lr:.5f} {rate:.0f} tok/s", flush=True)
+            running.zero_()
+        if step % EVAL_EVERY == 0 or step == steps_total:
+            val_loss = evaluate(model, val, autocast)
+            improved = val_loss < best_val
+            if improved:
+                best_val = val_loss
+                stale_evals = 0
+                CHECKPOINTS.mkdir(parents=True, exist_ok=True)
+                torch.save(
+                    {
+                        "model": raw_model.state_dict(),
+                        "config": config,
+                        "tokenizer": tokenizer.payload(),
+                        "step": step,
+                        "val_loss": val_loss,
+                    },
+                    BEST,
+                )
+            else:
+                stale_evals += 1
+            print(f"step {step} val {val_loss:.3f}{' (best)' if improved else ''}", flush=True)
             for prompt in PROMPTS:
-                print(f"  [{prompt}] {sample(model, vocab, prompt, dev)}", flush=True)
-            if step == steps_total:
-                export_weights(model, vocab, str(EXPORT))
-                print(f"exported {EXPORT}", flush=True)
+                print(f"  [{prompt}] {sample(raw_model, tokenizer, prompt, dev)}", flush=True)
+            CHECKPOINTS.mkdir(parents=True, exist_ok=True)
+            torch.save(
+                {
+                    "model": raw_model.state_dict(),
+                    "opt": opt.state_dict(),
+                    "step": step,
+                    "fingerprint": fingerprint,
+                    "best_val": best_val,
+                    "stale_evals": stale_evals,
+                },
+                LATEST,
+            )
+            if stale_evals >= PATIENCE:
+                print(f"no improvement in {PATIENCE} evaluations, stopping at step {step}", flush=True)
+                break
+    print(f"best val {best_val:.3f} saved to {BEST}. Run npm run export:pte to ship it.", flush=True)
 
 
 if __name__ == "__main__":

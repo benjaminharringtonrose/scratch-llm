@@ -6,7 +6,7 @@ import story from './story.json';
 import vocab from './vocab.json';
 import type { ModelConfig } from './model';
 import type { StoryEngineState } from './storyEngine';
-import { installVocab } from './tokenizer';
+import { installVocab, type VocabFile } from './tokenizer';
 
 export type { StoryEngine, StoryEngineState } from './storyEngine';
 
@@ -49,7 +49,7 @@ export function useStoryEngine(): StoryEngineState {
 
     (async () => {
       try {
-        installVocab(vocab);
+        installVocab(vocab as VocabFile);
         const [asset] = await Asset.loadAsync(scratchPte);
         const uri = asset?.localUri;
         if (!uri) throw new Error('The model file is not on this device yet.');

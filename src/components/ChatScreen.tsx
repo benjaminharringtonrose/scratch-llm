@@ -19,7 +19,13 @@ import { colors } from "@/theme";
 import { generateReply, type GenerateOptions } from "@/llm/generate";
 import type { ChatTurn } from "@/llm/tokenizer";
 
-type Message = { id: string; role: "user" | "bot"; text: string };
+/** `synthetic` marks app-written placeholder text the model must not see as its own reply. */
+type Message = {
+  id: string;
+  role: "user" | "bot";
+  text: string;
+  synthetic?: boolean;
+};
 
 const SUGGESTIONS = [
   "Hello",
@@ -86,7 +92,9 @@ export function ChatScreen() {
     const userId = String(nextId.current++);
     const botId = String(nextId.current++);
     const history: ChatTurn[] = [
-      ...messages.map(({ role, text: prior }) => ({ role, text: prior })),
+      ...messages
+        .filter((message) => !message.synthetic && message.text.trim())
+        .map(({ role, text: prior }) => ({ role, text: prior })),
       { role: "user", text },
     ];
     setMessages((current) => [
@@ -119,6 +127,7 @@ export function ChatScreen() {
             ? {
                 ...message,
                 text: reply || "I do not have a reply for that yet.",
+                synthetic: !reply,
               }
             : message,
         ),
@@ -132,6 +141,7 @@ export function ChatScreen() {
             ? {
                 ...message,
                 text: "Something went wrong while generating that.",
+                synthetic: true,
               }
             : message,
         ),

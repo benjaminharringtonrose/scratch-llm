@@ -33,6 +33,14 @@ export type WeightsFile = {
   params: Record<string, number[]>;
 };
 
+/** `src/llm/story.json`: the shape and parameter order of `assets/weights.bin`. */
+export type StoryFile = {
+  config: ModelConfig;
+  paramCount: number;
+  dtype?: 'float16';
+  params?: [string, number][];
+};
+
 type Block = {
   ln1g: Tensor;
   ln1b: Tensor;
@@ -198,7 +206,7 @@ export class GPT {
     return { version: 1, config: this.config, params };
   }
 
-  load(params: Record<string, number[]>): void {
+  load(params: Record<string, ArrayLike<number>>): void {
     for (const [name, tensor] of Object.entries(this.named)) {
       const values = params[name];
       if (!values) throw new Error(`missing weights for ${name}`);

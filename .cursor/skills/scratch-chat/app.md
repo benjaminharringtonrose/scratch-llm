@@ -2,11 +2,19 @@
 
 ## Generation
 
-`src/llm/generate.ts` is greedy. Each step bans pad, bos, and user by writing `-Infinity`. When a word vocab is installed it also bans unk. It stops on eos, pad, bos, or user, and stops if the last four generated ids repeat the four before them.
+`src/llm/generate.ts` samples by default: repetition penalty 1.2 on pieces already in the reply, no repeated 3-gram of reply pieces, temperature 0.7, top-k 40, top-p 0.9. `temperature: 0` is greedy; `scripts/selfcheck.ts` and `scripts/train.ts` pass it because they assert exact replies. Penalty and n-gram ban are off for the character tokenizer. Each step bans pad, bos, user, and (with a vocab) unk. It stops on eos, pad, bos, or user. In greedy mode a repeat of the last four ids stops and drops the repeat.
 
-`maxNew` is 48 with a word vocab and 96 for the character tokenizer. `presentReply` capitalizes the start of the string and the character after `.`, `!`, or `?`.
+`maxNew` is 80 with a vocab and 96 for the character tokenizer. A reply that hits `maxNew` is trimmed to its last `.`, `!`, or `?`. `presentReply` capitalizes the start, the character after `.`, `!`, or `?`, and the word `i`.
 
-The chat catch replaces the bubble with `Something went wrong while generating that.` Log the error before treating that string as the model having nothing to say.
+`ChatScreen` marks app-written bubbles (`I do not have a reply for that yet.`, `Something went wrong while generating that.`) as `synthetic` and leaves them and empty replies out of the history it sends. Log the error before treating that string as the model having nothing to say.
+
+## Tokenizer
+
+`src/llm/tokenizer.ts` `installVocab` takes either a word list (older exports) or `{ kind: "bpe", pieces, merges }`. BPE is byte-level with the GPT-2 byte-to-character table, pretokenizer `/ ?[a-z]+| ?[0-9]| ?[^\sa-z0-9]+|\s+/g` after lowercasing, straight apostrophes, and collapsed whitespace. BPE ids are offset by the six specials, so typed `<user>` stays text. `decodeIds` replaces the old `appendPiece`. After changing `trainer/text.py` or the TypeScript tokenizer, run `npm run check:tokenizer`.
+
+## Web weights
+
+`src/llm/load.ts` loads `assets/weights.bin` through `Asset.loadAsync` and `fetch`, then `src/llm/weightsBin.ts` decodes float16 into `Float64Array`s using `story.json` `params` (`[name, length]` in `export_params` order). `loadModel()` caches one promise and clears it on failure so a retry can reload. `engine.ts` shows `loading` until it resolves.
 
 ## ExecuTorch on the worklet
 

@@ -11,10 +11,10 @@ from torch import nn
 
 CONFIG = {
     "vocabSize": 8192,
-    "dModel": 256,
-    "nLayers": 6,
+    "dModel": 384,
+    "nLayers": 8,
     "nHeads": 8,
-    "dFf": 1024,
+    "dFf": 1536,
     "maxSeq": 192,
 }
 
@@ -23,6 +23,8 @@ class Block(nn.Module):
     def __init__(self, d_model: int, d_ff: int, n_heads: int) -> None:
         super().__init__()
         self.n_heads = n_heads
+        # Same math as _attention, through the fused kernel. Training only; export keeps _attention.
+        self.fast_attention = False
         self.ln1_g = nn.Parameter(torch.ones(d_model))
         self.ln1_b = nn.Parameter(torch.zeros(d_model))
         self.wq = nn.Parameter(torch.empty(d_model, d_model))
@@ -48,7 +50,11 @@ class Block(nn.Module):
         query = self._heads(normed @ self.wq + self.bq, batch, time, heads, head_dim)
         key = self._heads(normed @ self.wk + self.bk, batch, time, heads, head_dim)
         value = self._heads(normed @ self.wv + self.bv, batch, time, heads, head_dim)
-        mixed = self._merge(self._attention(query, key, value), batch, time, heads, head_dim)
+        if self.fast_attention:
+            attended = F.scaled_dot_product_attention(query, key, value, is_causal=True)
+        else:
+            attended = self._attention(query, key, value)
+        mixed = self._merge(attended, batch, time, heads, head_dim)
         hidden = hidden + mixed @ self.wo + self.bo
         mid = F.layer_norm(hidden, (width,), self.ln2_g, self.ln2_b, 1e-5)
         hidden = hidden + F.gelu(mid @ self.w1 + self.b1, approximate="tanh") @ self.w2 + self.b2
@@ -102,6 +108,10 @@ class ScratchGPT(nn.Module):
             else:
                 nn.init.normal_(param, std=0.02)
 
+    def use_fast_attention(self, enabled: bool) -> None:
+        for block in self.blocks:
+            block.fast_attention = enabled
+
     def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
         time = token_ids.shape[1]
         if time > self.config["maxSeq"]:
@@ -147,18 +157,45 @@ def count_parameters(model: nn.Module) -> int:
     return sum(param.numel() for param in model.parameters())
 
 
-def export_weights(model: ScratchGPT, vocab: list[str], path: str) -> None:
-    import json
+def round_to_half(model: ScratchGPT) -> None:
+    """Round weights to float16 values so PyTorch, the .pte, and weights.bin agree exactly."""
+    with torch.no_grad():
+        for tensor in model.export_params().values():
+            tensor.copy_(tensor.half().float())
 
-    params: dict[str, list[float]] = {}
+
+def write_binary(model: ScratchGPT, path: str) -> list[list[Any]]:
+    """Little-endian float16 values in export_params order. Returns [name, length] pairs for story.json."""
+    import numpy as np
+
+    layout: list[list[Any]] = []
+    chunks = []
     for name, tensor in model.export_params().items():
-        array = tensor.detach().float().cpu().numpy().reshape(-1)
-        params[name] = [round(float(value), 6) for value in array]
-    payload: dict[str, Any] = {
-        "version": 2,
-        "config": model.config,
-        "vocab": vocab,
-        "params": params,
-    }
-    with open(path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, separators=(",", ":"))
+        array = tensor.detach().float().cpu().numpy().reshape(-1).astype("<f2")
+        layout.append([name, int(array.size)])
+        chunks.append(array)
+    with open(path, "wb") as handle:
+        handle.write(np.concatenate(chunks).tobytes())
+    return layout
+
+
+def read_binary(story: dict[str, Any], path: str) -> ScratchGPT:
+    """Inverse of write_binary, using the config and layout export wrote to story.json."""
+    import numpy as np
+
+    if story.get("dtype") != "float16" or "params" not in story:
+        raise ValueError("story.json does not describe a weights.bin")
+    values = np.fromfile(path, dtype="<f2").astype(np.float32)
+    model = ScratchGPT({key: int(story["config"][key]) for key in CONFIG})
+    params = model.export_params()
+    offset = 0
+    with torch.no_grad():
+        for name, length in story["params"]:
+            tensor = params[name]
+            if tensor.numel() != length:
+                raise ValueError(f"{name} has {length} values, expected {tensor.numel()}")
+            tensor.copy_(torch.from_numpy(values[offset : offset + length]).view_as(tensor))
+            offset += length
+    if offset != values.size:
+        raise ValueError(f"weights.bin has {values.size} values, layout covers {offset}")
+    return model

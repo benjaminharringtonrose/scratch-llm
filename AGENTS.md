@@ -25,7 +25,23 @@ Run lint and typecheck before declaring any task done.
 
 ## Codebase
 
-Before changing the model, trainer, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. The shipped weights and `assets/scratch.pte` can be an older model than `trainer/model.py`. Keep `scratch.pte` in git.
+Scratch is a chat app whose language model is written and trained in this repo: a TypeScript transformer for web, an ExecuTorch program for iOS and Android, and a PyTorch trainer in `trainer/`.
+
+Before changing the model, trainer, data, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. It starts with commands that show what the app currently ships and whether a training run is in progress. The shipped weights and `assets/scratch.pte` can be an older model than `trainer/model.py`. Keep `assets/scratch.pte` and `assets/weights.bin` in git.
+
+Model commands (Python lives in `trainer/.venv`):
+
+```bash
+npm run prepare:stories   # build training data and tokenizer
+npm run train:stories     # train (hours); resumable; never run two at once
+npm run export:pte        # best checkpoint -> scratch.pte, weights.bin, story.json, vocab.json
+npm run check             # TypeScript autodiff and generation self-test
+npm run check:forward     # TypeScript forward == PyTorch
+npm run check:tokenizer   # TypeScript BPE == Python BPE
+npm run check:weights     # shipped weights give the same logits in TypeScript and PyTorch
+```
+
+`docs/model-improvements.md` is the model review and its implementation status.
 
 ## Navigation & Routing
 

@@ -62,27 +62,32 @@ export function HowItWorksScreen() {
                 "The thread is encoded into token ids",
                 "The row is fitted to the context window",
                 "The model scores every piece in the vocabulary",
-                "The best allowed piece is appended",
+                "An allowed piece is sampled and appended",
                 "Stop, or run the model again",
               ]}
             />
             <Text style={styles.paragraph}>
               Generation stops when the model emits the end token, when it tries
-              to emit a banned token, after 48 new pieces, or when the last four
-              pieces repeat the four before them. The bubble updates after every
-              piece. Capitalization is applied afterward, at the start of the
-              reply and after a sentence.
+              to emit a banned token, or after 80 new pieces. A reply cut off by
+              that limit is trimmed back to its last full sentence. The bubble
+              updates after every piece. Capitalization is applied afterward, at
+              the start of the reply, after a sentence, and for the word I.
+              Placeholder text such as an error message is never sent back to the
+              model as something it said.
             </Text>
           </Section>
 
           <Section title="Text becomes tokens">
             <Text style={styles.paragraph}>
-              A word vocabulary is installed with the weights. Text is
-              lowercased, curly apostrophes become straight apostrophes, and the
-              splitter keeps a word, a contraction, or any other single
-              character. An unknown word is one shared unknown id. Pieces are
-              joined back with a space before a word, and with no space before
-              punctuation or a piece that starts with an apostrophe.
+              The vocabulary is installed with the weights. Text is lowercased,
+              curly apostrophes become straight apostrophes, and runs of spaces
+              collapse to one. The current tokenizer is byte-level BPE: text is
+              split into words with their leading space, each word becomes UTF-8
+              bytes, and learned merges join frequent byte pairs into larger
+              pieces. Any input, including names, typos, and emoji, encodes
+              without an unknown id, and decoding is exact. Older exports used a
+              word vocabulary instead, where a word outside the list became the
+              unknown id.
             </Text>
             <Table
               headers={["Id", "Piece", "Role"]}
@@ -92,8 +97,8 @@ export function HowItWorksScreen() {
                 ["2", "eos", "Ends a bot reply"],
                 ["3", "user", "Starts something you typed"],
                 ["4", "bot", "Starts a reply"],
-                ["5", "unk", "A word that is not in the vocabulary"],
-                ["6+", "words", "The learned vocabulary"],
+                ["5", "unk", "Unused with BPE. An unknown word in a word vocabulary"],
+                ["6+", "pieces", "The learned vocabulary"],
               ]}
             />
             <Text style={styles.paragraph}>
@@ -181,12 +186,15 @@ export function HowItWorksScreen() {
 
           <Section title="Picking the next piece">
             <Text style={styles.paragraph}>
-              The model returns one score per vocabulary piece. Scratch does not
-              sample. It takes the largest score, after writing negative
-              infinity over pad, bos, and user, and over unk when a word
-              vocabulary is installed. The reply therefore cannot start a new
-              user turn or invent an unknown-word token. There is no temperature
-              and no beam search.
+              The model returns one score per vocabulary piece. Pad, bos, user,
+              and unk are set to negative infinity, so the reply cannot start a
+              new user turn. A piece already in the reply has its score divided
+              by 1.2, and a piece that would repeat a three-piece phrase from
+              the reply is banned. The scores are divided by a temperature of
+              0.7 and turned into probabilities. Scratch keeps the 40 most
+              likely pieces, then the smallest group of those that covers 90% of
+              the probability, and samples one. The same message can therefore
+              get a different reply each time.
             </Text>
           </Section>
 
@@ -194,13 +202,13 @@ export function HowItWorksScreen() {
             <Text style={styles.paragraph}>
               The chat screen asks one function for the scores of the current
               row. Which function that is depends on the platform. The
-              tokenizer, the prompt format, and the greedy loop are shared.
+              tokenizer, the prompt format, and the sampling loop are shared.
             </Text>
             <Table
               headers={["", "Web", "iPhone and Android"]}
               rows={[
                 ["Runtime", "JavaScript", "ExecuTorch"],
-                ["Weights", "weights.json", "scratch.pte"],
+                ["Weights", "weights.bin (float16)", "scratch.pte"],
                 ["Math", "src/llm/model.ts", "The exported program"],
                 ["Output", "Scores for the last real token", "The same scores"],
               ]}
@@ -215,33 +223,38 @@ export function HowItWorksScreen() {
             </Text>
             <Flow
               steps={[
-                "prepare.py packs stories and dialogues into fixed rows",
-                "train.py updates a checkpoint every 2,000 steps",
-                "The final step writes weights.json",
-                "export:pte writes the phone program, vocabulary, and this table",
+                "prepare.py trains the tokenizer and packs every source into rows",
+                "train.py keeps the checkpoint with the best validation loss",
+                "export:pte rounds it to float16",
+                "It writes the phone program, weights.bin, the vocabulary, and this table",
               ]}
             />
           </Section>
 
           <Section title="What the loss teaches">
             <Text style={styles.paragraph}>
-              Each training row is a story or a short conversation, already
-              written with the same special tokens the app uses. The model still
-              predicts a distribution for every position, but the loss ignores
-              your side of the dialogue and the padding. Only the bot reply,
-              including the closing end token, receives a gradient. The
-              optimizer is AdamW. The learning rate warms up for 200 steps and
-              then follows a cosine curve. Gradients are clipped.
+              Each training row holds several stories or conversations back to
+              back, each starting with bos and written with the same special
+              tokens the app uses, so almost no position is padding. The model
+              still predicts a distribution for every position, but the loss
+              ignores your side of the dialogue, the padding, and whatever
+              follows an end token. Only the bot reply, including the closing
+              end token, receives a gradient. The optimizer is AdamW. The
+              learning rate warms up and then follows a cosine curve. Gradients
+              are clipped.
             </Text>
             <Text style={styles.paragraph}>
-              The training mix is stories for children from TinyStories, plus
-              everyday exchanges from DailyDialog, Empathetic Dialogues,
-              PersonaChat, and Blended Skill Talk. A repeated identity set is
-              there so the bot can answer that its name is Scratch. A checkpoint
-              resumes only when the model shape and the step count match that
-              run. Checkpoints do not change the app. The weights you are
-              talking to are the last export, which can still be an earlier
-              stories-only model while a larger run is in progress.
+              The training mix is stories for children from TinyStories, split
+              at sentence boundaries; everyday exchanges from DailyDialog,
+              Empathetic Dialogues, PersonaChat, and Blended Skill Talk; short
+              assistant chats; Dolly questions; and the opening sentences of
+              Simple English Wikipedia articles. A small identity set is sampled
+              often so the bot can answer that its name is Scratch. Duplicates
+              are removed, and 1% of documents are held out to measure
+              validation loss. Training stops when that loss stops improving.
+              Checkpoints do not change the app. The weights you are talking to
+              are the last export, which can be an older model while a new run
+              is in progress.
             </Text>
           </Section>
         </ScrollView>
