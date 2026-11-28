@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -11,8 +11,8 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useStoryEngine } from '@/llm/engine';
 import { generateReply, type GenerateOptions } from '@/llm/generate';
-import { getModel } from '@/llm/load';
 import type { ChatTurn } from '@/llm/tokenizer';
 
 type Message = { id: string; role: 'user' | 'bot'; text: string };
@@ -25,7 +25,7 @@ const SUGGESTIONS = [
 ];
 
 export function ChatScreen() {
-  const model = useMemo(() => getModel(), []);
+  const { engine, status, error } = useStoryEngine();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -38,9 +38,9 @@ export function ChatScreen() {
   const busyRef = useRef(false);
 
   const columnWidth = Math.min(width, 760);
-  messageCount.current = messages.length;
 
   const scrollToLatest = (animated: boolean) => {
+    messageCount.current = messages.length;
     requestAnimationFrame(() => {
       if (messageCount.current === 0) return;
       listRef.current?.scrollToEnd({ animated });
@@ -60,7 +60,7 @@ export function ChatScreen() {
 
   const send = async (raw: string) => {
     const text = raw.trim();
-    if (!text || busyRef.current) return;
+    if (!text || !engine || busyRef.current) return;
     const token = generation.current + 1;
     generation.current = token;
     busyRef.current = true;
@@ -87,7 +87,7 @@ export function ChatScreen() {
     };
 
     try {
-      const reply = await generateReply(model, history, options);
+      const reply = await generateReply(engine, history, options);
       if (generation.current !== token) return;
       setMessages((current) =>
         current.map((message) =>
@@ -123,7 +123,11 @@ export function ChatScreen() {
             <View style={styles.headerText}>
               <Text style={styles.title}>Scratch</Text>
               <Text style={styles.subtitle}>
-                {model.config.nLayers} layers · {model.config.nHeads} heads · {model.paramCount.toLocaleString()} weights
+                {engine
+                  ? `${engine.config.nLayers} layers · ${engine.config.nHeads} heads · ${engine.paramCount.toLocaleString()} weights · ${engine.runtime === 'executorch' ? 'ExecuTorch' : 'JavaScript'}`
+                  : status === 'error'
+                    ? 'Model unavailable'
+                    : 'Loading the model…'}
               </Text>
             </View>
             <Pressable onPress={() => { stop(); setMessages([]); }} hitSlop={8} accessibilityRole="button">
@@ -143,10 +147,15 @@ export function ChatScreen() {
           onLayout={() => scrollToLatest(false)}
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Text style={styles.emptyTitle}>A tiny story model, on this device.</Text>
+              <Text style={styles.emptyTitle}>
+                {status === 'error' ? 'The model did not load.' : 'A tiny story model, on this device.'}
+              </Text>
               <Text style={styles.emptyBody}>
-                Scratch is a transformer trained from scratch in PyTorch on TinyStories. It generates the reply on
-                this device, one word at a time. Ask for a short story.
+                {status === 'error'
+                  ? error
+                  : status === 'loading'
+                    ? 'Loading the story model…'
+                    : 'Scratch is a transformer trained from scratch in PyTorch on TinyStories. It generates the reply on this device, one word at a time. Ask for a short story.'}
               </Text>
             </View>
           }
@@ -160,7 +169,7 @@ export function ChatScreen() {
                 key={suggestion}
                 style={styles.chip}
                 onPress={() => send(suggestion)}
-                disabled={busy}
+                disabled={busy || !engine}
                 accessibilityRole="button"
               >
                 <Text style={styles.chipText}>{suggestion}</Text>
@@ -176,13 +185,13 @@ export function ChatScreen() {
             placeholder="Message Scratch"
             placeholderTextColor="#7d756b"
             style={styles.input}
-            editable={!busy}
+            editable={!busy && !!engine}
             returnKeyType="send"
             onSubmitEditing={() => send(draft)}
             accessibilityLabel="Message"
           />
           <Pressable
-            style={[styles.send, !draft.trim() && !busy && styles.sendDisabled]}
+            style={[styles.send, (!draft.trim() || !engine) && !busy && styles.sendDisabled]}
             onPress={() => (busy ? stop() : send(draft))}
             accessibilityRole="button"
             accessibilityLabel={busy ? 'Stop generating' : 'Send message'}

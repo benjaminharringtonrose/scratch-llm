@@ -1,0 +1,1 @@
+{"config":{"vocabSize":4096,"dModel":128,"nLayers":4,"nHeads":4,"dFf":512,"maxSeq":128},"paramCount":1334016}

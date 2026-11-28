@@ -1,5 +1,9 @@
-import { GPT } from './model';
 import { Bos, Bot, Eos, Pad, Unk, User, appendPiece, encodePrompt, hasVocab, type ChatTurn } from './tokenizer';
+
+type LogitModel = {
+  config: { maxSeq: number };
+  lastLogits(ids: number[]): ArrayLike<number> | Promise<ArrayLike<number>>;
+};
 
 export type GenerateOptions = {
   maxNew?: number;
@@ -16,7 +20,7 @@ function fit(ids: number[], maxSeq: number): number[] {
   return tail;
 }
 
-function argmaxAllowed(logits: Float64Array): number {
+function argmaxAllowed(logits: Float32Array | Float64Array): number {
   logits[Pad] = -Infinity;
   logits[Bos] = -Infinity;
   logits[User] = -Infinity;
@@ -39,7 +43,7 @@ export function presentReply(text: string): string {
 }
 
 export async function generateReply(
-  model: GPT,
+  model: LogitModel,
   history: ChatTurn[],
   options: GenerateOptions = {},
 ): Promise<string> {
@@ -50,7 +54,8 @@ export async function generateReply(
   for (let step = 0; step < maxNew; step++) {
     if (options.shouldStop?.()) break;
     if (ids.length > model.config.maxSeq) ids = fit(ids, model.config.maxSeq);
-    const next = argmaxAllowed(model.lastLogits(ids));
+    const logits = await model.lastLogits(ids);
+    const next = argmaxAllowed(logits instanceof Float32Array ? logits : Float64Array.from(logits));
     if (next === Eos || next === Pad || next === Bos || next === User) break;
     raw = appendPiece(raw, next);
     ids.push(next);
