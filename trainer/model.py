@@ -1,0 +1,164 @@
+"""Decoder transformer with the same op layout as src/llm/model.ts."""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+CONFIG = {
+    "vocabSize": 4096,
+    "dModel": 128,
+    "nLayers": 4,
+    "nHeads": 4,
+    "dFf": 512,
+    "maxSeq": 128,
+}
+
+
+class Block(nn.Module):
+    def __init__(self, d_model: int, d_ff: int, n_heads: int) -> None:
+        super().__init__()
+        self.n_heads = n_heads
+        self.ln1_g = nn.Parameter(torch.ones(d_model))
+        self.ln1_b = nn.Parameter(torch.zeros(d_model))
+        self.wq = nn.Parameter(torch.empty(d_model, d_model))
+        self.bq = nn.Parameter(torch.zeros(d_model))
+        self.wk = nn.Parameter(torch.empty(d_model, d_model))
+        self.bk = nn.Parameter(torch.zeros(d_model))
+        self.wv = nn.Parameter(torch.empty(d_model, d_model))
+        self.bv = nn.Parameter(torch.zeros(d_model))
+        self.wo = nn.Parameter(torch.empty(d_model, d_model))
+        self.bo = nn.Parameter(torch.zeros(d_model))
+        self.ln2_g = nn.Parameter(torch.ones(d_model))
+        self.ln2_b = nn.Parameter(torch.zeros(d_model))
+        self.w1 = nn.Parameter(torch.empty(d_model, d_ff))
+        self.b1 = nn.Parameter(torch.zeros(d_ff))
+        self.w2 = nn.Parameter(torch.empty(d_ff, d_model))
+        self.b2 = nn.Parameter(torch.zeros(d_model))
+
+    def forward(self, hidden: torch.Tensor) -> torch.Tensor:
+        batch, time, width = hidden.shape
+        heads = self.n_heads
+        head_dim = width // heads
+        normed = F.layer_norm(hidden, (width,), self.ln1_g, self.ln1_b, 1e-5)
+        query = self._heads(normed @ self.wq + self.bq, batch, time, heads, head_dim)
+        key = self._heads(normed @ self.wk + self.bk, batch, time, heads, head_dim)
+        value = self._heads(normed @ self.wv + self.bv, batch, time, heads, head_dim)
+        mixed = self._merge(self._attention(query, key, value), batch, time, heads, head_dim)
+        hidden = hidden + mixed @ self.wo + self.bo
+        mid = F.layer_norm(hidden, (width,), self.ln2_g, self.ln2_b, 1e-5)
+        hidden = hidden + F.gelu(mid @ self.w1 + self.b1, approximate="tanh") @ self.w2 + self.b2
+        return hidden
+
+    @staticmethod
+    def _heads(tensor: torch.Tensor, batch: int, time: int, heads: int, head_dim: int) -> torch.Tensor:
+        return tensor.view(batch, time, heads, head_dim).permute(0, 2, 1, 3)
+
+    @staticmethod
+    def _merge(tensor: torch.Tensor, batch: int, time: int, heads: int, head_dim: int) -> torch.Tensor:
+        return tensor.permute(0, 2, 1, 3).contiguous().view(batch, time, heads * head_dim)
+
+    @staticmethod
+    def _attention(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
+        head_dim = query.shape[-1]
+        time = query.shape[-2]
+        scores = (query @ key.transpose(-2, -1)) / math.sqrt(head_dim)
+        causal = torch.triu(torch.ones(time, time, device=query.device, dtype=torch.bool), diagonal=1)
+        scores = scores.masked_fill(causal, -1e9)
+        return torch.softmax(scores, dim=-1) @ value
+
+
+class ScratchGPT(nn.Module):
+    def __init__(self, config: dict[str, int]) -> None:
+        super().__init__()
+        if config["dModel"] % config["nHeads"] != 0:
+            raise ValueError("dModel must divide into nHeads")
+        self.config = config
+        width = config["dModel"]
+        self.tok = nn.Parameter(torch.empty(config["vocabSize"], width))
+        self.pos = nn.Parameter(torch.empty(config["maxSeq"], width))
+        self.blocks = nn.ModuleList(
+            Block(width, config["dFf"], config["nHeads"]) for _ in range(config["nLayers"])
+        )
+        self.ln_f_g = nn.Parameter(torch.ones(width))
+        self.ln_f_b = nn.Parameter(torch.zeros(width))
+        self.reset_parameters()
+
+    def reset_parameters(self) -> None:
+        layers = self.config["nLayers"]
+        residual = 0.02 / math.sqrt(2 * layers)
+        for name, param in self.named_parameters():
+            if param.ndim < 2:
+                if name.endswith("_g"):
+                    nn.init.ones_(param)
+                else:
+                    nn.init.zeros_(param)
+            elif name.endswith("wo") or name.endswith("w2"):
+                nn.init.normal_(param, std=residual)
+            else:
+                nn.init.normal_(param, std=0.02)
+
+    def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
+        time = token_ids.shape[1]
+        if time > self.config["maxSeq"]:
+            raise ValueError(f"sequence length {time}")
+        hidden = self.tok[token_ids] + self.pos[:time]
+        for block in self.blocks:
+            hidden = block(hidden)
+        hidden = F.layer_norm(hidden, (hidden.shape[-1],), self.ln_f_g, self.ln_f_b, 1e-5)
+        return hidden @ self.tok.T
+
+    def export_params(self) -> dict[str, torch.Tensor]:
+        exported = {
+            "tok": self.tok,
+            "pos": self.pos,
+            "ln_f_g": self.ln_f_g,
+            "ln_f_b": self.ln_f_b,
+        }
+        fields = [
+            "ln1_g",
+            "ln1_b",
+            "wq",
+            "bq",
+            "wk",
+            "bk",
+            "wv",
+            "bv",
+            "wo",
+            "bo",
+            "ln2_g",
+            "ln2_b",
+            "w1",
+            "b1",
+            "w2",
+            "b2",
+        ]
+        for index, block in enumerate(self.blocks):
+            for field in fields:
+                exported[f"L{index}_{field}"] = getattr(block, field)
+        return exported
+
+
+def count_parameters(model: nn.Module) -> int:
+    return sum(param.numel() for param in model.parameters())
+
+
+def export_weights(model: ScratchGPT, vocab: list[str], path: str) -> None:
+    import json
+
+    params: dict[str, list[float]] = {}
+    for name, tensor in model.export_params().items():
+        array = tensor.detach().float().cpu().numpy().reshape(-1)
+        params[name] = [round(float(value), 6) for value in array]
+    payload: dict[str, Any] = {
+        "version": 2,
+        "config": model.config,
+        "vocab": vocab,
+        "params": params,
+    }
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, separators=(",", ":"))

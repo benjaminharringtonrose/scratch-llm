@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -17,7 +17,12 @@ import type { ChatTurn } from '@/llm/tokenizer';
 
 type Message = { id: string; role: 'user' | 'bot'; text: string };
 
-const SUGGESTIONS = ['What are you?', 'How do you work?', 'What is attention?', 'Tell me a joke'];
+const SUGGESTIONS = [
+  'Tell me a story',
+  'Tell me a story about a cat',
+  'Once upon a time there was a little girl.',
+  'Tell me a story about a dragon',
+];
 
 export function ChatScreen() {
   const model = useMemo(() => getModel(), []);
@@ -27,11 +32,25 @@ export function ChatScreen() {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const listRef = useRef<FlatList<Message>>(null);
+  const messageCount = useRef(0);
   const generation = useRef(0);
   const nextId = useRef(1);
   const busyRef = useRef(false);
 
   const columnWidth = Math.min(width, 760);
+  messageCount.current = messages.length;
+
+  const scrollToLatest = (animated: boolean) => {
+    requestAnimationFrame(() => {
+      if (messageCount.current === 0) return;
+      listRef.current?.scrollToEnd({ animated });
+    });
+  };
+
+  useEffect(() => {
+    if (messages.length === 0) return;
+    scrollToLatest(true);
+  }, [messages.length]);
 
   const stop = () => {
     generation.current += 1;
@@ -118,14 +137,16 @@ export function ChatScreen() {
           data={messages}
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.transcript}
-          onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+          automaticallyAdjustKeyboardInsets
+          contentContainerStyle={[styles.transcript, messages.length === 0 && styles.transcriptEmpty]}
+          onContentSizeChange={() => scrollToLatest(false)}
+          onLayout={() => scrollToLatest(false)}
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Text style={styles.emptyTitle}>A language model, written here.</Text>
+              <Text style={styles.emptyTitle}>A tiny story model, on this device.</Text>
               <Text style={styles.emptyBody}>
-                Scratch is a character-level transformer: token embeddings, causal attention, and next-character
-                prediction. It was trained from scratch in this repo, and it generates replies on this device.
+                Scratch is a transformer trained from scratch in PyTorch on TinyStories. It generates the reply on
+                this device, one word at a time. Ask for a short story.
               </Text>
             </View>
           }
@@ -236,6 +257,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 18,
     gap: 12,
+  },
+  transcriptEmpty: {
     flexGrow: 1,
   },
   empty: {

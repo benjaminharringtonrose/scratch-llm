@@ -1,5 +1,5 @@
 import { GPT } from './model';
-import { Bos, Bot, Eos, Pad, User, encodePrompt, idToChar, type ChatTurn } from './tokenizer';
+import { Bos, Bot, Eos, Pad, Unk, User, appendPiece, encodePrompt, hasVocab, type ChatTurn } from './tokenizer';
 
 export type GenerateOptions = {
   maxNew?: number;
@@ -20,6 +20,7 @@ function argmaxAllowed(logits: Float64Array): number {
   logits[Pad] = -Infinity;
   logits[Bos] = -Infinity;
   logits[User] = -Infinity;
+  if (hasVocab()) logits[Unk] = -Infinity;
   let best = 0;
   let bestValue = -Infinity;
   for (let i = 0; i < logits.length; i++) {
@@ -42,17 +43,21 @@ export async function generateReply(
   history: ChatTurn[],
   options: GenerateOptions = {},
 ): Promise<string> {
-  const maxNew = options.maxNew ?? 96;
+  const maxNew = options.maxNew ?? (hasVocab() ? 48 : 96);
   let ids = fit(encodePrompt(history), model.config.maxSeq);
   let raw = '';
+  const generated: number[] = [];
   for (let step = 0; step < maxNew; step++) {
     if (options.shouldStop?.()) break;
     if (ids.length > model.config.maxSeq) ids = fit(ids, model.config.maxSeq);
     const next = argmaxAllowed(model.lastLogits(ids));
     if (next === Eos || next === Pad || next === Bos || next === User) break;
-    raw += idToChar(next);
+    raw = appendPiece(raw, next);
     ids.push(next);
-    if (raw.length >= 12 && raw.slice(-6) === raw.slice(-12, -6)) break;
+    generated.push(next);
+    const repeatedWords = generated.length >= 8 && generated.slice(-4).join() === generated.slice(-8, -4).join();
+    const repeatedChars = !hasVocab() && raw.length >= 12 && raw.slice(-6) === raw.slice(-12, -6);
+    if (repeatedWords || repeatedChars) break;
     options.onPartial?.(presentReply(raw));
     if (options.yieldEach) await new Promise((resolve) => setTimeout(resolve, 0));
   }

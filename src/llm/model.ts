@@ -27,8 +27,9 @@ export type ModelConfig = {
 };
 
 export type WeightsFile = {
-  version: 1;
+  version: 1 | 2;
   config: ModelConfig;
+  vocab?: string[];
   params: Record<string, number[]>;
 };
 
@@ -148,7 +149,7 @@ export class GPT {
     }
   }
 
-  forwardLogits(ids: number[]): Tensor {
+  forwardHidden(ids: number[]): Tensor {
     const time = ids.length;
     if (time < 1 || time > this.config.maxSeq) throw new Error(`sequence length ${time}`);
     const tokens = Int32Array.from(ids);
@@ -165,9 +166,13 @@ export class GPT {
       const mid = layerNorm(hidden, block.ln2g, block.ln2b);
       hidden = add(hidden, linear(gelu(linear(mid, block.w1, block.b1)), block.w2, block.b2));
     }
-    hidden = layerNorm(hidden, this.lnFg, this.lnFb);
-    const flat = reshape(hidden, [time, this.config.dModel]);
-    return reshape(matmul(flat, transpose2(this.tok)), [1, time, this.config.vocabSize]);
+    return layerNorm(hidden, this.lnFg, this.lnFb);
+  }
+
+  forwardLogits(ids: number[]): Tensor {
+    const hidden = this.forwardHidden(ids);
+    const flat = reshape(hidden, [ids.length, this.config.dModel]);
+    return reshape(matmul(flat, transpose2(this.tok)), [1, ids.length, this.config.vocabSize]);
   }
 
   lossOn(ids: number[]): Tensor {
@@ -180,10 +185,11 @@ export class GPT {
   }
 
   lastLogits(ids: number[]): Float64Array {
-    const logits = this.forwardLogits(ids);
-    const vocab = this.config.vocabSize;
-    const start = (ids.length - 1) * vocab;
-    return logits.data.slice(start, start + vocab);
+    const hidden = this.forwardHidden(ids);
+    const width = this.config.dModel;
+    const start = (ids.length - 1) * width;
+    const last = new Tensor(hidden.data.slice(start, start + width), [1, width], false);
+    return matmul(last, transpose2(this.tok)).data.slice();
   }
 
   toJSON(): WeightsFile {
@@ -202,7 +208,7 @@ export class GPT {
   }
 
   static fromJSON(file: WeightsFile, trainable = false): GPT {
-    if (file.version !== 1) throw new Error('unsupported weights version');
+    if (file.version !== 1 && file.version !== 2) throw new Error('unsupported weights version');
     const model = new GPT(file.config, trainable, () => 0.5);
     model.load(file.params);
     return model;

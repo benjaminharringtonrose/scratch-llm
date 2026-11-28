@@ -1,17 +1,35 @@
-/** Character tokenizer. Special ids sit below the printable ASCII block. */
+/** Character tokenizer, or a word vocab installed from trained weights. */
 
 export const Pad = 0;
 export const Bos = 1;
 export const Eos = 2;
 export const User = 3;
 export const Bot = 4;
+export const Unk = 5;
 export const CHAR0 = 5;
 export const VOCAB_SIZE = CHAR0 + 95;
+
+let pieces: string[] | null = null;
+let lookup: Map<string, number> | null = null;
+
+export function installVocab(vocab: string[]): void {
+  pieces = vocab;
+  lookup = new Map(vocab.map((token, index) => [token, index]));
+}
+
+export function hasVocab(): boolean {
+  return pieces !== null;
+}
 
 export type Turn = { user: string; bot: string };
 export type ChatTurn = { role: 'user' | 'bot'; text: string };
 
 export function encodeText(text: string): number[] {
+  if (pieces && lookup) return wordTokens(text).map((token) => lookup?.get(token) ?? Unk);
+  return encodeChars(text);
+}
+
+function encodeChars(text: string): number[] {
   const ids: number[] = [];
   const lower = text.toLowerCase();
   for (let i = 0; i < lower.length; i++) {
@@ -19,6 +37,20 @@ export function encodeText(text: string): number[] {
     if (code >= 32 && code <= 126) ids.push(CHAR0 + (code - 32));
   }
   return ids;
+}
+
+function wordTokens(text: string): string[] {
+  const normalized = text.toLowerCase().replaceAll('\u2019', "'").replaceAll('\u2018', "'");
+  return normalized.match(/[a-z0-9]+(?:'[a-z]+)?|[^\s]/g) ?? [];
+}
+
+export function appendPiece(text: string, id: number): string {
+  if (!pieces) return text + idToChar(id);
+  if (id <= Unk || id >= pieces.length) return text;
+  const piece = pieces[id];
+  if (!text) return piece;
+  if (/^[,.!?;:'"]/.test(piece) || piece.startsWith("'")) return text + piece;
+  return `${text} ${piece}`;
 }
 
 export function idToChar(id: number): string {

@@ -30,6 +30,8 @@
     "web": "expo start --web",
     "check": "tsx scripts/selfcheck.ts",
     "train": "tsx scripts/train.ts",
+    "prepare:stories": "trainer/.venv/bin/python trainer/prepare.py",
+    "train:stories": "trainer/.venv/bin/python trainer/train.py",
     "lint": "expo lint"
   },
   "private": true

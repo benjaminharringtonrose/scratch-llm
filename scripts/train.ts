@@ -49,7 +49,7 @@ async function evaluate(model: GPT): Promise<boolean> {
 
 async function main(): Promise<void> {
   const sequences = trainingSequences(CONFIG.maxSeq);
-  const outPath = resolve('src/llm/weights.json');
+  const outPath = resolve('src/llm/weights.chat.json');
   const resuming = existsSync(outPath);
   const model = resuming
     ? GPT.fromJSON(JSON.parse(readFileSync(outPath, 'utf8')) as WeightsFile, true)
