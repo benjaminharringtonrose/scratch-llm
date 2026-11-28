@@ -1,6 +1,7 @@
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { ChatScreen } from "@/components/ChatScreen";
 import { HowItWorksScreen } from "@/components/HowItWorksScreen";
+import { colors } from "@/theme";
 
 export type RootDrawerParamList = {
   Chat: undefined;
@@ -18,14 +19,14 @@ export function RootNavigator() {
         drawerPosition: "left",
         drawerType: "slide",
         swipeEdgeWidth: 48,
-        overlayColor: "rgba(0, 0, 0, 0.45)",
+        overlayColor: colors.overlay,
         drawerStyle: {
-          backgroundColor: "#1a1814",
+          backgroundColor: colors.drawer,
           width: 280,
         },
-        drawerActiveTintColor: "#f4efe6",
-        drawerInactiveTintColor: "#c8bbaa",
-        drawerActiveBackgroundColor: "#2a2622",
+        drawerActiveTintColor: colors.ink,
+        drawerInactiveTintColor: colors.body,
+        drawerActiveBackgroundColor: colors.drawerActive,
         drawerLabelStyle: {
           fontSize: 16,
           fontWeight: "600",

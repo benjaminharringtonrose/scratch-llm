@@ -1,5 +1,6 @@
 import { DrawerActions, useNavigation } from '@react-navigation/native';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { colors } from '@/theme';
 
 export function MenuButton() {
   const navigation = useNavigation();
@@ -28,6 +29,6 @@ const styles = StyleSheet.create({
   bar: {
     height: 2,
     borderRadius: 1,
-    backgroundColor: '#f4efe6',
+    backgroundColor: colors.ink,
   },
 });

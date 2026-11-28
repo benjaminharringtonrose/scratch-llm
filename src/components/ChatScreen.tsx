@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MenuButton } from '@/components/MenuButton';
 import { useStoryEngine } from '@/llm/engine';
+import { colors } from '@/theme';
 import { generateReply, type GenerateOptions } from '@/llm/generate';
 import type { ChatTurn } from '@/llm/tokenizer';
 
@@ -186,7 +187,7 @@ export function ChatScreen() {
             value={draft}
             onChangeText={setDraft}
             placeholder="Message Scratch"
-            placeholderTextColor="#7d756b"
+            placeholderTextColor={colors.placeholder}
             style={styles.input}
             editable={!busy && !!engine}
             returnKeyType="send"
@@ -222,7 +223,7 @@ function Bubble({ message, pending }: { message: Message; pending: boolean }) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#12110f',
+    backgroundColor: colors.canvas,
     alignItems: 'center',
   },
   column: {
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#34302a',
+    borderBottomColor: colors.hairline,
   },
   headerRow: {
     flexDirection: 'row',
@@ -244,24 +245,24 @@ const styles = StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 3,
-    backgroundColor: '#e8a15a',
+    backgroundColor: colors.accent,
   },
   headerText: {
     flex: 1,
     gap: 2,
   },
   title: {
-    color: '#f4efe6',
+    color: colors.ink,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   subtitle: {
-    color: '#a3988a',
+    color: colors.muted,
     fontSize: 13,
   },
   clear: {
-    color: '#e8a15a',
+    color: colors.accent,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -281,14 +282,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   emptyTitle: {
-    color: '#f4efe6',
+    color: colors.ink,
     fontSize: 28,
     lineHeight: 34,
     fontWeight: '600',
     letterSpacing: -0.6,
   },
   emptyBody: {
-    color: '#a3988a',
+    color: colors.muted,
     fontSize: 16,
     lineHeight: 23,
   },
@@ -304,12 +305,12 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 6,
-    backgroundColor: '#2a241c',
+    backgroundColor: colors.chip,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarLabel: {
-    color: '#e8a15a',
+    color: colors.accent,
     fontSize: 13,
     fontWeight: '700',
   },
@@ -320,15 +321,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   userBubble: {
-    backgroundColor: '#3a3124',
+    backgroundColor: colors.userBubble,
     borderBottomRightRadius: 5,
   },
   botBubble: {
-    backgroundColor: '#221f1b',
+    backgroundColor: colors.botBubble,
     borderBottomLeftRadius: 5,
   },
   bubbleText: {
-    color: '#f4efe6',
+    color: colors.ink,
     fontSize: 16,
     lineHeight: 22,
   },
@@ -341,13 +342,13 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#4a433a',
+    borderColor: colors.outline,
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
   chipText: {
-    color: '#f4efe6',
+    color: colors.ink,
     fontSize: 13,
   },
   composer: {
@@ -357,7 +358,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#34302a',
+    borderTopColor: colors.hairline,
   },
   input: {
     flex: 1,
@@ -366,23 +367,23 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#1c1a16',
-    color: '#f4efe6',
+    backgroundColor: colors.surface,
+    color: colors.ink,
     fontSize: 16,
   },
   send: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#e8a15a',
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sendDisabled: {
-    backgroundColor: '#3a342c',
+    backgroundColor: colors.accentDisabled,
   },
   sendLabel: {
-    color: '#1a140e',
+    color: colors.accentInk,
     fontSize: 18,
     fontWeight: '700',
   },

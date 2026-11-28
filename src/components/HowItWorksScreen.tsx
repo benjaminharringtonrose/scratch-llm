@@ -9,6 +9,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MenuButton } from "@/components/MenuButton";
 import story from "@/llm/story.json";
+import { colors } from "@/theme";
 
 const config = story.config;
 
@@ -337,7 +338,7 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "#12110f",
+    backgroundColor: colors.canvas,
     alignItems: "center",
   },
   column: {
@@ -351,20 +352,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#34302a",
+    borderBottomColor: colors.hairline,
   },
   headerText: {
     flex: 1,
     gap: 2,
   },
   title: {
-    color: "#f4efe6",
+    color: colors.ink,
     fontSize: 22,
     fontWeight: "600",
     letterSpacing: -0.3,
   },
   subtitle: {
-    color: "#a3988a",
+    color: colors.muted,
     fontSize: 13,
   },
   body: {
@@ -373,7 +374,7 @@ const styles = StyleSheet.create({
     gap: 28,
   },
   lead: {
-    color: "#f4efe6",
+    color: colors.ink,
     fontSize: 17,
     lineHeight: 25,
   },
@@ -381,13 +382,13 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   sectionTitle: {
-    color: "#f4efe6",
+    color: colors.ink,
     fontSize: 20,
     fontWeight: "600",
     letterSpacing: -0.3,
   },
   paragraph: {
-    color: "#c8bbaa",
+    color: colors.body,
     fontSize: 16,
     lineHeight: 24,
   },
@@ -398,37 +399,37 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#1c1a16",
+    backgroundColor: colors.surface,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 12,
   },
   flowIndex: {
     width: 22,
-    color: "#e8a15a",
+    color: colors.accent,
     fontSize: 15,
     fontWeight: "700",
   },
   flowText: {
     flex: 1,
-    color: "#f4efe6",
+    color: colors.ink,
     fontSize: 15,
     lineHeight: 21,
   },
   arrow: {
-    color: "#e8a15a",
+    color: colors.accent,
     textAlign: "center",
     fontSize: 16,
     lineHeight: 22,
   },
   block: {
     gap: 10,
-    backgroundColor: "#1c1a16",
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 12,
   },
   blockLabel: {
-    color: "#a3988a",
+    color: colors.muted,
     fontSize: 12,
     fontWeight: "600",
     letterSpacing: 0.4,
@@ -441,23 +442,23 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   chip: {
-    backgroundColor: "#2a241c",
+    backgroundColor: colors.chip,
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 6,
   },
   chipText: {
-    color: "#f4efe6",
+    color: colors.ink,
     fontSize: 13,
     fontWeight: "600",
   },
   inlineArrow: {
-    color: "#e8a15a",
+    color: colors.accent,
     fontSize: 14,
   },
   table: {
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: "#34302a",
+    borderColor: colors.hairline,
     borderRadius: 12,
     overflow: "hidden",
   },
@@ -467,27 +468,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#34302a",
+    borderTopColor: colors.hairline,
   },
   tableHead: {
     borderTopWidth: 0,
-    backgroundColor: "#1c1a16",
+    backgroundColor: colors.surface,
   },
   cell: {
     flex: 1,
-    color: "#c8bbaa",
+    color: colors.body,
     fontSize: 14,
     lineHeight: 20,
   },
   headCell: {
-    color: "#a3988a",
+    color: colors.muted,
     fontSize: 12,
     fontWeight: "700",
     letterSpacing: 0.3,
     textTransform: "uppercase",
   },
   cellStrong: {
-    color: "#f4efe6",
+    color: colors.ink,
     fontWeight: "600",
   },
 });

@@ -23,7 +23,7 @@ Dispose tensors and the model on unmount. A second dispose throws. The cleanup a
 
 ## Navigation
 
-Screens are components under `src/`. The left drawer in `src/navigation/RootNavigator.tsx` registers `Chat` and `HowItWorks`. Open it with `DrawerActions.openDrawer()` from the menu button.
+Screens are components under `src/`. The left drawer in `src/navigation/RootNavigator.tsx` registers `Chat` and `HowItWorks`. Open it with `DrawerActions.openDrawer()` from the menu button. Colors come from `src/theme/colors.ts`. Use those names in styles and in `navigationTheme`. Do not add a new hex value in a component.
 
 ## Checks
 
