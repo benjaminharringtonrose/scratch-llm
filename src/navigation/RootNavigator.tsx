@@ -39,6 +39,7 @@ function DrawerNavigator() {
         swipeEdgeWidth: 48,
         overlayColor: colors.overlay,
         drawerStyle: {
+          paddingTop: 50,
           backgroundColor: colors.drawer,
           width: 280,
         },
