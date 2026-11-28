@@ -18,10 +18,10 @@ import type { ChatTurn } from '@/llm/tokenizer';
 type Message = { id: string; role: 'user' | 'bot'; text: string };
 
 const SUGGESTIONS = [
-  'Tell me a story',
+  'Hello',
+  'How are you?',
+  'What is your name?',
   'Tell me a story about a cat',
-  'Once upon a time there was a little girl.',
-  'Tell me a story about a dragon',
 ];
 
 export function ChatScreen() {
@@ -96,7 +96,8 @@ export function ChatScreen() {
             : message,
         ),
       );
-    } catch {
+    } catch (error) {
+      console.error(error);
       if (generation.current !== token) return;
       setMessages((current) =>
         current.map((message) =>
@@ -155,7 +156,7 @@ export function ChatScreen() {
                   ? error
                   : status === 'loading'
                     ? 'Loading the story model…'
-                    : 'Scratch is a transformer trained from scratch in PyTorch on TinyStories. It generates the reply on this device, one word at a time. Ask for a short story.'}
+                    : 'Scratch is a small transformer trained from scratch on everyday conversations and TinyStories. It answers on this device, one word at a time.'}
               </Text>
             </View>
           }

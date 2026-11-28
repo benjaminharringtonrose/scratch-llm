@@ -10,12 +10,12 @@ import torch.nn.functional as F
 from torch import nn
 
 CONFIG = {
-    "vocabSize": 4096,
-    "dModel": 128,
-    "nLayers": 4,
-    "nHeads": 4,
-    "dFf": 512,
-    "maxSeq": 128,
+    "vocabSize": 8192,
+    "dModel": 256,
+    "nLayers": 6,
+    "nHeads": 8,
+    "dFf": 1024,
+    "maxSeq": 192,
 }
 
 

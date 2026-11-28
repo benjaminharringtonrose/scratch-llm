@@ -60,19 +60,18 @@ export function useStoryEngine(): StoryEngineState {
         const logits = tensor('float32', [config.vocabSize]);
         resources.push(tokens, index, logits);
 
-        const tokenBuffer = new BigInt64Array(config.maxSeq);
-        const indexBuffer = new BigInt64Array(1);
-        const logitsBuffer = new Float32Array(config.vocabSize);
         const score = (ids: number[]): Float32Array => {
           'worklet';
           if (ids.length < 1 || ids.length > config.maxSeq) throw new Error(`sequence length ${ids.length}`);
-          tokenBuffer.fill(0n);
+          // Fresh buffers every call. The worklet runtime caches a returned
+          // typed array, so handing back the same logits buffer makes the next
+          // token fail when that copy is reused.
+          const tokenBuffer = new BigInt64Array(config.maxSeq);
           for (let i = 0; i < ids.length; i++) tokenBuffer[i] = BigInt(ids[i]!);
           tokens.setData(tokenBuffer);
-          indexBuffer[0] = BigInt(ids.length - 1);
-          index.setData(indexBuffer);
+          index.setData(new BigInt64Array([BigInt(ids.length - 1)]));
           model.execute('forward', [tokens, index], [logits]);
-          return logits.getData(logitsBuffer);
+          return logits.getData(new Float32Array(config.vocabSize));
         };
         const run = wrapAsync(score);
         if (disposed) {
@@ -86,7 +85,9 @@ export function useStoryEngine(): StoryEngineState {
             config,
             paramCount,
             runtime: 'executorch',
-            lastLogits: (ids) => run(ids),
+            // The worklet runtime freezes arrays it is given, so keep the
+            // generator's own copy free for the next token.
+            lastLogits: (ids) => run(ids.slice()),
           },
         });
       } catch (error) {

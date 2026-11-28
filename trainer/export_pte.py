@@ -11,7 +11,6 @@ import json
 from pathlib import Path
 
 import torch
-from executorch.backends.xnnpack.partition.xnnpack_partitioner import XnnpackPartitioner
 from executorch.exir import to_edge_transform_and_lower
 from executorch.runtime import Runtime
 from torch import nn
@@ -70,13 +69,15 @@ def main() -> None:
 
     with torch.no_grad():
         exported = torch.export.export(wrapper, (sample_ids, sample_index))
-        program = to_edge_transform_and_lower(
-            exported,
-            partitioner=[XnnpackPartitioner()],
-        ).to_executorch()
+        # Portable kernels only. The iOS XNNPACK delegate SIGSEGVs inside
+        # xnn_invoke_runtime on this graph (null memmove on the worklet thread).
+        program = to_edge_transform_and_lower(exported).to_executorch()
 
     PTE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PTE_PATH.write_bytes(program.buffer)
+    payload = program.buffer
+    if b"Xnnpack" in payload:
+        raise SystemExit("export still contains an XNNPACK delegate")
+    PTE_PATH.write_bytes(payload)
     VOCAB_PATH.write_text(json.dumps(vocab, separators=(",", ":")), encoding="utf-8")
     story = {"config": model.config, "paramCount": count_parameters(model)}
     STORY_PATH.write_text(json.dumps(story, separators=(",", ":")), encoding="utf-8")
