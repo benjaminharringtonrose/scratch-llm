@@ -1,0 +1,354 @@
+import { useMemo, useRef, useState } from 'react';
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { generateReply, type GenerateOptions } from '@/llm/generate';
+import { getModel } from '@/llm/load';
+import type { ChatTurn } from '@/llm/tokenizer';
+
+type Message = { id: string; role: 'user' | 'bot'; text: string };
+
+const SUGGESTIONS = ['What are you?', 'How do you work?', 'What is attention?', 'Tell me a joke'];
+
+export function ChatScreen() {
+  const model = useMemo(() => getModel(), []);
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [draft, setDraft] = useState('');
+  const [busy, setBusy] = useState(false);
+  const listRef = useRef<FlatList<Message>>(null);
+  const generation = useRef(0);
+  const nextId = useRef(1);
+  const busyRef = useRef(false);
+
+  const columnWidth = Math.min(width, 760);
+
+  const stop = () => {
+    generation.current += 1;
+    busyRef.current = false;
+    setBusy(false);
+  };
+
+  const send = async (raw: string) => {
+    const text = raw.trim();
+    if (!text || busyRef.current) return;
+    const token = generation.current + 1;
+    generation.current = token;
+    busyRef.current = true;
+    const userId = String(nextId.current++);
+    const botId = String(nextId.current++);
+    const history: ChatTurn[] = [...messages.map(({ role, text: prior }) => ({ role, text: prior })), { role: 'user', text }];
+    setMessages((current) => [
+      ...current,
+      { id: userId, role: 'user', text },
+      { id: botId, role: 'bot', text: '' },
+    ]);
+    setDraft('');
+    setBusy(true);
+
+    const options: GenerateOptions = {
+      yieldEach: true,
+      shouldStop: () => generation.current !== token,
+      onPartial: (partial) => {
+        if (generation.current !== token) return;
+        setMessages((current) =>
+          current.map((message) => (message.id === botId ? { ...message, text: partial } : message)),
+        );
+      },
+    };
+
+    try {
+      const reply = await generateReply(model, history, options);
+      if (generation.current !== token) return;
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === botId
+            ? { ...message, text: reply || 'I do not have a reply for that yet.' }
+            : message,
+        ),
+      );
+    } catch {
+      if (generation.current !== token) return;
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === botId ? { ...message, text: 'Something went wrong while generating that.' } : message,
+        ),
+      );
+    } finally {
+      if (generation.current === token) {
+        busyRef.current = false;
+        setBusy(false);
+      }
+    }
+  };
+
+  return (
+    <View style={styles.root}>
+      <KeyboardAvoidingView
+        style={[styles.column, { width: columnWidth }]}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <View style={[styles.header, { paddingTop: Math.max(insets.top, 16) }]}>
+          <View style={styles.headerRow}>
+            <View style={styles.mark} />
+            <View style={styles.headerText}>
+              <Text style={styles.title}>Scratch</Text>
+              <Text style={styles.subtitle}>
+                {model.config.nLayers} layers · {model.config.nHeads} heads · {model.paramCount.toLocaleString()} weights
+              </Text>
+            </View>
+            <Pressable onPress={() => { stop(); setMessages([]); }} hitSlop={8} accessibilityRole="button">
+              <Text style={styles.clear}>New</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <FlatList
+          ref={listRef}
+          data={messages}
+          keyExtractor={(item) => item.id}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.transcript}
+          onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+          ListEmptyComponent={
+            <View style={styles.empty}>
+              <Text style={styles.emptyTitle}>A language model, written here.</Text>
+              <Text style={styles.emptyBody}>
+                Scratch is a character-level transformer: token embeddings, causal attention, and next-character
+                prediction. It was trained from scratch in this repo, and it generates replies on this device.
+              </Text>
+            </View>
+          }
+          renderItem={({ item }) => <Bubble message={item} pending={item.role === 'bot' && item.text === '' && busy} />}
+        />
+
+        {messages.length === 0 ? (
+          <View style={styles.suggestions}>
+            {SUGGESTIONS.map((suggestion) => (
+              <Pressable
+                key={suggestion}
+                style={styles.chip}
+                onPress={() => send(suggestion)}
+                disabled={busy}
+                accessibilityRole="button"
+              >
+                <Text style={styles.chipText}>{suggestion}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+
+        <View style={[styles.composer, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+          <TextInput
+            value={draft}
+            onChangeText={setDraft}
+            placeholder="Message Scratch"
+            placeholderTextColor="#7d756b"
+            style={styles.input}
+            editable={!busy}
+            returnKeyType="send"
+            onSubmitEditing={() => send(draft)}
+            accessibilityLabel="Message"
+          />
+          <Pressable
+            style={[styles.send, !draft.trim() && !busy && styles.sendDisabled]}
+            onPress={() => (busy ? stop() : send(draft))}
+            accessibilityRole="button"
+            accessibilityLabel={busy ? 'Stop generating' : 'Send message'}
+          >
+            <Text style={styles.sendLabel}>{busy ? '■' : '↑'}</Text>
+          </Pressable>
+        </View>
+      </KeyboardAvoidingView>
+    </View>
+  );
+}
+
+function Bubble({ message, pending }: { message: Message; pending: boolean }) {
+  const mine = message.role === 'user';
+  return (
+    <View style={[styles.bubbleRow, mine && styles.bubbleRowMine]}>
+      {!mine ? <View style={styles.avatar}><Text style={styles.avatarLabel}>S</Text></View> : null}
+      <View style={[styles.bubble, mine ? styles.userBubble : styles.botBubble]}>
+        <Text style={styles.bubbleText}>{pending ? '…' : message.text}</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#12110f',
+    alignItems: 'center',
+  },
+  column: {
+    flex: 1,
+    maxWidth: 760,
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingBottom: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#34302a',
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  mark: {
+    width: 14,
+    height: 14,
+    borderRadius: 3,
+    backgroundColor: '#e8a15a',
+  },
+  headerText: {
+    flex: 1,
+    gap: 2,
+  },
+  title: {
+    color: '#f4efe6',
+    fontSize: 22,
+    fontWeight: '600',
+    letterSpacing: -0.3,
+  },
+  subtitle: {
+    color: '#a3988a',
+    fontSize: 13,
+  },
+  clear: {
+    color: '#e8a15a',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  transcript: {
+    paddingHorizontal: 16,
+    paddingVertical: 18,
+    gap: 12,
+    flexGrow: 1,
+  },
+  empty: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 48,
+    gap: 10,
+  },
+  emptyTitle: {
+    color: '#f4efe6',
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '600',
+    letterSpacing: -0.6,
+  },
+  emptyBody: {
+    color: '#a3988a',
+    fontSize: 16,
+    lineHeight: 23,
+  },
+  bubbleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 8,
+  },
+  bubbleRowMine: {
+    justifyContent: 'flex-end',
+  },
+  avatar: {
+    width: 26,
+    height: 26,
+    borderRadius: 6,
+    backgroundColor: '#2a241c',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarLabel: {
+    color: '#e8a15a',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  bubble: {
+    maxWidth: '82%',
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  userBubble: {
+    backgroundColor: '#3a3124',
+    borderBottomRightRadius: 5,
+  },
+  botBubble: {
+    backgroundColor: '#221f1b',
+    borderBottomLeftRadius: 5,
+  },
+  bubbleText: {
+    color: '#f4efe6',
+    fontSize: 16,
+    lineHeight: 22,
+  },
+  suggestions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingBottom: 10,
+  },
+  chip: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#4a433a',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  chipText: {
+    color: '#f4efe6',
+    fontSize: 13,
+  },
+  composer: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#34302a',
+  },
+  input: {
+    flex: 1,
+    minHeight: 44,
+    maxHeight: 120,
+    borderRadius: 22,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: '#1c1a16',
+    color: '#f4efe6',
+    fontSize: 16,
+  },
+  send: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#e8a15a',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sendDisabled: {
+    backgroundColor: '#3a342c',
+  },
+  sendLabel: {
+    color: '#1a140e',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+});
