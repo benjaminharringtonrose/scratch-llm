@@ -36,6 +36,7 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios --device=benji",
+    "ios:release": "expo run:ios --configuration Release --device=benji --no-bundler",
     "web": "expo start --web",
     "check": "tsx scripts/selfcheck.ts",
     "train": "tsx scripts/train.ts",

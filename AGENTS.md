@@ -23,6 +23,10 @@ npx expo install --fix      # fix incompatible package versions
 
 Run lint and typecheck before declaring any task done.
 
+## Codebase
+
+Before changing the model, trainer, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. The shipped weights and `assets/scratch.pte` can be an older model than `trainer/model.py`. Keep `scratch.pte` in git.
+
 ## Navigation & Routing
 
 - Use **React Navigation**. The root stack is `src/navigation/RootNavigator.tsx`. Screens are components under `src/`. Do not add Expo Router routes.
