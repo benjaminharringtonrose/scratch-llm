@@ -5,7 +5,8 @@
 ```bash
 npm run model:data        # trainer/prepare.py: download, train tokenizer, pack rows (15-30 min full size)
 npm run model:train       # trainer/train.py: hours on MPS; resumable; stops early on a val plateau
-npm run model:export      # trainer/export_pte.py: best.pt -> all four app files
+npm run model:finetune    # trainer/finetune.py: best.pt -> finetuned.pt on conversation rows (~30 min); refuses to run while train.py is running
+npm run model:export      # trainer/export_pte.py: best.pt (or --source finetuned.pt) -> all four app files
 ```
 
 Smoke test the whole pipeline in about 5 minutes before a long run. Back up the four app files first, because export overwrites them:
@@ -54,6 +55,14 @@ Outputs in `trainer/data/` (gitignored): `train.npy`, `val.npy` (uint16 rows), `
 - Loss: bot tokens and their closing eos only (`reply_targets`). The target after an eos, at a bos, user words, and pad are ignored.
 - Every `EVAL_EVERY` (1000) steps: val loss on up to 4096 val rows, greedy samples for `PROMPTS`, `latest.pt` saved. `best.pt` is saved when val improves. `PATIENCE` (6) evaluations without improvement stops the run.
 - Devices: CUDA gets bf16 autocast, `torch.compile`, fused AdamW. MPS and CPU run float32. All use `F.scaled_dot_product_attention` for training only.
+
+## Fine-tuning
+
+`finetune.py` starts from `best.pt` and trains on rows that are at least `MIN_SHARE` (0.5) chat, assistant, qa, wiki, or identity tokens, with `PASSES` chat 1, assistant 2, qa 3, wiki 1, identity 30, and stories and continue 0. Peak LR is 2e-4 (a tenth of the main run), warmup 100, cosine to 10%. In the full build that is about 98k rows and about 3,900 steps. It writes `checkpoints/finetuned.pt` in the `best.pt` format and never touches `best.pt` or `latest.pt`, so it cannot disturb the main run's resume state. It exits if `trainer/train.py` is running (`FORCE=1` overrides; do not).
+
+Every 500 steps it prints the "conversation" loss (validation rows whose main source is conversational) beside the stories loss, and keeps the checkpoint with the best conversation loss. It stops after 3 evaluations without improvement. It ends with a table of validation loss per source, with the change from `best.pt`. `python trainer/finetune.py --eval-only` prints that table for `best.pt` alone.
+
+Export the result with `npm run model:export -- --source trainer/checkpoints/finetuned.pt`. Read the table before shipping it: conversation loss should fall, and stories loss should rise only a little. Rows are labeled by the source that supplies most of their tokens, so wiki and qa rows are few (their documents mostly share rows with stories).
 
 ## Reading a run
 

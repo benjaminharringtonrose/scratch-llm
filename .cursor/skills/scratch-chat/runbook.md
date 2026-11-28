@@ -5,10 +5,11 @@ Step-by-step recipes. Read [training.md](training.md) for the details behind the
 ## Ship a newly trained model
 
 1. Confirm the run finished or stopped and `trainer/checkpoints/best.pt` is the one you want (`model:export` prints its step and val loss).
-2. `npm run model:export`
-3. `npm run check:weights` and read the greedy reply.
-4. Phone: rebuild (`npm run ios` or `npm run ios:release`). A Metro reload alone does not replace `scratch.pte` in an installed Release build.
-5. Commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/story.json`, `src/llm/vocab.json` together. `.pte` above 100 MB will not push to GitHub; above 50 MB it warns.
+2. Optional: `npm run model:finetune`, then check its per-source table. To ship the fine-tuned weights, pass `-- --source trainer/checkpoints/finetuned.pt` to the export in step 3.
+3. `npm run model:export`
+4. `npm run check:weights` and read the greedy reply.
+5. Phone: rebuild (`npm run ios` or `npm run ios:release`). A Metro reload alone does not replace `scratch.pte` in an installed Release build.
+6. Commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/story.json`, `src/llm/vocab.json` together. `.pte` above 100 MB will not push to GitHub; above 50 MB it warns.
 
 ## Retrain from scratch
 
@@ -38,7 +39,7 @@ Edit `IDENTITY` in `prepare.py`, re-run `prepare`, retrain. Its weight is `PASSE
 
 ## Tune reply style without retraining
 
-Defaults live in `DEFAULTS` in `src/llm/generate.ts` (temperature, topK, topP, repetitionPenalty, noRepeatNgram) and `maxNew`. Lower temperature for safer, blander replies. Keep `temperature: 0` in `scripts/` that assert exact strings. Update the "Picking the next piece" copy in `HowItWorksScreen.tsx`, which quotes these numbers.
+Defaults live in `DEFAULTS` in `src/llm/generate.ts` (temperature, topK, topP, repetitionPenalty, noRepeatNgram) and `maxNew`. Lower temperature for safer, blander replies. Keep `temperature: 0` in `scripts/` that assert exact strings. Update the "Picking the next piece" copy in `src/screens/HowItWorksScreen.tsx`, which quotes these numbers.
 
 ## Change the tokenizer
 

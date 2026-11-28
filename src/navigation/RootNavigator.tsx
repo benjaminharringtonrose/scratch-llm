@@ -1,17 +1,13 @@
-import {
-  createDrawerNavigator,
-  DrawerContent,
-  type DrawerContentComponentProps,
-} from "@react-navigation/drawer";
-import { DrawerActions } from "@react-navigation/native";
+import { createDrawerNavigator } from "@react-navigation/drawer";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { ChatScreen } from "@/components/ChatScreen";
-import { HowItWorksScreen } from "@/components/HowItWorksScreen";
-import { MenuButton, setOpenDrawer } from "@/components/MenuButton";
+import { ChatDrawer } from "@/components/ChatDrawer";
+import { ChatScreen } from "@/screens/ChatScreen";
+import { HowItWorksScreen } from "@/screens/HowItWorksScreen";
+import { MenuButton } from "@/components/MenuButton";
 import { colors } from "@/theme";
 
 export type RootDrawerParamList = {
-  Chat: undefined;
+  Chat: { chatId?: string } | undefined;
   HowItWorks: undefined;
 };
 
@@ -22,16 +18,11 @@ export type RootStackParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Drawer = createDrawerNavigator<RootDrawerParamList>();
 
-function ConnectedDrawerContent(props: DrawerContentComponentProps) {
-  setOpenDrawer(() => props.navigation.dispatch(DrawerActions.openDrawer()));
-  return <DrawerContent {...props} />;
-}
-
 function DrawerNavigator() {
   return (
     <Drawer.Navigator
       initialRouteName="Chat"
-      drawerContent={(props) => <ConnectedDrawerContent {...props} />}
+      drawerContent={(props) => <ChatDrawer {...props} />}
       screenOptions={{
         headerShown: false,
         drawerPosition: "left",
@@ -42,16 +33,6 @@ function DrawerNavigator() {
           paddingTop: 50,
           backgroundColor: colors.drawer,
           width: 280,
-        },
-        drawerActiveTintColor: colors.ink,
-        drawerInactiveTintColor: colors.body,
-        drawerActiveBackgroundColor: colors.drawerActive,
-        drawerLabelStyle: {
-          fontSize: 16,
-          fontWeight: "600",
-        },
-        drawerItemStyle: {
-          borderRadius: 10,
         },
       }}
     >

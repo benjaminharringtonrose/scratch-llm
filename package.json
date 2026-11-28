@@ -15,6 +15,7 @@
     "train": "tsx scripts/train.ts",
     "model:data": "trainer/.venv/bin/python trainer/prepare.py",
     "model:train": "trainer/.venv/bin/python trainer/train.py",
+    "model:finetune": "trainer/.venv/bin/python trainer/finetune.py",
     "model:export": "trainer/.venv/bin/python trainer/export_pte.py",
     "lint": "expo lint"
   },
@@ -27,6 +28,7 @@
     "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.17",
+    "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.5",
     "expo-symbols": "~58.0.5",
     "react": "19.3.0",
@@ -35,6 +37,7 @@
     "react-native-blob-util": "^1.2.0",
     "react-native-executorch": "^0.11.1",
     "react-native-gesture-handler": "~3.3.0",
+    "react-native-keyboard-controller": "1.22.7",
     "react-native-reanimated": "4.7.0",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",

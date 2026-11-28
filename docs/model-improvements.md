@@ -1,149 +1,121 @@
-# Scratch model review: conversation, knowledge, training speed, bugs
+# Scratch improvements, round 2
 
-Review of the 6.9M-parameter model trained on Nov 28, 2026 (vocab 8192, `dModel` 256, 6 layers, 8 heads, `dFf` 1024, `maxSeq` 192, final train loss about 2.0 after 33,396 steps). The numbers below come from `trainer/data/blocks.npy`, `trainer/data/meta.json`, and short benchmarks on this Mac's MPS GPU.
-
-## Status (Nov 28, 2026)
-
-Implemented: all eight bugs, every conversation item, data items 1–2 of "More knowledge", the 17.4M config, the BPE tokenizer, binary weights, and every training-speed item that runs locally (CUDA support is in `train.py`, but no cloud GPU is set up). Not implemented: on-device retrieval, which this doc already defers until the context window is longer than 192 tokens.
-
-The shipped app still runs the 6.9M word-vocab model, re-exported in the new format (`assets/weights.bin`). The new pipeline was checked end to end with a 300-step smoke run. A full `prepare` plus training run is still needed before the app gets the better model:
-
-```bash
-npm run model:data        # about 15-30 min, downloads the new datasets
-npm run model:train       # about 4-5 h on this Mac, stops early if validation loss plateaus
-npm run model:export      # writes all four app files from trainer/checkpoints/best.pt
-```
+Written Nov 28, 2026, while the first 17.4M BPE run was training (31,864 steps, about 204M unique tokens). Round 1 (BPE, data rebuild, validation, binary weights, sampling) is in git history: `git log -- docs/model-improvements.md`.
 
 ## Summary
 
-1. The biggest quality bug is in the data. About 67,000 training rows (19% of all rows) end with a forced end-of-reply token in the middle of a sentence. That teaches the model to stop abruptly.
-2. The model is limited by data, not size. There are only about 32M unique real tokens, and training passes over them about 4 times, with chat and identity rows duplicated on top. Adding more unique text (TinyStories alone has about 2.1M stories, and we use 120k) will help more than more steps.
-3. Faster attention kernels, mixed precision, and bigger batches do not make training faster on this Mac. Every variant measured within about 5% of the current 25k tokens/s. Training gets faster by wasting less compute (37% of every batch is padding, 27% of rows are duplicates) or by moving to a CUDA GPU.
-4. Greedy decoding is the main reason replies feel flat and loop. Sampling with temperature, top-p, and a repetition penalty is an app-only change and needs no retraining.
+1. **The phone does about 2.5× more work per token than before, and most of it is wasted.** The `.pte` always runs all 192 positions, even for a 10-token prompt, and recomputes the whole prompt for every new token. Exporting a few shorter sequence lengths, then a KV cache, would cut per-token work by a large factor. This is the most important item before the 17.4M model feels good on the phone.
+2. **The one round 1 item that was not done is the second fine-tuning phase.** A short run on only the best chat data is the cheapest remaining way to improve how replies sound.
+3. **Packed rows let documents see each other.** Attention crosses document boundaries, and position ids keep counting across documents. The app always starts at position 0 with nothing before it. A document mask and per-document positions make training match inference.
+4. **Measurement is thin.** One validation number and six greedy prompts can't tell whether a change helped chat or just stories. Per-source validation loss is a few lines, because `val_mix.npy` is already written and unused. A small fixed evaluation set is the next step.
+5. **The app forgets everything.** Conversations are not saved, there is one thread, and there is no way to regenerate a reply. These are the most visible app gaps.
 
-## Data facts
+## Phone speed and size
 
-| Measure | Value |
-| --- | --- |
-| Rows | 356,230 × 192 tokens |
-| Story rows / chat rows | 173,956 / 182,274 (chat already duplicated 2×) |
-| Padding | 36.6% of all positions |
-| Positions with a loss (bot tokens) | 50.4% |
-| Unknown-word rate (non-pad) | 0.76% |
-| Rows cut at 191 tokens | 77,092 (21.6%) |
-| Of those, ending mid-sentence | 67,024, almost all stories |
-| Unique rows | 261,119 (95,111 exact duplicates) |
-| Training tokens processed | 33,396 steps × 32 × 192 ≈ 205M positions, about 130M real tokens |
+### 1. Stop computing padding on the phone (high)
 
-## Bugs
+`engine.native.ts` sends a `[1, 192]` row every token, and `export_pte.py` exports one fixed shape. Cost per token is constant at the full 192 positions, so a short chat pays for 192 tokens on every step.
 
-Ordered by impact. Each one was confirmed in the code or the data.
+Fix, in order of effort:
 
-### 1. Truncated stories end with a fake end-of-reply token (high)
+- **Length buckets.** Export the same model as several methods (`forward_32`, `forward_64`, `forward_128`, `forward_192`) in one `.pte`. ExecuTorch programs can hold multiple methods. The engine picks the smallest bucket that fits `ids.length`. Early in a conversation that is 3–6× less work. Weights are shared between methods, so the file barely grows (check that after export).
+- **KV cache.** Export a prefill method and a one-token decode method that read and write per-layer key/value buffers. Per-token work then grows with the number of new tokens, not the whole context. This is the standard fix but a bigger export change; `torch.export` needs the cache as explicit inputs and outputs, and `src/llm/model.ts` needs the same cache for web.
 
-`trainer/prepare.py` `fit_ids` cuts any row longer than `maxSeq` and then overwrites its last token with `EOS`:
+Measure first: add a tokens/second readout (see App item 6) so the gain is a number.
 
-```python
-else:
-    ids = ids[: MAX_SEQ - 1]
-...
-ids[-1] = EOS
-```
+### 2. Shrink the `.pte` (medium)
 
-Most TinyStories stories are longer than 191 tokens once wrapped in the chat format, so 67,024 rows teach "stop here" in the middle of a sentence. This probably explains replies that end abruptly.
+The `.pte` stores float32, about 70 MB at 17.4M parameters. GitHub warns above 50 MB and rejects above 100 MB, and app download size grows with it. Options:
 
-Fix: don't put `EOS` on a truncated row. Either end the row at the last sentence boundary that fits and add `EOS` there, or leave the row without `EOS`, so the cut-off tail gets no loss. The best fix is to split long stories at sentence boundaries into a "tell me a story" row plus "continue" rows.
+- **Weight-only int8** (torchao `int8_weight_only` before export). About 4× smaller, often faster on CPU. It needs quantized kernels in the runtime. Confirm `react-native-executorch` 0.11.1 ships the ops the graph uses, and keep the export's logit check (raise its tolerance for quantization and compare reply quality, not just logits).
+- **Float16 program.** About 2× smaller with no quality loss (the weights are already float16 values). Depends on portable kernel support for half precision on every op in the graph.
+- Either way, keep XNNPACK out (see `.cursor/skills/scratch-chat/decisions.md`).
 
-### 2. Duplicated rows and no validation split (medium)
+### 3. Web inference is slow and memory-hungry (medium)
 
-Chat rows are multiplied by `copies` (2 in this run), and `IDENTITY` is repeated 80 times before that. Together with the three passes set by `steps_total`, each identity example is seen about 480 times and each chat row about 6 times. The training samples show it: the joke and the greetings are word-for-word copies of `IDENTITY`. There is no held-out set, so the logged loss can't tell real learning apart from memorization.
+`src/llm/tensor.ts` stores everything in `Float64Array`, so the 17.4M weights take about 140 MB on web, and `lastLogits` recomputes the full sequence every token in plain JavaScript. Use `Float32Array` for inference (half the memory and faster matmuls), and add the same KV cache as above to `GPT.lastLogits`. Keep `Float64Array` for the autodiff self-test if precision matters there.
 
-Fix: hold out about 1–2% of dialogues and stories by source document, *before* duplication. Log validation loss at every checkpoint. Keep the checkpoint with the best validation loss, and export from that one instead of always exporting the final step. Use sampling weights instead of copying arrays.
+## Conversation quality
 
-### 3. Failure messages are fed back to the model as real bot replies (medium)
+### 4. Second fine-tuning phase (built Nov 28, 2026; run it after the main run finishes)
 
-`ChatScreen.tsx` builds `history` from every message, including the placeholders `"I do not have a reply for that yet."` and `"Something went wrong while generating that."`, and empty replies left by pressing stop. The next prompt then contains a fake bot turn the model never wrote.
+Built as `trainer/finetune.py` (`npm run model:finetune`); see the Fine-tuning section of `.cursor/skills/scratch-chat/training.md`. It also prints per-source validation loss, which covers most of item 10. Not yet run on real weights. The original note follows.
 
-Fix: mark fallback and error messages (for example with a `synthetic: true` flag) and skip them, along with empty bot text, when building `history`.
+After the main run, train a few thousand more steps from `best.pt` at about 10% of the learning rate, sampling only `chat`, `assistant`, `qa`, and `identity` (set the story `PASSES` to 0). It shapes the bot toward conversation without forgetting stories. Implementation: `train.py --finetune` that loads `best.pt`, uses its own `PASSES` and step count, and saves `finetuned.pt`; `export_pte.py --source trainer/checkpoints/finetuned.pt`. Compare per-source validation loss (item 8) before and after.
 
-### 4. The web build bundles the 61 MB `weights.json` (medium)
+### 5. Document masking and per-document positions (medium)
 
-`src/llm/load.ts` imports `weights.json` statically. On web the browser downloads and parses 6.9M JSON numbers, then copies them into `Float64Array`s, which costs hundreds of MB of memory during load. The file is also close to GitHub's 100 MB hard limit. The last push already warned at 61 MB. A model about 1.6× larger won't push at all.
+`prepare.py` packs several documents per row, and `train.py` runs plain causal attention over the whole row. A reply can attend to an unrelated story earlier in the row, and its position ids start wherever the previous document ended. In the app, every conversation starts at position 0 with nothing before it.
 
-Fix: export a binary weights file (float16 or float32 `.bin` plus a small JSON header) and fetch it at runtime. Or track it with Git LFS.
+Fix: from the bos positions in each row, build per-token document ids, pass a block-diagonal causal mask to `F.scaled_dot_product_attention`, and reset `pos` at each bos. This changes training only; the app already matches the masked case. Expect a small validation gain and replies that pay less attention to unrelated context.
 
-### 5. The repetition stop keeps the repeated words (low)
+### 6. Fit the context by whole turns (medium)
 
-`generate.ts` breaks when the last 4 ids equal the previous 4, but only *after* appending them, so the reply ends with the phrase twice ("... the cat the cat"). Drop the last 4 pieces before returning when this stop fires.
+`fit()` in `src/llm/generate.ts` keeps the last 192 ids and overwrites the first with bos. In a long chat the row can start mid-turn without its user or bot marker. Training windows always start at a turn boundary. Drop whole oldest turns until the row fits instead; keep the newest user turn even if it alone is long.
 
-### 6. Replies that hit `maxNew` end mid-sentence (low)
+### 7. More varied identity (low)
 
-When a reply hits 48 pieces it is returned exactly where it stopped. Trim back to the last `.`, `!`, or `?` when the loop ends because of the length limit.
+`IDENTITY` in `prepare.py` is 16 fixed exchanges sampled 100 times each, so the bot answers its name with the exact same words and only for those phrasings. Write 5–10 paraphrases of each question and two or three answers each, and lower `PASSES["identity"]` so total exposure stays about the same.
 
-### 7. The loss teaches `USER` after `EOS` (low)
+## Knowledge
 
-`reply_targets` treats the `EOS` position as still inside the reply, so the next token, which is `USER` when another turn follows, is supervised. In the first 50,000 rows that's 34,009 extra targets. It's harmless, because the app stops at `EOS`, but it spends a little capacity. Mask out the target that comes after `EOS`.
+### 8. Accurate source weights (medium)
 
-### 8. Stale descriptions (low)
+Rows mix sources, and each row is sampled with the token-weighted average of its sources' `PASSES`. Short documents (wiki, qa) usually share rows with long stories, so their effective weight is close to the stories' 1. In the current build, wiki gets about 3% of training tokens against a target closer to 7%, and qa 0.3%.
 
-The docstrings for `trainer/export_pte.py` ("TinyStories ScratchGPT") and `trainer/train.py` ("packed TinyStories blocks") describe the old stories-only run.
+Fix: pack each training step's rows on the fly in `train.py` from documents sampled by their own weight (store documents, not rows, in `trainer/data/`). That also removes the 15% padding caused by fixed packing. A smaller alternative: pack each source group separately in `prepare.py`, accepting more padding for exact weights.
 
-## Better conversation
+### 9. More facts, and retrieval later (low)
 
-Ordered by value for the effort.
+Wikipedia leads are the only factual source. Candidates: more of Simple Wikipedia (raise `WIKI`, all about 240k articles), and short-answer Q&A sets. Retrieval (look up a fact table and put it in the prompt) still needs a longer context; revisit after item 1 makes a 256- or 384-token context affordable.
 
-1. **Sampling instead of greedy decoding** (app only, `src/llm/generate.ts`). Use temperature about 0.7, top-p 0.9 (or top-k 40), a repetition penalty of about 1.2 on tokens already in the reply, and block any 3-word sequence from repeating. Greedy decoding always picks the single most likely word, which is why answers are generic and loop. Keep a deterministic mode for tests.
-2. **Fix bug 1 and remove duplicates (bug 2).** Clean endings plus less memorization of the identity script will help more than any tuning.
-3. **Use the context window better.** `TURN_WINDOW = 3` splits a conversation into separate, non-overlapping 3-turn chunks, so the model never learns to answer turn 4 using turns 1–3. Instead, pack as many consecutive turns as fit in 192 tokens, with sliding windows that overlap by one or two turns.
-4. **Cut back the "continue the user's sentence" story rows.** `split_prompt` makes about one row per story where the user's message is a story's first sentence and the bot continues it. That teaches the bot to turn ordinary statements ("i went to the park today.") into stories. Keep a smaller share of them and put an explicit prompt in front, such as "continue this story: ...".
-5. **Add better chat data.** DailyDialog and PersonaChat are short and generic. Candidates (check the license and dataset ID before adding):
-   - `HuggingFaceTB/everyday-conversations-llama3.1-2k`: simple multi-turn chats written for tiny models.
-   - `HuggingFaceTB/smol-smoltalk`: a larger, cleaner set of assistant-style chats.
-   - `OpenAssistant/oasst1`: human-written answers. Keep only the top-ranked reply.
-6. **A second fine-tuning phase.** After the main run, fine-tune for a short time (a few thousand steps at about 10% of the learning rate) on only the highest-quality chat plus a small identity set. That shapes the persona without repeating it 480 times.
-7. **Raise `maxNew` to about 80** now that `maxSeq` is 192, and combine it with the sentence trimming from bug 6. The app's `fit` already keeps the newest tokens when the prompt plus reply grows too long.
+## Training and evaluation
 
-## More knowledge
+### 10. Per-source validation loss (partly done: `finetune.py` prints it; `train.py` still prints one number)
 
-A 7M-parameter model can hold very few facts. Knowledge needs both more parameters and more varied text.
+`val_mix.npy` is saved by `prepare.py` and never read. In `evaluate()`, label each validation row by its largest source and report loss per source alongside the total. A change that helps stories and hurts chat is then visible.
 
-1. **More unique data first.** The model has seen about 32M unique tokens about 4 times each. Using 500k–1M TinyStories stories instead of 120k, plus more dialogue, costs nothing extra in model size, and a model this small learns more from new text than from repeats.
-2. **Add simple factual text.** Simple English Wikipedia sentences, or short question-and-answer pairs (for example the `closed_qa` and `general_qa` parts of `databricks/databricks-dolly-15k`), put in chat format as user question and bot answer. Keep the answers short so they fit in 192 tokens.
-3. **Grow the model when the data grows.** A sensible next size is `dModel` 384, 8 layers, 8 heads, `dFf` 1536, which is about 17M parameters. That needs:
-   - about 2.5× the training time,
-   - a binary weights export (bug 4), because the JSON would be about 155 MB,
-   - a quick check of tokens per second on the phone. The portable ExecuTorch kernels always compute all 192 positions for every token, so speed falls roughly in proportion to size.
-4. **Subword tokenizer (bigger change).** The word-level vocabulary works well on this data (0.76% unknown), but real users type names, typos, and rare words, and each of those becomes `<unk>`, which the app then refuses to produce. A byte-level BPE tokenizer with 8k pieces removes unknown words completely. It means changing `trainer/text.py` and `src/llm/tokenizer.ts` together, plus the decode spacing rules.
-5. **Retrieval later.** A small on-device table of facts could be searched by keyword and placed in the prompt. With a 192-token context this only works for one or two short facts, so do it after a longer `maxSeq`.
+### 11. A fixed evaluation set (medium)
 
-## Faster training
+Add `trainer/eval.py` with about 50 fixed prompts across greetings, identity, feelings, simple facts, story requests, and multi-turn follow-ups. For each checkpoint, generate with the app's sampling settings and report simple automatic numbers: does the identity answer contain "scratch", mean reply length, share of replies ending in `.`/`!`/`?`, repeated 3-gram rate, and the answer to each fact prompt. Save outputs to a file so runs can be compared side by side.
 
-Measured on this Mac (MPS, PyTorch 2.15), 40 steps each, 6.9M model:
+### 12. Short hyperparameter sweeps (low)
 
-| Variant | Tokens/s |
-| --- | --- |
-| Current loop | 24,962 |
-| No `loss.item()` sync every step | 25,645 |
-| + `F.scaled_dot_product_attention` | 26,434 |
-| + batch 64 | 25,804 |
-| + bfloat16 autocast | 24,483 |
-| + float16 autocast | 24,851 |
-| Logits only at supervised positions | +1% |
+`LR`, `BATCH`, warmup, and weight decay were set by judgment. With `MAX_STEPS=3000`, compare validation loss for a few learning rates (1e-3, 2e-3, 3e-3) before a long run. Twenty minutes each on this Mac.
 
-On this machine the GPU is the limit, and kernel-level tricks don't help. What does help:
+### 13. A cloud training script (low)
 
-1. **Stop training on padding.** 36.6% of every batch is padding. Pack several short conversations into one 192-token row, each starting with `BOS`, and keep the existing loss mask. That gives about 1.6× more real tokens per second at the same speed.
-2. **Stop training on duplicates.** 27% of rows are exact copies. Removing them, and setting the step count from unique tokens instead of `3 * n_blocks // 32`, cuts the run by about a quarter with no loss in quality.
-3. **Stop at the best validation loss** (bug 2) instead of a fixed step count. Small models often stop improving before the cosine schedule finishes.
-4. **Rent a CUDA GPU for big runs.** On NVIDIA hardware, bfloat16 autocast, `torch.compile`, and `scaled_dot_product_attention` (flash attention) do pay off. A single modern data-center or RTX-class GPU should be many times faster than this Mac for a model this size. That's what makes the 17M model and the larger datasets practical. Keep the default `_attention` math for export, so `src/llm/model.ts` and the `.pte` stay identical.
-5. **Smaller fixes**:
-   - Move `blocks` to the GPU once instead of copying every batch.
-   - Read `loss.item()` only every 100 steps (about 3% faster).
-   - Write a small "export from checkpoint" script, so a stopped run can still produce `weights.json` without finishing.
+`train.py` already supports CUDA with bf16 and `torch.compile`, but there is no script to run it. Add a short guide or script: create the venv on the machine, copy `trainer/data/`, run with a larger `BATCH`, and copy back `best.pt`. Makes a larger model or longer context practical.
+
+## App
+
+### 14. Save conversations (done Nov 28, 2026)
+
+Done: `src/chats/store.ts` and `src/components/ChatDrawer.tsx`. The original note follows.
+
+Messages live in `useState` in `ChatScreen`. Leaving the app or tapping new chat loses them. Persist threads locally (for example `expo-sqlite`, installed with `npx expo install`; check the SDK 58 docs first), and list past chats in the drawer under the existing items.
+
+### 15. Regenerate and copy (medium)
+
+Sampling means the same prompt gets different replies. Add a regenerate action on the last bot reply (re-run `generateReply` with the same history) and long-press to copy a message.
+
+### 16. Reply settings (low)
+
+The sampling numbers are constants in `generate.ts` (`DEFAULTS`). A small settings screen with temperature and reply length would let you trade variety for focus. Keep the How It Works copy in sync; it quotes these numbers.
+
+### 17. Show speed and model info (low)
+
+Show tokens/second for the last reply (in the How It Works screen or a debug line). It makes items 1–3 measurable on the device, and it shows when the model is too big for the phone.
+
+## Small issues
+
+- `train.py` `sample()` is plain greedy with no repetition guard, so eval samples loop ("the city of the city…") more than the app would. Use the app's sampling settings (or at least the n-gram ban) so the printed samples reflect what users see.
+- The 15% padding in the full build (2% in the smoke build) comes from 100–180-token story documents that cannot share a 192-token row. Item 8 fixes it; until then it is expected.
 
 ## Suggested order
 
-1. Change only the app's decoding: sampling, repetition penalty, sentence trimming, and skipping fallback messages in history (bugs 3, 5, 6). No retraining.
-2. Change only the data: fix the truncation `EOS`, remove duplicates, add a validation split, pack turns into full rows, and use more unique stories and chat (bugs 1, 2, 7). Retrain at the same size and compare validation loss.
-3. Switch to a binary weights export (bug 4), then grow to about 17M parameters on a cloud GPU with the larger dataset.
-4. Optional: subword tokenizer and retrieval.
+1. Measure: tokens/second on the phone (17), per-source validation loss (10).
+2. Phone speed: length buckets (1), then decide whether KV cache and int8 (2) are needed.
+3. Quality: fine-tuning phase (4) on the finished run, whole-turn fitting (6).
+4. Next training run: document masking (5), accurate weights (8), identity variety (7), evaluation set (11).
+5. App: saved conversations (14), regenerate and copy (15), then settings (16).

@@ -6,8 +6,12 @@
 | --- | --- |
 | `index.ts`, `App.tsx` | Entry, providers, `NavigationContainer` |
 | `src/navigation/RootNavigator.tsx` | Root native stack -> drawer (`Chat`, `HowItWorks`), drawer corner animation |
-| `src/components/ChatScreen.tsx` | Thread, composer, calls `generateReply`, new-chat header button |
-| `src/components/HowItWorksScreen.tsx` | Explanation page. Quotes generation numbers and the pipeline; update it when those change |
+| `src/screens/ChatScreen.tsx` | Thread state, saving, calls `generateReply`, new-chat header button. Layout only; the pieces below are in `src/components/` |
+| `src/components/ChatScrollView.tsx`, `Bubble.tsx`, `Composer.tsx`, `Suggestions.tsx`, `ChatEmptyState.tsx`, `NewChatButton.tsx` | Chat screen pieces: keyboard-aware list scroller, message bubble, input and send/stop button, starter chips, empty state, header button |
+| `src/screens/HowItWorksScreen.tsx` | Explanation page. Quotes generation numbers and the pipeline; update it when those change |
+| `src/components/Section.tsx`, `Flow.tsx`, `BlockDiagram.tsx`, `Table.tsx` | Building blocks of the explanation page |
+| `src/components/ChatDrawer.tsx` | Drawer content: New chat, How it works, saved chats with delete |
+| `src/chats/store.ts` | Saved conversations in `localStorage` (SQLite-backed on native) and `useChatList` |
 | `src/components/MenuButton.tsx` | Header button that opens the drawer through an opener the drawer registers |
 | `src/theme/` | `colors` and the React Navigation theme. The only place colors are defined |
 | `src/llm/engine.ts` / `engine.native.ts` | `useStoryEngine()`: web JavaScript runtime / ExecuTorch runtime |
@@ -31,7 +35,7 @@
 
 `App.tsx` wraps `GestureHandlerRootView`, `SafeAreaProvider`, and `NavigationContainer`. `src/navigation/RootNavigator.tsx` is a native stack with one screen, and that screen is the left drawer. The stack header is transparent, has no title, and leaves `scrollEdgeEffects` at the default `automatic`. Do not put a stack inside each drawer screen, and do not replace the header with a custom bar. `Chat` is the conversation. `HowItWorks` is the explanation screen, labeled "How it works". Do not bring back Expo Router or `src/app/`.
 
-`src/components/ChatScreen.tsx` renders the thread and calls `useStoryEngine()` from `@/llm/engine`. Metro resolves that import:
+`src/screens/ChatScreen.tsx` renders the thread and calls `useStoryEngine()` from `@/llm/engine`. Metro resolves that import:
 
 - `src/llm/engine.ts` on web. `src/llm/load.ts` fetches the float16 `assets/weights.bin` at runtime, lays it out with `story.json` `params`, and runs `src/llm/model.ts`.
 - `src/llm/engine.native.ts` on iOS and Android. Loads `assets/scratch.pte` with `react-native-executorch`.

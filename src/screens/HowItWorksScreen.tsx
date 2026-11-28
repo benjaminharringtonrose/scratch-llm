@@ -1,6 +1,6 @@
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { useCallback, type ReactNode } from "react";
+import { useCallback } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -9,6 +9,10 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { BlockDiagram } from "@/components/BlockDiagram";
+import { Flow } from "@/components/Flow";
+import { Section } from "@/components/Section";
+import { Table } from "@/components/Table";
 import story from "@/llm/story.json";
 import { colors } from "@/theme";
 
@@ -263,98 +267,6 @@ export function HowItWorksScreen() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {children}
-    </View>
-  );
-}
-
-function Flow({ steps }: { steps: string[] }) {
-  return (
-    <View style={styles.flow}>
-      {steps.map((step, index) => (
-        <View key={step}>
-          {index > 0 ? <Text style={styles.arrow}>↓</Text> : null}
-          <View style={styles.flowStep}>
-            <Text style={styles.flowIndex}>{index + 1}</Text>
-            <Text style={styles.flowText}>{step}</Text>
-          </View>
-        </View>
-      ))}
-    </View>
-  );
-}
-
-function BlockDiagram() {
-  return (
-    <View style={styles.block}>
-      <Text style={styles.blockLabel}>One block</Text>
-      <View style={styles.blockRow}>
-        <Chip label="input" />
-        <Arrow />
-        <Chip label="norm" />
-        <Arrow />
-        <Chip label="attention" />
-        <Arrow />
-        <Chip label="add" />
-      </View>
-      <View style={styles.blockRow}>
-        <Chip label="norm" />
-        <Arrow />
-        <Chip label="GELU MLP" />
-        <Arrow />
-        <Chip label="add" />
-        <Arrow />
-        <Chip label="output" />
-      </View>
-    </View>
-  );
-}
-
-function Chip({ label }: { label: string }) {
-  return (
-    <View style={styles.chip}>
-      <Text style={styles.chipText}>{label}</Text>
-    </View>
-  );
-}
-
-function Arrow() {
-  return <Text style={styles.inlineArrow}>→</Text>;
-}
-
-function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
-  return (
-    <View style={styles.table}>
-      <View style={[styles.tableRow, styles.tableHead]}>
-        {headers.map((header) => (
-          <Text
-            key={header}
-            style={[styles.cell, styles.headCell, { flex: header ? 1 : 0.7 }]}
-          >
-            {header}
-          </Text>
-        ))}
-      </View>
-      {rows.map((row) => (
-        <View key={row.join("|")} style={styles.tableRow}>
-          {row.map((cell, index) => (
-            <Text
-              key={`${cell}-${index}`}
-              style={[styles.cell, index === 0 && styles.cellStrong]}
-            >
-              {cell}
-            </Text>
-          ))}
-        </View>
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   root: {
     flex: 1,
@@ -375,117 +287,9 @@ const styles = StyleSheet.create({
     fontSize: 17,
     lineHeight: 25,
   },
-  section: {
-    gap: 12,
-  },
-  sectionTitle: {
-    color: colors.ink,
-    fontSize: 20,
-    fontWeight: "600",
-    letterSpacing: -0.3,
-  },
   paragraph: {
     color: colors.body,
     fontSize: 16,
     lineHeight: 24,
-  },
-  flow: {
-    gap: 0,
-  },
-  flowStep: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-  },
-  flowIndex: {
-    width: 22,
-    color: colors.accent,
-    fontSize: 15,
-    fontWeight: "700",
-  },
-  flowText: {
-    flex: 1,
-    color: colors.ink,
-    fontSize: 15,
-    lineHeight: 21,
-  },
-  arrow: {
-    color: colors.accent,
-    textAlign: "center",
-    fontSize: 16,
-    lineHeight: 22,
-  },
-  block: {
-    gap: 10,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 12,
-  },
-  blockLabel: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: "600",
-    letterSpacing: 0.4,
-    textTransform: "uppercase",
-  },
-  blockRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 6,
-  },
-  chip: {
-    backgroundColor: colors.chip,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-  },
-  chipText: {
-    color: colors.ink,
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  inlineArrow: {
-    color: colors.accent,
-    fontSize: 14,
-  },
-  table: {
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.hairline,
-    borderRadius: 12,
-    overflow: "hidden",
-  },
-  tableRow: {
-    flexDirection: "row",
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.hairline,
-  },
-  tableHead: {
-    borderTopWidth: 0,
-    backgroundColor: colors.surface,
-  },
-  cell: {
-    flex: 1,
-    color: colors.body,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  headCell: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 0.3,
-    textTransform: "uppercase",
-  },
-  cellStrong: {
-    color: colors.ink,
-    fontWeight: "600",
   },
 });
