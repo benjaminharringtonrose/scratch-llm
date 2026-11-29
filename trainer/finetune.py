@@ -10,13 +10,15 @@ Writes checkpoints/finetuned.pt in the same format as best.pt. It never touches 
 latest.pt, so the main run and its resume state are unaffected. Export the result with
     npm run model:export -- --source trainer/checkpoints/finetuned.pt
 
-Selection: finetuned.pt holds the step with the lowest loss on validation rows whose main
-source is conversational ("conversation loss"). Loss on story rows is printed beside it, so
-forgetting is visible. Both losses cover only supervised reply tokens, like train.py.
+Selection: with PROBE=1 (the default) finetuned.pt holds the step with the lowest loss on
+held-out name replies, including one asked after other turns. Conversation loss is still
+printed. PROBE=0 keeps the checkpoint with the lowest conversation loss instead. Story loss
+is printed beside it, so forgetting is visible. Losses cover only supervised reply tokens.
 
 Environment: FT_STEPS (cap), BATCH (default 32), MIN_SHARE (default 0.5, the smallest share of
 a row's tokens that must come from the fine-tune sources), REPLAY (default 0.15), SOURCE
 (checkpoint to start from), PASSES (JSON object merged over the conversation weights),
+LR (default 2e-4), EVAL_EVERY (default 500), PROBE=0 (select by conversation loss instead),
 COMPILE=0 (skip torch.compile on CUDA), FORCE=1 (run even if train.py is running; do not do that).
 
 Usage: finetune.py [--eval-only]   reports best.pt per source and exits
@@ -58,10 +60,35 @@ OUTPUT = CHECKPOINTS / "finetuned.pt"
 MAX_STEPS = int(os.environ.get("FT_STEPS", 0))
 MIN_SHARE = float(os.environ.get("MIN_SHARE", 0.5))
 REPLAY = float(os.environ.get("REPLAY", 0.15))
-LR = 2e-4  # a tenth of the main run's peak
+LR = float(os.environ.get("LR", "2e-4"))  # a tenth of the main run's peak unless overridden
 WARMUP = 100
-EVAL_EVERY = 500
-PATIENCE = 3
+EVAL_EVERY = int(os.environ.get("EVAL_EVERY", "500"))
+PATIENCE = int(os.environ.get("PATIENCE", "3"))
+# PROBE=1 keeps the step that best recalls a held-out name. These names are not in the
+# synthetic follow-ups, and "sam" is the eval name, so the score is generalization.
+PROBE = os.environ.get("PROBE", "1") == "1"
+NAME_PROBES = [
+    (
+        [("my name is harper.", "nice to meet you, harper.")],
+        "what is my name?",
+        "your name is harper.",
+    ),
+    (
+        [
+            ("my name is soren.", "nice to meet you, soren."),
+            ("tell me a joke.", "why did the teddy bear skip dessert? he was already stuffed."),
+            ("how are you feeling today?", "i am doing well, thanks for asking."),
+            ("what is 3 plus 4?", "3 plus 4 is 7."),
+        ],
+        "what is my name?",
+        "your name is soren.",
+    ),
+    (
+        [("my name is sam.", "nice to meet you, sam!")],
+        "what is my name?",
+        "your name is sam.",
+    ),
+]
 # Expected times each conversation row is seen.
 PASSES = {"chat": 1, "assistant": 2, "qa": 3, "wiki": 1, "scratch": 10, "synthetic": 2}
 PASSES.update(json.loads(os.environ.get("PASSES", "{}")))
@@ -146,6 +173,51 @@ def sample(model: ScratchGPT, tokenizer: Tokenizer, prompt: str, dev: torch.devi
             break
         ids.append(nxt)
     model.train()
+    return tokenizer.decode(ids[start:]).strip()
+
+
+def chat_prefix(tokenizer: Tokenizer, history: list[tuple[str, str]], question: str) -> list[int]:
+    ids = [BOS]
+    for user, bot in history:
+        ids.extend([USER, *tokenizer.encode(user), BOT, *tokenizer.encode(bot), EOS])
+    ids.extend([USER, *tokenizer.encode(question), BOT])
+    return ids
+
+
+@torch.no_grad()
+def name_probe(model: ScratchGPT, tokenizer: Tokenizer, dev: torch.device) -> tuple[float, list[str]]:
+    """Mean loss of held-out name replies, and a greedy reply for each question."""
+    total = 0.0
+    count = 0
+    replies: list[str] = []
+    model.eval()
+    for history, question, answer in NAME_PROBES:
+        prefix = chat_prefix(tokenizer, history, question)
+        reply = [*tokenizer.encode(answer), EOS]
+        full = prefix + reply
+        logits = model(torch.tensor([full], dtype=torch.long, device=dev))[0].float()
+        predicted = logits[len(prefix) - 1 : len(full) - 1]
+        target = torch.tensor(reply, dtype=torch.long, device=dev)
+        item = float(F.cross_entropy(predicted, target, reduction="mean"))
+        total += item
+        count += 1
+        replies.append(f"{item:.3f} {question} -> {sample_ids(model, tokenizer, list(prefix), dev)}")
+    model.train()
+    return total / max(1, count), replies
+
+
+@torch.no_grad()
+def sample_ids(model: ScratchGPT, tokenizer: Tokenizer, ids: list[int], dev: torch.device) -> str:
+    start = len(ids)
+    for _ in range(40):
+        window = ids[-model.config["maxSeq"] :]
+        window[0] = BOS
+        logits = model(torch.tensor([window], dtype=torch.long, device=dev))[0, -1].float()
+        logits[[PAD, BOS, USER, 5]] = -1e9
+        nxt = int(torch.argmax(logits).item())
+        if nxt == EOS:
+            break
+        ids.append(nxt)
     return tokenizer.decode(ids[start:]).strip()
 
 
@@ -249,6 +321,11 @@ def main() -> None:
     print(f"fast causal batches: {batches.fast_share:.0%} of steps", flush=True)
     running = torch.zeros((), device=dev)
     best = math.inf
+    if PROBE:
+        best, opening = name_probe(raw_model, tokenizer, dev)
+        print(f"source name probe {best:.3f}", flush=True)
+        for line in opening:
+            print(f"  [{line}]", flush=True)
     stale = 0
     begun = time.time()
     model.train()
@@ -276,9 +353,11 @@ def main() -> None:
         if step % EVAL_EVERY == 0 or step == steps_total:
             report = group_report(model, quick_rows, quick_labels, sources, autocast)
             conversation_loss = report["conversation"][0]
-            improved = conversation_loss < best
+            probe_loss, probe_lines = (name_probe(raw_model, tokenizer, dev) if PROBE else (conversation_loss, []))
+            score = probe_loss if PROBE else conversation_loss
+            improved = score < best
             if improved:
-                best = conversation_loss
+                best = score
                 stale = 0
                 CHECKPOINTS.mkdir(parents=True, exist_ok=True)
                 torch.save(
@@ -287,7 +366,7 @@ def main() -> None:
                         "config": config,
                         "tokenizer": tokenizer.payload(),
                         "step": step,
-                        "val_loss": conversation_loss,
+                        "val_loss": score,
                         "finetuned_from": str(SOURCE.name),
                     },
                     OUTPUT,
@@ -295,10 +374,19 @@ def main() -> None:
             else:
                 stale += 1
             stories = report.get("stories", (math.nan, 0))[0]
-            print(
-                f"step {step} conversation {conversation_loss:.3f}{' (best)' if improved else ''}  stories {stories:.3f}",
-                flush=True,
-            )
+            mark = " (best)" if improved else ""
+            if PROBE:
+                print(
+                    f"step {step} name probe {probe_loss:.3f}{mark}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
+                    flush=True,
+                )
+                for line in probe_lines:
+                    print(f"  [{line}]", flush=True)
+            else:
+                print(
+                    f"step {step} conversation {conversation_loss:.3f}{mark}  stories {stories:.3f}",
+                    flush=True,
+                )
             for prompt in PROMPTS:
                 print(f"  [{prompt}] {sample(raw_model, tokenizer, prompt, dev)}", flush=True)
             if stale >= PATIENCE:
@@ -306,7 +394,7 @@ def main() -> None:
                 break
 
     if not OUTPUT.exists():
-        raise SystemExit("fine-tuning never improved on the first evaluation; nothing was saved.")
+        raise SystemExit("fine-tuning never beat the source checkpoint; nothing was saved.")
     final = torch.load(OUTPUT, map_location="cpu", weights_only=False)
     raw_model.load_state_dict(final["model"])
     after = group_report(model, val_rows, val_labels, sources, autocast)

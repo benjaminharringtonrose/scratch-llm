@@ -40,9 +40,10 @@ def banned_questions() -> set[str]:
     for entries in groups.values():
         for entry in entries:
             prompt = entry["prompt"]
-            turns = prompt if isinstance(prompt, list) else [prompt]
-            for text in turns:
-                banned.add(norm(text))
+            # Multi-turn evals ban the opening line, which identifies the item. Later lines
+            # such as "what is my name?" are questions people ask about any name, so they
+            # stay available for training with names other than the held-out one.
+            banned.add(norm(prompt[0] if isinstance(prompt, list) else prompt))
     banned.update(
         {
             "what is the sun",
@@ -1180,14 +1181,52 @@ def add_feelings(sink: Sink) -> None:
             sink.add("feelings", [(opening.format(text=text), reply)])
 
 
+# Asked after a name, with names other than the held-out eval name. Answers say "your name"
+# so they stay distinct from "my name is scratch."
+NAME_QUESTIONS = [
+    ("what is my name?", "your name is {name}."),
+    ("what's my name?", "your name is {name}."),
+    ("who am i?", "you are {name}."),
+    ("do you remember my name?", "yes. your name is {name}."),
+    ("what should you call me?", "i should call you {name}."),
+    ("what is it?", "your name is {name}."),
+    ("what name did i tell you?", "you told me your name is {name}."),
+    ("can you say my name?", "your name is {name}."),
+]
+# Filler turns do not repeat the person's name, so a later question has to look back.
+NAME_FILLERS = [
+    ("got a joke for me?", "why did the teddy bear skip dessert? he was already stuffed."),
+    ("how are you feeling today?", "i am doing well, thanks for asking."),
+    ("what is 3 plus 4?", "3 plus 4 is 7."),
+    ("what is a hammer?", "a hammer is a tool that hits nails."),
+    ("what color is an apple?", "an apple is often red."),
+    ("tell me about your morning.", "i heard a joke, looked at the rain, and then came here to talk."),
+    ("what is 5 plus 1?", "5 plus 1 is 6."),
+    ("do you like talking?", "yes. i like hearing what you want to talk about."),
+    ("what is 6 plus 2?", "6 plus 2 is 8."),
+    ("tell me something small.", "a pocket can hold a stone, a button, or a folded note."),
+]
+
+
 def add_followups(sink: Sink) -> None:
-    for name in NAMES:
+    for index, name in enumerate(NAMES):
+        intro = (f"my name is {name}.", f"nice to meet you, {name}.")
+        you = ("and what should i call you?", "you can call me scratch.")
+        for question, answer in NAME_QUESTIONS:
+            recall = (question, answer.format(name=name))
+            sink.add("followups", [intro, recall])
+            sink.add("followups", [intro, recall, you])
+        # The same fact at the start, middle, and end, with other turns in between.
+        recall = NAME_QUESTIONS[index % len(NAME_QUESTIONS)]
+        recall = (recall[0], recall[1].format(name=name))
+        fillers = [NAME_FILLERS[(index + offset) % len(NAME_FILLERS)] for offset in range(8)]
+        sink.add("followups", [intro, fillers[0], fillers[1], fillers[2], recall])
+        sink.add("followups", [fillers[0], fillers[1], intro, fillers[2], recall])
+        sink.add("followups", [intro, recall, fillers[0], fillers[1], fillers[3]])
+        sink.add("followups", [intro, fillers[0], recall, fillers[4], you])
         sink.add(
             "followups",
-            [
-                (f"my name is {name}.", f"nice to meet you, {name}."),
-                ("what name did i tell you?", f"you told me your name is {name}."),
-            ],
+            [intro, fillers[0], fillers[1], fillers[2], fillers[3], fillers[4], fillers[5], fillers[6], recall],
         )
         sink.add(
             "followups",
