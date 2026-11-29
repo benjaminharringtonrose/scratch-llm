@@ -6,6 +6,8 @@
 
 `maxNew` is 80 with a vocab and 96 for the character tokenizer. A reply that hits `maxNew` is trimmed to its last `.`, `!`, or `?`. `presentReply` capitalizes the start, the character after `.`, `!`, or `?`, and the word `i`.
 
+`fitContext` in `src/llm/context.ts` (and `trainer/context.py`, which `eval.py` uses) shortens a row that is past `maxSeq`. It drops the oldest whole turns, keeps bos, and keeps newer user and bot spans intact, including their markers. A span that still does not fit keeps its marker and the end of its text. The in-progress reply, the bot span that has not emitted eos, is kept ahead of older turns. There is no KV cache: every token recomputes the whole row, and positions are the learned table indexed from the start of that row.
+
 `ChatScreen` marks app-written bubbles (`I do not have a reply for that yet.`, `Something went wrong while generating that.`) as `synthetic` and leaves them and empty replies out of the history it sends. Log the error before treating that string as the model having nothing to say.
 
 ## Tokenizer

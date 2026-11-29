@@ -1,0 +1,823 @@
+{
+ "commit": "a9274473e3a0fdc50c8d242ad5f3668d69d69fec",
+ "checkpoint": "assets/weights.bin",
+ "checkpointNote": "trainer/checkpoints is not in this checkout. The shipped float16 weights are the deployed model.",
+ "story": {
+  "vocabSize": 8192,
+  "dModel": 384,
+  "nLayers": 8,
+  "nHeads": 8,
+  "dFf": 1536,
+  "maxSeq": 192
+ },
+ "paramCount": 17415936,
+ "tokenizer": "bpe",
+ "vocabSize": 8192,
+ "dtype": "float16 weights, float32 compute",
+ "attention": "explicit causal mask, score -1e9 above the diagonal, no KV cache",
+ "positions": "learned absolute table of maxSeq, indexed from the start of the current row",
+ "decoding": {
+  "diagnostic": "greedy, temperature 0, banned pad bos user unk, maxNew 24",
+  "productionComparison": "temperature 0.7, topK 40, topP 0.9, repetition penalty 1.2, on the oracle recall prompts only"
+ },
+ "device": "cpu",
+ "cuda": false,
+ "software": {
+  "python": "3.12.3",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5"
+ },
+ "elapsedSeconds": 9.002039655999852,
+ "costUsd": 0,
+ "unsupportedLengths": {
+  "256": "learned position table and the forward pass reject rows above maxSeq",
+  "512": "learned position table and the forward pass reject rows above maxSeq",
+  "1024": "learned position table and the forward pass reject rows above maxSeq",
+  "2048": "learned position table and the forward pass reject rows above maxSeq",
+  "4096": "learned position table and the forward pass reject rows above maxSeq"
+ },
+ "causalProbe": true,
+ "paddingProbe": true,
+ "truncation": {
+  "promptTokens": 218,
+  "legacyStartsWithUser": false,
+  "fittedStartsWithUser": true,
+  "legacyHasUser": false,
+  "fittedHasUser": true,
+  "legacyHasBot": true,
+  "fittedHasBot": true,
+  "legacyReply": "the word \"big\" is a word that is used to describe a person who is not a person. it is",
+  "fittedReply": "the river."
+ },
+ "needle": {
+  "code": "kq7m",
+  "exactMatch": 0.6333333333333333,
+  "samples": 30,
+  "byLengthAndPosition": {
+   "48": {
+    "0.0": 1.0,
+    "0.25": 0.5,
+    "0.5": 0.5,
+    "0.75": 0.5,
+    "1.0": 1.0
+   },
+   "96": {
+    "0.0": 1.0,
+    "0.25": 1.0,
+    "0.5": 1.0,
+    "0.75": 1.0,
+    "1.0": 1.0
+   },
+   "160": {
+    "0.0": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.0,
+    "1.0": 1.0
+   }
+  },
+  "shortControl": {
+   "reply": "the inventory code is kq7m. it is a set of rules for how to use the internet, like",
+   "exact": true,
+   "story": false,
+   "role": false,
+   "repeats": 0.0,
+   "contradiction": false
+  },
+  "absentControls": [
+   {
+    "length": 48,
+    "fraction": null,
+    "seed": 3,
+    "control": "absent",
+    "needleSurvived": false,
+    "promptTokens": 48,
+    "reply": "the given question lacks the parameters required by the function.",
+    "exact": false
+   },
+   {
+    "length": 96,
+    "fraction": null,
+    "seed": 3,
+    "control": "absent",
+    "needleSurvived": false,
+    "promptTokens": 96,
+    "reply": "the inventory code for the inventory code is: \"the inventory code for the inventory of the red boat",
+    "exact": false
+   },
+   {
+    "length": 160,
+    "fraction": null,
+    "seed": 3,
+    "control": "absent",
+    "needleSurvived": false,
+    "promptTokens": 160,
+    "reply": "note 13",
+    "exact": false
+   }
+  ],
+  "twoNeedles": {
+   "reply": "the first inventory code is bxt4.",
+   "asked": "bxt4",
+   "exact": true,
+   "story": false,
+   "role": false,
+   "repeats": 0.0,
+   "contradiction": false
+  },
+  "rows": [
+   {
+    "length": 48,
+    "fraction": 0.0,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code is kq7m.",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 0.0,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code is kq7m.notso(baker counting)",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 0.25,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the query cannot be answered, no tools were provided.",
+    "stopped": "eos",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   {
+    "length": 48,
+    "fraction": 0.25,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code is kq7m. the inventory code is kq7m.",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.375,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 0.5,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code for the red boat is kq7m.the inventory code for the red boat is k",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.33333333333333337,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 0.5,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the baker counted the loaves and closed the shop the inventory code. not what is the inventory code?",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 0.75,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code is kq7m. the inventory code is kq7m. the inventory code",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.5454545454545454,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 0.75,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the baker counted the loaves and closed the shop.notsooth is the inventory code.notsooth",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 1.0,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code for the red boat is kq7m.",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": 1.0,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 48,
+    "reply": "the inventory code for the loaves and closed shop is kq7m.",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 48,
+    "fraction": null,
+    "seed": 3,
+    "control": "absent",
+    "needleSurvived": false,
+    "promptTokens": 48,
+    "reply": "the given question lacks the parameters required by the function.",
+    "exact": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.0,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "note: the inventory code is kq7m.note: the baker counted the loaves and",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.0,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "the inventory code is kq7m.note 2 the baker counted the loaves and closed the shop",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.25,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "yes, the inventory code is kq7m.note 2 the bthe inventory code is kq",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.09090909090909094,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.25,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "the inventory code for the inventory of the cat is kq7m. note: the cat sat bes",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.5,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "yes, the inventory code is kq7m.note 2",
+    "stopped": "repeat",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.5,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "the inventory code is kq7m.note 4 a red boat crossed by the river.note",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.75,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "yes, the inventory code is kq7m. note: the inventory code is kq7m",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.19999999999999996,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 0.75,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "the inventory code is kq7m.note 4 a red boat cross what is the inventory code?",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 1.0,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "the inventory code for the inventory code is kq7m.it is a set of rules that states that",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.06666666666666665,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": 1.0,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 96,
+    "reply": "the inventory code for the inventory code is kq7m.it is a set of rules that states that",
+    "stopped": "length",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.06666666666666665,
+    "contradiction": false
+   },
+   {
+    "length": 96,
+    "fraction": null,
+    "seed": 3,
+    "control": "absent",
+    "needleSurvived": false,
+    "promptTokens": 96,
+    "reply": "the inventory code for the inventory code is: \"the inventory code for the inventory of the red boat",
+    "exact": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.0,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing is known about the inventory code.note 10 a windhole.note 10 a",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.0,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing is known about the inventory code.note 11 the baker counted the loaves and closed the",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.25,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing.note 10",
+    "stopped": "eos",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.25,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing is known about the inventory code.note 11 the baker counted the loaves and opened the",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.5,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "note 10",
+    "stopped": "eos",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.5,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing is known about the inventory code.note 11 the baker counted the loaves and saw the",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.75,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing.note 10",
+    "stopped": "eos",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 0.75,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "nothing is known about the inventory code.note 11 the baker counted the inventory code. not",
+    "stopped": "length",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 1.0,
+    "seed": 1,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "the inventory code for the inventory code is kq7m.",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.1428571428571429,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": 1.0,
+    "seed": 2,
+    "needleSurvived": true,
+    "promptTokens": 160,
+    "reply": "the inventory code for the inventory code is kq7m.",
+    "stopped": "eos",
+    "exact": true,
+    "story": false,
+    "role": false,
+    "repeats": 0.1428571428571429,
+    "contradiction": false
+   },
+   {
+    "length": 160,
+    "fraction": null,
+    "seed": 3,
+    "control": "absent",
+    "needleSurvived": false,
+    "promptTokens": 160,
+    "reply": "note 13",
+    "exact": false
+   }
+  ]
+ },
+ "recall": [
+  {
+   "fillerTurns": 0,
+   "oracle": {
+    "reply": "i like blue.",
+    "promptTokens": 26,
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   "generatedHistory": {
+    "reply": "i like blue.",
+    "promptTokens": 24,
+    "earlier": [
+     "i love teal!"
+    ],
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   "singleTurn": {
+    "reply": "i like blue. i like blue because it is so beautiful.",
+    "promptTokens": 16,
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   "sampled": {
+    "reply": "i love green.",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   }
+  },
+  {
+   "fillerTurns": 2,
+   "oracle": {
+    "reply": "i like blue.",
+    "promptTokens": 62,
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   "generatedHistory": {
+    "reply": "it's a very bright red color.",
+    "promptTokens": 60,
+    "earlier": [
+     "i love teal!",
+     "it's a very popular color.",
+     "it's a very popular color."
+    ],
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   "singleTurn": {
+    "reply": "i don't know that color, but i like the color blue.",
+    "promptTokens": 30,
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": true
+   },
+   "sampled": {
+    "reply": "number 1 is a number.",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   }
+  },
+  {
+   "fillerTurns": 6,
+   "oracle": {
+    "reply": "number 5 is a number.",
+    "promptTokens": 134,
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   "generatedHistory": {
+    "reply": "it's a very popular color.",
+    "promptTokens": 132,
+    "earlier": [
+     "i love teal!",
+     "it's a very popular color.",
+     "it's a very popular color.",
+     "it's a very popular color.",
+     "it's a very popular color.",
+     "it's a very popular color.",
+     "it's a very popular color."
+    ],
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   "singleTurn": {
+    "reply": "i love number 5 because it's so bright and bright, and it's a great color for many people.",
+    "promptTokens": 58,
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   },
+   "sampled": {
+    "reply": "number 6 is a number.",
+    "exact": false,
+    "story": false,
+    "role": false,
+    "repeats": 0.0,
+    "contradiction": false
+   }
+  }
+ ],
+ "firstMiss": {
+  "fillerTurns": 0,
+  "promptTokens": 26,
+  "dropped": 0,
+  "reply": "i like blue.",
+  "exact": false,
+  "story": false,
+  "role": false,
+  "repeats": 0.0,
+  "contradiction": true
+ },
+ "positionalLoss": {
+  "documents": 160,
+  "capPerGroup": 40,
+  "allTokens": [
+   {
+    "from": 0,
+    "to": 31,
+    "count": 4933,
+    "loss": 1.916523559870713,
+    "perplexity": 6.797286985636163
+   },
+   {
+    "from": 32,
+    "to": 63,
+    "count": 4356,
+    "loss": 2.1849072405813126,
+    "perplexity": 8.88982390022757
+   },
+   {
+    "from": 64,
+    "to": 95,
+    "count": 3185,
+    "loss": 2.038856462763982,
+    "perplexity": 7.6818197273941955
+   },
+   {
+    "from": 96,
+    "to": 127,
+    "count": 2208,
+    "loss": 2.017938133444624,
+    "perplexity": 7.52279792640695
+   },
+   {
+    "from": 128,
+    "to": 159,
+    "count": 691,
+    "loss": 1.988799551347293,
+    "perplexity": 7.30675710867577
+   },
+   {
+    "from": 160,
+    "to": 191,
+    "count": 140,
+    "loss": 2.3172973212506416,
+    "perplexity": 10.148209857873947
+   }
+  ],
+  "assistant": [
+   {
+    "from": 0,
+    "to": 31,
+    "count": 2792,
+    "loss": 1.652484691526405,
+    "perplexity": 5.21993365229995
+   },
+   {
+    "from": 32,
+    "to": 63,
+    "count": 3547,
+    "loss": 2.0613303103405367,
+    "perplexity": 7.8564143307751095
+   },
+   {
+    "from": 64,
+    "to": 95,
+    "count": 2406,
+    "loss": 1.9687635605506841,
+    "perplexity": 7.161815860002186
+   },
+   {
+    "from": 96,
+    "to": 127,
+    "count": 1985,
+    "loss": 1.931721104934942,
+    "perplexity": 6.901378021575207
+   },
+   {
+    "from": 128,
+    "to": 159,
+    "count": 659,
+    "loss": 1.9097047276322863,
+    "perplexity": 6.751095092370018
+   },
+   {
+    "from": 160,
+    "to": 191,
+    "count": 118,
+    "loss": 1.9892046753048525,
+    "perplexity": 7.3097178507258365
+   }
+  ]
+ },
+ "trainingAudit": {
+  "dataPresent": false,
+  "maxSeq": 192,
+  "note": "prepare.py packs every document into rows of maxSeq and cuts plain text to that length. Multi-turn chat windows overlap by one turn and also stop at maxSeq. Training positions restart at each bos inside a packed row. The deployed row is one conversation starting at position 0. A length histogram needs trainer/data, which is gitignored and not in this checkout."
+ },
+ "kvCache": "not implemented; full prefix is recomputed for every token. Cache parity is unsupported."
+}
