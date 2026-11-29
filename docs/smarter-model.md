@@ -6,34 +6,24 @@ Written Nov 28, 2026, after the first cloud run. An RTX 4090 on Runpod trains th
 
 ## Where the model is today
 
-The app ships `trainer/checkpoints/cloud/finetuned.pt`: 17.4M parameters (`dModel` 384, 8 layers, 8 heads), BPE vocabulary of 8192 lowercase tokens, a 192-token context, about 196M training tokens, then a 3,468-step conversation fine-tune.
+Steps 1 to 3 below were run on Nov 28, 2026, and the app now has that fine-tuned checkpoint exported (`trainer/checkpoints/cloud/finetuned.pt`). It is still 17.4M parameters (`dModel` 384, 8 layers, 8 heads), BPE of 8192 lowercase tokens, and a 192-token context. Pretraining saw about 826 million tokens over 144,749 steps, then a 7,474-step conversation fine-tune with 15% replay of stories and web text.
 
-| Validation loss | After main run | After fine-tune |
+Judged with the app's sampler on `trainer/evalset/prompts.json`, against the model that shipped that morning (`trainer/evals/baseline-shipped.json`):
+
+| | Shipped before | This fine-tune |
 | --- | --- | --- |
-| stories | 1.615 | 1.830 (+0.215) |
-| continue | 1.860 | 2.063 (+0.203) |
-| chat | 2.694 | 2.520 (−0.174) |
-| assistant | 2.760 | 2.422 (−0.338) |
-| qa | 3.576 | 3.412 (−0.164) |
-| wiki | 3.344 | 3.236 (−0.108) |
+| Overall, expected word | 11% | 32% |
+| Identity | 0% | 61% |
+| Jokes | 67% | 100% |
+| Facts | 12% | 28% |
+| Follow-ups | 17% | 33% |
+| Instructions | 4% | 17% |
+| Loss per byte, overall | 0.685 | 0.587 |
+| Loss per byte, stories | 0.412 | 0.426 |
 
-Greedy replies from the fine-tuned checkpoint:
+Jokes no longer open with "once upon a time" (that rate was 25%). Story loss per byte rose only 0.014, where the previous fine-tune, which saw no stories, moved story validation loss by about as much as it helped chat. Facts are still weak, and a greedy "what is the sun?" during pretraining was still turning into a movie credit. Synthetic data (section 2c) was not generated: no API key was set.
 
-| Prompt | Reply |
-| --- | --- |
-| hello | hello! how can i help you today? |
-| how are you? | i'm doing well, thanks for asking! |
-| what is your name? | i am a small language model and love to create my own songs. (500 steps earlier: "my name is [user 1's].") |
-| tell me a joke | once upon a time, there was a little girl named lily... |
-| what is the sun? | it's a beautiful day outside. |
-
-What this says:
-
-- **It is a story model that learned to chat.** Stories and story continuations are 88% of the 204M training tokens (`trainer/data/info.json`). Chat sources are 9%, wiki 3%, Q&A 0.1%. Anything it doesn't recognize turns into a TinyStories story.
-- **It has almost no knowledge.** Wiki and Q&A are the highest losses. Small models can store roughly 2 bits of facts per parameter in the best case (Allen-Zhu and Li, "Physics of Language Models 3.3"). At 17M parameters that is a few megabytes of facts, and most of its capacity goes to stories.
-- **Some training data is dirty.** "[user 1's]" is a placeholder from the persona-chat style sources, learned as if it were a name.
-- **The fine-tune helped chat by forgetting stories.** Story loss rose as much as chat loss fell, because the fine-tune saw no story data at all.
-- **Pretraining text only teaches through bot replies.** `reply_targets` in `train.py` supervises bot turns only. That's right for chat, but stories and wiki articles are also wrapped as bot replies, so prompt tokens give no training signal.
+The pretraining run used the document mask on every row and trained at about 220,000 to 260,000 tokens per second. The fast causal kernel for single-document rows is in the trainer for the next run. The pod is terminated. The export is local until it is committed.
 
 ## What a cloud GPU makes cheap
 

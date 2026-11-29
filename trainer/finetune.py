@@ -38,7 +38,18 @@ import torch.nn.functional as F
 
 from model import ScratchGPT, count_parameters
 from text import BOS, BOT, EOS, PAD, USER, Tokenizer
-from train import BATCH, CHECKPOINTS, COMPILE, DATA, PROMPTS, device, learning_rate, targets
+from train import (
+    BATCH,
+    CHECKPOINTS,
+    COMPILE,
+    DATA,
+    PROMPTS,
+    DocumentBatches,
+    device,
+    document_logits,
+    learning_rate,
+    targets,
+)
 from train import PASSES as MAIN_PASSES
 
 SOURCE = Path(os.environ.get("SOURCE", CHECKPOINTS / "best.pt"))
@@ -66,7 +77,7 @@ def row_losses(model: torch.nn.Module, rows: torch.Tensor, autocast: torch.autoc
     for start in range(0, rows.shape[0], 64):
         batch = rows[start : start + 64].long()
         with autocast:
-            logits = model(batch, segmented=True)
+            logits = document_logits(model, batch)
         wanted = targets(batch, "reply")
         token_loss = F.cross_entropy(
             logits[:, :-1].float().reshape(-1, logits.shape[-1]),
@@ -221,20 +232,20 @@ def main() -> None:
         betas=(0.9, 0.95),
         fused=dev.type == "cuda",
     )
-    tokens = torch.from_numpy(train_rows[keep].astype(np.int32)).to(dev)
-    weights = torch.from_numpy(row_weights[keep]).float().to(dev)
+    batches = DocumentBatches(train_rows[keep], row_weights[keep], dev)
+    print(f"fast causal batches: {batches.fast_share:.0%} of steps", flush=True)
     running = torch.zeros((), device=dev)
     best = math.inf
     stale = 0
     begun = time.time()
     model.train()
     for step in range(1, steps_total + 1):
-        batch = tokens[torch.multinomial(weights, BATCH, replacement=True)].long()
+        batch, fast = batches.batch(BATCH)
         lr = learning_rate(step - 1, steps_total, LR, WARMUP)
         for group in opt.param_groups:
             group["lr"] = lr
         with autocast:
-            logits = model(batch, segmented=True)
+            logits = model(batch, segmented=not fast)
         loss = F.cross_entropy(
             logits[:, :-1].float().reshape(-1, logits.shape[-1]),
             targets(batch, "reply").reshape(-1),

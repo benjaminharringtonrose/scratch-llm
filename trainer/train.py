@@ -118,9 +118,68 @@ def targets(batch: torch.Tensor, loss: str = LOSS) -> torch.Tensor:
     return following.masked_fill(skip, PAD)
 
 
-def loss_on(model: torch.nn.Module, batch: torch.Tensor, autocast: torch.autocast, loss: str = LOSS) -> torch.Tensor:
+class DocumentBatches:
+    """Samples rows in proportion to `weights`, one document shape per batch.
+
+    About 90% of packed rows hold a single document. A whole batch of those uses the causal
+    kernel, which matches the document mask. Multi-document rows keep the mask. Each row is
+    drawn as often as `torch.multinomial` over all rows would draw it.
+    """
+
+    def __init__(self, rows: np.ndarray, weights: np.ndarray, dev: torch.device) -> None:
+        single = (rows[:, 0] == BOS) & ((rows == BOS).sum(axis=1) == 1)
+        self.tokens = torch.from_numpy(np.ascontiguousarray(rows, dtype=np.int32)).to(dev)
+        self._pools: list[tuple[torch.Tensor, torch.Tensor, bool]] = []
+        masses: list[float] = []
+        for mask, fast in ((single, True), (~single, False)):
+            if not mask.any():
+                continue
+            chosen = torch.from_numpy(np.ascontiguousarray(weights[mask], dtype=np.float32)).to(dev)
+            mass = float(chosen.sum())
+            if mass <= 0:
+                continue
+            index = torch.from_numpy(np.flatnonzero(mask).astype(np.int64)).to(dev)
+            self._pools.append((index, chosen, fast))
+            masses.append(mass)
+        if not self._pools:
+            raise ValueError("no rows to sample")
+        self._mass = torch.tensor(masses, device=dev)
+        self.fast_share = masses[0] / sum(masses) if self._pools[0][2] else 0.0
+
+    def batch(self, size: int) -> tuple[torch.Tensor, bool]:
+        pick = int(torch.multinomial(self._mass, 1).item()) if len(self._pools) > 1 else 0
+        index, chosen, fast = self._pools[pick]
+        return self.tokens[index[torch.multinomial(chosen, size, replacement=True)]].long(), fast
+
+
+def document_logits(model: torch.nn.Module, token_ids: torch.Tensor) -> torch.Tensor:
+    """Logits of `forward(segmented=True)`, using the causal kernel for single-document rows.
+
+    A single document starts at bos and is followed only by padding, so causal attention
+    matches the document mask. Calls go through `model(...)` so a compiled module stays compiled.
+    """
+    single = (token_ids[:, 0] == BOS) & ((token_ids == BOS).sum(dim=1) == 1)
+    if bool(single.all()):
+        return model(token_ids, segmented=False)
+    if not bool(single.any()):
+        return model(token_ids, segmented=True)
+    fast = model(token_ids[single], segmented=False)
+    slow = model(token_ids[~single], segmented=True)
+    logits = fast.new_empty(token_ids.shape[0], token_ids.shape[1], fast.shape[-1])
+    logits[single] = fast
+    logits[~single] = slow
+    return logits
+
+
+def loss_on(
+    model: torch.nn.Module,
+    batch: torch.Tensor,
+    autocast: torch.autocast,
+    loss: str = LOSS,
+    fast: bool | None = None,
+) -> torch.Tensor:
     with autocast:
-        logits = model(batch, segmented=True)
+        logits = model(batch, segmented=not fast) if fast is not None else document_logits(model, batch)
     return F.cross_entropy(
         logits[:, :-1].float().reshape(-1, logits.shape[-1]), targets(batch, loss).reshape(-1), ignore_index=PAD
     )
@@ -221,19 +280,19 @@ def main() -> None:
         else:
             print("checkpoint is from another run, starting over", flush=True)
 
-    tokens = torch.from_numpy(train_rows.astype(np.int32)).to(dev)
-    weights = torch.from_numpy(row_weights).float().to(dev)
+    batches = DocumentBatches(train_rows, row_weights, dev)
+    print(f"fast causal batches: {batches.fast_share:.0%} of steps", flush=True)
     val = torch.from_numpy(val_rows.astype(np.int32)).to(dev)
     running = torch.zeros((), device=dev)
     step = start
     begun = time.time()
     model.train()
     while step < steps_total:
-        batch = tokens[torch.multinomial(weights, BATCH, replacement=True)].long()
+        batch, fast = batches.batch(BATCH)
         lr = learning_rate(step, steps_total)
         for group in opt.param_groups:
             group["lr"] = lr
-        loss = loss_on(model, batch, autocast)
+        loss = loss_on(model, batch, autocast, fast=fast)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
