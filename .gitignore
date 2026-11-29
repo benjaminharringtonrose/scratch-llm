@@ -49,9 +49,10 @@ __pycache__/
 *.py[cod]
 
 # Legacy JSON weights and the character demo model from scripts/train.ts.
-# The app ships assets/scratch.pte and assets/weights.bin, which stay tracked.
+# weights.bin stays tracked. scratch.pte is rebuilt locally from it and is not pushed.
 src/llm/weights.json
 src/llm/weights.chat.json
+assets/scratch.pte
 
 # Left behind if export_pte.py fails verification
 assets/*.staged.pte

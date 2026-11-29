@@ -27,7 +27,7 @@ Run lint and typecheck before declaring any task done.
 
 Scratch is a chat app whose language model is written and trained in this repo: a TypeScript transformer for web, an ExecuTorch program for iOS and Android, and a PyTorch trainer in `trainer/`.
 
-Before changing the model, trainer, data, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. It starts with commands that show what the app currently ships and whether a training run is in progress. The shipped weights and `assets/scratch.pte` can be an older model than `trainer/model.py`. Keep `assets/scratch.pte` and `assets/weights.bin` in git.
+Before changing the model, trainer, data, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. It starts with commands that show what the app currently ships and whether a training run is in progress. The shipped weights and `assets/scratch.pte` can be an older model than `trainer/model.py`. Keep `assets/weights.bin` in git. `assets/scratch.pte` is gitignored and rebuilt locally from `weights.bin`.
 
 Model commands (Python lives in `trainer/.venv`):
 

@@ -21,7 +21,7 @@
 | `src/llm/generate.ts` | Sampling loop, stops, reply trimming and capitalization |
 | `src/llm/story.json`, `vocab.json` | Exported config + weight layout, and tokenizer |
 | `src/llm/corpus.ts` | Hand-written demo dialogues for `scripts/train.ts` only |
-| `assets/scratch.pte`, `assets/weights.bin` | Exported native program and web weights (tracked) |
+| `assets/scratch.pte`, `assets/weights.bin` | Exported native program (local, gitignored) and web weights (tracked) |
 | `trainer/model.py` | PyTorch model, `CONFIG`, float16 `write_binary`/`read_binary` |
 | `trainer/text.py` | Python tokenizers (BPE via Hugging Face `tokenizers`, legacy word) |
 | `trainer/prepare.py`, `train.py`, `export_pte.py` | Data, training, export. See [training.md](training.md) |

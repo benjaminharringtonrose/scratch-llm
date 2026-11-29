@@ -305,7 +305,7 @@ npm run check:weights      # TypeScript and PyTorch give the same logits; read t
 npm run ios:release        # rebuild and install on the phone
 ```
 
-Commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/story.json`, and `src/llm/vocab.json` together. `trainer/checkpoints/` is gitignored, so the `.pt` files stay local.
+Commit `assets/weights.bin`, `src/llm/story.json`, and `src/llm/vocab.json` together. `assets/scratch.pte` and `trainer/checkpoints/` stay local. Rebuild the `.pte` from `weights.bin` before a phone build.
 
 You can also fine-tune on the Mac instead of in step 9:
 

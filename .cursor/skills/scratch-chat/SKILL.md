@@ -38,11 +38,11 @@ Training logs live in whichever terminal started the run. A run is safe to leave
 
 `story.json` can be an older, smaller model while `CONFIG` is the next one. Read `story.json` before changing native tensor shapes.
 
-## Keep `scratch.pte` in git
+## Keep `weights.bin` in git
 
-Do not gitignore it. `src/llm/engine.native.ts` imports it, and a clone without the file cannot bundle the native app. `trainer/data/` and `trainer/checkpoints/` are the regenerable local files and are already ignored.
+`assets/scratch.pte` is gitignored. A Mac build reads it from disk, and `trainer/.venv/bin/python trainer/export_pte.py --source assets/weights.bin` rebuilds it. `src/llm/engine.native.ts` imports that local file, so a clone needs the export before a phone build. `trainer/data/` and `trainer/checkpoints/` are the other regenerable local files and are already ignored.
 
-After `npm run model:export`, commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/vocab.json`, and `src/llm/story.json` together. Export reads `trainer/checkpoints/best.pt`, so it can run while training continues or after a stopped run.
+After `npm run model:export`, commit `assets/weights.bin`, `src/llm/vocab.json`, and `src/llm/story.json` together. Leave `assets/scratch.pte` untracked. Export reads `trainer/checkpoints/best.pt`, so it can run while training continues or after a stopped run.
 
 ## Do not
 

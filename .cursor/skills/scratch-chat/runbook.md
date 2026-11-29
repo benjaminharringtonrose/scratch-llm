@@ -9,7 +9,7 @@ Step-by-step recipes. Read [training.md](training.md) for the details behind the
 3. `npm run model:export`
 4. `npm run check:weights` and read the greedy reply.
 5. Phone: rebuild (`npm run ios` or `npm run ios:release`). A Metro reload alone does not replace `scratch.pte` in an installed Release build.
-6. Commit `assets/scratch.pte`, `assets/weights.bin`, `src/llm/story.json`, `src/llm/vocab.json` together. `.pte` above 100 MB will not push to GitHub; above 50 MB it warns.
+6. Commit `assets/weights.bin`, `src/llm/story.json`, and `src/llm/vocab.json` together. `assets/scratch.pte` stays local. Rebuild it from `weights.bin` with the command in the next section.
 
 ## Retrain from scratch
 
