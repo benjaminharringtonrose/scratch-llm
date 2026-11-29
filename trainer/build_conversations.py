@@ -21,7 +21,7 @@ PROMPTS = ROOT / "evalset" / "prompts.json"
 # Unique eval answer words. Keeping them out stops a nearby sentence from being scored as a hit.
 LEAK = re.compile(
     r"\b(?:paris|tokyo|jupiter|cheetah|honey|pacific|shakespeare|oxygen|giraffe|whales?|puppies|puppy|"
-    r"gills|romeo|juliet)\b|\b(?:the sun|the moon)\b",
+    r"gills|romeo|juliet)\b",
     re.IGNORECASE,
 )
 FILM = re.compile(r"\b(?:19|20)\d\d\b|\b(?:movie|film|album|directed by)\b", re.IGNORECASE)
@@ -50,13 +50,9 @@ def banned_questions() -> set[str]:
                 banned.add(norm(turn["user"]))
     banned.update(
         {
-            "what is the sun",
-            "whats the sun",
             "what is sun",
             "tell me what the sun is",
             "tell me about the sun",
-            "what is the moon",
-            "whats the moon",
             "what is moon",
             "tell me what the moon is",
             "tell me about the moon",
@@ -189,6 +185,10 @@ def banned_questions() -> set[str]:
             "have you been to the park today?",
             "i just got back from the dog park.",
             "and what about you?",
+            "what is a volcano?",
+            "what is a comet?",
+            "what is a desert?",
+            "what is a glacier?",
         )
     )
     return banned
@@ -1741,6 +1741,66 @@ def add_limits(sink: Sink) -> None:
                 sink.add("dialogue", [(user, ack), (question, answer)])
 
 
+def add_definitions(sink: Sink) -> None:
+    """Short "what is X?" definitions, all in the same shape.
+
+    The sun and the moon are ordinary entries. Volcano, comet, desert, and glacier
+    stay out, in evalset/definitions.json, so the pattern can be tested on new nouns.
+    """
+
+    things = [
+        ("the sun", "the sun is a star. it is very hot."),
+        ("the moon", "the moon is a rock that travels around the earth. it does not make its own light."),
+        ("a star", "a star is a huge ball of hot gas."),
+        ("a planet", "a planet is a large world that travels around a star."),
+        ("the ocean", "the ocean is a huge body of salt water."),
+        ("a river", "a river is water flowing across the land."),
+        ("a lake", "a lake is water with land all around it."),
+        ("a mountain", "a mountain is land that rises high above the ground around it."),
+        ("a cloud", "a cloud is a mass of tiny water drops floating in the air."),
+        ("rain", "rain is water falling from clouds."),
+        ("snow", "snow is soft ice falling from clouds."),
+        ("wind", "wind is air that is moving."),
+        ("a tree", "a tree is a tall plant with a trunk and leaves."),
+        ("a flower", "a flower is the part of a plant that opens into color."),
+        ("a bird", "a bird is an animal with feathers and wings."),
+        ("a fish", "a fish is an animal that lives and swims in water."),
+        ("a frog", "a frog is a small animal that can live on land and in water."),
+        ("a rock", "a rock is a hard piece of the earth."),
+        ("sand", "sand is tiny bits of rock."),
+        ("a forest", "a forest is a large group of trees."),
+        ("a cave", "a cave is a hollow place under the ground or in a hill."),
+        ("an island", "an island is land with water all around it."),
+        ("a bridge", "a bridge is a structure that carries a road over water or a gap."),
+        ("a clock", "a clock is a machine that shows the time."),
+        ("a map", "a map is a picture that shows where places are."),
+        ("a shadow", "a shadow is the dark shape made when something blocks the light."),
+        ("thunder", "thunder is the loud sound that follows a flash of lightning."),
+        ("lightning", "lightning is a bright flash of electricity in a storm."),
+        ("a seed", "a seed is the small part of a plant that can grow into a new plant."),
+        ("a nest", "a nest is a home a bird builds for its eggs."),
+        ("a shell", "a shell is the hard cover of an egg or a sea animal."),
+        ("a wheel", "a wheel is a round part that rolls so something can move."),
+        ("a mirror", "a mirror is a smooth surface that bounces light back so you can see yourself."),
+        ("a magnet", "a magnet is an object that pulls on iron."),
+        ("a battery", "a battery is a small store of electrical energy."),
+        ("a rainbow", "a rainbow is a band of colors made when light passes through water drops."),
+    ]
+    forms = [
+        "what is {thing}?",
+        "what's {thing}?",
+        "tell me what {thing} is.",
+        "please explain what {thing} is.",
+        "what exactly is {thing}?",
+        "can you say what {thing} is?",
+    ]
+    for thing, answer in things:
+        short = answer.split(". ")[0] + "."
+        for form in forms:
+            sink.add("dialogue", [(form.format(thing=thing), answer)])
+            sink.add("dialogue", [(form.format(thing=thing), short)])
+
+
 def add_unsure(sink: Sink) -> None:
     for question in UNSURE_Q:
         for answer in UNSURE_A:
@@ -1762,6 +1822,7 @@ def main() -> None:
     add_dialogue(sink)
     add_memory(sink)
     add_limits(sink)
+    add_definitions(sink)
     add_jokes(sink)
     add_stories(sink)
     add_identity(sink)

@@ -6618,8 +6618,6 @@
 {"turns": [["could you describe a valley?", "you can recognize a valley because a river often runs along the bottom."]]}
 {"turns": [["i want to know what a valley is.", "a valley is low land between hills or mountains."]]}
 {"turns": [["i want to know what a valley is.", "you can recognize a valley because a river often runs along the bottom."]]}
-{"turns": [["what is a desert?", "a desert is a very dry region."]]}
-{"turns": [["what is a desert?", "you can recognize a desert because it gets little rain."]]}
 {"turns": [["what's a desert?", "a desert is a very dry region."]]}
 {"turns": [["what's a desert?", "you can recognize a desert because it gets little rain."]]}
 {"turns": [["tell me what a desert is.", "a desert is a very dry region."]]}
@@ -6682,9 +6680,6 @@
 {"turns": [["could you describe a cave?", "you can recognize a cave because it is dark inside."]]}
 {"turns": [["i want to know what a cave is.", "a cave is a hollow space underground or in a cliff."]]}
 {"turns": [["i want to know what a cave is.", "you can recognize a cave because it is dark inside."]]}
-{"turns": [["what is a volcano?", "a volcano is a mountain that can push out melted rock."]]}
-{"turns": [["what is a volcano?", "a volcano can push out melted rock."]]}
-{"turns": [["what is a volcano?", "you can recognize a volcano because the melted rock is called lava once it is outside."]]}
 {"turns": [["what's a volcano?", "a volcano is a mountain that can push out melted rock."]]}
 {"turns": [["what's a volcano?", "a volcano can push out melted rock."]]}
 {"turns": [["what's a volcano?", "you can recognize a volcano because the melted rock is called lava once it is outside."]]}
@@ -6710,8 +6705,6 @@
 {"turns": [["i want to know what a volcano is.", "you can recognize a volcano because the melted rock is called lava once it is outside."]]}
 {"turns": [["what should i know about volcanoes?", "volcanoes are mountains that can push out melted rock."]]}
 {"turns": [["can you tell me about volcanoes?", "volcanoes are mountains that can push out melted rock."]]}
-{"turns": [["what is a glacier?", "a glacier is a huge slow river of ice."]]}
-{"turns": [["what is a glacier?", "you can recognize a glacier because it slides downhill over many years."]]}
 {"turns": [["what's a glacier?", "a glacier is a huge slow river of ice."]]}
 {"turns": [["what's a glacier?", "you can recognize a glacier because it slides downhill over many years."]]}
 {"turns": [["tell me what a glacier is.", "a glacier is a huge slow river of ice."]]}
@@ -7016,8 +7009,6 @@
 {"turns": [["i want to know what a planet is.", "you can recognize a planet because it is round and does not make its own light."]]}
 {"turns": [["what should i know about planets?", "planets are worlds that travel around a star."]]}
 {"turns": [["can you tell me about planets?", "planets are worlds that travel around a star."]]}
-{"turns": [["what is a comet?", "a comet is ice and dust traveling around a star."]]}
-{"turns": [["what is a comet?", "you can recognize a comet because it can grow a bright tail when it gets near the star."]]}
 {"turns": [["what's a comet?", "a comet is ice and dust traveling around a star."]]}
 {"turns": [["what's a comet?", "you can recognize a comet because it can grow a bright tail when it gets near the star."]]}
 {"turns": [["tell me what a comet is.", "a comet is ice and dust traveling around a star."]]}

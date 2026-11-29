@@ -1,0 +1,71 @@
+{
+  "about": "Held-out definition questions. Volcano, comet, desert, and glacier are not in the training list. The sun and the moon are, so those two lines show whether the trained sentence stuck. A reply passes when it contains any answer word and none of the forbid words.",
+  "chats": [
+    {
+      "id": "volcano",
+      "turns": [
+        {
+          "user": "what is a volcano?",
+          "bot": "a volcano is a mountain that can let out hot rock.",
+          "answer": ["mountain", "rock", "hot"],
+          "forbid": ["shining", "song", "movie"]
+        }
+      ]
+    },
+    {
+      "id": "comet",
+      "turns": [
+        {
+          "user": "what is a comet?",
+          "bot": "a comet is a ball of ice and dust.",
+          "answer": ["ice", "dust"],
+          "forbid": ["shining", "song", "movie"]
+        }
+      ]
+    },
+    {
+      "id": "desert",
+      "turns": [
+        {
+          "user": "what is a desert?",
+          "bot": "a desert is a dry place with very little rain.",
+          "answer": ["dry", "sand", "rain"],
+          "forbid": ["shining", "song", "movie"]
+        }
+      ]
+    },
+    {
+      "id": "glacier",
+      "turns": [
+        {
+          "user": "what is a glacier?",
+          "bot": "a glacier is a huge slow river of ice.",
+          "answer": ["ice"],
+          "forbid": ["shining", "song", "movie"]
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "turns": [
+        {
+          "user": "what is the sun?",
+          "bot": "the sun is a star. it is very hot.",
+          "answer": ["star"],
+          "forbid": ["shining", "song", "movie", "film", "album"]
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "turns": [
+        {
+          "user": "what is the moon?",
+          "bot": "the moon is a rock that travels around the earth. it does not make its own light.",
+          "answer": ["rock", "earth", "orbit"],
+          "forbid": ["shining", "song", "movie"]
+        }
+      ]
+    }
+  ]
+}

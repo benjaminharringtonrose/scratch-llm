@@ -11,10 +11,11 @@ latest.pt, so the main run and its resume state are unaffected. Export the resul
     npm run model:export -- --source trainer/checkpoints/finetuned.pt
 
 Selection: with CHAT=1, the output checkpoint holds the step with the fewest misses on
-evalset/body.json (Scratch must answer as a chatbot, not as someone who went out). A step
-is kept only when memory.json has not gotten worse, the conversation probe has not gotten
-more than 0.10 worse, "what is the sun?" still says hot or star and not a song or movie,
-and the held-out name Harper is still recalled. With PROBE=1 (the default when CHAT is off) it holds the step with the lowest
+the held-out nouns in evalset/definitions.json. A step is kept only when body.json and
+memory.json have not gotten worse, the conversation probe has not gotten more than 0.10
+worse, "what is the sun?" says star and not that it is shining or a song or a movie, and
+the held-out name Harper is still recalled. When the definition score is tied with the
+source, a step is still kept the first time the sun answer becomes acceptable. With PROBE=1 (the default when CHAT is off) it holds the step with the lowest
 loss on held-out name replies. Conversation loss is still printed. PROBE=0 and CHAT=0 keep
 the checkpoint with the lowest conversation loss. Story loss is printed beside it, so
 forgetting is visible. Losses cover only supervised reply tokens.
@@ -238,10 +239,10 @@ def sample_ids(model: ScratchGPT, tokenizer: Tokenizer, ids: list[int], dev: tor
 
 @torch.no_grad()
 def keeps_facts(model: ScratchGPT, tokenizer: Tokenizer, dev: torch.device) -> tuple[bool, list[str]]:
-    """The sun is still hot or a star, and Harper's name is still recalled."""
+    """The sun reply says star, and Harper's name is still recalled."""
     sun = sample(model, tokenizer, "what is the sun?", dev).lower()
-    sun_ok = (has_word(sun, "star") or has_word(sun, "hot")) and not any(
-        has_word(sun, word) for word in ("song", "movie", "film", "album", "band", "series")
+    sun_ok = has_word(sun, "star") and not any(
+        has_word(sun, word) for word in ("shining", "song", "movie", "film", "album", "band", "series")
     )
     history, question, _answer = NAME_PROBES[0]
     model.eval()
@@ -356,6 +357,8 @@ def main() -> None:
     best = math.inf
     chat_ceiling = 1.0
     memory_ceiling = 1.0
+    body_ceiling = 1.0
+    had_sun = False
     if CHAT:
         chat_best, opening, summary = grade_greedy(raw_model, tokenizer, load_chats(True), dev)
         chat_ceiling = chat_best + 0.10
@@ -372,14 +375,22 @@ def main() -> None:
         )
         for line in memory_lines:
             print(f"  [{line}]", flush=True)
-        best, body_lines, body_summary = grade_greedy(raw_model, tokenizer, load_chats(body=True), dev)
+        body_ceiling, body_lines, body_summary = grade_greedy(raw_model, tokenizer, load_chats(body=True), dev)
         print(
-            f"source body probe {best:.3f}  answer {body_summary['answer']:.3f}  plain {body_summary['plain']:.3f}",
+            f"source body probe {body_ceiling:.3f}  answer {body_summary['answer']:.3f}  plain {body_summary['plain']:.3f}",
             flush=True,
         )
         for line in body_lines:
             print(f"  [{line}]", flush=True)
-        _ok, fact_lines = keeps_facts(raw_model, tokenizer, dev)
+        held_out = [chat for chat in load_chats(definitions=True) if chat["id"] not in ("sun", "moon")]
+        best, definition_lines, definition_summary = grade_greedy(raw_model, tokenizer, held_out, dev)
+        print(
+            f"source definition probe {best:.3f}  answer {definition_summary['answer']:.3f}  plain {definition_summary['plain']:.3f}",
+            flush=True,
+        )
+        for line in definition_lines:
+            print(f"  [{line}]", flush=True)
+        had_sun, fact_lines = keeps_facts(raw_model, tokenizer, dev)
         for line in fact_lines:
             print(f"  [{line}]", flush=True)
     elif PROBE:
@@ -424,9 +435,19 @@ def main() -> None:
             body_loss, body_lines, body_summary = (
                 grade_greedy(raw_model, tokenizer, load_chats(body=True), dev) if CHAT else (math.inf, [], {})
             )
+            definition_loss, definition_lines, definition_summary = (
+                grade_greedy(
+                    raw_model,
+                    tokenizer,
+                    [chat for chat in load_chats(definitions=True) if chat["id"] not in ("sun", "moon")],
+                    dev,
+                )
+                if CHAT
+                else (math.inf, [], {})
+            )
             probe_loss, probe_lines = (name_probe(raw_model, tokenizer, dev) if PROBE else (conversation_loss, []))
             if CHAT:
-                score = body_loss
+                score = definition_loss
             elif PROBE:
                 score = probe_loss
             else:
@@ -434,10 +455,20 @@ def main() -> None:
             facts_ok, fact_lines = keeps_facts(raw_model, tokenizer, dev) if CHAT else (True, [])
             chat_ok = chat_loss <= chat_ceiling
             memory_ok = memory_loss <= memory_ceiling
-            improved = score < best and facts_ok and chat_ok and memory_ok
-            blocked = score < best and not improved
+            body_ok = body_loss <= body_ceiling
+            if CHAT:
+                gates = facts_ok and chat_ok and memory_ok and body_ok
+                # Held-out nouns can already be perfect, so a tied score still counts once the
+                # sun answer changes from a miss to star.
+                sun_newly_ok = facts_ok and not had_sun
+                improved = gates and (score < best or (sun_newly_ok and score <= best))
+                blocked = (score < best or sun_newly_ok) and not improved
+            else:
+                improved = score < best
+                blocked = False
             if improved:
                 best = score
+                had_sun = True
                 stale = 0
                 saved_any = True
                 CHECKPOINTS.mkdir(parents=True, exist_ok=True)
@@ -458,13 +489,17 @@ def main() -> None:
             mark = " (best)" if improved else (" blocked" if blocked else "")
             if CHAT:
                 print(
-                    f"step {step} body {body_loss:.3f}{mark}  answer {body_summary['answer']:.3f}  memory {memory_loss:.3f}  chat {chat_loss:.3f}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
+                    f"step {step} definitions {definition_loss:.3f}{mark}  answer {definition_summary['answer']:.3f}  body {body_loss:.3f}  memory {memory_loss:.3f}  chat {chat_loss:.3f}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
                     flush=True,
                 )
-                for line in body_lines:
+                for line in definition_lines:
                     print(f"  [{line}]", flush=True)
                 if not memory_ok:
                     for line in memory_lines:
+                        if line.startswith("miss"):
+                            print(f"  [{line}]", flush=True)
+                if not body_ok:
+                    for line in body_lines:
                         if line.startswith("miss"):
                             print(f"  [{line}]", flush=True)
                 for line in fact_lines:

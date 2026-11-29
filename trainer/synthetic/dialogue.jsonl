@@ -2705,3 +2705,208 @@
 {"turns": [["my dog and i are at the park.", "that sounds fun for you and your dog."], ["what have you been up to today?", "i am right here in this app. i am a program, and i do not have a body."]]}
 {"turns": [["my dog and i are at the park.", "that sounds fun for you and your dog."], ["what have you been up to today?", "i am scratch, a chatbot. i cannot leave, so i am just talking with you."]]}
 {"turns": [["my dog and i are at the park.", "that sounds fun for you and your dog."], ["what have you been up to today?", "i am a small language model. i stay in this chat, and i do not go anywhere."]]}
+{"turns": [["what's the sun?", "the sun is a star. it is very hot."]]}
+{"turns": [["what's the sun?", "the sun is a star."]]}
+{"turns": [["please explain what the sun is.", "the sun is a star. it is very hot."]]}
+{"turns": [["please explain what the sun is.", "the sun is a star."]]}
+{"turns": [["what exactly is the sun?", "the sun is a star. it is very hot."]]}
+{"turns": [["what exactly is the sun?", "the sun is a star."]]}
+{"turns": [["can you say what the sun is?", "the sun is a star. it is very hot."]]}
+{"turns": [["can you say what the sun is?", "the sun is a star."]]}
+{"turns": [["what's the moon?", "the moon is a rock that travels around the earth. it does not make its own light."]]}
+{"turns": [["what's the moon?", "the moon is a rock that travels around the earth."]]}
+{"turns": [["please explain what the moon is.", "the moon is a rock that travels around the earth. it does not make its own light."]]}
+{"turns": [["please explain what the moon is.", "the moon is a rock that travels around the earth."]]}
+{"turns": [["what exactly is the moon?", "the moon is a rock that travels around the earth. it does not make its own light."]]}
+{"turns": [["what exactly is the moon?", "the moon is a rock that travels around the earth."]]}
+{"turns": [["can you say what the moon is?", "the moon is a rock that travels around the earth. it does not make its own light."]]}
+{"turns": [["can you say what the moon is?", "the moon is a rock that travels around the earth."]]}
+{"turns": [["what is a star?", "a star is a huge ball of hot gas."]]}
+{"turns": [["what's a star?", "a star is a huge ball of hot gas."]]}
+{"turns": [["tell me what a star is.", "a star is a huge ball of hot gas."]]}
+{"turns": [["please explain what a star is.", "a star is a huge ball of hot gas."]]}
+{"turns": [["what exactly is a star?", "a star is a huge ball of hot gas."]]}
+{"turns": [["can you say what a star is?", "a star is a huge ball of hot gas."]]}
+{"turns": [["what is a planet?", "a planet is a large world that travels around a star."]]}
+{"turns": [["what's a planet?", "a planet is a large world that travels around a star."]]}
+{"turns": [["tell me what a planet is.", "a planet is a large world that travels around a star."]]}
+{"turns": [["please explain what a planet is.", "a planet is a large world that travels around a star."]]}
+{"turns": [["what exactly is a planet?", "a planet is a large world that travels around a star."]]}
+{"turns": [["can you say what a planet is?", "a planet is a large world that travels around a star."]]}
+{"turns": [["what is the ocean?", "the ocean is a huge body of salt water."]]}
+{"turns": [["what's the ocean?", "the ocean is a huge body of salt water."]]}
+{"turns": [["tell me what the ocean is.", "the ocean is a huge body of salt water."]]}
+{"turns": [["please explain what the ocean is.", "the ocean is a huge body of salt water."]]}
+{"turns": [["what exactly is the ocean?", "the ocean is a huge body of salt water."]]}
+{"turns": [["can you say what the ocean is?", "the ocean is a huge body of salt water."]]}
+{"turns": [["what is a river?", "a river is water flowing across the land."]]}
+{"turns": [["what's a river?", "a river is water flowing across the land."]]}
+{"turns": [["tell me what a river is.", "a river is water flowing across the land."]]}
+{"turns": [["please explain what a river is.", "a river is water flowing across the land."]]}
+{"turns": [["what exactly is a river?", "a river is water flowing across the land."]]}
+{"turns": [["can you say what a river is?", "a river is water flowing across the land."]]}
+{"turns": [["what is a lake?", "a lake is water with land all around it."]]}
+{"turns": [["what's a lake?", "a lake is water with land all around it."]]}
+{"turns": [["tell me what a lake is.", "a lake is water with land all around it."]]}
+{"turns": [["please explain what a lake is.", "a lake is water with land all around it."]]}
+{"turns": [["what exactly is a lake?", "a lake is water with land all around it."]]}
+{"turns": [["can you say what a lake is?", "a lake is water with land all around it."]]}
+{"turns": [["what is a mountain?", "a mountain is land that rises high above the ground around it."]]}
+{"turns": [["what's a mountain?", "a mountain is land that rises high above the ground around it."]]}
+{"turns": [["tell me what a mountain is.", "a mountain is land that rises high above the ground around it."]]}
+{"turns": [["please explain what a mountain is.", "a mountain is land that rises high above the ground around it."]]}
+{"turns": [["what exactly is a mountain?", "a mountain is land that rises high above the ground around it."]]}
+{"turns": [["can you say what a mountain is?", "a mountain is land that rises high above the ground around it."]]}
+{"turns": [["what is a cloud?", "a cloud is a mass of tiny water drops floating in the air."]]}
+{"turns": [["what's a cloud?", "a cloud is a mass of tiny water drops floating in the air."]]}
+{"turns": [["tell me what a cloud is.", "a cloud is a mass of tiny water drops floating in the air."]]}
+{"turns": [["please explain what a cloud is.", "a cloud is a mass of tiny water drops floating in the air."]]}
+{"turns": [["what exactly is a cloud?", "a cloud is a mass of tiny water drops floating in the air."]]}
+{"turns": [["can you say what a cloud is?", "a cloud is a mass of tiny water drops floating in the air."]]}
+{"turns": [["please explain what rain is.", "rain is water falling from clouds."]]}
+{"turns": [["what exactly is rain?", "rain is water falling from clouds."]]}
+{"turns": [["can you say what rain is?", "rain is water falling from clouds."]]}
+{"turns": [["what is snow?", "snow is soft ice falling from clouds."]]}
+{"turns": [["what's snow?", "snow is soft ice falling from clouds."]]}
+{"turns": [["tell me what snow is.", "snow is soft ice falling from clouds."]]}
+{"turns": [["please explain what snow is.", "snow is soft ice falling from clouds."]]}
+{"turns": [["what exactly is snow?", "snow is soft ice falling from clouds."]]}
+{"turns": [["can you say what snow is?", "snow is soft ice falling from clouds."]]}
+{"turns": [["what is wind?", "wind is air that is moving."]]}
+{"turns": [["what's wind?", "wind is air that is moving."]]}
+{"turns": [["tell me what wind is.", "wind is air that is moving."]]}
+{"turns": [["please explain what wind is.", "wind is air that is moving."]]}
+{"turns": [["what exactly is wind?", "wind is air that is moving."]]}
+{"turns": [["can you say what wind is?", "wind is air that is moving."]]}
+{"turns": [["what is a tree?", "a tree is a tall plant with a trunk and leaves."]]}
+{"turns": [["what's a tree?", "a tree is a tall plant with a trunk and leaves."]]}
+{"turns": [["tell me what a tree is.", "a tree is a tall plant with a trunk and leaves."]]}
+{"turns": [["please explain what a tree is.", "a tree is a tall plant with a trunk and leaves."]]}
+{"turns": [["what exactly is a tree?", "a tree is a tall plant with a trunk and leaves."]]}
+{"turns": [["can you say what a tree is?", "a tree is a tall plant with a trunk and leaves."]]}
+{"turns": [["what is a flower?", "a flower is the part of a plant that opens into color."]]}
+{"turns": [["what's a flower?", "a flower is the part of a plant that opens into color."]]}
+{"turns": [["tell me what a flower is.", "a flower is the part of a plant that opens into color."]]}
+{"turns": [["please explain what a flower is.", "a flower is the part of a plant that opens into color."]]}
+{"turns": [["what exactly is a flower?", "a flower is the part of a plant that opens into color."]]}
+{"turns": [["can you say what a flower is?", "a flower is the part of a plant that opens into color."]]}
+{"turns": [["what is a bird?", "a bird is an animal with feathers and wings."]]}
+{"turns": [["what's a bird?", "a bird is an animal with feathers and wings."]]}
+{"turns": [["tell me what a bird is.", "a bird is an animal with feathers and wings."]]}
+{"turns": [["please explain what a bird is.", "a bird is an animal with feathers and wings."]]}
+{"turns": [["what exactly is a bird?", "a bird is an animal with feathers and wings."]]}
+{"turns": [["can you say what a bird is?", "a bird is an animal with feathers and wings."]]}
+{"turns": [["what is a fish?", "a fish is an animal that lives and swims in water."]]}
+{"turns": [["what's a fish?", "a fish is an animal that lives and swims in water."]]}
+{"turns": [["tell me what a fish is.", "a fish is an animal that lives and swims in water."]]}
+{"turns": [["please explain what a fish is.", "a fish is an animal that lives and swims in water."]]}
+{"turns": [["what exactly is a fish?", "a fish is an animal that lives and swims in water."]]}
+{"turns": [["can you say what a fish is?", "a fish is an animal that lives and swims in water."]]}
+{"turns": [["what is a frog?", "a frog is a small animal that can live on land and in water."]]}
+{"turns": [["what's a frog?", "a frog is a small animal that can live on land and in water."]]}
+{"turns": [["tell me what a frog is.", "a frog is a small animal that can live on land and in water."]]}
+{"turns": [["please explain what a frog is.", "a frog is a small animal that can live on land and in water."]]}
+{"turns": [["what exactly is a frog?", "a frog is a small animal that can live on land and in water."]]}
+{"turns": [["can you say what a frog is?", "a frog is a small animal that can live on land and in water."]]}
+{"turns": [["what is a rock?", "a rock is a hard piece of the earth."]]}
+{"turns": [["what's a rock?", "a rock is a hard piece of the earth."]]}
+{"turns": [["tell me what a rock is.", "a rock is a hard piece of the earth."]]}
+{"turns": [["please explain what a rock is.", "a rock is a hard piece of the earth."]]}
+{"turns": [["what exactly is a rock?", "a rock is a hard piece of the earth."]]}
+{"turns": [["can you say what a rock is?", "a rock is a hard piece of the earth."]]}
+{"turns": [["what is sand?", "sand is tiny bits of rock."]]}
+{"turns": [["what's sand?", "sand is tiny bits of rock."]]}
+{"turns": [["tell me what sand is.", "sand is tiny bits of rock."]]}
+{"turns": [["please explain what sand is.", "sand is tiny bits of rock."]]}
+{"turns": [["what exactly is sand?", "sand is tiny bits of rock."]]}
+{"turns": [["can you say what sand is?", "sand is tiny bits of rock."]]}
+{"turns": [["what is a forest?", "a forest is a large group of trees."]]}
+{"turns": [["what's a forest?", "a forest is a large group of trees."]]}
+{"turns": [["tell me what a forest is.", "a forest is a large group of trees."]]}
+{"turns": [["please explain what a forest is.", "a forest is a large group of trees."]]}
+{"turns": [["what exactly is a forest?", "a forest is a large group of trees."]]}
+{"turns": [["can you say what a forest is?", "a forest is a large group of trees."]]}
+{"turns": [["what is a cave?", "a cave is a hollow place under the ground or in a hill."]]}
+{"turns": [["what's a cave?", "a cave is a hollow place under the ground or in a hill."]]}
+{"turns": [["tell me what a cave is.", "a cave is a hollow place under the ground or in a hill."]]}
+{"turns": [["please explain what a cave is.", "a cave is a hollow place under the ground or in a hill."]]}
+{"turns": [["what exactly is a cave?", "a cave is a hollow place under the ground or in a hill."]]}
+{"turns": [["can you say what a cave is?", "a cave is a hollow place under the ground or in a hill."]]}
+{"turns": [["please explain what an island is.", "an island is land with water all around it."]]}
+{"turns": [["what exactly is an island?", "an island is land with water all around it."]]}
+{"turns": [["can you say what an island is?", "an island is land with water all around it."]]}
+{"turns": [["what is a bridge?", "a bridge is a structure that carries a road over water or a gap."]]}
+{"turns": [["what's a bridge?", "a bridge is a structure that carries a road over water or a gap."]]}
+{"turns": [["tell me what a bridge is.", "a bridge is a structure that carries a road over water or a gap."]]}
+{"turns": [["please explain what a bridge is.", "a bridge is a structure that carries a road over water or a gap."]]}
+{"turns": [["what exactly is a bridge?", "a bridge is a structure that carries a road over water or a gap."]]}
+{"turns": [["can you say what a bridge is?", "a bridge is a structure that carries a road over water or a gap."]]}
+{"turns": [["please explain what a clock is.", "a clock is a machine that shows the time."]]}
+{"turns": [["what exactly is a clock?", "a clock is a machine that shows the time."]]}
+{"turns": [["can you say what a clock is?", "a clock is a machine that shows the time."]]}
+{"turns": [["please explain what a map is.", "a map is a picture that shows where places are."]]}
+{"turns": [["what exactly is a map?", "a map is a picture that shows where places are."]]}
+{"turns": [["can you say what a map is?", "a map is a picture that shows where places are."]]}
+{"turns": [["what is a shadow?", "a shadow is the dark shape made when something blocks the light."]]}
+{"turns": [["what's a shadow?", "a shadow is the dark shape made when something blocks the light."]]}
+{"turns": [["tell me what a shadow is.", "a shadow is the dark shape made when something blocks the light."]]}
+{"turns": [["please explain what a shadow is.", "a shadow is the dark shape made when something blocks the light."]]}
+{"turns": [["what exactly is a shadow?", "a shadow is the dark shape made when something blocks the light."]]}
+{"turns": [["can you say what a shadow is?", "a shadow is the dark shape made when something blocks the light."]]}
+{"turns": [["what is thunder?", "thunder is the loud sound that follows a flash of lightning."]]}
+{"turns": [["what's thunder?", "thunder is the loud sound that follows a flash of lightning."]]}
+{"turns": [["tell me what thunder is.", "thunder is the loud sound that follows a flash of lightning."]]}
+{"turns": [["please explain what thunder is.", "thunder is the loud sound that follows a flash of lightning."]]}
+{"turns": [["what exactly is thunder?", "thunder is the loud sound that follows a flash of lightning."]]}
+{"turns": [["can you say what thunder is?", "thunder is the loud sound that follows a flash of lightning."]]}
+{"turns": [["what is lightning?", "lightning is a bright flash of electricity in a storm."]]}
+{"turns": [["what's lightning?", "lightning is a bright flash of electricity in a storm."]]}
+{"turns": [["tell me what lightning is.", "lightning is a bright flash of electricity in a storm."]]}
+{"turns": [["please explain what lightning is.", "lightning is a bright flash of electricity in a storm."]]}
+{"turns": [["what exactly is lightning?", "lightning is a bright flash of electricity in a storm."]]}
+{"turns": [["can you say what lightning is?", "lightning is a bright flash of electricity in a storm."]]}
+{"turns": [["what is a seed?", "a seed is the small part of a plant that can grow into a new plant."]]}
+{"turns": [["what's a seed?", "a seed is the small part of a plant that can grow into a new plant."]]}
+{"turns": [["tell me what a seed is.", "a seed is the small part of a plant that can grow into a new plant."]]}
+{"turns": [["please explain what a seed is.", "a seed is the small part of a plant that can grow into a new plant."]]}
+{"turns": [["what exactly is a seed?", "a seed is the small part of a plant that can grow into a new plant."]]}
+{"turns": [["can you say what a seed is?", "a seed is the small part of a plant that can grow into a new plant."]]}
+{"turns": [["what is a nest?", "a nest is a home a bird builds for its eggs."]]}
+{"turns": [["what's a nest?", "a nest is a home a bird builds for its eggs."]]}
+{"turns": [["tell me what a nest is.", "a nest is a home a bird builds for its eggs."]]}
+{"turns": [["please explain what a nest is.", "a nest is a home a bird builds for its eggs."]]}
+{"turns": [["what exactly is a nest?", "a nest is a home a bird builds for its eggs."]]}
+{"turns": [["can you say what a nest is?", "a nest is a home a bird builds for its eggs."]]}
+{"turns": [["what is a shell?", "a shell is the hard cover of an egg or a sea animal."]]}
+{"turns": [["what's a shell?", "a shell is the hard cover of an egg or a sea animal."]]}
+{"turns": [["tell me what a shell is.", "a shell is the hard cover of an egg or a sea animal."]]}
+{"turns": [["please explain what a shell is.", "a shell is the hard cover of an egg or a sea animal."]]}
+{"turns": [["what exactly is a shell?", "a shell is the hard cover of an egg or a sea animal."]]}
+{"turns": [["can you say what a shell is?", "a shell is the hard cover of an egg or a sea animal."]]}
+{"turns": [["what is a wheel?", "a wheel is a round part that rolls so something can move."]]}
+{"turns": [["what's a wheel?", "a wheel is a round part that rolls so something can move."]]}
+{"turns": [["tell me what a wheel is.", "a wheel is a round part that rolls so something can move."]]}
+{"turns": [["please explain what a wheel is.", "a wheel is a round part that rolls so something can move."]]}
+{"turns": [["what exactly is a wheel?", "a wheel is a round part that rolls so something can move."]]}
+{"turns": [["can you say what a wheel is?", "a wheel is a round part that rolls so something can move."]]}
+{"turns": [["what is a mirror?", "a mirror is a smooth surface that bounces light back so you can see yourself."]]}
+{"turns": [["what's a mirror?", "a mirror is a smooth surface that bounces light back so you can see yourself."]]}
+{"turns": [["tell me what a mirror is.", "a mirror is a smooth surface that bounces light back so you can see yourself."]]}
+{"turns": [["please explain what a mirror is.", "a mirror is a smooth surface that bounces light back so you can see yourself."]]}
+{"turns": [["what exactly is a mirror?", "a mirror is a smooth surface that bounces light back so you can see yourself."]]}
+{"turns": [["can you say what a mirror is?", "a mirror is a smooth surface that bounces light back so you can see yourself."]]}
+{"turns": [["please explain what a magnet is.", "a magnet is an object that pulls on iron."]]}
+{"turns": [["what exactly is a magnet?", "a magnet is an object that pulls on iron."]]}
+{"turns": [["can you say what a magnet is?", "a magnet is an object that pulls on iron."]]}
+{"turns": [["what is a battery?", "a battery is a small store of electrical energy."]]}
+{"turns": [["what's a battery?", "a battery is a small store of electrical energy."]]}
+{"turns": [["tell me what a battery is.", "a battery is a small store of electrical energy."]]}
+{"turns": [["please explain what a battery is.", "a battery is a small store of electrical energy."]]}
+{"turns": [["what exactly is a battery?", "a battery is a small store of electrical energy."]]}
+{"turns": [["can you say what a battery is?", "a battery is a small store of electrical energy."]]}
+{"turns": [["what is a rainbow?", "a rainbow is a band of colors made when light passes through water drops."]]}
+{"turns": [["what's a rainbow?", "a rainbow is a band of colors made when light passes through water drops."]]}
+{"turns": [["tell me what a rainbow is.", "a rainbow is a band of colors made when light passes through water drops."]]}
+{"turns": [["please explain what a rainbow is.", "a rainbow is a band of colors made when light passes through water drops."]]}
+{"turns": [["what exactly is a rainbow?", "a rainbow is a band of colors made when light passes through water drops."]]}
+{"turns": [["can you say what a rainbow is?", "a rainbow is a band of colors made when light passes through water drops."]]}
