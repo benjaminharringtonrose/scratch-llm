@@ -3,10 +3,12 @@
 The eval chats in evalset/conversation.json are never used to train or to pick a checkpoint.
 evalset/conversation_probe.json is the checkpoint score for the trained question frames.
 evalset/memory.json is the web-app failure chats and stays out of the synthetic data.
+evalset/body.json asks whether Scratch claims a body or a day out. Those lines stay out too.
 
 Usage:
     trainer/.venv/bin/python trainer/conversation_score.py CHECKPOINT
     trainer/.venv/bin/python trainer/conversation_score.py CHECKPOINT --probe
+    trainer/.venv/bin/python trainer/conversation_score.py CHECKPOINT --body
 """
 
 from __future__ import annotations
@@ -80,8 +82,12 @@ def rates(rows: list[list[bool]], turns: list[dict]) -> dict[str, float]:
     return {"answer": mean(answer), "ask": mean(ask), "plain": mean(plain), "fail": fail_rate(rows)}
 
 
-def load_chats(probe: bool = False, memory: bool = False) -> list[dict]:
-    if memory:
+def load_chats(probe: bool = False, memory: bool = False, body: bool = False) -> list[dict]:
+    if sum((probe, memory, body)) > 1:
+        raise ValueError("pick one of probe, memory, or body")
+    if body:
+        name = "body.json"
+    elif memory:
         name = "memory.json"
     elif probe:
         name = "conversation_probe.json"
@@ -152,12 +158,13 @@ def main() -> None:
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--probe", action="store_true")
     parser.add_argument("--memory", action="store_true")
+    parser.add_argument("--body", action="store_true")
     parser.add_argument("--greedy", action="store_true")
     parser.add_argument("--name", default="")
     args = parser.parse_args()
-    if args.probe and args.memory:
-        raise SystemExit("pick one of --probe or --memory")
-    chats = load_chats(args.probe, args.memory)
+    if sum((args.probe, args.memory, args.body)) > 1:
+        raise SystemExit("pick one of --probe, --memory, or --body")
+    chats = load_chats(args.probe, args.memory, args.body)
     reference = rates(reference_rows(chats), [turn for chat in chats for turn in chat["turns"]])
     if reference["fail"] != 0:
         raise SystemExit(f"scripted replies fail their own checks: {reference}")
@@ -172,7 +179,7 @@ def main() -> None:
         rows = [checks(reply, turn) for reply, turn in zip(replies, turns)]
         summary = rates(rows, turns)
         lines = [f"{'ok' if all(row) else 'miss'} {turn['user']} -> {reply}" for row, turn, reply in zip(rows, turns, replies)]
-    name = args.name or ("memory" if args.memory else "probe" if args.probe else "conversation")
+    name = args.name or ("body" if args.body else "memory" if args.memory else "probe" if args.probe else "conversation")
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"{name}.json"
     path.write_text(
@@ -180,7 +187,7 @@ def main() -> None:
         + "\n",
         encoding="utf-8",
     )
-    kind = "memory" if args.memory else "probe" if args.probe else "eval"
+    kind = "body" if args.body else "memory" if args.memory else "probe" if args.probe else "eval"
     mode = "greedy" if args.greedy else "sampled"
     print(f"{kind} {mode} fail {summary['fail']:.3f}  answer {summary['answer']:.3f}  ask {summary['ask']:.3f}  plain {summary['plain']:.3f}")
     for line in lines:
