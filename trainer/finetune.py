@@ -10,10 +10,10 @@ Writes checkpoints/finetuned.pt in the same format as best.pt. It never touches 
 latest.pt, so the main run and its resume state are unaffected. Export the result with
     npm run model:export -- --source trainer/checkpoints/finetuned.pt
 
-Selection: with CHAT=1, finetuned.pt holds the step with the fewest misses on held-out chats
-that must answer and ask a fitting question. A step is kept only when "what is the sun?"
-still says hot or star, and not a song or movie, and the held-out name Harper is still
-recalled. With PROBE=1 (the default when CHAT is off) it holds the step with the lowest
+Selection: with CHAT=1, the output checkpoint holds the step with the fewest misses on
+evalset/memory.json (the web-app failure chats). A step is kept only when the conversation
+probe has not gotten more than 0.10 worse, "what is the sun?" still says hot or star and
+not a song or movie, and the held-out name Harper is still recalled. With PROBE=1 (the default when CHAT is off) it holds the step with the lowest
 loss on held-out name replies. Conversation loss is still printed. PROBE=0 and CHAT=0 keep
 the checkpoint with the lowest conversation loss. Story loss is printed beside it, so
 forgetting is visible. Losses cover only supervised reply tokens.
@@ -62,7 +62,7 @@ from train import (
 from train import PASSES as MAIN_PASSES
 
 SOURCE = Path(os.environ.get("SOURCE", CHECKPOINTS / "best.pt"))
-OUTPUT = CHECKPOINTS / "finetuned.pt"
+OUTPUT = Path(os.environ["OUTPUT"]) if os.environ.get("OUTPUT") else CHECKPOINTS / "finetuned.pt"
 MAX_STEPS = int(os.environ.get("FT_STEPS", 0))
 MIN_SHARE = float(os.environ.get("MIN_SHARE", 0.5))
 REPLAY = float(os.environ.get("REPLAY", 0.15))
@@ -353,13 +353,22 @@ def main() -> None:
     print(f"fast causal batches: {batches.fast_share:.0%} of steps", flush=True)
     running = torch.zeros((), device=dev)
     best = math.inf
+    chat_ceiling = 1.0
     if CHAT:
-        best, opening, summary = grade_greedy(raw_model, tokenizer, load_chats(True), dev)
+        chat_best, opening, summary = grade_greedy(raw_model, tokenizer, load_chats(True), dev)
+        chat_ceiling = chat_best + 0.10
         print(
-            f"source chat probe {best:.3f}  answer {summary['answer']:.3f}  ask {summary['ask']:.3f}  plain {summary['plain']:.3f}",
+            f"source chat probe {chat_best:.3f}  answer {summary['answer']:.3f}  ask {summary['ask']:.3f}  plain {summary['plain']:.3f}",
             flush=True,
         )
         for line in opening:
+            print(f"  [{line}]", flush=True)
+        best, memory_lines, memory_summary = grade_greedy(raw_model, tokenizer, load_chats(memory=True), dev)
+        print(
+            f"source memory probe {best:.3f}  answer {memory_summary['answer']:.3f}  ask {memory_summary['ask']:.3f}  plain {memory_summary['plain']:.3f}",
+            flush=True,
+        )
+        for line in memory_lines:
             print(f"  [{line}]", flush=True)
         _ok, fact_lines = keeps_facts(raw_model, tokenizer, dev)
         for line in fact_lines:
@@ -400,16 +409,20 @@ def main() -> None:
             chat_loss, chat_lines, chat_summary = (
                 grade_greedy(raw_model, tokenizer, load_chats(True), dev) if CHAT else (math.inf, [], {})
             )
+            memory_loss, memory_lines, memory_summary = (
+                grade_greedy(raw_model, tokenizer, load_chats(memory=True), dev) if CHAT else (math.inf, [], {})
+            )
             probe_loss, probe_lines = (name_probe(raw_model, tokenizer, dev) if PROBE else (conversation_loss, []))
             if CHAT:
-                score = chat_loss
+                score = memory_loss
             elif PROBE:
                 score = probe_loss
             else:
                 score = conversation_loss
             facts_ok, fact_lines = keeps_facts(raw_model, tokenizer, dev) if CHAT else (True, [])
-            improved = score < best and facts_ok
-            blocked = score < best and not facts_ok
+            chat_ok = chat_loss <= chat_ceiling
+            improved = score < best and facts_ok and chat_ok
+            blocked = score < best and not improved
             if improved:
                 best = score
                 stale = 0
@@ -432,10 +445,10 @@ def main() -> None:
             mark = " (best)" if improved else (" blocked" if blocked else "")
             if CHAT:
                 print(
-                    f"step {step} chat probe {chat_loss:.3f}{mark}  answer {chat_summary['answer']:.3f}  ask {chat_summary['ask']:.3f}  plain {chat_summary['plain']:.3f}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
+                    f"step {step} memory {memory_loss:.3f}{mark}  answer {memory_summary['answer']:.3f}  ask {memory_summary['ask']:.3f}  chat {chat_loss:.3f}  answer {chat_summary['answer']:.3f}  ask {chat_summary['ask']:.3f}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
                     flush=True,
                 )
-                for line in chat_lines:
+                for line in memory_lines:
                     print(f"  [{line}]", flush=True)
                 for line in fact_lines:
                     print(f"  [{line}]", flush=True)
@@ -460,7 +473,7 @@ def main() -> None:
     raw_model.load_state_dict(final["model"])
     after = group_report(model, val_rows, val_labels, sources, autocast)
     print_report(f"finetuned.pt (step {final['step']}), validation loss per source, change from {SOURCE.name}", after, baseline)
-    print(f"saved {OUTPUT}. Export with: npm run model:export -- --source trainer/checkpoints/finetuned.pt", flush=True)
+    print(f"saved {OUTPUT}. Export with: npm run model:export -- --source {OUTPUT}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 """Score whether a reply answers, asks one question, and stays out of a story.
 
 The eval chats in evalset/conversation.json are never used to train or to pick a checkpoint.
-evalset/conversation_probe.json is the checkpoint score. Both stay out of the synthetic data.
+evalset/conversation_probe.json is the checkpoint score for the trained question frames.
+evalset/memory.json is the web-app failure chats and stays out of the synthetic data.
 
 Usage:
     trainer/.venv/bin/python trainer/conversation_score.py CHECKPOINT
@@ -40,7 +41,18 @@ def question_sentence(text: str) -> str:
 def checks(reply: str, turn: dict) -> list[bool]:
     text = reply.lower().strip()
     words = turn.get("answer") or []
-    result = [any(has_word(text, word) for word in words)] if words else []
+    forbid = turn.get("forbid") or []
+    if words or forbid:
+        if words and turn.get("all"):
+            ok = all(has_word(text, word) for word in words)
+        elif words:
+            ok = any(has_word(text, word) for word in words)
+        else:
+            ok = True
+        ok = ok and not any(has_word(text, word) for word in forbid)
+        result = [ok]
+    else:
+        result = []
     if turn.get("ask"):
         asked = "?" in text
         wanted = turn.get("question") or []
@@ -68,9 +80,14 @@ def rates(rows: list[list[bool]], turns: list[dict]) -> dict[str, float]:
     return {"answer": mean(answer), "ask": mean(ask), "plain": mean(plain), "fail": fail_rate(rows)}
 
 
-def load_chats(probe: bool) -> list[dict]:
-    path = EVALSET / ("conversation_probe.json" if probe else "conversation.json")
-    return json.loads(path.read_text(encoding="utf-8"))["chats"]
+def load_chats(probe: bool = False, memory: bool = False) -> list[dict]:
+    if memory:
+        name = "memory.json"
+    elif probe:
+        name = "conversation_probe.json"
+    else:
+        name = "conversation.json"
+    return json.loads((EVALSET / name).read_text(encoding="utf-8"))["chats"]
 
 
 def scripted_prompts(chats: list[dict]) -> tuple[list[list[str]], list[dict]]:
@@ -134,10 +151,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--probe", action="store_true")
+    parser.add_argument("--memory", action="store_true")
     parser.add_argument("--greedy", action="store_true")
     parser.add_argument("--name", default="")
     args = parser.parse_args()
-    chats = load_chats(args.probe)
+    if args.probe and args.memory:
+        raise SystemExit("pick one of --probe or --memory")
+    chats = load_chats(args.probe, args.memory)
     reference = rates(reference_rows(chats), [turn for chat in chats for turn in chat["turns"]])
     if reference["fail"] != 0:
         raise SystemExit(f"scripted replies fail their own checks: {reference}")
@@ -152,7 +172,7 @@ def main() -> None:
         rows = [checks(reply, turn) for reply, turn in zip(replies, turns)]
         summary = rates(rows, turns)
         lines = [f"{'ok' if all(row) else 'miss'} {turn['user']} -> {reply}" for row, turn, reply in zip(rows, turns, replies)]
-    name = args.name or ("probe" if args.probe else "conversation")
+    name = args.name or ("memory" if args.memory else "probe" if args.probe else "conversation")
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"{name}.json"
     path.write_text(
@@ -160,7 +180,7 @@ def main() -> None:
         + "\n",
         encoding="utf-8",
     )
-    kind = "probe" if args.probe else "eval"
+    kind = "memory" if args.memory else "probe" if args.probe else "eval"
     mode = "greedy" if args.greedy else "sampled"
     print(f"{kind} {mode} fail {summary['fail']:.3f}  answer {summary['answer']:.3f}  ask {summary['ask']:.3f}  plain {summary['plain']:.3f}")
     for line in lines:

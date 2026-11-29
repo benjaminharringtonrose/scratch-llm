@@ -1,0 +1,237 @@
+{
+  "about": "The web-app failure chats. They stay out of training and are not the conversation eval. A reply passes when it contains every answer word if all is true, otherwise any answer word, none of the forbid words, and the question words when ask is true.",
+  "chats": [
+    {
+      "id": "cookies",
+      "turns": [
+        {
+          "user": "i am baking cookies.",
+          "bot": "you are baking cookies. what kind are they?",
+          "answer": ["cookies"],
+          "forbid": ["sugar"],
+          "ask": true,
+          "question": ["kind"]
+        },
+        {
+          "user": "they are chocolate.",
+          "bot": "you said they are chocolate. who will eat them?",
+          "answer": ["chocolate"],
+          "forbid": ["sugar"],
+          "ask": true,
+          "question": ["who", "eat"]
+        },
+        {
+          "user": "my sister will eat them.",
+          "bot": "you said your sister will eat them.",
+          "answer": ["sister"]
+        },
+        {
+          "user": "what am i baking?",
+          "bot": "you are baking cookies.",
+          "answer": ["cookies"]
+        },
+        {
+          "user": "who will eat them?",
+          "bot": "your sister will eat them.",
+          "answer": ["sister"]
+        },
+        {
+          "user": "what kind are they?",
+          "bot": "they are chocolate.",
+          "answer": ["chocolate"]
+        }
+      ]
+    },
+    {
+      "id": "kite-correction",
+      "turns": [
+        {
+          "user": "i made a kite today.",
+          "bot": "you made a kite. what color is it?",
+          "answer": ["kite"]
+        },
+        {
+          "user": "the kite is red.",
+          "bot": "you said the kite is red.",
+          "answer": ["red"],
+          "forbid": ["green"]
+        },
+        {
+          "user": "no, the kite is green.",
+          "bot": "you said the kite is green.",
+          "answer": ["green"],
+          "forbid": ["red"]
+        },
+        {
+          "user": "what color is the kite?",
+          "bot": "the kite is green.",
+          "answer": ["green"],
+          "forbid": ["red"]
+        }
+      ]
+    },
+    {
+      "id": "kite-unknown",
+      "turns": [
+        {
+          "user": "i made a kite today.",
+          "bot": "you made a kite. what color is it?",
+          "answer": ["kite"]
+        },
+        {
+          "user": "where did i fly it?",
+          "bot": "you have not told me that.",
+          "answer": ["told"],
+          "forbid": ["air", "park", "tree"]
+        }
+      ]
+    },
+    {
+      "id": "bike",
+      "turns": [
+        {
+          "user": "i got a green bike today.",
+          "bot": "you got a green bike. where will you ride it?",
+          "answer": ["green"],
+          "forbid": ["color"]
+        },
+        {
+          "user": "i ride it to school.",
+          "bot": "you said you ride it to school.",
+          "answer": ["school"],
+          "forbid": ["where"]
+        },
+        {
+          "user": "what color is the bike?",
+          "bot": "the bike is green.",
+          "answer": ["green"],
+          "forbid": ["red"]
+        }
+      ]
+    },
+    {
+      "id": "swim",
+      "turns": [
+        {
+          "user": "i am learning to swim.",
+          "bot": "you are learning to swim.",
+          "answer": ["swim"]
+        },
+        {
+          "user": "the pool is indoors.",
+          "bot": "you said the pool is indoors.",
+          "answer": ["indoors"],
+          "forbid": ["oregon", "who"]
+        },
+        {
+          "user": "what am i learning?",
+          "bot": "you are learning to swim.",
+          "answer": ["swim"]
+        },
+        {
+          "user": "where is the pool?",
+          "bot": "the pool is indoors.",
+          "answer": ["indoors"],
+          "forbid": ["oregon"]
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "turns": [
+        {
+          "user": "i have a cat named pepper.",
+          "bot": "your cat's name is pepper.",
+          "answer": ["pepper"],
+          "forbid": ["mittens", "luna"]
+        },
+        {
+          "user": "tell me a joke.",
+          "bot": "why did the teddy bear skip dessert? he was already stuffed."
+        },
+        {
+          "user": "what is 3 plus 4?",
+          "bot": "3 plus 4 is 7.",
+          "answer": ["7"]
+        },
+        {
+          "user": "what is my cat's name?",
+          "bot": "your cat's name is pepper.",
+          "answer": ["pepper"],
+          "forbid": ["luna", "mittens"]
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "turns": [
+        {
+          "user": "i like rain.",
+          "bot": "you like rain.",
+          "answer": ["rain"],
+          "forbid": ["there", "shower"]
+        },
+        {
+          "user": "it makes the garden grow.",
+          "bot": "you said it makes the garden grow.",
+          "answer": ["garden"]
+        },
+        {
+          "user": "what do i like?",
+          "bot": "you like rain.",
+          "answer": ["rain"],
+          "forbid": ["shower"]
+        }
+      ]
+    },
+    {
+      "id": "fox",
+      "turns": [
+        {
+          "user": "tell me a story about a fox.",
+          "bot": "a fox curled up in the leaves and went to sleep.",
+          "answer": ["fox"],
+          "forbid": ["dog", "warrior"]
+        },
+        {
+          "user": "what was the story about?",
+          "bot": "it was about a fox.",
+          "answer": ["fox"],
+          "forbid": ["warrior", "dog"]
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "turns": [
+        {
+          "user": "count to five.",
+          "bot": "one, two, three, four, five.",
+          "answer": ["one", "two", "three", "four", "five"],
+          "all": true
+        }
+      ]
+    },
+    {
+      "id": "ben",
+      "turns": [
+        {
+          "user": "hello.",
+          "bot": "hi! i'm scratch. how are you?"
+        },
+        {
+          "user": "i'm good. my name is ben.",
+          "bot": "nice to meet you, ben.",
+          "answer": ["ben"],
+          "forbid": ["scratch"]
+        },
+        {
+          "user": "what is my name?",
+          "bot": "your name is ben.",
+          "answer": ["ben"],
+          "forbid": ["scratch"]
+        }
+      ]
+    }
+  ]
+}

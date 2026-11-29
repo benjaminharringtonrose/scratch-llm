@@ -1,0 +1,28 @@
+{
+  "checkpoint": "checkpoints/memory2.pt",
+  "info": {
+    "step": 25,
+    "val_loss": 0.0,
+    "finetuned_from": "memory.pt"
+  },
+  "summary": {
+    "answer": 1.0,
+    "ask": 1.0,
+    "plain": 1.0,
+    "fail": 0.0
+  },
+  "lines": [
+    "ok i am building a birdhouse. -> you are building a birdhouse. where will it hang?",
+    "ok it will hang in the maple tree. -> you said it will hang in the maple tree. who will help you hang it?",
+    "ok what am i building? -> you are building a birdhouse.",
+    "ok i joined a band. -> you joined a band. which instrument did you pick?",
+    "ok i play the drums. -> you said you play the drums. when is your first practice?",
+    "ok what instrument did i pick? -> you picked the drums.",
+    "ok i am knitting a scarf. -> you are knitting a scarf. what color is the yarn?",
+    "ok the yarn is blue. -> you said the yarn is blue. who is the scarf for?",
+    "ok what am i knitting? -> you are knitting a scarf.",
+    "ok i am making a sandwich. -> you are making a sandwich. what are you putting in it?",
+    "ok i am adding an apple. -> you said you are adding an apple. who will you share it with?",
+    "ok what am i making? -> you are making a sandwich."
+  ]
+}

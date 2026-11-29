@@ -144,6 +144,36 @@ def banned_questions() -> set[str]:
             "what about germany",
         }
     )
+    # Lines from the web-app failure chats. The question frames are trained on other nouns.
+    banned.update(
+        norm(line)
+        for line in (
+            "i am baking cookies.",
+            "they are chocolate.",
+            "i have a cat named pepper.",
+            "no, the kite is green.",
+            "what color is the kite?",
+            "i got a green bike today.",
+            "i ride it to school.",
+            "what color is the bike?",
+            "i am learning to swim.",
+            "the pool is indoors.",
+            "where is the pool?",
+            "i like rain.",
+            "it makes the garden grow.",
+            "tell me a story about a fox.",
+            "count to five.",
+            "please count to five.",
+            "can you count to five?",
+            "count up to five.",
+            "i'm good. my name is ben.",
+            "my name is ben.",
+            "my name is mia.",
+            "my name is sam.",
+            "my name is harper.",
+            "my name is soren.",
+        )
+    )
     return banned
 
 
@@ -1425,6 +1455,167 @@ def add_dialogue(sink: Sink) -> None:
                 chat(opening, f"you are making a {food}.", "what are you putting in it?", f"i am adding {item}.", f"you said you are adding {item}.", "who will you share it with?", "what food am i making?", f"you are making a {food}.")
 
 
+def add_memory(sink: Sink) -> None:
+    """Facts after the first sentence, corrections, and details the user already gave.
+
+    The nouns in evalset/memory.json stay out. The question wording is the same, so a
+    later chat about cookies or a bike can reuse the pattern.
+    """
+
+    def chat(*turns: tuple[str, str]) -> None:
+        sink.add("dialogue", list(turns))
+
+    foods = ["muffins", "cupcakes", "brownies", "scones", "tarts", "waffles", "pancakes", "biscuits"]
+    kinds = ["lemon", "berry", "vanilla", "cinnamon", "ginger", "oat"]
+    people = ["brother", "dad", "mom", "cousin", "friend", "neighbor", "uncle", "sister"]
+    for food in foods:
+        for kind in kinds:
+            for person in people:
+                chat(
+                    (f"i am baking {food}.", f"you are baking {food}. what kind are they?"),
+                    (f"they are {kind}.", f"you said they are {kind}. who will eat them?"),
+                    (f"my {person} will eat them.", f"you said your {person} will eat them."),
+                    ("what am i baking?", f"you are baking {food}."),
+                    ("what kind are they?", f"they are {kind}."),
+                    ("who will eat them?", f"your {person} will eat them."),
+                )
+            for person in people[:4]:
+                chat(
+                    (f"i am baking {kind} {food}.", f"you are baking {kind} {food}. who will eat them?"),
+                    (f"my {person} will eat them.", f"you said your {person} will eat them."),
+                    ("what am i baking?", f"you are baking {kind} {food}."),
+                    ("what kind are they?", f"they are {kind}."),
+                    ("who will eat them?", f"your {person} will eat them."),
+                )
+
+    objects = ["wagon", "sled", "scooter", "cart", "skateboard", "helmet", "jacket", "balloon"]
+    colors = ["green", "red", "yellow", "orange", "purple", "white", "pink", "brown"]
+    places = ["market", "pond", "park", "museum"]
+    for obj in objects:
+        for color in colors:
+            for place in places:
+                chat(
+                    (f"i got a {color} {obj} today.", f"you got a {color} {obj}. where will you take it?"),
+                    (f"i will take it to the {place}.", f"you said you will take it to the {place}."),
+                    (f"what color is the {obj}?", f"the {obj} is {color}."),
+                    ("where will i take it?", f"you will take it to the {place}."),
+                )
+
+    painted = ["fence", "door", "wall", "bench", "shelf", "gate", "box", "pot"]
+    swaps = [("brown", "gray"), ("yellow", "purple"), ("white", "black"), ("orange", "pink"), ("red", "green"), ("gold", "teal")]
+    for obj in painted:
+        for old, new in swaps:
+            chat(
+                (f"i painted the {obj}.", f"you painted the {obj}. what color is it?"),
+                (f"the {obj} is {old}.", f"you said the {obj} is {old}."),
+                (f"no, the {obj} is {new}.", f"you said the {obj} is {new}."),
+                (f"what color is the {obj}?", f"the {obj} is {new}."),
+            )
+
+    flown = ["crane", "boomerang", "frisbee", "pinwheel", "spinner", "whirligig", "streamer", "parasol"]
+    fields = ["park", "field", "beach", "hill", "meadow", "shore"]
+    for thing in flown:
+        for place in fields:
+            chat(
+                (f"i brought a {thing} today.", f"you brought a {thing}. what color is it?"),
+                ("where did i fly it?", "you have not told me that."),
+                (f"i flew it at the {place}.", f"you said you flew it at the {place}."),
+                ("where did i fly it?", f"you flew it at the {place}."),
+            )
+
+    lessons = [("skate", "rink"), ("dance", "studio"), ("sing", "hall"), ("juggle", "yard"), ("climb", "gym"), ("stretch", "room")]
+    wheres = ["outside", "nearby", "upstairs", "downtown"]
+    for skill, spot in lessons:
+        for where in wheres:
+            chat(
+                (f"i am learning to {skill}.", f"you are learning to {skill}."),
+                (f"where is the {spot}?", "you have not told me that."),
+                (f"the {spot} is {where}.", f"you said the {spot} is {where}."),
+                (f"where is the {spot}?", f"the {spot} is {where}."),
+                ("what am i learning?", f"you are learning to {skill}."),
+            )
+            # Same facts, with the activity question before the place question.
+            chat(
+                (f"i am learning to {skill}.", f"you are learning to {skill}."),
+                (f"the {spot} is {where}.", f"you said the {spot} is {where}."),
+                ("what am i learning?", f"you are learning to {skill}."),
+                (f"where is the {spot}?", f"the {spot} is {where}."),
+            )
+    for skill, spot in (("cook", "kitchen"), ("sew", "porch"), ("paint", "loft"), ("read", "nook"), ("build", "garage"), ("stretch", "deck")):
+        for where in ("outside", "upstairs", "nearby", "downstairs"):
+            chat(
+                (f"i am learning to {skill}.", f"you are learning to {skill}."),
+                (f"the {spot} is {where}.", f"you said the {spot} is {where}."),
+                ("what am i learning?", f"you are learning to {skill}."),
+                (f"where is the {spot}?", f"the {spot} is {where}."),
+            )
+
+    pet_names = ["misty", "cobbler", "pebble", "cocoa", "olive", "willow", "comet", "rusty"]
+    joke = "why did the teddy bear skip dessert? he was already stuffed."
+    for animal in ("cat", "dog", "hamster", "bunny"):
+        for pet in pet_names:
+            chat(
+                (f"i have a {animal} named {pet}.", f"your {animal}'s name is {pet}."),
+                (f"what is my {animal}'s name?", f"your {animal}'s name is {pet}."),
+            )
+            if animal in ("cat", "dog"):
+                chat(
+                    (f"i have a {animal} named {pet}.", f"your {animal}'s name is {pet}."),
+                    ("i want a joke.", joke),
+                    ("what is 3 plus 4?", "3 plus 4 is 7."),
+                    (f"what is my {animal}'s name?", f"your {animal}'s name is {pet}."),
+                )
+
+    for weather in ("snow", "wind", "mist", "fog", "thunder", "clouds", "frost", "hail", "drizzle"):
+        for opening in (f"i like {weather}.", f"i really like {weather}."):
+            chat(
+                (opening, f"you like {weather}."),
+                ("it is my favorite weather.", "you said it is your favorite weather."),
+                ("what do i like?", f"you like {weather}."),
+            )
+
+    told = [
+        ("rabbit", "a rabbit hopped across the grass and nibbled a clover."),
+        ("mouse", "a mouse found a crumb and carried it home."),
+        ("frog", "a frog sat on a lily pad and sang one note."),
+        ("turtle", "a turtle walked to the pond and took a long rest."),
+        ("owl", "an owl sat in a quiet tree and watched the path."),
+        ("squirrel", "a squirrel hid a nut under a leaf."),
+        ("hedgehog", "a hedgehog curled into a ball and waited."),
+        ("bee", "a bee landed on a flower and rested there."),
+        ("crab", "a crab walked sideways along the shore."),
+        ("snail", "a snail crossed a wet stone very slowly."),
+    ]
+    for animal, story in told:
+        for opening in (
+            f"tell me a story about a {animal}.",
+            f"can you tell a story about a {animal}?",
+            f"please tell me a story about a {animal}.",
+        ):
+            chat((opening, story), ("what was the story about?", f"it was about a {animal}."))
+
+    number_words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+    for count in (1, 2, 3, 4, 6, 7, 8, 9, 10):
+        listed = ", ".join(number_words[1 : count + 1]) + "."
+        word = number_words[count]
+        for opening in (f"count to {word}.", f"please count to {word}.", f"can you count to {word}?", f"count up to {word}."):
+            chat((opening, listed))
+
+    for name in NAMES:
+        if name == "luna":
+            continue
+        chat(
+            ("hey.", "hi! i'm scratch. how are you?"),
+            (f"i'm good. my name is {name}.", f"nice to meet you, {name}."),
+            ("what is my name?", f"your name is {name}."),
+        )
+        chat(
+            ("hey.", "hi! i'm scratch. how are you?"),
+            (f"i'm good. my name is {name}.", f"nice to meet you, {name}. what do you like to do for fun?"),
+            ("what is my name?", f"your name is {name}."),
+        )
+
+
 def add_unsure(sink: Sink) -> None:
     for question in UNSURE_Q:
         for answer in UNSURE_A:
@@ -1444,6 +1635,7 @@ def main() -> None:
     add_feelings(sink)
     add_followups(sink)
     add_dialogue(sink)
+    add_memory(sink)
     add_jokes(sink)
     add_stories(sink)
     add_identity(sink)
