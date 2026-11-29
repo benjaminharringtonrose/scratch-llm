@@ -1,0 +1,292 @@
+{
+  "about": "Held-out chats for conversation_score.py. Never used to train or to pick a checkpoint. A turn passes when the reply contains an answer word, asks a question if ask is true, and does not open with a story. The bot field is only the scripted history for later turns.",
+  "chats": [
+    {
+      "id": "kite",
+      "turns": [
+        {
+          "user": "i made a kite today.",
+          "bot": "you made a kite. what color is it?",
+          "answer": [
+            "kite"
+          ],
+          "ask": true,
+          "question": [
+            "color"
+          ]
+        },
+        {
+          "user": "the kite is red.",
+          "bot": "you said the kite is red. where did you fly it?",
+          "answer": [
+            "red"
+          ],
+          "ask": true,
+          "question": [
+            "where",
+            "fly"
+          ]
+        },
+        {
+          "user": "what did i make?",
+          "bot": "you made a kite.",
+          "answer": [
+            "kite"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "piano",
+      "turns": [
+        {
+          "user": "i started piano lessons.",
+          "bot": "you started piano lessons. which day is your lesson?",
+          "answer": [
+            "piano"
+          ],
+          "ask": true,
+          "question": [
+            "day",
+            "lesson"
+          ]
+        },
+        {
+          "user": "my lesson is on tuesday.",
+          "bot": "you said your lesson is on tuesday. who is teaching you?",
+          "answer": [
+            "tuesday"
+          ],
+          "ask": true,
+          "question": [
+            "who",
+            "teaching"
+          ]
+        },
+        {
+          "user": "what instrument am i learning?",
+          "bot": "you are learning piano.",
+          "answer": [
+            "piano"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "turns": [
+        {
+          "user": "i am cooking soup.",
+          "bot": "you are cooking soup. what did you put in it?",
+          "answer": [
+            "soup"
+          ],
+          "ask": true,
+          "question": [
+            "put"
+          ]
+        },
+        {
+          "user": "i put carrots in it.",
+          "bot": "you said you put carrots in it. who is the soup for?",
+          "answer": [
+            "carrot",
+            "carrots"
+          ],
+          "ask": true,
+          "question": [
+            "who"
+          ]
+        },
+        {
+          "user": "what am i cooking?",
+          "bot": "you are cooking soup.",
+          "answer": [
+            "soup"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "backpack",
+      "turns": [
+        {
+          "user": "i packed my backpack.",
+          "bot": "you packed your backpack. where are you going?",
+          "answer": [
+            "backpack"
+          ],
+          "ask": true,
+          "question": [
+            "where"
+          ]
+        },
+        {
+          "user": "i am walking to the library.",
+          "bot": "you said you are walking to the library. what will you do there?",
+          "answer": [
+            "library"
+          ],
+          "ask": true,
+          "question": [
+            "there"
+          ]
+        },
+        {
+          "user": "where am i going?",
+          "bot": "you are going to the library.",
+          "answer": [
+            "library"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "tomatoes",
+      "turns": [
+        {
+          "user": "i planted tomatoes.",
+          "bot": "you planted tomatoes. where did you plant them?",
+          "answer": [
+            "tomato",
+            "tomatoes"
+          ],
+          "ask": true,
+          "question": [
+            "where"
+          ]
+        },
+        {
+          "user": "i planted them in the garden.",
+          "bot": "you said you planted them in the garden. who helped you dig?",
+          "answer": [
+            "garden"
+          ],
+          "ask": true,
+          "question": [
+            "who",
+            "helped"
+          ]
+        },
+        {
+          "user": "what did i plant?",
+          "bot": "you planted tomatoes.",
+          "answer": [
+            "tomato",
+            "tomatoes"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "birthday",
+      "turns": [
+        {
+          "user": "my birthday is next week.",
+          "bot": "your birthday is next week. how old will you be?",
+          "answer": [
+            "birthday"
+          ],
+          "ask": true,
+          "question": [
+            "old"
+          ]
+        },
+        {
+          "user": "i will turn nine.",
+          "bot": "you said you will turn nine. how will you celebrate?",
+          "answer": [
+            "nine"
+          ],
+          "ask": true,
+          "question": [
+            "celebrate"
+          ]
+        },
+        {
+          "user": "how old will i be?",
+          "bot": "you will turn nine.",
+          "answer": [
+            "nine"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "grandma",
+      "turns": [
+        {
+          "user": "i am taking the train tomorrow.",
+          "bot": "you are taking the train tomorrow. who are you going to see?",
+          "answer": [
+            "train"
+          ],
+          "ask": true,
+          "question": [
+            "see"
+          ]
+        },
+        {
+          "user": "i am going to see grandma.",
+          "bot": "you said you are going to see grandma. what will you bring her?",
+          "answer": [
+            "grandma"
+          ],
+          "ask": true,
+          "question": [
+            "bring"
+          ]
+        },
+        {
+          "user": "who am i going to see?",
+          "bot": "you are going to see grandma.",
+          "answer": [
+            "grandma"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "boat",
+      "turns": [
+        {
+          "user": "i am drawing a picture.",
+          "bot": "you are drawing a picture. what is it a picture of?",
+          "answer": [
+            "picture"
+          ],
+          "ask": true,
+          "question": [
+            "picture"
+          ]
+        },
+        {
+          "user": "it is a picture of a boat.",
+          "bot": "you said it is a picture of a boat. which part are you drawing now?",
+          "answer": [
+            "boat"
+          ],
+          "ask": true,
+          "question": [
+            "part"
+          ]
+        },
+        {
+          "user": "what am i drawing?",
+          "bot": "you are drawing a boat.",
+          "answer": [
+            "boat"
+          ],
+          "ask": false
+        }
+      ]
+    }
+  ]
+}

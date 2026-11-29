@@ -60,7 +60,7 @@ SMOLTALK = int(os.environ.get("SMOLTALK", 500_000))
 SMOLTALK_FULL = int(os.environ.get("SMOLTALK_FULL", 400_000))
 WEB_CHARS = int(float(os.environ.get("WEB_CHARS", 1e9)))
 TEXTBOOK_CHARS = int(float(os.environ.get("TEXTBOOK_CHARS", 6e8)))
-SOURCES = ["stories", "continue", "chat", "assistant", "qa", "wiki", "scratch", "synthetic", "web", "textbook", "wikitext"]
+SOURCES = ["stories", "continue", "chat", "assistant", "qa", "wiki", "scratch", "synthetic", "web", "textbook", "wikitext", "dialogue"]
 TEXT_SOURCES = ("web", "textbook", "wikitext")
 TEXTBOOK_AUDIENCES = {"young_children", "grade_school_students", "middle_school_students", "general"}
 TEXTBOOK_CHARS_PER_ROW = 1200  # kept characters per row read, after the audience filter (about 40% kept)
@@ -153,17 +153,33 @@ def scratch_conversations() -> list[list[Turn]]:
     return conversations
 
 
+def load_jsonl(name: str) -> list[list[Turn]]:
+    path = ROOT / "synthetic" / name
+    conversations: list[list[Turn]] = []
+    if not path.exists():
+        return conversations
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        turns = [(clean(user), clean(bot)) for user, bot in json.loads(line)["turns"]]
+        turns = [(user, bot) for user, bot in turns if user and bot and short_reply(bot)]
+        if turns:
+            conversations.append(turns)
+    return conversations
+
+
 def load_synthetic() -> list[list[Turn]]:
+    """Every synthetic file except dialogue, which is its own source so a fine-tune can weight it."""
     conversations: list[list[Turn]] = []
     for path in sorted((ROOT / "synthetic").glob("*.jsonl")):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            turns = [(clean(user), clean(bot)) for user, bot in json.loads(line)["turns"]]
-            turns = [(user, bot) for user, bot in turns if user and bot and short_reply(bot)]
-            if turns:
-                conversations.append(turns)
+        if path.name == "dialogue.jsonl":
+            continue
+        conversations.extend(load_jsonl(path.name))
     return conversations
+
+
+def load_dialogue() -> list[list[Turn]]:
+    return load_jsonl("dialogue.jsonl")
 
 
 def clean(text: str) -> str:
@@ -689,6 +705,8 @@ def main() -> None:
     docs["wiki"] = conversation_docs(tokenizer, wiki, [str(i) for i in range(len(wiki))], check=False)
     docs["scratch"] = conversation_docs(tokenizer, scratch, [str(i) for i in range(len(scratch))], check=False)
     docs["synthetic"] = conversation_docs(tokenizer, synthetic, [str(i) for i in range(len(synthetic))], check=False)
+    dialogue = load_dialogue()
+    docs["dialogue"] = conversation_docs(tokenizer, dialogue, [str(i) for i in range(len(dialogue))], check=False)
     for source, texts in (("web", web), ("textbook", textbook), ("wikitext", articles)):
         print(f"cutting {source}", flush=True)
         texts = [" ".join(part for part in SENTENCE.split(text) if not FILM_CREDIT.search(part)) for text in texts]

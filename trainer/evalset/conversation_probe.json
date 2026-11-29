@@ -1,0 +1,151 @@
+{
+  "about": "Chats used only to choose a fine-tune checkpoint. They stay out of training. They are not the conversation eval.",
+  "chats": [
+    {
+      "id": "birdhouse",
+      "turns": [
+        {
+          "user": "i am building a birdhouse.",
+          "bot": "you are building a birdhouse. where will it hang?",
+          "answer": [
+            "birdhouse"
+          ],
+          "ask": true,
+          "question": [
+            "where",
+            "hang"
+          ]
+        },
+        {
+          "user": "it will hang in the maple tree.",
+          "bot": "you said it will hang in the maple tree. who will help you hang it?",
+          "answer": [
+            "maple"
+          ],
+          "ask": true,
+          "question": [
+            "who",
+            "help"
+          ]
+        },
+        {
+          "user": "what am i building?",
+          "bot": "you are building a birdhouse.",
+          "answer": [
+            "birdhouse"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "drums",
+      "turns": [
+        {
+          "user": "i joined a band.",
+          "bot": "you joined a band. which instrument did you pick?",
+          "answer": [
+            "band"
+          ],
+          "ask": true,
+          "question": [
+            "instrument"
+          ]
+        },
+        {
+          "user": "i play the drums.",
+          "bot": "you said you play the drums. when is your first practice?",
+          "answer": [
+            "drum",
+            "drums"
+          ],
+          "ask": true,
+          "question": [
+            "practice"
+          ]
+        },
+        {
+          "user": "what instrument did i pick?",
+          "bot": "you picked the drums.",
+          "answer": [
+            "drum",
+            "drums"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "scarf",
+      "turns": [
+        {
+          "user": "i am knitting a scarf.",
+          "bot": "you are knitting a scarf. what color is the yarn?",
+          "answer": [
+            "scarf"
+          ],
+          "ask": true,
+          "question": [
+            "color",
+            "yarn"
+          ]
+        },
+        {
+          "user": "the yarn is blue.",
+          "bot": "you said the yarn is blue. who is the scarf for?",
+          "answer": [
+            "blue"
+          ],
+          "ask": true,
+          "question": [
+            "who"
+          ]
+        },
+        {
+          "user": "what am i knitting?",
+          "bot": "you are knitting a scarf.",
+          "answer": [
+            "scarf"
+          ],
+          "ask": false
+        }
+      ]
+    },
+    {
+      "id": "sandwich",
+      "turns": [
+        {
+          "user": "i am making a sandwich.",
+          "bot": "you are making a sandwich. what are you putting in it?",
+          "answer": [
+            "sandwich"
+          ],
+          "ask": true,
+          "question": [
+            "putting"
+          ]
+        },
+        {
+          "user": "i am adding an apple.",
+          "bot": "you said you are adding an apple. who will you share it with?",
+          "answer": [
+            "apple"
+          ],
+          "ask": true,
+          "question": [
+            "who",
+            "share"
+          ]
+        },
+        {
+          "user": "what am i making?",
+          "bot": "you are making a sandwich.",
+          "answer": [
+            "sandwich"
+          ],
+          "ask": false
+        }
+      ]
+    }
+  ]
+}

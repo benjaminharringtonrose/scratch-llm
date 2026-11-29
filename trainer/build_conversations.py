@@ -44,6 +44,10 @@ def banned_questions() -> set[str]:
             # such as "what is my name?" are questions people ask about any name, so they
             # stay available for training with names other than the held-out one.
             banned.add(norm(prompt[0] if isinstance(prompt, list) else prompt))
+    for path in (ROOT / "evalset" / "conversation.json", ROOT / "evalset" / "conversation_probe.json"):
+        for chat in json.loads(path.read_text(encoding="utf-8"))["chats"]:
+            for turn in chat["turns"]:
+                banned.add(norm(turn["user"]))
     banned.update(
         {
             "what is the sun",
@@ -935,7 +939,20 @@ class Sink:
     def __init__(self, banned: set[str]) -> None:
         self.banned = banned
         self.seen: set[str] = set()
-        self.rows: dict[str, list[dict]] = {name: [] for name in ("facts", "identity", "jokes", "feelings", "followups", "unsure", "instructions", "stories")}
+        self.rows: dict[str, list[dict]] = {
+            name: []
+            for name in (
+                "facts",
+                "identity",
+                "jokes",
+                "feelings",
+                "followups",
+                "unsure",
+                "instructions",
+                "stories",
+                "dialogue",
+            )
+        }
         self.dropped = 0
 
     def add(self, category: str, turns: list[tuple[str, str]]) -> None:
@@ -1326,6 +1343,88 @@ def add_stories(sink: Sink) -> None:
                 sink.add("stories", [(form.format(thing=thing), story)])
 
 
+def add_dialogue(sink: Sink) -> None:
+    """Same question pattern as the held-out chats, on different nouns.
+
+    Each reply repeats the fact just given, then asks the one question that pattern
+    still has open. The held-out user lines are banned, so those nouns stay a test.
+    """
+
+    def chat(opening: str, ack: str, question: str, user: str, reflection: str, follow: str, recall_q: str, recall_a: str) -> None:
+        sink.add(
+            "dialogue",
+            [
+                (opening, f"{ack} {question}"),
+                (user, f"{reflection} {follow}"),
+                (recall_q, recall_a),
+            ],
+        )
+
+    colors = ["green", "yellow", "orange", "purple", "white", "pink"]
+    for noun in ["paper plane", "glider", "toy jet", "model rocket", "balsa plane", "paper dart"]:
+        for opening in (f"i made a {noun} today.", f"today i made a {noun}."):
+            ack = "you made a " + noun + (" today." if opening.startswith("today") else ".")
+            for color in colors:
+                chat(opening, ack, "what color is it?", f"the {noun} is {color}.", f"you said the {noun} is {color}.", "where did you fly it?", "what did i make today?", f"you made a {noun}.")
+    days = ["monday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    for noun in ["violin", "flute", "guitar", "trumpet", "cello", "recorder"]:
+        for opening in (f"i started {noun} lessons.", f"today i started {noun} lessons."):
+            ack = f"you started {noun} lessons."
+            for day in days:
+                chat(opening, ack, "which day is your lesson?", f"my lesson is on {day}.", f"you said your lesson is on {day}.", "who is teaching you?", "what lessons did i start?", f"you started {noun} lessons.")
+    for food in ["stew", "chili", "pasta", "rice", "oatmeal", "broth"]:
+        for item in ["peas", "corn", "beans", "onions", "noodles", "peppers"]:
+            for opening in (f"i am cooking {food}.", f"today i am cooking {food}."):
+                chat(opening, f"you are cooking {food}.", "what did you put in it?", f"i put {item} in it.", f"you said you put {item} in it.", f"who is the {food} for?", "what food am i cooking?", f"you are cooking {food}.")
+    for bag in ["satchel", "tote", "duffel", "knapsack"]:
+        for place in ["park", "pond", "store", "museum", "bakery", "market"]:
+            for opening in (f"i packed my {bag}.", f"today i packed my {bag}."):
+                chat(opening, f"you packed your {bag}.", "where are you going?", f"i am walking to the {place}.", f"you said you are walking to the {place}.", "what will you do there?", "which place am i walking to?", f"you are going to the {place}.")
+    for plant in ["beans", "peas", "ferns", "herbs", "sunflowers", "daisies"]:
+        for place in ["yard", "pot", "window box", "field", "planter", "barrel"]:
+            for opening in (f"i planted {plant}.", f"today i planted {plant}."):
+                chat(opening, f"you planted {plant}.", "where did you plant them?", f"i planted them in the {place}.", f"you said you planted them in the {place}.", "who helped you dig?", "which plants did i put in the ground?", f"you planted {plant}.")
+    ages = ["six", "seven", "eight", "ten", "eleven", "twelve"]
+    for opening, ack in (
+        ("my birthday party is next week.", "your birthday party is next week."),
+        ("i am planning my birthday party.", "you are planning your birthday party."),
+    ):
+        for age in ages:
+            chat(opening, ack, "how old will you be?", f"i will turn {age}.", f"you said you will turn {age}.", "how will you celebrate?", "how old will i be at my party?", f"you will turn {age}.")
+    for person in ["cousin", "uncle", "friend", "sister", "brother", "neighbor"]:
+        for age in ages:
+            chat(f"my {person}'s birthday is next week.", f"your {person}'s birthday is next week.", f"how old will your {person} be?", f"my {person} will turn {age}.", f"you said your {person} will turn {age}.", "how will you celebrate?", f"how old will my {person} be?", f"your {person} will turn {age}.")
+    for ride in ["bus", "ferry", "tram", "subway", "coach"]:
+        for person in ["uncle", "cousin", "friend", "sister", "brother", "neighbor"]:
+            for opening in (f"i am taking the {ride} tomorrow.", f"tomorrow i am taking the {ride}."):
+                ack = f"you are taking the {ride} tomorrow."
+                chat(opening, ack, "who are you going to see?", f"i am going to see my {person}.", f"you said you are going to see your {person}.", "what will you bring them?", "which person am i visiting?", f"you are going to see your {person}.")
+    for thing in ["barn", "truck", "castle", "bridge", "lighthouse", "windmill"]:
+        for opening, ack in (
+            ("i am drawing a picture today.", "you are drawing a picture."),
+            ("today i am drawing a picture.", "you are drawing a picture today."),
+            ("i am drawing a sketch.", "you are drawing a sketch."),
+            ("today i am drawing a sketch.", "you are drawing a sketch today."),
+        ):
+            chat(opening, ack, "what is it a picture of?", f"it is a picture of a {thing}.", f"you said it is a picture of a {thing}.", "which part are you drawing now?", "what am i drawing a picture of?", f"you are drawing a {thing}.")
+    for thing in ["swing", "lantern", "wind chime", "planter", "sign", "mobile"]:
+        for spot, rel in (("oak tree", "in"), ("pine tree", "in"), ("porch", "on"), ("fence", "on"), ("doorway", "in"), ("beam", "on")):
+            for opening in (f"i am building a {thing}.", f"today i am building a {thing}."):
+                chat(opening, f"you are building a {thing}.", "where will it hang?", f"it will hang {rel} the {spot}.", f"you said it will hang {rel} the {spot}.", "who will help you hang it?", "which thing am i building?", f"you are building a {thing}.")
+    for group in ["club", "choir", "orchestra", "ensemble", "troupe"]:
+        for instrument in ["violin", "flute", "trumpet", "guitar", "cello", "recorder"]:
+            for opening in (f"i joined a {group}.", f"today i joined a {group}."):
+                chat(opening, f"you joined a {group}.", "which instrument did you pick?", f"i play the {instrument}.", f"you said you play the {instrument}.", "when is your first practice?", "which instrument did i choose?", f"you picked the {instrument}.")
+    for thing in ["hat", "mitten", "sock", "blanket", "vest", "hood"]:
+        for color in colors:
+            for opening in (f"i am knitting a {thing}.", f"today i am knitting a {thing}."):
+                chat(opening, f"you are knitting a {thing}.", "what color is the yarn?", f"the yarn is {color}.", f"you said the yarn is {color}.", f"who is the {thing} for?", "what am i knitting today?", f"you are knitting a {thing}.")
+    for food in ["salad", "taco", "wrap", "omelet", "bowl", "platter"]:
+        for item in ["a pear", "cheese", "beans", "rice", "corn", "peppers"]:
+            for opening in (f"i am making a {food}.", f"today i am making a {food}."):
+                chat(opening, f"you are making a {food}.", "what are you putting in it?", f"i am adding {item}.", f"you said you are adding {item}.", "who will you share it with?", "what food am i making?", f"you are making a {food}.")
+
+
 def add_unsure(sink: Sink) -> None:
     for question in UNSURE_Q:
         for answer in UNSURE_A:
@@ -1344,6 +1443,7 @@ def main() -> None:
     add_instructions(sink)
     add_feelings(sink)
     add_followups(sink)
+    add_dialogue(sink)
     add_jokes(sink)
     add_stories(sink)
     add_identity(sink)

@@ -1,0 +1,119 @@
+{
+  "info": {
+    "step": 900,
+    "val_loss": 0.0039911748220523196,
+    "finetuned_from": "base.pt"
+  },
+  "eval_greedy": {
+    "summary": {
+      "answer": 0.4166666666666667,
+      "ask": 0.5625,
+      "plain": 1.0,
+      "fail": 0.328125
+    },
+    "lines": [
+      "ok i made a kite today. -> that's so cool! what kind of kite did you make?",
+      "miss the kite is red. -> that's a nice color.",
+      "ok what did i make? -> you made a kite.",
+      "miss i started piano lessons. -> that's awesome! i wish i could play an instrument.",
+      "miss my lesson is on tuesday. -> ok, i'll take you to the next one.",
+      "ok what instrument am i learning? -> you are learning to play the piano.",
+      "miss i am cooking soup. -> what is it?",
+      "miss i put carrots in it. -> i see. well, i'll put it on the stove.",
+      "ok what am i cooking? -> you put carrots in the soup.",
+      "miss i packed my backpack. -> what did you pack?",
+      "miss i am walking to the library. -> oh, i see. where are you going?",
+      "ok where am i going? -> you should go to the library.",
+      "miss i planted tomatoes. -> that's a great idea.",
+      "miss i planted them in the garden. -> that's a great idea. i'm sure you were very proud of your work.",
+      "ok what did i plant? -> you planted tomatoes in the garden.",
+      "ok my birthday is next week. -> what is your birthday?",
+      "miss i will turn nine. -> ok, i will turn nine.",
+      "miss how old will i be? -> you will be five.",
+      "miss i am taking the train tomorrow. -> what's the trainer?",
+      "ok i am going to see grandma. -> what's grandma's name?",
+      "miss who am i going to see? -> you are going to see her.",
+      "miss i am drawing a picture. -> what is it?",
+      "miss it is a picture of a boat. -> that sounds interesting. what is it about?",
+      "ok what am i drawing? -> you are drawing a picture of a boat."
+    ]
+  },
+  "eval_sampled": {
+    "summary": {
+      "answer": 0.3333333333333333,
+      "ask": 0.5625,
+      "plain": 1.0,
+      "fail": 0.359375
+    },
+    "lines": [
+      "ok i made a kite today. -> oh that's awesome! what was the kite like?",
+      "miss the kite is red. -> what color is the kite?",
+      "ok what did i make? -> you made a kite.",
+      "miss i started piano lessons. -> that's awesome. what kind of lessons do you teach?",
+      "miss my lesson is on tuesday. -> ok, i'll be happy to help.",
+      "miss what instrument am i learning? -> you said your teacher, john.",
+      "miss i am cooking soup. -> sounds delicious! i love soup.",
+      "miss i put carrots in it. -> i'll put it in the oven.",
+      "miss what am i cooking? -> you said you should be prepared.",
+      "miss i packed my backpack. -> what did you pack?",
+      "miss i am walking to the library. -> oh, you didn't go to the library.",
+      "ok where am i going? -> you will go to the library.",
+      "miss i planted tomatoes. -> that sounds delicious, did you have a friend who was willing to help you?",
+      "miss i planted them in the garden. -> how did you grow them?",
+      "ok what did i plant? -> you planted tomatoes in the garden.",
+      "miss my birthday is next week. -> oh, what is it?",
+      "miss i will turn nine. -> ok, you will be 17.",
+      "miss how old will i be? -> you are an 8-year-old.",
+      "miss i am taking the train tomorrow. -> oh, how much do you want?",
+      "miss i am going to see grandma. -> i hope you get there.",
+      "miss who am i going to see? -> you are going to see her.",
+      "ok i am drawing a picture. -> what is the picture?",
+      "miss it is a picture of a boat. -> that is very nice. i like the picture.",
+      "ok what am i drawing? -> you are drawing a picture of a boat."
+    ]
+  },
+  "probe_greedy": {
+    "summary": {
+      "answer": 0.5,
+      "ask": 0.5,
+      "plain": 1.0,
+      "fail": 0.3125
+    },
+    "lines": [
+      "miss i am building a birdhouse. -> that is awesome! i love birdhouses.",
+      "miss it will hang in the maple tree. -> that's a great idea.",
+      "ok what am i building? -> you can build a birdhouse on the maple tree.",
+      "miss i joined a band. -> that's awesome! what kind of music do you play?",
+      "miss i play the drums. -> that's awesome. i wish i could play the drums.",
+      "ok what instrument did i pick? -> you picked up your drums.",
+      "miss i am knitting a scarf. -> that is so cool! i love knitting.",
+      "miss the yarn is blue. -> what color is the yarn?",
+      "ok what am i knitting? -> you are knitting a scarf.",
+      "ok i am making a sandwich. -> what kind of sandwich do you like to make?",
+      "ok i am adding an apple. -> what kind of apple is it?",
+      "miss what am i making? -> you can share it with me."
+    ]
+  },
+  "probe_sampled": {
+    "summary": {
+      "answer": 0.4166666666666667,
+      "ask": 0.75,
+      "plain": 1.0,
+      "fail": 0.28125
+    },
+    "lines": [
+      "miss i am building a birdhouse. -> that is awesome! i love birdhouses",
+      "miss it will hang in the maple tree. -> how long will it take you to build?",
+      "ok what am i building? -> you can build a birdhouse on the maple tree.",
+      "miss i joined a band. -> that's awesome, what kind of music do you play?",
+      "miss i play the drums. -> that's awesome! what kind of music do you play?",
+      "ok what instrument did i pick? -> you pick up your drum.",
+      "miss i am knitting a scarf. -> that sounds fun! i love knitting.",
+      "miss the yarn is blue. -> what is the yarn about?",
+      "ok what am i knitting? -> you are knitting for your scarf.",
+      "ok i am making a sandwich. -> what kind of sandwich do you like to make?",
+      "miss i am adding an apple. -> what do you make?",
+      "ok what am i making? -> you are making a sandwich."
+    ]
+  }
+}

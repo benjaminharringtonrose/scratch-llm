@@ -1,8 +1,8 @@
 """Fine-tune a trained ScratchGPT on conversation data, and report validation loss per source.
 
 Starts from checkpoints/best.pt (the main run) and trains a few thousand more steps at a low
-learning rate on rows that are mostly chat, assistant, Q&A, wiki, scratch, or synthetic
-conversations. Only bot replies (and plain text) are supervised. REPLAY (default 0.15) of the
+learning rate on rows that are mostly chat, assistant, Q&A, wiki, scratch, synthetic,
+or dialogue conversations. Only bot replies (and plain text) are supervised. REPLAY (default 0.15) of the
 sampled rows come from stories and plain text, weighted like the main run, so the model keeps
 what it learned there; without it, story loss rose about as much as chat loss fell.
 
@@ -10,15 +10,20 @@ Writes checkpoints/finetuned.pt in the same format as best.pt. It never touches 
 latest.pt, so the main run and its resume state are unaffected. Export the result with
     npm run model:export -- --source trainer/checkpoints/finetuned.pt
 
-Selection: with PROBE=1 (the default) finetuned.pt holds the step with the lowest loss on
-held-out name replies, including one asked after other turns. Conversation loss is still
-printed. PROBE=0 keeps the checkpoint with the lowest conversation loss instead. Story loss
-is printed beside it, so forgetting is visible. Losses cover only supervised reply tokens.
+Selection: with CHAT=1, finetuned.pt holds the step with the fewest misses on held-out chats
+that must answer and ask a fitting question. A step is kept only when "what is the sun?"
+still says hot or star, and not a song or movie, and the held-out name Harper is still
+recalled. With PROBE=1 (the default when CHAT is off) it holds the step with the lowest
+loss on held-out name replies. Conversation loss is still printed. PROBE=0 and CHAT=0 keep
+the checkpoint with the lowest conversation loss. Story loss is printed beside it, so
+forgetting is visible. Losses cover only supervised reply tokens.
 
 Environment: FT_STEPS (cap), BATCH (default 32), MIN_SHARE (default 0.5, the smallest share of
 a row's tokens that must come from the fine-tune sources), REPLAY (default 0.15), SOURCE
 (checkpoint to start from), PASSES (JSON object merged over the conversation weights),
-LR (default 2e-4), EVAL_EVERY (default 500), PROBE=0 (select by conversation loss instead),
+LR (default 2e-4), EVAL_EVERY (default 500), PATIENCE (default 3),
+CHAT=1 (select by the held-out conversation probe instead of the name probe),
+PROBE=0 (select by conversation loss instead of the name probe),
 COMPILE=0 (skip torch.compile on CUDA), FORCE=1 (run even if train.py is running; do not do that).
 
 Usage: finetune.py [--eval-only]   reports best.pt per source and exits
@@ -39,6 +44,7 @@ import torch
 import torch.nn.functional as F
 
 from model import ScratchGPT, count_parameters
+from conversation_score import grade_greedy, has_word, load_chats
 from text import BOS, BOT, EOS, PAD, USER, Tokenizer
 from train import (
     BATCH,
@@ -67,6 +73,7 @@ PATIENCE = int(os.environ.get("PATIENCE", "3"))
 # PROBE=1 keeps the step that best recalls a held-out name. These names are not in the
 # synthetic follow-ups, and "sam" is the eval name, so the score is generalization.
 PROBE = os.environ.get("PROBE", "1") == "1"
+CHAT = os.environ.get("CHAT", "0") == "1"
 NAME_PROBES = [
     (
         [("my name is harper.", "nice to meet you, harper.")],
@@ -90,8 +97,15 @@ NAME_PROBES = [
     ),
 ]
 # Expected times each conversation row is seen.
-PASSES = {"chat": 1, "assistant": 2, "qa": 3, "wiki": 1, "scratch": 10, "synthetic": 2}
-PASSES.update(json.loads(os.environ.get("PASSES", "{}")))
+PASSES = {"chat": 1, "assistant": 2, "qa": 3, "wiki": 1, "scratch": 10, "synthetic": 2, "dialogue": 0}
+_passes_env = json.loads(os.environ.get("PASSES", "{}"))
+PASSES.update(_passes_env)
+# Dialogue is its own source. A chat run sees the other synthetic files once, and the
+# repeated question pattern several times, unless the run names those weights itself.
+if CHAT and "synthetic" not in _passes_env:
+    PASSES["synthetic"] = 1
+if CHAT and "dialogue" not in _passes_env:
+    PASSES["dialogue"] = 12
 CONVERSATION = tuple(PASSES)
 TRAINED = tuple(source for source in CONVERSATION if PASSES.get(source, 0) > 0)
 REPLAYED = ("stories", "continue", "web", "textbook", "wikitext")
@@ -221,6 +235,24 @@ def sample_ids(model: ScratchGPT, tokenizer: Tokenizer, ids: list[int], dev: tor
     return tokenizer.decode(ids[start:]).strip()
 
 
+@torch.no_grad()
+def keeps_facts(model: ScratchGPT, tokenizer: Tokenizer, dev: torch.device) -> tuple[bool, list[str]]:
+    """The sun is still hot or a star, and Harper's name is still recalled."""
+    sun = sample(model, tokenizer, "what is the sun?", dev).lower()
+    sun_ok = (has_word(sun, "star") or has_word(sun, "hot")) and not any(
+        has_word(sun, word) for word in ("song", "movie", "film", "album", "band", "series")
+    )
+    history, question, _answer = NAME_PROBES[0]
+    model.eval()
+    harper = sample_ids(model, tokenizer, chat_prefix(tokenizer, history, question), dev).lower()
+    model.train()
+    harper_ok = has_word(harper, "harper")
+    return sun_ok and harper_ok, [
+        f"sun {'ok' if sun_ok else 'miss'} -> {sun}",
+        f"harper {'ok' if harper_ok else 'miss'} -> {harper}",
+    ]
+
+
 def training_running() -> bool:
     try:
         found = subprocess.run(["pgrep", "-f", r"train\.py"], capture_output=True, text=True)
@@ -321,12 +353,24 @@ def main() -> None:
     print(f"fast causal batches: {batches.fast_share:.0%} of steps", flush=True)
     running = torch.zeros((), device=dev)
     best = math.inf
-    if PROBE:
+    if CHAT:
+        best, opening, summary = grade_greedy(raw_model, tokenizer, load_chats(True), dev)
+        print(
+            f"source chat probe {best:.3f}  answer {summary['answer']:.3f}  ask {summary['ask']:.3f}  plain {summary['plain']:.3f}",
+            flush=True,
+        )
+        for line in opening:
+            print(f"  [{line}]", flush=True)
+        _ok, fact_lines = keeps_facts(raw_model, tokenizer, dev)
+        for line in fact_lines:
+            print(f"  [{line}]", flush=True)
+    elif PROBE:
         best, opening = name_probe(raw_model, tokenizer, dev)
         print(f"source name probe {best:.3f}", flush=True)
         for line in opening:
             print(f"  [{line}]", flush=True)
     stale = 0
+    saved_any = False
     begun = time.time()
     model.train()
     for step in range(1, steps_total + 1):
@@ -353,12 +397,23 @@ def main() -> None:
         if step % EVAL_EVERY == 0 or step == steps_total:
             report = group_report(model, quick_rows, quick_labels, sources, autocast)
             conversation_loss = report["conversation"][0]
+            chat_loss, chat_lines, chat_summary = (
+                grade_greedy(raw_model, tokenizer, load_chats(True), dev) if CHAT else (math.inf, [], {})
+            )
             probe_loss, probe_lines = (name_probe(raw_model, tokenizer, dev) if PROBE else (conversation_loss, []))
-            score = probe_loss if PROBE else conversation_loss
-            improved = score < best
+            if CHAT:
+                score = chat_loss
+            elif PROBE:
+                score = probe_loss
+            else:
+                score = conversation_loss
+            facts_ok, fact_lines = keeps_facts(raw_model, tokenizer, dev) if CHAT else (True, [])
+            improved = score < best and facts_ok
+            blocked = score < best and not facts_ok
             if improved:
                 best = score
                 stale = 0
+                saved_any = True
                 CHECKPOINTS.mkdir(parents=True, exist_ok=True)
                 torch.save(
                     {
@@ -374,15 +429,21 @@ def main() -> None:
             else:
                 stale += 1
             stories = report.get("stories", (math.nan, 0))[0]
-            mark = " (best)" if improved else ""
-            if PROBE:
+            mark = " (best)" if improved else (" blocked" if blocked else "")
+            if CHAT:
                 print(
-                    f"step {step} name probe {probe_loss:.3f}{mark}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
+                    f"step {step} chat probe {chat_loss:.3f}{mark}  answer {chat_summary['answer']:.3f}  ask {chat_summary['ask']:.3f}  plain {chat_summary['plain']:.3f}  conversation {conversation_loss:.3f}  stories {stories:.3f}",
                     flush=True,
                 )
+                for line in chat_lines:
+                    print(f"  [{line}]", flush=True)
+                for line in fact_lines:
+                    print(f"  [{line}]", flush=True)
+            if PROBE:
+                print(f"step {step} name probe {probe_loss:.3f}{' (best)' if improved and not CHAT else ''}  conversation {conversation_loss:.3f}  stories {stories:.3f}", flush=True)
                 for line in probe_lines:
                     print(f"  [{line}]", flush=True)
-            else:
+            if not CHAT and not PROBE:
                 print(
                     f"step {step} conversation {conversation_loss:.3f}{mark}  stories {stories:.3f}",
                     flush=True,
@@ -393,7 +454,7 @@ def main() -> None:
                 print(f"no improvement in {PATIENCE} evaluations, stopping at step {step}", flush=True)
                 break
 
-    if not OUTPUT.exists():
+    if not saved_any:
         raise SystemExit("fine-tuning never beat the source checkpoint; nothing was saved.")
     final = torch.load(OUTPUT, map_location="cpu", weights_only=False)
     raw_model.load_state_dict(final["model"])

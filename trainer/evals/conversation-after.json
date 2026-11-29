@@ -1,0 +1,75 @@
+{
+  "info": {
+    "step": 300,
+    "val_loss": 0.09375,
+    "finetuned_from": "base.pt"
+  },
+  "eval_greedy": {
+    "summary": {
+      "answer": 0.7916666666666666,
+      "ask": 0.625,
+      "plain": 1.0,
+      "fail": 0.171875
+    },
+    "lines": [
+      "ok i made a kite today. -> you are making a kite today. what color is it?",
+      "ok the kite is red. -> you said it is red. who is it for?",
+      "ok what did i make? -> you said the kite is red.",
+      "miss i started piano lessons. -> that's awesome! i wish i could play an instrument.",
+      "ok my lesson is on tuesday. -> you said your lesson is on tuesday. what color is it?",
+      "ok what instrument am i learning? -> you said you are learning about piano.",
+      "ok i am cooking soup. -> you are cooking soup. when will you finish?",
+      "miss i put carrots in it. -> you said you put carrots in the soup.",
+      "miss what am i cooking? -> you said you are cooking.",
+      "miss i packed my backpack. -> you are going to have a good time. did someone help you?",
+      "miss i am walking to the library. -> you said you were walking to the library.",
+      "ok where am i going? -> you said you were walking to the library.",
+      "miss i planted tomatoes. -> you are an action-adventure designer. i've spent many years studying the world of tomato planting. from the top of my desk, i've got a few questions about",
+      "miss i planted them in the garden. -> you said you planted tomatoes in the garden.",
+      "ok what did i plant? -> you said you planted tomatoes.",
+      "ok my birthday is next week. -> you are a birthday-themed person. when will you finish?",
+      "miss i will turn nine. -> you are a good boy.",
+      "miss how old will i be? -> you said you will be five.",
+      "ok i am taking the train tomorrow. -> you are taking the train tomorrow. when will you finish?",
+      "ok i am going to see grandma. -> you said you are going to see grandma. what color is it?",
+      "ok who am i going to see? -> you said you are going to see grandma.",
+      "ok i am drawing a picture. -> you are drawing a picture. what color is it?",
+      "ok it is a picture of a boat. -> you said it is a picture of a boat. who is it for?",
+      "ok what am i drawing? -> you are drawing a picture of a boat."
+    ]
+  },
+  "eval_sampled": {
+    "summary": {
+      "answer": 0.7083333333333334,
+      "ask": 0.8125,
+      "plain": 1.0,
+      "fail": 0.15625
+    },
+    "lines": [
+      "ok i made a kite today. -> that's awesome! what kind of kite is it?",
+      "ok the kite is red. -> you said it is red. who is it for?",
+      "ok what did i make? -> you said you made a kite.",
+      "miss i started piano lessons. -> that's awesome. what kind of guitar do you play?",
+      "ok my lesson is on tuesday. -> you said your lesson is on tuesday. what color is it?",
+      "miss what instrument am i learning? -> you said you are learning a new guitar.",
+      "ok i am cooking soup. -> you are cooking soup. when will you finish?",
+      "miss i put carrots in it. -> you said you put carrots in the soup.",
+      "miss what am i cooking? -> you said you were cooking.",
+      "miss i packed my backpack. -> you did it. did someone help you?",
+      "ok i am walking to the library. -> you said you were walking to the library. when will you finish?",
+      "ok where am i going? -> you should go to the library.",
+      "ok i planted tomatoes. -> you said you planted tomatoes. who was the vegetable?",
+      "miss i planted them in the garden. -> you said you planted tomatoes in the garden.",
+      "ok what did i plant? -> you planted tomatoes in the garden.",
+      "miss my birthday is next week. -> you are making a wish. who is it for?",
+      "miss i will turn nine. -> you are a good boy. you will have fun and laugh with me. do you want to make it?",
+      "miss how old will i be? -> you said you will be five.",
+      "ok i am taking the train tomorrow. -> you are taking the train. when will you finish?",
+      "miss i am going to see grandma. -> you said you are going to see grandma. she is in the hospital for a long time. you have to be careful when driving your train.",
+      "ok who am i going to see? -> you said you are going to see grandma.",
+      "ok i am drawing a picture. -> you are drawing a picture. what color is it?",
+      "ok it is a picture of a boat. -> you said it is a picture of a boat. who is it for?",
+      "ok what am i drawing? -> you said you are drawing a picture of a boat."
+    ]
+  }
+}
