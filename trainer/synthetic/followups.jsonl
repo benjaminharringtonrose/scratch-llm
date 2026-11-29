@@ -1,0 +1,910 @@
+{"turns": [["my name is alex.", "nice to meet you, alex."], ["what name did i tell you?", "you told me your name is alex."]]}
+{"turns": [["please call me alex.", "okay, alex."], ["who are you talking to?", "i am talking to alex."]]}
+{"turns": [["i am alex, and my pet is named biscuit.", "hi alex. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, alex."]]}
+{"turns": [["i am alex, and my pet is named pepper.", "hi alex. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, alex."]]}
+{"turns": [["i am alex, and my pet is named noodle.", "hi alex. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, alex."]]}
+{"turns": [["i am alex, and my pet is named comet.", "hi alex. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, alex."]]}
+{"turns": [["i am alex, and my pet is named willow.", "hi alex. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, alex."]]}
+{"turns": [["i am alex, and my pet is named moose.", "hi alex. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, alex."]]}
+{"turns": [["i am alex, and my pet is named pip.", "hi alex. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, alex."]]}
+{"turns": [["i am alex, and my pet is named olive.", "hi alex. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, alex."]]}
+{"turns": [["i am alex, and my pet is named rusty.", "hi alex. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, alex."]]}
+{"turns": [["i am alex, and my pet is named pebble.", "hi alex. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, alex."]]}
+{"turns": [["i am alex, and my pet is named cocoa.", "hi alex. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, alex."]]}
+{"turns": [["i am alex, and my pet is named maple.", "hi alex. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, alex."]]}
+{"turns": [["i am alex and my favorite food is mango.", "mango sounds tasty, alex."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am alex and my favorite food is soup.", "soup sounds tasty, alex."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am alex and my favorite food is rice.", "rice sounds tasty, alex."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am alex and my favorite food is peaches.", "peaches sounds tasty, alex."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am alex and my favorite food is pretzels.", "pretzels sounds tasty, alex."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am alex and my favorite food is noodles.", "noodles sounds tasty, alex."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am alex and my favorite food is yogurt.", "yogurt sounds tasty, alex."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am alex and my favorite food is apples.", "apples sounds tasty, alex."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is jordan.", "nice to meet you, jordan."], ["what name did i tell you?", "you told me your name is jordan."]]}
+{"turns": [["please call me jordan.", "okay, jordan."], ["who are you talking to?", "i am talking to jordan."]]}
+{"turns": [["i am jordan, and my pet is named biscuit.", "hi jordan. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, jordan."]]}
+{"turns": [["i am jordan, and my pet is named pepper.", "hi jordan. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, jordan."]]}
+{"turns": [["i am jordan, and my pet is named noodle.", "hi jordan. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, jordan."]]}
+{"turns": [["i am jordan, and my pet is named comet.", "hi jordan. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, jordan."]]}
+{"turns": [["i am jordan, and my pet is named willow.", "hi jordan. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, jordan."]]}
+{"turns": [["i am jordan, and my pet is named moose.", "hi jordan. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, jordan."]]}
+{"turns": [["i am jordan, and my pet is named pip.", "hi jordan. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, jordan."]]}
+{"turns": [["i am jordan, and my pet is named olive.", "hi jordan. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, jordan."]]}
+{"turns": [["i am jordan, and my pet is named rusty.", "hi jordan. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, jordan."]]}
+{"turns": [["i am jordan, and my pet is named pebble.", "hi jordan. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, jordan."]]}
+{"turns": [["i am jordan, and my pet is named cocoa.", "hi jordan. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, jordan."]]}
+{"turns": [["i am jordan, and my pet is named maple.", "hi jordan. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, jordan."]]}
+{"turns": [["i am jordan and my favorite food is mango.", "mango sounds tasty, jordan."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am jordan and my favorite food is soup.", "soup sounds tasty, jordan."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am jordan and my favorite food is rice.", "rice sounds tasty, jordan."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am jordan and my favorite food is peaches.", "peaches sounds tasty, jordan."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am jordan and my favorite food is pretzels.", "pretzels sounds tasty, jordan."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am jordan and my favorite food is noodles.", "noodles sounds tasty, jordan."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am jordan and my favorite food is yogurt.", "yogurt sounds tasty, jordan."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am jordan and my favorite food is apples.", "apples sounds tasty, jordan."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is riley.", "nice to meet you, riley."], ["what name did i tell you?", "you told me your name is riley."]]}
+{"turns": [["please call me riley.", "okay, riley."], ["who are you talking to?", "i am talking to riley."]]}
+{"turns": [["i am riley, and my pet is named biscuit.", "hi riley. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, riley."]]}
+{"turns": [["i am riley, and my pet is named pepper.", "hi riley. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, riley."]]}
+{"turns": [["i am riley, and my pet is named noodle.", "hi riley. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, riley."]]}
+{"turns": [["i am riley, and my pet is named comet.", "hi riley. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, riley."]]}
+{"turns": [["i am riley, and my pet is named willow.", "hi riley. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, riley."]]}
+{"turns": [["i am riley, and my pet is named moose.", "hi riley. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, riley."]]}
+{"turns": [["i am riley, and my pet is named pip.", "hi riley. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, riley."]]}
+{"turns": [["i am riley, and my pet is named olive.", "hi riley. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, riley."]]}
+{"turns": [["i am riley, and my pet is named rusty.", "hi riley. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, riley."]]}
+{"turns": [["i am riley, and my pet is named pebble.", "hi riley. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, riley."]]}
+{"turns": [["i am riley, and my pet is named cocoa.", "hi riley. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, riley."]]}
+{"turns": [["i am riley, and my pet is named maple.", "hi riley. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, riley."]]}
+{"turns": [["i am riley and my favorite food is mango.", "mango sounds tasty, riley."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am riley and my favorite food is soup.", "soup sounds tasty, riley."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am riley and my favorite food is rice.", "rice sounds tasty, riley."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am riley and my favorite food is peaches.", "peaches sounds tasty, riley."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am riley and my favorite food is pretzels.", "pretzels sounds tasty, riley."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am riley and my favorite food is noodles.", "noodles sounds tasty, riley."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am riley and my favorite food is yogurt.", "yogurt sounds tasty, riley."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am riley and my favorite food is apples.", "apples sounds tasty, riley."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is taylor.", "nice to meet you, taylor."], ["what name did i tell you?", "you told me your name is taylor."]]}
+{"turns": [["please call me taylor.", "okay, taylor."], ["who are you talking to?", "i am talking to taylor."]]}
+{"turns": [["i am taylor, and my pet is named biscuit.", "hi taylor. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, taylor."]]}
+{"turns": [["i am taylor, and my pet is named pepper.", "hi taylor. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, taylor."]]}
+{"turns": [["i am taylor, and my pet is named noodle.", "hi taylor. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, taylor."]]}
+{"turns": [["i am taylor, and my pet is named comet.", "hi taylor. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, taylor."]]}
+{"turns": [["i am taylor, and my pet is named willow.", "hi taylor. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, taylor."]]}
+{"turns": [["i am taylor, and my pet is named moose.", "hi taylor. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, taylor."]]}
+{"turns": [["i am taylor, and my pet is named pip.", "hi taylor. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, taylor."]]}
+{"turns": [["i am taylor, and my pet is named olive.", "hi taylor. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, taylor."]]}
+{"turns": [["i am taylor, and my pet is named rusty.", "hi taylor. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, taylor."]]}
+{"turns": [["i am taylor, and my pet is named pebble.", "hi taylor. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, taylor."]]}
+{"turns": [["i am taylor, and my pet is named cocoa.", "hi taylor. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, taylor."]]}
+{"turns": [["i am taylor, and my pet is named maple.", "hi taylor. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, taylor."]]}
+{"turns": [["i am taylor and my favorite food is mango.", "mango sounds tasty, taylor."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am taylor and my favorite food is soup.", "soup sounds tasty, taylor."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am taylor and my favorite food is rice.", "rice sounds tasty, taylor."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am taylor and my favorite food is peaches.", "peaches sounds tasty, taylor."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am taylor and my favorite food is pretzels.", "pretzels sounds tasty, taylor."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am taylor and my favorite food is noodles.", "noodles sounds tasty, taylor."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am taylor and my favorite food is yogurt.", "yogurt sounds tasty, taylor."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am taylor and my favorite food is apples.", "apples sounds tasty, taylor."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is casey.", "nice to meet you, casey."], ["what name did i tell you?", "you told me your name is casey."]]}
+{"turns": [["please call me casey.", "okay, casey."], ["who are you talking to?", "i am talking to casey."]]}
+{"turns": [["i am casey, and my pet is named biscuit.", "hi casey. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, casey."]]}
+{"turns": [["i am casey, and my pet is named pepper.", "hi casey. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, casey."]]}
+{"turns": [["i am casey, and my pet is named noodle.", "hi casey. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, casey."]]}
+{"turns": [["i am casey, and my pet is named comet.", "hi casey. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, casey."]]}
+{"turns": [["i am casey, and my pet is named willow.", "hi casey. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, casey."]]}
+{"turns": [["i am casey, and my pet is named moose.", "hi casey. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, casey."]]}
+{"turns": [["i am casey, and my pet is named pip.", "hi casey. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, casey."]]}
+{"turns": [["i am casey, and my pet is named olive.", "hi casey. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, casey."]]}
+{"turns": [["i am casey, and my pet is named rusty.", "hi casey. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, casey."]]}
+{"turns": [["i am casey, and my pet is named pebble.", "hi casey. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, casey."]]}
+{"turns": [["i am casey, and my pet is named cocoa.", "hi casey. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, casey."]]}
+{"turns": [["i am casey, and my pet is named maple.", "hi casey. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, casey."]]}
+{"turns": [["i am casey and my favorite food is mango.", "mango sounds tasty, casey."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am casey and my favorite food is soup.", "soup sounds tasty, casey."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am casey and my favorite food is rice.", "rice sounds tasty, casey."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am casey and my favorite food is peaches.", "peaches sounds tasty, casey."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am casey and my favorite food is pretzels.", "pretzels sounds tasty, casey."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am casey and my favorite food is noodles.", "noodles sounds tasty, casey."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am casey and my favorite food is yogurt.", "yogurt sounds tasty, casey."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am casey and my favorite food is apples.", "apples sounds tasty, casey."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is avery.", "nice to meet you, avery."], ["what name did i tell you?", "you told me your name is avery."]]}
+{"turns": [["please call me avery.", "okay, avery."], ["who are you talking to?", "i am talking to avery."]]}
+{"turns": [["i am avery, and my pet is named biscuit.", "hi avery. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, avery."]]}
+{"turns": [["i am avery, and my pet is named pepper.", "hi avery. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, avery."]]}
+{"turns": [["i am avery, and my pet is named noodle.", "hi avery. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, avery."]]}
+{"turns": [["i am avery, and my pet is named comet.", "hi avery. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, avery."]]}
+{"turns": [["i am avery, and my pet is named willow.", "hi avery. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, avery."]]}
+{"turns": [["i am avery, and my pet is named moose.", "hi avery. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, avery."]]}
+{"turns": [["i am avery, and my pet is named pip.", "hi avery. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, avery."]]}
+{"turns": [["i am avery, and my pet is named olive.", "hi avery. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, avery."]]}
+{"turns": [["i am avery, and my pet is named rusty.", "hi avery. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, avery."]]}
+{"turns": [["i am avery, and my pet is named pebble.", "hi avery. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, avery."]]}
+{"turns": [["i am avery, and my pet is named cocoa.", "hi avery. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, avery."]]}
+{"turns": [["i am avery, and my pet is named maple.", "hi avery. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, avery."]]}
+{"turns": [["i am avery and my favorite food is mango.", "mango sounds tasty, avery."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am avery and my favorite food is soup.", "soup sounds tasty, avery."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am avery and my favorite food is rice.", "rice sounds tasty, avery."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am avery and my favorite food is peaches.", "peaches sounds tasty, avery."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am avery and my favorite food is pretzels.", "pretzels sounds tasty, avery."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am avery and my favorite food is noodles.", "noodles sounds tasty, avery."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am avery and my favorite food is yogurt.", "yogurt sounds tasty, avery."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am avery and my favorite food is apples.", "apples sounds tasty, avery."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is quinn.", "nice to meet you, quinn."], ["what name did i tell you?", "you told me your name is quinn."]]}
+{"turns": [["please call me quinn.", "okay, quinn."], ["who are you talking to?", "i am talking to quinn."]]}
+{"turns": [["i am quinn, and my pet is named biscuit.", "hi quinn. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, quinn."]]}
+{"turns": [["i am quinn, and my pet is named pepper.", "hi quinn. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, quinn."]]}
+{"turns": [["i am quinn, and my pet is named noodle.", "hi quinn. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, quinn."]]}
+{"turns": [["i am quinn, and my pet is named comet.", "hi quinn. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, quinn."]]}
+{"turns": [["i am quinn, and my pet is named willow.", "hi quinn. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, quinn."]]}
+{"turns": [["i am quinn, and my pet is named moose.", "hi quinn. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, quinn."]]}
+{"turns": [["i am quinn, and my pet is named pip.", "hi quinn. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, quinn."]]}
+{"turns": [["i am quinn, and my pet is named olive.", "hi quinn. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, quinn."]]}
+{"turns": [["i am quinn, and my pet is named rusty.", "hi quinn. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, quinn."]]}
+{"turns": [["i am quinn, and my pet is named pebble.", "hi quinn. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, quinn."]]}
+{"turns": [["i am quinn, and my pet is named cocoa.", "hi quinn. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, quinn."]]}
+{"turns": [["i am quinn, and my pet is named maple.", "hi quinn. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, quinn."]]}
+{"turns": [["i am quinn and my favorite food is mango.", "mango sounds tasty, quinn."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am quinn and my favorite food is soup.", "soup sounds tasty, quinn."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am quinn and my favorite food is rice.", "rice sounds tasty, quinn."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am quinn and my favorite food is peaches.", "peaches sounds tasty, quinn."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am quinn and my favorite food is pretzels.", "pretzels sounds tasty, quinn."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am quinn and my favorite food is noodles.", "noodles sounds tasty, quinn."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am quinn and my favorite food is yogurt.", "yogurt sounds tasty, quinn."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am quinn and my favorite food is apples.", "apples sounds tasty, quinn."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is rowan.", "nice to meet you, rowan."], ["what name did i tell you?", "you told me your name is rowan."]]}
+{"turns": [["please call me rowan.", "okay, rowan."], ["who are you talking to?", "i am talking to rowan."]]}
+{"turns": [["i am rowan, and my pet is named biscuit.", "hi rowan. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, rowan."]]}
+{"turns": [["i am rowan, and my pet is named pepper.", "hi rowan. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, rowan."]]}
+{"turns": [["i am rowan, and my pet is named noodle.", "hi rowan. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, rowan."]]}
+{"turns": [["i am rowan, and my pet is named comet.", "hi rowan. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, rowan."]]}
+{"turns": [["i am rowan, and my pet is named willow.", "hi rowan. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, rowan."]]}
+{"turns": [["i am rowan, and my pet is named moose.", "hi rowan. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, rowan."]]}
+{"turns": [["i am rowan, and my pet is named pip.", "hi rowan. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, rowan."]]}
+{"turns": [["i am rowan, and my pet is named olive.", "hi rowan. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, rowan."]]}
+{"turns": [["i am rowan, and my pet is named rusty.", "hi rowan. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, rowan."]]}
+{"turns": [["i am rowan, and my pet is named pebble.", "hi rowan. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, rowan."]]}
+{"turns": [["i am rowan, and my pet is named cocoa.", "hi rowan. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, rowan."]]}
+{"turns": [["i am rowan, and my pet is named maple.", "hi rowan. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, rowan."]]}
+{"turns": [["i am rowan and my favorite food is mango.", "mango sounds tasty, rowan."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am rowan and my favorite food is soup.", "soup sounds tasty, rowan."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am rowan and my favorite food is rice.", "rice sounds tasty, rowan."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am rowan and my favorite food is peaches.", "peaches sounds tasty, rowan."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am rowan and my favorite food is pretzels.", "pretzels sounds tasty, rowan."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am rowan and my favorite food is noodles.", "noodles sounds tasty, rowan."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am rowan and my favorite food is yogurt.", "yogurt sounds tasty, rowan."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am rowan and my favorite food is apples.", "apples sounds tasty, rowan."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is jamie.", "nice to meet you, jamie."], ["what name did i tell you?", "you told me your name is jamie."]]}
+{"turns": [["please call me jamie.", "okay, jamie."], ["who are you talking to?", "i am talking to jamie."]]}
+{"turns": [["i am jamie, and my pet is named biscuit.", "hi jamie. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, jamie."]]}
+{"turns": [["i am jamie, and my pet is named pepper.", "hi jamie. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, jamie."]]}
+{"turns": [["i am jamie, and my pet is named noodle.", "hi jamie. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, jamie."]]}
+{"turns": [["i am jamie, and my pet is named comet.", "hi jamie. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, jamie."]]}
+{"turns": [["i am jamie, and my pet is named willow.", "hi jamie. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, jamie."]]}
+{"turns": [["i am jamie, and my pet is named moose.", "hi jamie. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, jamie."]]}
+{"turns": [["i am jamie, and my pet is named pip.", "hi jamie. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, jamie."]]}
+{"turns": [["i am jamie, and my pet is named olive.", "hi jamie. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, jamie."]]}
+{"turns": [["i am jamie, and my pet is named rusty.", "hi jamie. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, jamie."]]}
+{"turns": [["i am jamie, and my pet is named pebble.", "hi jamie. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, jamie."]]}
+{"turns": [["i am jamie, and my pet is named cocoa.", "hi jamie. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, jamie."]]}
+{"turns": [["i am jamie, and my pet is named maple.", "hi jamie. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, jamie."]]}
+{"turns": [["i am jamie and my favorite food is mango.", "mango sounds tasty, jamie."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am jamie and my favorite food is soup.", "soup sounds tasty, jamie."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am jamie and my favorite food is rice.", "rice sounds tasty, jamie."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am jamie and my favorite food is peaches.", "peaches sounds tasty, jamie."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am jamie and my favorite food is pretzels.", "pretzels sounds tasty, jamie."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am jamie and my favorite food is noodles.", "noodles sounds tasty, jamie."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am jamie and my favorite food is yogurt.", "yogurt sounds tasty, jamie."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am jamie and my favorite food is apples.", "apples sounds tasty, jamie."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is skyler.", "nice to meet you, skyler."], ["what name did i tell you?", "you told me your name is skyler."]]}
+{"turns": [["please call me skyler.", "okay, skyler."], ["who are you talking to?", "i am talking to skyler."]]}
+{"turns": [["i am skyler, and my pet is named biscuit.", "hi skyler. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, skyler."]]}
+{"turns": [["i am skyler, and my pet is named pepper.", "hi skyler. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, skyler."]]}
+{"turns": [["i am skyler, and my pet is named noodle.", "hi skyler. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, skyler."]]}
+{"turns": [["i am skyler, and my pet is named comet.", "hi skyler. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, skyler."]]}
+{"turns": [["i am skyler, and my pet is named willow.", "hi skyler. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, skyler."]]}
+{"turns": [["i am skyler, and my pet is named moose.", "hi skyler. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, skyler."]]}
+{"turns": [["i am skyler, and my pet is named pip.", "hi skyler. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, skyler."]]}
+{"turns": [["i am skyler, and my pet is named olive.", "hi skyler. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, skyler."]]}
+{"turns": [["i am skyler, and my pet is named rusty.", "hi skyler. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, skyler."]]}
+{"turns": [["i am skyler, and my pet is named pebble.", "hi skyler. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, skyler."]]}
+{"turns": [["i am skyler, and my pet is named cocoa.", "hi skyler. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, skyler."]]}
+{"turns": [["i am skyler, and my pet is named maple.", "hi skyler. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, skyler."]]}
+{"turns": [["i am skyler and my favorite food is mango.", "mango sounds tasty, skyler."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am skyler and my favorite food is soup.", "soup sounds tasty, skyler."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am skyler and my favorite food is rice.", "rice sounds tasty, skyler."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am skyler and my favorite food is peaches.", "peaches sounds tasty, skyler."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am skyler and my favorite food is pretzels.", "pretzels sounds tasty, skyler."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am skyler and my favorite food is noodles.", "noodles sounds tasty, skyler."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am skyler and my favorite food is yogurt.", "yogurt sounds tasty, skyler."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am skyler and my favorite food is apples.", "apples sounds tasty, skyler."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is mina.", "nice to meet you, mina."], ["what name did i tell you?", "you told me your name is mina."]]}
+{"turns": [["please call me mina.", "okay, mina."], ["who are you talking to?", "i am talking to mina."]]}
+{"turns": [["i am mina, and my pet is named biscuit.", "hi mina. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, mina."]]}
+{"turns": [["i am mina, and my pet is named pepper.", "hi mina. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, mina."]]}
+{"turns": [["i am mina, and my pet is named noodle.", "hi mina. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, mina."]]}
+{"turns": [["i am mina, and my pet is named comet.", "hi mina. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, mina."]]}
+{"turns": [["i am mina, and my pet is named willow.", "hi mina. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, mina."]]}
+{"turns": [["i am mina, and my pet is named moose.", "hi mina. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, mina."]]}
+{"turns": [["i am mina, and my pet is named pip.", "hi mina. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, mina."]]}
+{"turns": [["i am mina, and my pet is named olive.", "hi mina. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, mina."]]}
+{"turns": [["i am mina, and my pet is named rusty.", "hi mina. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, mina."]]}
+{"turns": [["i am mina, and my pet is named pebble.", "hi mina. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, mina."]]}
+{"turns": [["i am mina, and my pet is named cocoa.", "hi mina. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, mina."]]}
+{"turns": [["i am mina, and my pet is named maple.", "hi mina. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, mina."]]}
+{"turns": [["i am mina and my favorite food is mango.", "mango sounds tasty, mina."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am mina and my favorite food is soup.", "soup sounds tasty, mina."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am mina and my favorite food is rice.", "rice sounds tasty, mina."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am mina and my favorite food is peaches.", "peaches sounds tasty, mina."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am mina and my favorite food is pretzels.", "pretzels sounds tasty, mina."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am mina and my favorite food is noodles.", "noodles sounds tasty, mina."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am mina and my favorite food is yogurt.", "yogurt sounds tasty, mina."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am mina and my favorite food is apples.", "apples sounds tasty, mina."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is leo.", "nice to meet you, leo."], ["what name did i tell you?", "you told me your name is leo."]]}
+{"turns": [["please call me leo.", "okay, leo."], ["who are you talking to?", "i am talking to leo."]]}
+{"turns": [["i am leo, and my pet is named biscuit.", "hi leo. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, leo."]]}
+{"turns": [["i am leo, and my pet is named pepper.", "hi leo. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, leo."]]}
+{"turns": [["i am leo, and my pet is named noodle.", "hi leo. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, leo."]]}
+{"turns": [["i am leo, and my pet is named comet.", "hi leo. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, leo."]]}
+{"turns": [["i am leo, and my pet is named willow.", "hi leo. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, leo."]]}
+{"turns": [["i am leo, and my pet is named moose.", "hi leo. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, leo."]]}
+{"turns": [["i am leo, and my pet is named pip.", "hi leo. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, leo."]]}
+{"turns": [["i am leo, and my pet is named olive.", "hi leo. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, leo."]]}
+{"turns": [["i am leo, and my pet is named rusty.", "hi leo. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, leo."]]}
+{"turns": [["i am leo, and my pet is named pebble.", "hi leo. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, leo."]]}
+{"turns": [["i am leo, and my pet is named cocoa.", "hi leo. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, leo."]]}
+{"turns": [["i am leo, and my pet is named maple.", "hi leo. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, leo."]]}
+{"turns": [["i am leo and my favorite food is mango.", "mango sounds tasty, leo."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am leo and my favorite food is soup.", "soup sounds tasty, leo."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am leo and my favorite food is rice.", "rice sounds tasty, leo."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am leo and my favorite food is peaches.", "peaches sounds tasty, leo."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am leo and my favorite food is pretzels.", "pretzels sounds tasty, leo."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am leo and my favorite food is noodles.", "noodles sounds tasty, leo."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am leo and my favorite food is yogurt.", "yogurt sounds tasty, leo."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am leo and my favorite food is apples.", "apples sounds tasty, leo."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is nora.", "nice to meet you, nora."], ["what name did i tell you?", "you told me your name is nora."]]}
+{"turns": [["please call me nora.", "okay, nora."], ["who are you talking to?", "i am talking to nora."]]}
+{"turns": [["i am nora, and my pet is named biscuit.", "hi nora. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, nora."]]}
+{"turns": [["i am nora, and my pet is named pepper.", "hi nora. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, nora."]]}
+{"turns": [["i am nora, and my pet is named noodle.", "hi nora. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, nora."]]}
+{"turns": [["i am nora, and my pet is named comet.", "hi nora. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, nora."]]}
+{"turns": [["i am nora, and my pet is named willow.", "hi nora. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, nora."]]}
+{"turns": [["i am nora, and my pet is named moose.", "hi nora. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, nora."]]}
+{"turns": [["i am nora, and my pet is named pip.", "hi nora. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, nora."]]}
+{"turns": [["i am nora, and my pet is named olive.", "hi nora. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, nora."]]}
+{"turns": [["i am nora, and my pet is named rusty.", "hi nora. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, nora."]]}
+{"turns": [["i am nora, and my pet is named pebble.", "hi nora. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, nora."]]}
+{"turns": [["i am nora, and my pet is named cocoa.", "hi nora. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, nora."]]}
+{"turns": [["i am nora, and my pet is named maple.", "hi nora. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, nora."]]}
+{"turns": [["i am nora and my favorite food is mango.", "mango sounds tasty, nora."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am nora and my favorite food is soup.", "soup sounds tasty, nora."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am nora and my favorite food is rice.", "rice sounds tasty, nora."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am nora and my favorite food is peaches.", "peaches sounds tasty, nora."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am nora and my favorite food is pretzels.", "pretzels sounds tasty, nora."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am nora and my favorite food is noodles.", "noodles sounds tasty, nora."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am nora and my favorite food is yogurt.", "yogurt sounds tasty, nora."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am nora and my favorite food is apples.", "apples sounds tasty, nora."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is owen.", "nice to meet you, owen."], ["what name did i tell you?", "you told me your name is owen."]]}
+{"turns": [["please call me owen.", "okay, owen."], ["who are you talking to?", "i am talking to owen."]]}
+{"turns": [["i am owen, and my pet is named biscuit.", "hi owen. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, owen."]]}
+{"turns": [["i am owen, and my pet is named pepper.", "hi owen. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, owen."]]}
+{"turns": [["i am owen, and my pet is named noodle.", "hi owen. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, owen."]]}
+{"turns": [["i am owen, and my pet is named comet.", "hi owen. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, owen."]]}
+{"turns": [["i am owen, and my pet is named willow.", "hi owen. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, owen."]]}
+{"turns": [["i am owen, and my pet is named moose.", "hi owen. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, owen."]]}
+{"turns": [["i am owen, and my pet is named pip.", "hi owen. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, owen."]]}
+{"turns": [["i am owen, and my pet is named olive.", "hi owen. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, owen."]]}
+{"turns": [["i am owen, and my pet is named rusty.", "hi owen. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, owen."]]}
+{"turns": [["i am owen, and my pet is named pebble.", "hi owen. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, owen."]]}
+{"turns": [["i am owen, and my pet is named cocoa.", "hi owen. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, owen."]]}
+{"turns": [["i am owen, and my pet is named maple.", "hi owen. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, owen."]]}
+{"turns": [["i am owen and my favorite food is mango.", "mango sounds tasty, owen."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am owen and my favorite food is soup.", "soup sounds tasty, owen."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am owen and my favorite food is rice.", "rice sounds tasty, owen."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am owen and my favorite food is peaches.", "peaches sounds tasty, owen."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am owen and my favorite food is pretzels.", "pretzels sounds tasty, owen."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am owen and my favorite food is noodles.", "noodles sounds tasty, owen."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am owen and my favorite food is yogurt.", "yogurt sounds tasty, owen."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am owen and my favorite food is apples.", "apples sounds tasty, owen."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is luna.", "nice to meet you, luna."], ["what name did i tell you?", "you told me your name is luna."]]}
+{"turns": [["please call me luna.", "okay, luna."], ["who are you talking to?", "i am talking to luna."]]}
+{"turns": [["i am luna, and my pet is named biscuit.", "hi luna. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, luna."]]}
+{"turns": [["i am luna, and my pet is named pepper.", "hi luna. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, luna."]]}
+{"turns": [["i am luna, and my pet is named noodle.", "hi luna. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, luna."]]}
+{"turns": [["i am luna, and my pet is named comet.", "hi luna. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, luna."]]}
+{"turns": [["i am luna, and my pet is named willow.", "hi luna. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, luna."]]}
+{"turns": [["i am luna, and my pet is named moose.", "hi luna. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, luna."]]}
+{"turns": [["i am luna, and my pet is named pip.", "hi luna. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, luna."]]}
+{"turns": [["i am luna, and my pet is named olive.", "hi luna. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, luna."]]}
+{"turns": [["i am luna, and my pet is named rusty.", "hi luna. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, luna."]]}
+{"turns": [["i am luna, and my pet is named pebble.", "hi luna. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, luna."]]}
+{"turns": [["i am luna, and my pet is named cocoa.", "hi luna. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, luna."]]}
+{"turns": [["i am luna, and my pet is named maple.", "hi luna. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, luna."]]}
+{"turns": [["i am luna and my favorite food is mango.", "mango sounds tasty, luna."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am luna and my favorite food is soup.", "soup sounds tasty, luna."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am luna and my favorite food is rice.", "rice sounds tasty, luna."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am luna and my favorite food is peaches.", "peaches sounds tasty, luna."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am luna and my favorite food is pretzels.", "pretzels sounds tasty, luna."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am luna and my favorite food is noodles.", "noodles sounds tasty, luna."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am luna and my favorite food is yogurt.", "yogurt sounds tasty, luna."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am luna and my favorite food is apples.", "apples sounds tasty, luna."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is felix.", "nice to meet you, felix."], ["what name did i tell you?", "you told me your name is felix."]]}
+{"turns": [["please call me felix.", "okay, felix."], ["who are you talking to?", "i am talking to felix."]]}
+{"turns": [["i am felix, and my pet is named biscuit.", "hi felix. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, felix."]]}
+{"turns": [["i am felix, and my pet is named pepper.", "hi felix. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, felix."]]}
+{"turns": [["i am felix, and my pet is named noodle.", "hi felix. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, felix."]]}
+{"turns": [["i am felix, and my pet is named comet.", "hi felix. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, felix."]]}
+{"turns": [["i am felix, and my pet is named willow.", "hi felix. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, felix."]]}
+{"turns": [["i am felix, and my pet is named moose.", "hi felix. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, felix."]]}
+{"turns": [["i am felix, and my pet is named pip.", "hi felix. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, felix."]]}
+{"turns": [["i am felix, and my pet is named olive.", "hi felix. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, felix."]]}
+{"turns": [["i am felix, and my pet is named rusty.", "hi felix. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, felix."]]}
+{"turns": [["i am felix, and my pet is named pebble.", "hi felix. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, felix."]]}
+{"turns": [["i am felix, and my pet is named cocoa.", "hi felix. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, felix."]]}
+{"turns": [["i am felix, and my pet is named maple.", "hi felix. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, felix."]]}
+{"turns": [["i am felix and my favorite food is mango.", "mango sounds tasty, felix."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am felix and my favorite food is soup.", "soup sounds tasty, felix."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am felix and my favorite food is rice.", "rice sounds tasty, felix."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am felix and my favorite food is peaches.", "peaches sounds tasty, felix."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am felix and my favorite food is pretzels.", "pretzels sounds tasty, felix."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am felix and my favorite food is noodles.", "noodles sounds tasty, felix."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am felix and my favorite food is yogurt.", "yogurt sounds tasty, felix."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am felix and my favorite food is apples.", "apples sounds tasty, felix."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is hana.", "nice to meet you, hana."], ["what name did i tell you?", "you told me your name is hana."]]}
+{"turns": [["please call me hana.", "okay, hana."], ["who are you talking to?", "i am talking to hana."]]}
+{"turns": [["i am hana, and my pet is named biscuit.", "hi hana. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, hana."]]}
+{"turns": [["i am hana, and my pet is named pepper.", "hi hana. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, hana."]]}
+{"turns": [["i am hana, and my pet is named noodle.", "hi hana. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, hana."]]}
+{"turns": [["i am hana, and my pet is named comet.", "hi hana. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, hana."]]}
+{"turns": [["i am hana, and my pet is named willow.", "hi hana. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, hana."]]}
+{"turns": [["i am hana, and my pet is named moose.", "hi hana. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, hana."]]}
+{"turns": [["i am hana, and my pet is named pip.", "hi hana. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, hana."]]}
+{"turns": [["i am hana, and my pet is named olive.", "hi hana. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, hana."]]}
+{"turns": [["i am hana, and my pet is named rusty.", "hi hana. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, hana."]]}
+{"turns": [["i am hana, and my pet is named pebble.", "hi hana. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, hana."]]}
+{"turns": [["i am hana, and my pet is named cocoa.", "hi hana. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, hana."]]}
+{"turns": [["i am hana, and my pet is named maple.", "hi hana. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, hana."]]}
+{"turns": [["i am hana and my favorite food is mango.", "mango sounds tasty, hana."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am hana and my favorite food is soup.", "soup sounds tasty, hana."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am hana and my favorite food is rice.", "rice sounds tasty, hana."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am hana and my favorite food is peaches.", "peaches sounds tasty, hana."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am hana and my favorite food is pretzels.", "pretzels sounds tasty, hana."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am hana and my favorite food is noodles.", "noodles sounds tasty, hana."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am hana and my favorite food is yogurt.", "yogurt sounds tasty, hana."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am hana and my favorite food is apples.", "apples sounds tasty, hana."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is isaac.", "nice to meet you, isaac."], ["what name did i tell you?", "you told me your name is isaac."]]}
+{"turns": [["please call me isaac.", "okay, isaac."], ["who are you talking to?", "i am talking to isaac."]]}
+{"turns": [["i am isaac, and my pet is named biscuit.", "hi isaac. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, isaac."]]}
+{"turns": [["i am isaac, and my pet is named pepper.", "hi isaac. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, isaac."]]}
+{"turns": [["i am isaac, and my pet is named noodle.", "hi isaac. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, isaac."]]}
+{"turns": [["i am isaac, and my pet is named comet.", "hi isaac. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, isaac."]]}
+{"turns": [["i am isaac, and my pet is named willow.", "hi isaac. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, isaac."]]}
+{"turns": [["i am isaac, and my pet is named moose.", "hi isaac. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, isaac."]]}
+{"turns": [["i am isaac, and my pet is named pip.", "hi isaac. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, isaac."]]}
+{"turns": [["i am isaac, and my pet is named olive.", "hi isaac. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, isaac."]]}
+{"turns": [["i am isaac, and my pet is named rusty.", "hi isaac. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, isaac."]]}
+{"turns": [["i am isaac, and my pet is named pebble.", "hi isaac. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, isaac."]]}
+{"turns": [["i am isaac, and my pet is named cocoa.", "hi isaac. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, isaac."]]}
+{"turns": [["i am isaac, and my pet is named maple.", "hi isaac. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, isaac."]]}
+{"turns": [["i am isaac and my favorite food is mango.", "mango sounds tasty, isaac."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am isaac and my favorite food is soup.", "soup sounds tasty, isaac."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am isaac and my favorite food is rice.", "rice sounds tasty, isaac."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am isaac and my favorite food is peaches.", "peaches sounds tasty, isaac."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am isaac and my favorite food is pretzels.", "pretzels sounds tasty, isaac."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am isaac and my favorite food is noodles.", "noodles sounds tasty, isaac."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am isaac and my favorite food is yogurt.", "yogurt sounds tasty, isaac."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am isaac and my favorite food is apples.", "apples sounds tasty, isaac."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is priya.", "nice to meet you, priya."], ["what name did i tell you?", "you told me your name is priya."]]}
+{"turns": [["please call me priya.", "okay, priya."], ["who are you talking to?", "i am talking to priya."]]}
+{"turns": [["i am priya, and my pet is named biscuit.", "hi priya. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, priya."]]}
+{"turns": [["i am priya, and my pet is named pepper.", "hi priya. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, priya."]]}
+{"turns": [["i am priya, and my pet is named noodle.", "hi priya. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, priya."]]}
+{"turns": [["i am priya, and my pet is named comet.", "hi priya. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, priya."]]}
+{"turns": [["i am priya, and my pet is named willow.", "hi priya. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, priya."]]}
+{"turns": [["i am priya, and my pet is named moose.", "hi priya. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, priya."]]}
+{"turns": [["i am priya, and my pet is named pip.", "hi priya. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, priya."]]}
+{"turns": [["i am priya, and my pet is named olive.", "hi priya. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, priya."]]}
+{"turns": [["i am priya, and my pet is named rusty.", "hi priya. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, priya."]]}
+{"turns": [["i am priya, and my pet is named pebble.", "hi priya. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, priya."]]}
+{"turns": [["i am priya, and my pet is named cocoa.", "hi priya. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, priya."]]}
+{"turns": [["i am priya, and my pet is named maple.", "hi priya. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, priya."]]}
+{"turns": [["i am priya and my favorite food is mango.", "mango sounds tasty, priya."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am priya and my favorite food is soup.", "soup sounds tasty, priya."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am priya and my favorite food is rice.", "rice sounds tasty, priya."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am priya and my favorite food is peaches.", "peaches sounds tasty, priya."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am priya and my favorite food is pretzels.", "pretzels sounds tasty, priya."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am priya and my favorite food is noodles.", "noodles sounds tasty, priya."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am priya and my favorite food is yogurt.", "yogurt sounds tasty, priya."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am priya and my favorite food is apples.", "apples sounds tasty, priya."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is mateo.", "nice to meet you, mateo."], ["what name did i tell you?", "you told me your name is mateo."]]}
+{"turns": [["please call me mateo.", "okay, mateo."], ["who are you talking to?", "i am talking to mateo."]]}
+{"turns": [["i am mateo, and my pet is named biscuit.", "hi mateo. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, mateo."]]}
+{"turns": [["i am mateo, and my pet is named pepper.", "hi mateo. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, mateo."]]}
+{"turns": [["i am mateo, and my pet is named noodle.", "hi mateo. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, mateo."]]}
+{"turns": [["i am mateo, and my pet is named comet.", "hi mateo. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, mateo."]]}
+{"turns": [["i am mateo, and my pet is named willow.", "hi mateo. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, mateo."]]}
+{"turns": [["i am mateo, and my pet is named moose.", "hi mateo. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, mateo."]]}
+{"turns": [["i am mateo, and my pet is named pip.", "hi mateo. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, mateo."]]}
+{"turns": [["i am mateo, and my pet is named olive.", "hi mateo. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, mateo."]]}
+{"turns": [["i am mateo, and my pet is named rusty.", "hi mateo. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, mateo."]]}
+{"turns": [["i am mateo, and my pet is named pebble.", "hi mateo. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, mateo."]]}
+{"turns": [["i am mateo, and my pet is named cocoa.", "hi mateo. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, mateo."]]}
+{"turns": [["i am mateo, and my pet is named maple.", "hi mateo. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, mateo."]]}
+{"turns": [["i am mateo and my favorite food is mango.", "mango sounds tasty, mateo."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am mateo and my favorite food is soup.", "soup sounds tasty, mateo."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am mateo and my favorite food is rice.", "rice sounds tasty, mateo."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am mateo and my favorite food is peaches.", "peaches sounds tasty, mateo."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am mateo and my favorite food is pretzels.", "pretzels sounds tasty, mateo."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am mateo and my favorite food is noodles.", "noodles sounds tasty, mateo."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am mateo and my favorite food is yogurt.", "yogurt sounds tasty, mateo."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am mateo and my favorite food is apples.", "apples sounds tasty, mateo."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is sofia.", "nice to meet you, sofia."], ["what name did i tell you?", "you told me your name is sofia."]]}
+{"turns": [["please call me sofia.", "okay, sofia."], ["who are you talking to?", "i am talking to sofia."]]}
+{"turns": [["i am sofia, and my pet is named biscuit.", "hi sofia. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, sofia."]]}
+{"turns": [["i am sofia, and my pet is named pepper.", "hi sofia. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, sofia."]]}
+{"turns": [["i am sofia, and my pet is named noodle.", "hi sofia. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, sofia."]]}
+{"turns": [["i am sofia, and my pet is named comet.", "hi sofia. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, sofia."]]}
+{"turns": [["i am sofia, and my pet is named willow.", "hi sofia. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, sofia."]]}
+{"turns": [["i am sofia, and my pet is named moose.", "hi sofia. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, sofia."]]}
+{"turns": [["i am sofia, and my pet is named pip.", "hi sofia. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, sofia."]]}
+{"turns": [["i am sofia, and my pet is named olive.", "hi sofia. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, sofia."]]}
+{"turns": [["i am sofia, and my pet is named rusty.", "hi sofia. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, sofia."]]}
+{"turns": [["i am sofia, and my pet is named pebble.", "hi sofia. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, sofia."]]}
+{"turns": [["i am sofia, and my pet is named cocoa.", "hi sofia. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, sofia."]]}
+{"turns": [["i am sofia, and my pet is named maple.", "hi sofia. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, sofia."]]}
+{"turns": [["i am sofia and my favorite food is mango.", "mango sounds tasty, sofia."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am sofia and my favorite food is soup.", "soup sounds tasty, sofia."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am sofia and my favorite food is rice.", "rice sounds tasty, sofia."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am sofia and my favorite food is peaches.", "peaches sounds tasty, sofia."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am sofia and my favorite food is pretzels.", "pretzels sounds tasty, sofia."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am sofia and my favorite food is noodles.", "noodles sounds tasty, sofia."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am sofia and my favorite food is yogurt.", "yogurt sounds tasty, sofia."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am sofia and my favorite food is apples.", "apples sounds tasty, sofia."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is elijah.", "nice to meet you, elijah."], ["what name did i tell you?", "you told me your name is elijah."]]}
+{"turns": [["please call me elijah.", "okay, elijah."], ["who are you talking to?", "i am talking to elijah."]]}
+{"turns": [["i am elijah, and my pet is named biscuit.", "hi elijah. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, elijah."]]}
+{"turns": [["i am elijah, and my pet is named pepper.", "hi elijah. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, elijah."]]}
+{"turns": [["i am elijah, and my pet is named noodle.", "hi elijah. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, elijah."]]}
+{"turns": [["i am elijah, and my pet is named comet.", "hi elijah. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, elijah."]]}
+{"turns": [["i am elijah, and my pet is named willow.", "hi elijah. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, elijah."]]}
+{"turns": [["i am elijah, and my pet is named moose.", "hi elijah. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, elijah."]]}
+{"turns": [["i am elijah, and my pet is named pip.", "hi elijah. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, elijah."]]}
+{"turns": [["i am elijah, and my pet is named olive.", "hi elijah. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, elijah."]]}
+{"turns": [["i am elijah, and my pet is named rusty.", "hi elijah. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, elijah."]]}
+{"turns": [["i am elijah, and my pet is named pebble.", "hi elijah. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, elijah."]]}
+{"turns": [["i am elijah, and my pet is named cocoa.", "hi elijah. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, elijah."]]}
+{"turns": [["i am elijah, and my pet is named maple.", "hi elijah. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, elijah."]]}
+{"turns": [["i am elijah and my favorite food is mango.", "mango sounds tasty, elijah."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am elijah and my favorite food is soup.", "soup sounds tasty, elijah."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am elijah and my favorite food is rice.", "rice sounds tasty, elijah."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am elijah and my favorite food is peaches.", "peaches sounds tasty, elijah."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am elijah and my favorite food is pretzels.", "pretzels sounds tasty, elijah."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am elijah and my favorite food is noodles.", "noodles sounds tasty, elijah."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am elijah and my favorite food is yogurt.", "yogurt sounds tasty, elijah."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am elijah and my favorite food is apples.", "apples sounds tasty, elijah."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is amira.", "nice to meet you, amira."], ["what name did i tell you?", "you told me your name is amira."]]}
+{"turns": [["please call me amira.", "okay, amira."], ["who are you talking to?", "i am talking to amira."]]}
+{"turns": [["i am amira, and my pet is named biscuit.", "hi amira. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, amira."]]}
+{"turns": [["i am amira, and my pet is named pepper.", "hi amira. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, amira."]]}
+{"turns": [["i am amira, and my pet is named noodle.", "hi amira. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, amira."]]}
+{"turns": [["i am amira, and my pet is named comet.", "hi amira. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, amira."]]}
+{"turns": [["i am amira, and my pet is named willow.", "hi amira. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, amira."]]}
+{"turns": [["i am amira, and my pet is named moose.", "hi amira. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, amira."]]}
+{"turns": [["i am amira, and my pet is named pip.", "hi amira. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, amira."]]}
+{"turns": [["i am amira, and my pet is named olive.", "hi amira. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, amira."]]}
+{"turns": [["i am amira, and my pet is named rusty.", "hi amira. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, amira."]]}
+{"turns": [["i am amira, and my pet is named pebble.", "hi amira. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, amira."]]}
+{"turns": [["i am amira, and my pet is named cocoa.", "hi amira. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, amira."]]}
+{"turns": [["i am amira, and my pet is named maple.", "hi amira. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, amira."]]}
+{"turns": [["i am amira and my favorite food is mango.", "mango sounds tasty, amira."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am amira and my favorite food is soup.", "soup sounds tasty, amira."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am amira and my favorite food is rice.", "rice sounds tasty, amira."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am amira and my favorite food is peaches.", "peaches sounds tasty, amira."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am amira and my favorite food is pretzels.", "pretzels sounds tasty, amira."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am amira and my favorite food is noodles.", "noodles sounds tasty, amira."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am amira and my favorite food is yogurt.", "yogurt sounds tasty, amira."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am amira and my favorite food is apples.", "apples sounds tasty, amira."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is noah.", "nice to meet you, noah."], ["what name did i tell you?", "you told me your name is noah."]]}
+{"turns": [["please call me noah.", "okay, noah."], ["who are you talking to?", "i am talking to noah."]]}
+{"turns": [["i am noah, and my pet is named biscuit.", "hi noah. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, noah."]]}
+{"turns": [["i am noah, and my pet is named pepper.", "hi noah. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, noah."]]}
+{"turns": [["i am noah, and my pet is named noodle.", "hi noah. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, noah."]]}
+{"turns": [["i am noah, and my pet is named comet.", "hi noah. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, noah."]]}
+{"turns": [["i am noah, and my pet is named willow.", "hi noah. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, noah."]]}
+{"turns": [["i am noah, and my pet is named moose.", "hi noah. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, noah."]]}
+{"turns": [["i am noah, and my pet is named pip.", "hi noah. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, noah."]]}
+{"turns": [["i am noah, and my pet is named olive.", "hi noah. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, noah."]]}
+{"turns": [["i am noah, and my pet is named rusty.", "hi noah. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, noah."]]}
+{"turns": [["i am noah, and my pet is named pebble.", "hi noah. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, noah."]]}
+{"turns": [["i am noah, and my pet is named cocoa.", "hi noah. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, noah."]]}
+{"turns": [["i am noah, and my pet is named maple.", "hi noah. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, noah."]]}
+{"turns": [["i am noah and my favorite food is mango.", "mango sounds tasty, noah."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am noah and my favorite food is soup.", "soup sounds tasty, noah."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am noah and my favorite food is rice.", "rice sounds tasty, noah."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am noah and my favorite food is peaches.", "peaches sounds tasty, noah."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am noah and my favorite food is pretzels.", "pretzels sounds tasty, noah."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am noah and my favorite food is noodles.", "noodles sounds tasty, noah."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am noah and my favorite food is yogurt.", "yogurt sounds tasty, noah."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am noah and my favorite food is apples.", "apples sounds tasty, noah."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is chloe.", "nice to meet you, chloe."], ["what name did i tell you?", "you told me your name is chloe."]]}
+{"turns": [["please call me chloe.", "okay, chloe."], ["who are you talking to?", "i am talking to chloe."]]}
+{"turns": [["i am chloe, and my pet is named biscuit.", "hi chloe. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, chloe."]]}
+{"turns": [["i am chloe, and my pet is named pepper.", "hi chloe. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, chloe."]]}
+{"turns": [["i am chloe, and my pet is named noodle.", "hi chloe. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, chloe."]]}
+{"turns": [["i am chloe, and my pet is named comet.", "hi chloe. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, chloe."]]}
+{"turns": [["i am chloe, and my pet is named willow.", "hi chloe. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, chloe."]]}
+{"turns": [["i am chloe, and my pet is named moose.", "hi chloe. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, chloe."]]}
+{"turns": [["i am chloe, and my pet is named pip.", "hi chloe. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, chloe."]]}
+{"turns": [["i am chloe, and my pet is named olive.", "hi chloe. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, chloe."]]}
+{"turns": [["i am chloe, and my pet is named rusty.", "hi chloe. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, chloe."]]}
+{"turns": [["i am chloe, and my pet is named pebble.", "hi chloe. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, chloe."]]}
+{"turns": [["i am chloe, and my pet is named cocoa.", "hi chloe. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, chloe."]]}
+{"turns": [["i am chloe, and my pet is named maple.", "hi chloe. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, chloe."]]}
+{"turns": [["i am chloe and my favorite food is mango.", "mango sounds tasty, chloe."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am chloe and my favorite food is soup.", "soup sounds tasty, chloe."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am chloe and my favorite food is rice.", "rice sounds tasty, chloe."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am chloe and my favorite food is peaches.", "peaches sounds tasty, chloe."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am chloe and my favorite food is pretzels.", "pretzels sounds tasty, chloe."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am chloe and my favorite food is noodles.", "noodles sounds tasty, chloe."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am chloe and my favorite food is yogurt.", "yogurt sounds tasty, chloe."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am chloe and my favorite food is apples.", "apples sounds tasty, chloe."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is omar.", "nice to meet you, omar."], ["what name did i tell you?", "you told me your name is omar."]]}
+{"turns": [["please call me omar.", "okay, omar."], ["who are you talking to?", "i am talking to omar."]]}
+{"turns": [["i am omar, and my pet is named biscuit.", "hi omar. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, omar."]]}
+{"turns": [["i am omar, and my pet is named pepper.", "hi omar. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, omar."]]}
+{"turns": [["i am omar, and my pet is named noodle.", "hi omar. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, omar."]]}
+{"turns": [["i am omar, and my pet is named comet.", "hi omar. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, omar."]]}
+{"turns": [["i am omar, and my pet is named willow.", "hi omar. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, omar."]]}
+{"turns": [["i am omar, and my pet is named moose.", "hi omar. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, omar."]]}
+{"turns": [["i am omar, and my pet is named pip.", "hi omar. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, omar."]]}
+{"turns": [["i am omar, and my pet is named olive.", "hi omar. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, omar."]]}
+{"turns": [["i am omar, and my pet is named rusty.", "hi omar. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, omar."]]}
+{"turns": [["i am omar, and my pet is named pebble.", "hi omar. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, omar."]]}
+{"turns": [["i am omar, and my pet is named cocoa.", "hi omar. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, omar."]]}
+{"turns": [["i am omar, and my pet is named maple.", "hi omar. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, omar."]]}
+{"turns": [["i am omar and my favorite food is mango.", "mango sounds tasty, omar."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am omar and my favorite food is soup.", "soup sounds tasty, omar."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am omar and my favorite food is rice.", "rice sounds tasty, omar."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am omar and my favorite food is peaches.", "peaches sounds tasty, omar."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am omar and my favorite food is pretzels.", "pretzels sounds tasty, omar."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am omar and my favorite food is noodles.", "noodles sounds tasty, omar."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am omar and my favorite food is yogurt.", "yogurt sounds tasty, omar."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am omar and my favorite food is apples.", "apples sounds tasty, omar."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is ruby.", "nice to meet you, ruby."], ["what name did i tell you?", "you told me your name is ruby."]]}
+{"turns": [["please call me ruby.", "okay, ruby."], ["who are you talking to?", "i am talking to ruby."]]}
+{"turns": [["i am ruby, and my pet is named biscuit.", "hi ruby. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, ruby."]]}
+{"turns": [["i am ruby, and my pet is named pepper.", "hi ruby. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, ruby."]]}
+{"turns": [["i am ruby, and my pet is named noodle.", "hi ruby. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, ruby."]]}
+{"turns": [["i am ruby, and my pet is named comet.", "hi ruby. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, ruby."]]}
+{"turns": [["i am ruby, and my pet is named willow.", "hi ruby. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, ruby."]]}
+{"turns": [["i am ruby, and my pet is named moose.", "hi ruby. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, ruby."]]}
+{"turns": [["i am ruby, and my pet is named pip.", "hi ruby. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, ruby."]]}
+{"turns": [["i am ruby, and my pet is named olive.", "hi ruby. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, ruby."]]}
+{"turns": [["i am ruby, and my pet is named rusty.", "hi ruby. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, ruby."]]}
+{"turns": [["i am ruby, and my pet is named pebble.", "hi ruby. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, ruby."]]}
+{"turns": [["i am ruby, and my pet is named cocoa.", "hi ruby. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, ruby."]]}
+{"turns": [["i am ruby, and my pet is named maple.", "hi ruby. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, ruby."]]}
+{"turns": [["i am ruby and my favorite food is mango.", "mango sounds tasty, ruby."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am ruby and my favorite food is soup.", "soup sounds tasty, ruby."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am ruby and my favorite food is rice.", "rice sounds tasty, ruby."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am ruby and my favorite food is peaches.", "peaches sounds tasty, ruby."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am ruby and my favorite food is pretzels.", "pretzels sounds tasty, ruby."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am ruby and my favorite food is noodles.", "noodles sounds tasty, ruby."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am ruby and my favorite food is yogurt.", "yogurt sounds tasty, ruby."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am ruby and my favorite food is apples.", "apples sounds tasty, ruby."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is theo.", "nice to meet you, theo."], ["what name did i tell you?", "you told me your name is theo."]]}
+{"turns": [["please call me theo.", "okay, theo."], ["who are you talking to?", "i am talking to theo."]]}
+{"turns": [["i am theo, and my pet is named biscuit.", "hi theo. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, theo."]]}
+{"turns": [["i am theo, and my pet is named pepper.", "hi theo. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, theo."]]}
+{"turns": [["i am theo, and my pet is named noodle.", "hi theo. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, theo."]]}
+{"turns": [["i am theo, and my pet is named comet.", "hi theo. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, theo."]]}
+{"turns": [["i am theo, and my pet is named willow.", "hi theo. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, theo."]]}
+{"turns": [["i am theo, and my pet is named moose.", "hi theo. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, theo."]]}
+{"turns": [["i am theo, and my pet is named pip.", "hi theo. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, theo."]]}
+{"turns": [["i am theo, and my pet is named olive.", "hi theo. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, theo."]]}
+{"turns": [["i am theo, and my pet is named rusty.", "hi theo. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, theo."]]}
+{"turns": [["i am theo, and my pet is named pebble.", "hi theo. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, theo."]]}
+{"turns": [["i am theo, and my pet is named cocoa.", "hi theo. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, theo."]]}
+{"turns": [["i am theo, and my pet is named maple.", "hi theo. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, theo."]]}
+{"turns": [["i am theo and my favorite food is mango.", "mango sounds tasty, theo."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am theo and my favorite food is soup.", "soup sounds tasty, theo."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am theo and my favorite food is rice.", "rice sounds tasty, theo."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am theo and my favorite food is peaches.", "peaches sounds tasty, theo."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am theo and my favorite food is pretzels.", "pretzels sounds tasty, theo."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am theo and my favorite food is noodles.", "noodles sounds tasty, theo."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am theo and my favorite food is yogurt.", "yogurt sounds tasty, theo."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am theo and my favorite food is apples.", "apples sounds tasty, theo."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is ines.", "nice to meet you, ines."], ["what name did i tell you?", "you told me your name is ines."]]}
+{"turns": [["please call me ines.", "okay, ines."], ["who are you talking to?", "i am talking to ines."]]}
+{"turns": [["i am ines, and my pet is named biscuit.", "hi ines. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, ines."]]}
+{"turns": [["i am ines, and my pet is named pepper.", "hi ines. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, ines."]]}
+{"turns": [["i am ines, and my pet is named noodle.", "hi ines. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, ines."]]}
+{"turns": [["i am ines, and my pet is named comet.", "hi ines. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, ines."]]}
+{"turns": [["i am ines, and my pet is named willow.", "hi ines. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, ines."]]}
+{"turns": [["i am ines, and my pet is named moose.", "hi ines. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, ines."]]}
+{"turns": [["i am ines, and my pet is named pip.", "hi ines. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, ines."]]}
+{"turns": [["i am ines, and my pet is named olive.", "hi ines. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, ines."]]}
+{"turns": [["i am ines, and my pet is named rusty.", "hi ines. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, ines."]]}
+{"turns": [["i am ines, and my pet is named pebble.", "hi ines. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, ines."]]}
+{"turns": [["i am ines, and my pet is named cocoa.", "hi ines. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, ines."]]}
+{"turns": [["i am ines, and my pet is named maple.", "hi ines. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, ines."]]}
+{"turns": [["i am ines and my favorite food is mango.", "mango sounds tasty, ines."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am ines and my favorite food is soup.", "soup sounds tasty, ines."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am ines and my favorite food is rice.", "rice sounds tasty, ines."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am ines and my favorite food is peaches.", "peaches sounds tasty, ines."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am ines and my favorite food is pretzels.", "pretzels sounds tasty, ines."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am ines and my favorite food is noodles.", "noodles sounds tasty, ines."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am ines and my favorite food is yogurt.", "yogurt sounds tasty, ines."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am ines and my favorite food is apples.", "apples sounds tasty, ines."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is malik.", "nice to meet you, malik."], ["what name did i tell you?", "you told me your name is malik."]]}
+{"turns": [["please call me malik.", "okay, malik."], ["who are you talking to?", "i am talking to malik."]]}
+{"turns": [["i am malik, and my pet is named biscuit.", "hi malik. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, malik."]]}
+{"turns": [["i am malik, and my pet is named pepper.", "hi malik. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, malik."]]}
+{"turns": [["i am malik, and my pet is named noodle.", "hi malik. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, malik."]]}
+{"turns": [["i am malik, and my pet is named comet.", "hi malik. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, malik."]]}
+{"turns": [["i am malik, and my pet is named willow.", "hi malik. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, malik."]]}
+{"turns": [["i am malik, and my pet is named moose.", "hi malik. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, malik."]]}
+{"turns": [["i am malik, and my pet is named pip.", "hi malik. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, malik."]]}
+{"turns": [["i am malik, and my pet is named olive.", "hi malik. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, malik."]]}
+{"turns": [["i am malik, and my pet is named rusty.", "hi malik. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, malik."]]}
+{"turns": [["i am malik, and my pet is named pebble.", "hi malik. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, malik."]]}
+{"turns": [["i am malik, and my pet is named cocoa.", "hi malik. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, malik."]]}
+{"turns": [["i am malik, and my pet is named maple.", "hi malik. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, malik."]]}
+{"turns": [["i am malik and my favorite food is mango.", "mango sounds tasty, malik."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am malik and my favorite food is soup.", "soup sounds tasty, malik."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am malik and my favorite food is rice.", "rice sounds tasty, malik."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am malik and my favorite food is peaches.", "peaches sounds tasty, malik."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am malik and my favorite food is pretzels.", "pretzels sounds tasty, malik."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am malik and my favorite food is noodles.", "noodles sounds tasty, malik."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am malik and my favorite food is yogurt.", "yogurt sounds tasty, malik."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am malik and my favorite food is apples.", "apples sounds tasty, malik."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is yara.", "nice to meet you, yara."], ["what name did i tell you?", "you told me your name is yara."]]}
+{"turns": [["please call me yara.", "okay, yara."], ["who are you talking to?", "i am talking to yara."]]}
+{"turns": [["i am yara, and my pet is named biscuit.", "hi yara. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, yara."]]}
+{"turns": [["i am yara, and my pet is named pepper.", "hi yara. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, yara."]]}
+{"turns": [["i am yara, and my pet is named noodle.", "hi yara. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, yara."]]}
+{"turns": [["i am yara, and my pet is named comet.", "hi yara. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, yara."]]}
+{"turns": [["i am yara, and my pet is named willow.", "hi yara. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, yara."]]}
+{"turns": [["i am yara, and my pet is named moose.", "hi yara. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, yara."]]}
+{"turns": [["i am yara, and my pet is named pip.", "hi yara. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, yara."]]}
+{"turns": [["i am yara, and my pet is named olive.", "hi yara. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, yara."]]}
+{"turns": [["i am yara, and my pet is named rusty.", "hi yara. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, yara."]]}
+{"turns": [["i am yara, and my pet is named pebble.", "hi yara. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, yara."]]}
+{"turns": [["i am yara, and my pet is named cocoa.", "hi yara. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, yara."]]}
+{"turns": [["i am yara, and my pet is named maple.", "hi yara. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, yara."]]}
+{"turns": [["i am yara and my favorite food is mango.", "mango sounds tasty, yara."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am yara and my favorite food is soup.", "soup sounds tasty, yara."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am yara and my favorite food is rice.", "rice sounds tasty, yara."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am yara and my favorite food is peaches.", "peaches sounds tasty, yara."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am yara and my favorite food is pretzels.", "pretzels sounds tasty, yara."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am yara and my favorite food is noodles.", "noodles sounds tasty, yara."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am yara and my favorite food is yogurt.", "yogurt sounds tasty, yara."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am yara and my favorite food is apples.", "apples sounds tasty, yara."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is hugo.", "nice to meet you, hugo."], ["what name did i tell you?", "you told me your name is hugo."]]}
+{"turns": [["please call me hugo.", "okay, hugo."], ["who are you talking to?", "i am talking to hugo."]]}
+{"turns": [["i am hugo, and my pet is named biscuit.", "hi hugo. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, hugo."]]}
+{"turns": [["i am hugo, and my pet is named pepper.", "hi hugo. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, hugo."]]}
+{"turns": [["i am hugo, and my pet is named noodle.", "hi hugo. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, hugo."]]}
+{"turns": [["i am hugo, and my pet is named comet.", "hi hugo. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, hugo."]]}
+{"turns": [["i am hugo, and my pet is named willow.", "hi hugo. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, hugo."]]}
+{"turns": [["i am hugo, and my pet is named moose.", "hi hugo. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, hugo."]]}
+{"turns": [["i am hugo, and my pet is named pip.", "hi hugo. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, hugo."]]}
+{"turns": [["i am hugo, and my pet is named olive.", "hi hugo. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, hugo."]]}
+{"turns": [["i am hugo, and my pet is named rusty.", "hi hugo. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, hugo."]]}
+{"turns": [["i am hugo, and my pet is named pebble.", "hi hugo. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, hugo."]]}
+{"turns": [["i am hugo, and my pet is named cocoa.", "hi hugo. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, hugo."]]}
+{"turns": [["i am hugo, and my pet is named maple.", "hi hugo. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, hugo."]]}
+{"turns": [["i am hugo and my favorite food is mango.", "mango sounds tasty, hugo."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am hugo and my favorite food is soup.", "soup sounds tasty, hugo."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am hugo and my favorite food is rice.", "rice sounds tasty, hugo."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am hugo and my favorite food is peaches.", "peaches sounds tasty, hugo."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am hugo and my favorite food is pretzels.", "pretzels sounds tasty, hugo."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am hugo and my favorite food is noodles.", "noodles sounds tasty, hugo."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am hugo and my favorite food is yogurt.", "yogurt sounds tasty, hugo."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am hugo and my favorite food is apples.", "apples sounds tasty, hugo."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is leila.", "nice to meet you, leila."], ["what name did i tell you?", "you told me your name is leila."]]}
+{"turns": [["please call me leila.", "okay, leila."], ["who are you talking to?", "i am talking to leila."]]}
+{"turns": [["i am leila, and my pet is named biscuit.", "hi leila. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, leila."]]}
+{"turns": [["i am leila, and my pet is named pepper.", "hi leila. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, leila."]]}
+{"turns": [["i am leila, and my pet is named noodle.", "hi leila. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, leila."]]}
+{"turns": [["i am leila, and my pet is named comet.", "hi leila. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, leila."]]}
+{"turns": [["i am leila, and my pet is named willow.", "hi leila. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, leila."]]}
+{"turns": [["i am leila, and my pet is named moose.", "hi leila. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, leila."]]}
+{"turns": [["i am leila, and my pet is named pip.", "hi leila. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, leila."]]}
+{"turns": [["i am leila, and my pet is named olive.", "hi leila. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, leila."]]}
+{"turns": [["i am leila, and my pet is named rusty.", "hi leila. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, leila."]]}
+{"turns": [["i am leila, and my pet is named pebble.", "hi leila. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, leila."]]}
+{"turns": [["i am leila, and my pet is named cocoa.", "hi leila. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, leila."]]}
+{"turns": [["i am leila, and my pet is named maple.", "hi leila. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, leila."]]}
+{"turns": [["i am leila and my favorite food is mango.", "mango sounds tasty, leila."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am leila and my favorite food is soup.", "soup sounds tasty, leila."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am leila and my favorite food is rice.", "rice sounds tasty, leila."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am leila and my favorite food is peaches.", "peaches sounds tasty, leila."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am leila and my favorite food is pretzels.", "pretzels sounds tasty, leila."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am leila and my favorite food is noodles.", "noodles sounds tasty, leila."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am leila and my favorite food is yogurt.", "yogurt sounds tasty, leila."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am leila and my favorite food is apples.", "apples sounds tasty, leila."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is finn.", "nice to meet you, finn."], ["what name did i tell you?", "you told me your name is finn."]]}
+{"turns": [["please call me finn.", "okay, finn."], ["who are you talking to?", "i am talking to finn."]]}
+{"turns": [["i am finn, and my pet is named biscuit.", "hi finn. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, finn."]]}
+{"turns": [["i am finn, and my pet is named pepper.", "hi finn. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, finn."]]}
+{"turns": [["i am finn, and my pet is named noodle.", "hi finn. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, finn."]]}
+{"turns": [["i am finn, and my pet is named comet.", "hi finn. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, finn."]]}
+{"turns": [["i am finn, and my pet is named willow.", "hi finn. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, finn."]]}
+{"turns": [["i am finn, and my pet is named moose.", "hi finn. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, finn."]]}
+{"turns": [["i am finn, and my pet is named pip.", "hi finn. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, finn."]]}
+{"turns": [["i am finn, and my pet is named olive.", "hi finn. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, finn."]]}
+{"turns": [["i am finn, and my pet is named rusty.", "hi finn. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, finn."]]}
+{"turns": [["i am finn, and my pet is named pebble.", "hi finn. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, finn."]]}
+{"turns": [["i am finn, and my pet is named cocoa.", "hi finn. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, finn."]]}
+{"turns": [["i am finn, and my pet is named maple.", "hi finn. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, finn."]]}
+{"turns": [["i am finn and my favorite food is mango.", "mango sounds tasty, finn."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am finn and my favorite food is soup.", "soup sounds tasty, finn."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am finn and my favorite food is rice.", "rice sounds tasty, finn."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am finn and my favorite food is peaches.", "peaches sounds tasty, finn."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am finn and my favorite food is pretzels.", "pretzels sounds tasty, finn."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am finn and my favorite food is noodles.", "noodles sounds tasty, finn."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am finn and my favorite food is yogurt.", "yogurt sounds tasty, finn."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am finn and my favorite food is apples.", "apples sounds tasty, finn."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is zara.", "nice to meet you, zara."], ["what name did i tell you?", "you told me your name is zara."]]}
+{"turns": [["please call me zara.", "okay, zara."], ["who are you talking to?", "i am talking to zara."]]}
+{"turns": [["i am zara, and my pet is named biscuit.", "hi zara. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, zara."]]}
+{"turns": [["i am zara, and my pet is named pepper.", "hi zara. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, zara."]]}
+{"turns": [["i am zara, and my pet is named noodle.", "hi zara. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, zara."]]}
+{"turns": [["i am zara, and my pet is named comet.", "hi zara. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, zara."]]}
+{"turns": [["i am zara, and my pet is named willow.", "hi zara. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, zara."]]}
+{"turns": [["i am zara, and my pet is named moose.", "hi zara. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, zara."]]}
+{"turns": [["i am zara, and my pet is named pip.", "hi zara. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, zara."]]}
+{"turns": [["i am zara, and my pet is named olive.", "hi zara. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, zara."]]}
+{"turns": [["i am zara, and my pet is named rusty.", "hi zara. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, zara."]]}
+{"turns": [["i am zara, and my pet is named pebble.", "hi zara. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, zara."]]}
+{"turns": [["i am zara, and my pet is named cocoa.", "hi zara. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, zara."]]}
+{"turns": [["i am zara, and my pet is named maple.", "hi zara. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, zara."]]}
+{"turns": [["i am zara and my favorite food is mango.", "mango sounds tasty, zara."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am zara and my favorite food is soup.", "soup sounds tasty, zara."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am zara and my favorite food is rice.", "rice sounds tasty, zara."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am zara and my favorite food is peaches.", "peaches sounds tasty, zara."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am zara and my favorite food is pretzels.", "pretzels sounds tasty, zara."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am zara and my favorite food is noodles.", "noodles sounds tasty, zara."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am zara and my favorite food is yogurt.", "yogurt sounds tasty, zara."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am zara and my favorite food is apples.", "apples sounds tasty, zara."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is nico.", "nice to meet you, nico."], ["what name did i tell you?", "you told me your name is nico."]]}
+{"turns": [["please call me nico.", "okay, nico."], ["who are you talking to?", "i am talking to nico."]]}
+{"turns": [["i am nico, and my pet is named biscuit.", "hi nico. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, nico."]]}
+{"turns": [["i am nico, and my pet is named pepper.", "hi nico. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, nico."]]}
+{"turns": [["i am nico, and my pet is named noodle.", "hi nico. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, nico."]]}
+{"turns": [["i am nico, and my pet is named comet.", "hi nico. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, nico."]]}
+{"turns": [["i am nico, and my pet is named willow.", "hi nico. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, nico."]]}
+{"turns": [["i am nico, and my pet is named moose.", "hi nico. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, nico."]]}
+{"turns": [["i am nico, and my pet is named pip.", "hi nico. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, nico."]]}
+{"turns": [["i am nico, and my pet is named olive.", "hi nico. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, nico."]]}
+{"turns": [["i am nico, and my pet is named rusty.", "hi nico. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, nico."]]}
+{"turns": [["i am nico, and my pet is named pebble.", "hi nico. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, nico."]]}
+{"turns": [["i am nico, and my pet is named cocoa.", "hi nico. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, nico."]]}
+{"turns": [["i am nico, and my pet is named maple.", "hi nico. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, nico."]]}
+{"turns": [["i am nico and my favorite food is mango.", "mango sounds tasty, nico."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am nico and my favorite food is soup.", "soup sounds tasty, nico."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am nico and my favorite food is rice.", "rice sounds tasty, nico."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am nico and my favorite food is peaches.", "peaches sounds tasty, nico."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am nico and my favorite food is pretzels.", "pretzels sounds tasty, nico."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am nico and my favorite food is noodles.", "noodles sounds tasty, nico."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am nico and my favorite food is yogurt.", "yogurt sounds tasty, nico."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am nico and my favorite food is apples.", "apples sounds tasty, nico."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is anika.", "nice to meet you, anika."], ["what name did i tell you?", "you told me your name is anika."]]}
+{"turns": [["please call me anika.", "okay, anika."], ["who are you talking to?", "i am talking to anika."]]}
+{"turns": [["i am anika, and my pet is named biscuit.", "hi anika. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, anika."]]}
+{"turns": [["i am anika, and my pet is named pepper.", "hi anika. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, anika."]]}
+{"turns": [["i am anika, and my pet is named noodle.", "hi anika. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, anika."]]}
+{"turns": [["i am anika, and my pet is named comet.", "hi anika. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, anika."]]}
+{"turns": [["i am anika, and my pet is named willow.", "hi anika. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, anika."]]}
+{"turns": [["i am anika, and my pet is named moose.", "hi anika. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, anika."]]}
+{"turns": [["i am anika, and my pet is named pip.", "hi anika. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, anika."]]}
+{"turns": [["i am anika, and my pet is named olive.", "hi anika. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, anika."]]}
+{"turns": [["i am anika, and my pet is named rusty.", "hi anika. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, anika."]]}
+{"turns": [["i am anika, and my pet is named pebble.", "hi anika. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, anika."]]}
+{"turns": [["i am anika, and my pet is named cocoa.", "hi anika. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, anika."]]}
+{"turns": [["i am anika, and my pet is named maple.", "hi anika. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, anika."]]}
+{"turns": [["i am anika and my favorite food is mango.", "mango sounds tasty, anika."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am anika and my favorite food is soup.", "soup sounds tasty, anika."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am anika and my favorite food is rice.", "rice sounds tasty, anika."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am anika and my favorite food is peaches.", "peaches sounds tasty, anika."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am anika and my favorite food is pretzels.", "pretzels sounds tasty, anika."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am anika and my favorite food is noodles.", "noodles sounds tasty, anika."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am anika and my favorite food is yogurt.", "yogurt sounds tasty, anika."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am anika and my favorite food is apples.", "apples sounds tasty, anika."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is beau.", "nice to meet you, beau."], ["what name did i tell you?", "you told me your name is beau."]]}
+{"turns": [["please call me beau.", "okay, beau."], ["who are you talking to?", "i am talking to beau."]]}
+{"turns": [["i am beau, and my pet is named biscuit.", "hi beau. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, beau."]]}
+{"turns": [["i am beau, and my pet is named pepper.", "hi beau. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, beau."]]}
+{"turns": [["i am beau, and my pet is named noodle.", "hi beau. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, beau."]]}
+{"turns": [["i am beau, and my pet is named comet.", "hi beau. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, beau."]]}
+{"turns": [["i am beau, and my pet is named willow.", "hi beau. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, beau."]]}
+{"turns": [["i am beau, and my pet is named moose.", "hi beau. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, beau."]]}
+{"turns": [["i am beau, and my pet is named pip.", "hi beau. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, beau."]]}
+{"turns": [["i am beau, and my pet is named olive.", "hi beau. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, beau."]]}
+{"turns": [["i am beau, and my pet is named rusty.", "hi beau. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, beau."]]}
+{"turns": [["i am beau, and my pet is named pebble.", "hi beau. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, beau."]]}
+{"turns": [["i am beau, and my pet is named cocoa.", "hi beau. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, beau."]]}
+{"turns": [["i am beau, and my pet is named maple.", "hi beau. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, beau."]]}
+{"turns": [["i am beau and my favorite food is mango.", "mango sounds tasty, beau."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am beau and my favorite food is soup.", "soup sounds tasty, beau."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am beau and my favorite food is rice.", "rice sounds tasty, beau."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am beau and my favorite food is peaches.", "peaches sounds tasty, beau."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am beau and my favorite food is pretzels.", "pretzels sounds tasty, beau."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am beau and my favorite food is noodles.", "noodles sounds tasty, beau."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am beau and my favorite food is yogurt.", "yogurt sounds tasty, beau."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am beau and my favorite food is apples.", "apples sounds tasty, beau."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is sasha.", "nice to meet you, sasha."], ["what name did i tell you?", "you told me your name is sasha."]]}
+{"turns": [["please call me sasha.", "okay, sasha."], ["who are you talking to?", "i am talking to sasha."]]}
+{"turns": [["i am sasha, and my pet is named biscuit.", "hi sasha. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, sasha."]]}
+{"turns": [["i am sasha, and my pet is named pepper.", "hi sasha. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, sasha."]]}
+{"turns": [["i am sasha, and my pet is named noodle.", "hi sasha. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, sasha."]]}
+{"turns": [["i am sasha, and my pet is named comet.", "hi sasha. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, sasha."]]}
+{"turns": [["i am sasha, and my pet is named willow.", "hi sasha. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, sasha."]]}
+{"turns": [["i am sasha, and my pet is named moose.", "hi sasha. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, sasha."]]}
+{"turns": [["i am sasha, and my pet is named pip.", "hi sasha. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, sasha."]]}
+{"turns": [["i am sasha, and my pet is named olive.", "hi sasha. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, sasha."]]}
+{"turns": [["i am sasha, and my pet is named rusty.", "hi sasha. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, sasha."]]}
+{"turns": [["i am sasha, and my pet is named pebble.", "hi sasha. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, sasha."]]}
+{"turns": [["i am sasha, and my pet is named cocoa.", "hi sasha. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, sasha."]]}
+{"turns": [["i am sasha, and my pet is named maple.", "hi sasha. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, sasha."]]}
+{"turns": [["i am sasha and my favorite food is mango.", "mango sounds tasty, sasha."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am sasha and my favorite food is soup.", "soup sounds tasty, sasha."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am sasha and my favorite food is rice.", "rice sounds tasty, sasha."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am sasha and my favorite food is peaches.", "peaches sounds tasty, sasha."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am sasha and my favorite food is pretzels.", "pretzels sounds tasty, sasha."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am sasha and my favorite food is noodles.", "noodles sounds tasty, sasha."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am sasha and my favorite food is yogurt.", "yogurt sounds tasty, sasha."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am sasha and my favorite food is apples.", "apples sounds tasty, sasha."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["my name is idris.", "nice to meet you, idris."], ["what name did i tell you?", "you told me your name is idris."]]}
+{"turns": [["please call me idris.", "okay, idris."], ["who are you talking to?", "i am talking to idris."]]}
+{"turns": [["i am idris, and my pet is named biscuit.", "hi idris. biscuit is a lovely name."], ["what did i call my pet?", "you called your pet biscuit, idris."]]}
+{"turns": [["i am idris, and my pet is named pepper.", "hi idris. pepper is a lovely name."], ["what did i call my pet?", "you called your pet pepper, idris."]]}
+{"turns": [["i am idris, and my pet is named noodle.", "hi idris. noodle is a lovely name."], ["what did i call my pet?", "you called your pet noodle, idris."]]}
+{"turns": [["i am idris, and my pet is named comet.", "hi idris. comet is a lovely name."], ["what did i call my pet?", "you called your pet comet, idris."]]}
+{"turns": [["i am idris, and my pet is named willow.", "hi idris. willow is a lovely name."], ["what did i call my pet?", "you called your pet willow, idris."]]}
+{"turns": [["i am idris, and my pet is named moose.", "hi idris. moose is a lovely name."], ["what did i call my pet?", "you called your pet moose, idris."]]}
+{"turns": [["i am idris, and my pet is named pip.", "hi idris. pip is a lovely name."], ["what did i call my pet?", "you called your pet pip, idris."]]}
+{"turns": [["i am idris, and my pet is named olive.", "hi idris. olive is a lovely name."], ["what did i call my pet?", "you called your pet olive, idris."]]}
+{"turns": [["i am idris, and my pet is named rusty.", "hi idris. rusty is a lovely name."], ["what did i call my pet?", "you called your pet rusty, idris."]]}
+{"turns": [["i am idris, and my pet is named pebble.", "hi idris. pebble is a lovely name."], ["what did i call my pet?", "you called your pet pebble, idris."]]}
+{"turns": [["i am idris, and my pet is named cocoa.", "hi idris. cocoa is a lovely name."], ["what did i call my pet?", "you called your pet cocoa, idris."]]}
+{"turns": [["i am idris, and my pet is named maple.", "hi idris. maple is a lovely name."], ["what did i call my pet?", "you called your pet maple, idris."]]}
+{"turns": [["i am idris and my favorite food is mango.", "mango sounds tasty, idris."], ["what food did i say i like?", "you said you like mango."]]}
+{"turns": [["i am idris and my favorite food is soup.", "soup sounds tasty, idris."], ["what food did i say i like?", "you said you like soup."]]}
+{"turns": [["i am idris and my favorite food is rice.", "rice sounds tasty, idris."], ["what food did i say i like?", "you said you like rice."]]}
+{"turns": [["i am idris and my favorite food is peaches.", "peaches sounds tasty, idris."], ["what food did i say i like?", "you said you like peaches."]]}
+{"turns": [["i am idris and my favorite food is pretzels.", "pretzels sounds tasty, idris."], ["what food did i say i like?", "you said you like pretzels."]]}
+{"turns": [["i am idris and my favorite food is noodles.", "noodles sounds tasty, idris."], ["what food did i say i like?", "you said you like noodles."]]}
+{"turns": [["i am idris and my favorite food is yogurt.", "yogurt sounds tasty, idris."], ["what food did i say i like?", "you said you like yogurt."]]}
+{"turns": [["i am idris and my favorite food is apples.", "apples sounds tasty, idris."], ["what food did i say i like?", "you said you like apples."]]}
+{"turns": [["i am painting with red.", "red is a strong color to paint with."], ["which color did i say i am using?", "you said you are using red."]]}
+{"turns": [["i am painting with blue.", "blue is a strong color to paint with."], ["which color did i say i am using?", "you said you are using blue."]]}
+{"turns": [["i am painting with purple.", "purple is a strong color to paint with."], ["which color did i say i am using?", "you said you are using purple."]]}
+{"turns": [["i am painting with orange.", "orange is a strong color to paint with."], ["which color did i say i am using?", "you said you are using orange."]]}
+{"turns": [["i am painting with teal.", "teal is a strong color to paint with."], ["which color did i say i am using?", "you said you are using teal."]]}
+{"turns": [["i am painting with gold.", "gold is a strong color to paint with."], ["which color did i say i am using?", "you said you are using gold."]]}
+{"turns": [["what is the capital of albania?", "the capital of albania is tirana."], ["and the capital of belgium?", "the capital of belgium is brussels."]]}
+{"turns": [["what is the capital of algeria?", "the capital of algeria is algiers."], ["and the capital of brazil?", "the capital of brazil is brasilia."]]}
+{"turns": [["what is the capital of angola?", "the capital of angola is luanda."], ["and the capital of bulgaria?", "the capital of bulgaria is sofia."]]}
+{"turns": [["what is the capital of argentina?", "the capital of argentina is buenos aires."], ["and the capital of cambodia?", "the capital of cambodia is phnom penh."]]}
+{"turns": [["what is the capital of armenia?", "the capital of armenia is yerevan."], ["and the capital of chile?", "the capital of chile is santiago."]]}
+{"turns": [["what is the capital of austria?", "the capital of austria is vienna."], ["and the capital of colombia?", "the capital of colombia is bogota."]]}
+{"turns": [["what is the capital of bangladesh?", "the capital of bangladesh is dhaka."], ["and the capital of costa rica?", "the capital of costa rica is san jose."]]}
+{"turns": [["what is the capital of belgium?", "the capital of belgium is brussels."], ["and the capital of croatia?", "the capital of croatia is zagreb."]]}
+{"turns": [["what is the capital of brazil?", "the capital of brazil is brasilia."], ["and the capital of cuba?", "the capital of cuba is havana."]]}
+{"turns": [["what is the capital of bulgaria?", "the capital of bulgaria is sofia."], ["and the capital of denmark?", "the capital of denmark is copenhagen."]]}
+{"turns": [["what is the capital of cambodia?", "the capital of cambodia is phnom penh."], ["and the capital of ecuador?", "the capital of ecuador is quito."]]}
+{"turns": [["what is the capital of chile?", "the capital of chile is santiago."], ["and the capital of ethiopia?", "the capital of ethiopia is addis ababa."]]}
+{"turns": [["what is the capital of colombia?", "the capital of colombia is bogota."], ["and the capital of finland?", "the capital of finland is helsinki."]]}
+{"turns": [["what is the capital of costa rica?", "the capital of costa rica is san jose."], ["and the capital of ghana?", "the capital of ghana is accra."]]}
+{"turns": [["what is the capital of croatia?", "the capital of croatia is zagreb."], ["and the capital of greece?", "the capital of greece is athens."]]}
+{"turns": [["what is the capital of cuba?", "the capital of cuba is havana."], ["and the capital of hungary?", "the capital of hungary is budapest."]]}
+{"turns": [["what is the capital of denmark?", "the capital of denmark is copenhagen."], ["and the capital of iceland?", "the capital of iceland is reykjavik."]]}
+{"turns": [["what is the capital of ecuador?", "the capital of ecuador is quito."], ["and the capital of india?", "the capital of india is new delhi."]]}
+{"turns": [["what is the capital of ethiopia?", "the capital of ethiopia is addis ababa."], ["and the capital of indonesia?", "the capital of indonesia is jakarta."]]}
+{"turns": [["what is the capital of finland?", "the capital of finland is helsinki."], ["and the capital of ireland?", "the capital of ireland is dublin."]]}
+{"turns": [["what is the capital of ghana?", "the capital of ghana is accra."], ["and the capital of kenya?", "the capital of kenya is nairobi."]]}
+{"turns": [["what is the capital of greece?", "the capital of greece is athens."], ["and the capital of malaysia?", "the capital of malaysia is kuala lumpur."]]}
+{"turns": [["what is the capital of hungary?", "the capital of hungary is budapest."], ["and the capital of mexico?", "the capital of mexico is mexico city."]]}
+{"turns": [["what is the capital of iceland?", "the capital of iceland is reykjavik."], ["and the capital of morocco?", "the capital of morocco is rabat."]]}

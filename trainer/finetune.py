@@ -16,8 +16,8 @@ forgetting is visible. Both losses cover only supervised reply tokens, like trai
 
 Environment: FT_STEPS (cap), BATCH (default 32), MIN_SHARE (default 0.5, the smallest share of
 a row's tokens that must come from the fine-tune sources), REPLAY (default 0.15), SOURCE
-(checkpoint to start from), COMPILE=0 (skip torch.compile on CUDA), FORCE=1 (run even if
-train.py is running; do not do that).
+(checkpoint to start from), PASSES (JSON object merged over the conversation weights),
+COMPILE=0 (skip torch.compile on CUDA), FORCE=1 (run even if train.py is running; do not do that).
 
 Usage: finetune.py [--eval-only]   reports best.pt per source and exits
 """
@@ -64,7 +64,9 @@ EVAL_EVERY = 500
 PATIENCE = 3
 # Expected times each conversation row is seen.
 PASSES = {"chat": 1, "assistant": 2, "qa": 3, "wiki": 1, "scratch": 10, "synthetic": 2}
+PASSES.update(json.loads(os.environ.get("PASSES", "{}")))
 CONVERSATION = tuple(PASSES)
+TRAINED = tuple(source for source in CONVERSATION if PASSES.get(source, 0) > 0)
 REPLAYED = ("stories", "continue", "web", "textbook", "wikitext")
 STORY_ROWS = 1000  # story rows scored during training to watch for forgetting
 
@@ -107,7 +109,7 @@ def group_report(
         tokens = counts[mask].sum()
         if mask.any() and tokens > 0:
             report[source] = (float(sums[mask].sum() / tokens), int(mask.sum()))
-    conversation = np.isin(labels, [sources.index(s) for s in CONVERSATION])
+    conversation = np.isin(labels, [sources.index(s) for s in TRAINED])
     tokens = counts[conversation].sum()
     report["conversation"] = (float(sums[conversation].sum() / max(1, tokens)), int(conversation.sum()))
     return report
@@ -197,7 +199,7 @@ def main() -> None:
         return
 
     # Quick evaluation during training: every conversation row plus a fixed sample of the rest.
-    conversation = np.isin(val_labels, [sources.index(s) for s in CONVERSATION])
+    conversation = np.isin(val_labels, [sources.index(s) for s in TRAINED])
     others = np.flatnonzero(~conversation)
     rng = np.random.default_rng(0)
     quick = np.sort(np.concatenate([np.flatnonzero(conversation), rng.choice(others, min(STORY_ROWS, len(others)), replace=False)]))

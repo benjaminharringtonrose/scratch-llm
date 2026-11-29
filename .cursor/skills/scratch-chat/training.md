@@ -39,7 +39,7 @@ Python output piped through `grep` is block-buffered. Use `PYTHONUNBUFFERED=1` a
 | `qa` | Dolly `open_qa`, `general_qa`, `closed_qa` (context prepended) | Single turn, short answers |
 | `wiki` | Simple English Wikipedia 20231101 (`WIKI` articles, default 300k) | "what is {title}?" or "tell me about {title}." -> first two lead sentences. Film-credit answers are left out. |
 | `scratch` | `trainer/scratch_data.json` | Hand-written identity (every question × every answer in a group), jokes, knock-knock jokes, riddles, facts, "I don't know" answers |
-| `synthetic` | `trainer/synthetic/*.jsonl` from `synth.py` | Conversations in Scratch's voice from a hosted model; empty until an API key is set |
+| `synthetic` | `trainer/synthetic/*.jsonl` from `build_conversations.py` or `synth.py` | Conversations in Scratch's voice. `build_conversations.py` writes them locally and leaves the eval prompts out. `synth.py` can add more with a hosted model. |
 | `web` | FineWeb-Edu `sample-10BT` (`WEB_CHARS`, default 1e9) | Plain text, cut at sentence ends |
 | `textbook` | Cosmopedia v2 in `smollm-corpus`, audiences young children to general (`TEXTBOOK_CHARS`, default 6e8) | Plain text |
 | `wikitext` | The same Simple Wikipedia articles, whole | Plain text. Film-credit sentences are left out of `wikitext`, `web`, and `textbook`; the rest of the article stays. `train.py` removes them from an existing build at startup. |
@@ -85,7 +85,7 @@ Every 500 steps it prints the "conversation" loss (validation rows whose main so
 
 ## Synthetic data
 
-`synth.py` asks a hosted model (`SYNTH_MODEL`, plus `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the environment or `trainer/.env`, which is gitignored) for conversations in eight categories (identity, jokes, facts, feelings, follow-ups, unsure, instructions, stories), drops any whose question is in the eval prompts, and appends to `trainer/synthetic/<category>.jsonl`. `--dry-run` prints a request without calling anything. Rebuild the data afterwards.
+`build_conversations.py` writes `trainer/synthetic/<category>.jsonl` locally, with no API key, and skips `evalset/prompts.json`. `synth.py` can append more by asking a hosted model (`SYNTH_MODEL`, plus `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the environment or `trainer/.env`). It drops any question that is in the eval prompts. `--dry-run` prints a request without calling anything. `prepare.py` packs these files into the training arrays, which are gitignored.
 
 ## Cloud GPU
 
