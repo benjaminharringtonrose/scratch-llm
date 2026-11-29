@@ -17,6 +17,8 @@ WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?|[^\s]")
 # Must match PRETOKEN in src/llm/tokenizer.ts.
 PRETOKEN = r" ?[a-z]+| ?[0-9]| ?[^\sa-z0-9]+|\s+"
 SPACE = re.compile(r"\s+")
+# Lead of a film article, for example "Jaws is a 1975 movie directed by...".
+FILM_CREDIT = re.compile(r"\b(?:19|20)\d\d\b.{0,80}\b(?:movie|film)\b|\bdirected by\b", re.IGNORECASE)
 
 
 def _byte_chars() -> list[str]:

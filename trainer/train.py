@@ -35,7 +35,7 @@ import torch
 import torch.nn.functional as F
 
 from model import CONFIG, ScratchGPT, count_parameters
-from text import BOS, BOT, EOS, PAD, USER, Tokenizer
+from text import BOS, BOT, EOS, FILM_CREDIT, PAD, USER, Tokenizer
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SCRATCH_DATA", ROOT / "data"))
@@ -217,6 +217,147 @@ def sample(model: ScratchGPT, tokenizer: Tokenizer, prompt: str, dev: torch.devi
     return tokenizer.decode(ids[start:]).strip()
 
 
+def _wiki_turns(ids: list[int]) -> list[list[list[int]]]:
+    """Documents in a packed wiki row, each a list of user/bot turns."""
+    docs: list[list[list[int]]] = []
+    turns: list[list[int]] = []
+    current: list[int] = []
+    for token in ids:
+        if token == BOS:
+            if current:
+                turns.append(current)
+            if turns:
+                docs.append(turns)
+            turns = []
+            current = []
+            continue
+        if token == USER and current:
+            turns.append(current)
+            current = [token]
+        else:
+            current.append(token)
+    if current:
+        turns.append(current)
+    if turns:
+        docs.append(turns)
+    return docs
+
+
+def _sentence_ends(tokenizer: Tokenizer) -> np.ndarray:
+    ends = np.zeros(len(tokenizer.pieces), dtype=bool)
+    for index in range(6, len(tokenizer.pieces)):
+        piece = tokenizer.decode([index]).rstrip().rstrip("\"'")
+        ends[index] = bool(piece) and piece[-1] in ".!?"
+    return ends
+
+
+def _without_film_sentences(ids: list[int], ends: np.ndarray, tokenizer: Tokenizer) -> tuple[list[int], int]:
+    """Drop film-credit sentences from plain-text documents. Other sentences in the row stay."""
+    dropped = 0
+    rebuilt: list[int] = []
+
+    def emit(tokens: list[int]) -> None:
+        nonlocal dropped
+        if not tokens:
+            return
+        eos = tokens[-1] == EOS
+        body = tokens[:-1] if eos else tokens
+        kept: list[int] = []
+        sentence: list[int] = []
+        for token in body:
+            sentence.append(token)
+            if ends[token]:
+                if FILM_CREDIT.search(tokenizer.decode(sentence)):
+                    dropped += 1
+                else:
+                    kept.extend(sentence)
+                sentence = []
+        if sentence:
+            if FILM_CREDIT.search(tokenizer.decode(sentence)):
+                dropped += 1
+            else:
+                kept.extend(sentence)
+        if kept:
+            rebuilt.append(BOS)
+            rebuilt.extend(kept)
+            if eos:
+                rebuilt.append(EOS)
+
+    document: list[int] = []
+    started = False
+    for token in ids:
+        if token == BOS:
+            if started:
+                emit(document)
+            started = True
+            document = []
+        else:
+            document.append(token)
+    if started:
+        emit(document)
+    return rebuilt, dropped
+
+
+def strip_film_credits(
+    rows: np.ndarray, mix: np.ndarray, sources: list[str], tokenizer: Tokenizer
+) -> tuple[np.ndarray, np.ndarray]:
+    """Remove the film-credit sentence and leave the rest of the row.
+
+    Wikipedia questions lose a film answer packed beside ordinary definitions. Plain text
+    loses a film's opening credit and keeps the article's other sentences.
+    """
+    wiki = sources.index("wiki")
+    plain = [sources.index(name) for name in ("web", "textbook", "wikitext") if name in sources]
+    ends = _sentence_ends(tokenizer)
+    answers = sentences = 0
+
+    wiki_rows = (mix[:, wiki] > 0) & np.isclose(mix.sum(axis=1), mix[:, wiki])
+    for index in np.flatnonzero(wiki_rows):
+        ids = [int(token) for token in rows[index] if int(token) != PAD]
+        kept_docs: list[list[int]] = []
+        for turns in _wiki_turns(ids):
+            kept: list[list[int]] = []
+            for turn in turns:
+                bot = turn.index(BOT) if BOT in turn else -1
+                end = turn.index(EOS) if EOS in turn else len(turn)
+                reply = tokenizer.decode(turn[bot + 1 : end]) if bot >= 0 else ""
+                if bot >= 0 and FILM_CREDIT.search(reply):
+                    answers += 1
+                    continue
+                kept.append(turn)
+            if kept:
+                kept_docs.append([BOS, *(token for turn in kept for token in turn)])
+        rebuilt = [token for doc in kept_docs for token in doc]
+        rows[index] = PAD
+        rows[index, : len(rebuilt)] = rebuilt
+        mix[index, wiki] = int((rows[index] != PAD).sum())
+
+    for label in plain:
+        chosen = (mix[:, label] > 0) & np.isclose(mix.sum(axis=1), mix[:, label])
+        for index in np.flatnonzero(chosen):
+            ids = [int(token) for token in rows[index] if int(token) != PAD]
+            if not FILM_CREDIT.search(tokenizer.decode(ids)):
+                continue
+            rebuilt, dropped = _without_film_sentences(ids, ends, tokenizer)
+            sentences += dropped
+            rows[index] = PAD
+            if len(rebuilt) > rows.shape[1]:
+                rebuilt = rebuilt[: rows.shape[1]]
+            rows[index, : len(rebuilt)] = rebuilt
+            mix[index, label] = int((rows[index] != PAD).sum())
+
+    keep = mix.sum(axis=1) > 0
+    removed = int((~keep).sum())
+    print(
+        f"dropped {answers} film-credit wiki answers and {sentences} film-credit sentences"
+        + (f", removing {removed} rows that had nothing else" if removed else ""),
+        flush=True,
+    )
+    if removed:
+        return rows[keep], mix[keep]
+    return rows, mix
+
+
 def main() -> None:
     info = json.loads((DATA / "info.json").read_text(encoding="utf-8"))
     tokenizer_text = (DATA / "tokenizer.json").read_text(encoding="utf-8")
@@ -224,9 +365,19 @@ def main() -> None:
     sources: list[str] = info["sources"]
     dev = device()
 
-    train_rows = np.load(DATA / "train.npy")
-    train_mix = np.load(DATA / "train_mix.npy").astype(np.float64)
-    val_rows = np.load(DATA / "val.npy")[:EVAL_ROWS]
+    train_rows, train_mix = strip_film_credits(
+        np.load(DATA / "train.npy"),
+        np.load(DATA / "train_mix.npy").astype(np.float64),
+        sources,
+        tokenizer,
+    )
+    val_rows, _ = strip_film_credits(
+        np.load(DATA / "val.npy"),
+        np.load(DATA / "val_mix.npy").astype(np.float64),
+        sources,
+        tokenizer,
+    )
+    val_rows = val_rows[:EVAL_ROWS]
     passes = np.array([PASSES[source] for source in sources], dtype=np.float64)
     row_weights = (train_mix @ passes) / np.maximum(1, train_mix.sum(axis=1))
     steps_total = math.ceil(row_weights.sum() / BATCH)

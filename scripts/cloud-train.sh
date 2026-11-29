@@ -90,7 +90,7 @@ run_in_tmux() {
     lines="$(printf '%s\n' "$out" | grep -v '^__RUNNING__$' || true)"
     if [[ -n "$lines" ]]; then
       seen=$((seen + $(printf '%s\n' "$lines" | wc -l)))
-      printf '%s\n' "$lines" | grep -E '^[a-z_]+: |parameters|val|step [0-9]*000 |best|stop|conversation|Error|error|Traceback|packing|tokenizer' || true
+      printf '%s\n' "$lines" | grep -E '^[a-z_]+: |parameters|val|step [0-9]*000 |best|stop|conversation|dropped |Error|error|Traceback|packing|tokenizer' || true
     fi
     grep -q '^__RUNNING__$' <<<"$out" || break
     sleep 30

@@ -37,12 +37,12 @@ Python output piped through `grep` is block-buffered. Use `PYTHONUNBUFFERED=1` a
 | `chat` | DailyDialog, EmpatheticDialogues, PersonaChat, BlendedSkillTalk | Both speaker offsets, consecutive turns filling `maxSeq`, windows overlap by one turn |
 | `assistant` | everyday-conversations, smol-smoltalk (`SMOLTALK`), smoltalk (`SMOLTALK_FULL` rows scanned), oasst1 rank-0 English | Stops at the first reply over 70 words, with markup, under 97% ASCII, or failing `clean_turn` |
 | `qa` | Dolly `open_qa`, `general_qa`, `closed_qa` (context prepended) | Single turn, short answers |
-| `wiki` | Simple English Wikipedia 20231101 (`WIKI` articles, default 300k) | "what is {title}?" or "tell me about {title}." -> first two lead sentences |
+| `wiki` | Simple English Wikipedia 20231101 (`WIKI` articles, default 300k) | "what is {title}?" or "tell me about {title}." -> first two lead sentences. Film-credit answers are left out. |
 | `scratch` | `trainer/scratch_data.json` | Hand-written identity (every question × every answer in a group), jokes, knock-knock jokes, riddles, facts, "I don't know" answers |
 | `synthetic` | `trainer/synthetic/*.jsonl` from `synth.py` | Conversations in Scratch's voice from a hosted model; empty until an API key is set |
 | `web` | FineWeb-Edu `sample-10BT` (`WEB_CHARS`, default 1e9) | Plain text, cut at sentence ends |
 | `textbook` | Cosmopedia v2 in `smollm-corpus`, audiences young children to general (`TEXTBOOK_CHARS`, default 6e8) | Plain text |
-| `wikitext` | The same Simple Wikipedia articles, whole | Plain text |
+| `wikitext` | The same Simple Wikipedia articles, whole | Plain text. Film-credit sentences are left out of `wikitext`, `web`, and `textbook`; the rest of the article stays. `train.py` removes them from an existing build at startup. |
 
 Cleaning: `clean()` fixes DailyDialog spacing and EmpatheticDialogues `_comma_` placeholders. Human dialogues with leftover placeholders (`[user 1]`, `<name>`, `_word_`) are dropped. In chat, assistant, and qa conversations, a turn whose reply names another assistant or persona ("my name is", ChatGPT, Llama), or opens with "once upon a time", splits the conversation and is dropped. Everything is lowercased by the tokenizer.
 

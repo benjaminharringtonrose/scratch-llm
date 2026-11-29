@@ -48,6 +48,7 @@ from train import (
     device,
     document_logits,
     learning_rate,
+    strip_film_credits,
     targets,
 )
 from train import PASSES as MAIN_PASSES
@@ -182,8 +183,14 @@ def main() -> None:
         flush=True,
     )
 
-    val_rows = torch.from_numpy(np.load(DATA / "val.npy").astype(np.int32)).to(dev)
-    val_labels = np.load(DATA / "val_mix.npy").argmax(axis=1)
+    val_np, val_mix = strip_film_credits(
+        np.load(DATA / "val.npy"),
+        np.load(DATA / "val_mix.npy").astype(np.float64),
+        sources,
+        tokenizer,
+    )
+    val_rows = torch.from_numpy(val_np.astype(np.int32)).to(dev)
+    val_labels = val_mix.argmax(axis=1)
     baseline = group_report(model, val_rows, val_labels, sources, autocast)
     print_report("source checkpoint, validation loss per source", baseline, None)
     if eval_only:
@@ -197,8 +204,12 @@ def main() -> None:
     quick_rows = val_rows[torch.from_numpy(quick).to(dev)]
     quick_labels = val_labels[quick]
 
-    train_rows = np.load(DATA / "train.npy")
-    train_mix = np.load(DATA / "train_mix.npy").astype(np.float64)
+    train_rows, train_mix = strip_film_credits(
+        np.load(DATA / "train.npy"),
+        np.load(DATA / "train_mix.npy").astype(np.float64),
+        sources,
+        tokenizer,
+    )
     totals = np.maximum(1, train_mix.sum(axis=1))
 
     def share(names: tuple[str, ...]) -> np.ndarray:

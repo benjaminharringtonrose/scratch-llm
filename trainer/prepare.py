@@ -48,7 +48,7 @@ import numpy as np
 from datasets import load_dataset
 
 from model import CONFIG
-from text import BOS, BOT, EOS, PAD, USER, Tokenizer, tokenize
+from text import BOS, BOT, EOS, FILM_CREDIT, PAD, USER, Tokenizer, tokenize
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SCRATCH_DATA", ROOT / "data"))
@@ -370,7 +370,8 @@ def load_wiki() -> tuple[list[list[Turn]], list[str]]:
         lead = clean(PARENS.sub("", body.split("\n", 1)[0]))
         sentences = SENTENCE.split(lead)
         reply = " ".join(sentences[:2])
-        if len(reply.split()) < 6 or not short_reply(reply):
+        # The article above stays in wikitext. The quiz line is the repeated "what is X?" answer.
+        if len(reply.split()) < 6 or not short_reply(reply) or FILM_CREDIT.search(reply):
             continue
         prompt = f"what is {title}?" if len(conversations) % 2 == 0 else f"tell me about {title}."
         conversations.append([(prompt, reply)])
@@ -690,6 +691,8 @@ def main() -> None:
     docs["synthetic"] = conversation_docs(tokenizer, synthetic, [str(i) for i in range(len(synthetic))], check=False)
     for source, texts in (("web", web), ("textbook", textbook), ("wikitext", articles)):
         print(f"cutting {source}", flush=True)
+        texts = [" ".join(part for part in SENTENCE.split(text) if not FILM_CREDIT.search(part)) for text in texts]
+        texts = [text for text in texts if len(text.split()) >= 30]
         docs[source] = text_docs(tokenizer, texts, ends)
         texts.clear()
 
