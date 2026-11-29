@@ -21,7 +21,7 @@ Specials, in order: pad 0, bos 1, eos 2, user 3, bot 4, unk 5. Pieces start at 6
 
 `Tokenizer` in `trainer/text.py` has two kinds. `bpe` (current) is byte-level BPE trained by Hugging Face `tokenizers` in `prepare.py` and saved as `{kind, pieces, merges}`; Python encodes through `tokenizers`, TypeScript reimplements the merge loop. See `app.md` for the pretokenizer and the parity check. `word` is the legacy list, regex `[a-z0-9]+(?:'[a-z]+)?|[^\s]`, decoded with a space before a word and none before punctuation. It stays so older checkpoints still export.
 
-`encodePrompt` writes `bos`, then `user …` or `bot … eos` for each turn, then a final `bot`. `fit` keeps the tail when the row exceeds `maxSeq`, forces `ids[0] = bos`, and restores a trailing `bot` if the original row ended with `bot`.
+`encodePrompt` writes `bos`, then `user …` or `bot … eos` for each turn, then a final `bot`. `fitContext` drops the oldest whole turns when the row exceeds `maxSeq`. The row still starts with `bos`. A span that does not fit keeps its role marker and the end of its text. The open reply, the final `bot` span with no `eos` yet, is kept ahead of older turns.
 
 ## Training
 

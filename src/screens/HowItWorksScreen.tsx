@@ -108,8 +108,11 @@ export function HowItWorksScreen() {
             <Text style={styles.paragraph}>
               A new Hello is stored as bos, user, hello, bot. The bot id is the
               cue that a reply should follow. If the row is longer than the
-              context window, the oldest ids are dropped. The first id is put
-              back to bos, and a prompt that ended on bot still ends on bot.
+              context window, the oldest whole turns are dropped and the row
+              still starts with bos. Newer turns stay whole, with their user
+              and bot markers. A single message that is itself too long keeps
+              its marker and the end of its text. A prompt that is waiting on a
+              reply still ends on bot.
             </Text>
           </Section>
 

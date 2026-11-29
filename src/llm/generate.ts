@@ -1,4 +1,5 @@
-import { Bos, Bot, Eos, Pad, Unk, User, decodeIds, encodePrompt, hasVocab, type ChatTurn } from './tokenizer';
+import { fitContext } from './context';
+import { Bos, Eos, Pad, Unk, User, decodeIds, encodePrompt, hasVocab, type ChatTurn } from './tokenizer';
 
 type LogitModel = {
   config: { maxSeq: number };
@@ -28,14 +29,6 @@ const DEFAULTS = {
   repetitionPenalty: 1.2,
   noRepeatNgram: 3,
 };
-
-function fit(ids: number[], maxSeq: number): number[] {
-  if (ids.length <= maxSeq) return ids;
-  const tail = ids.slice(ids.length - maxSeq);
-  tail[0] = Bos;
-  if (ids[ids.length - 1] === Bot) tail[tail.length - 1] = Bot;
-  return tail;
-}
 
 function banNgramRepeats(logits: Float64Array, generated: number[], size: number): void {
   if (size < 1 || generated.length < size - 1) return;
@@ -97,7 +90,7 @@ export async function generateReply(
   const ngram = options.noRepeatNgram ?? (words ? DEFAULTS.noRepeatNgram : 0);
   const random = options.random ?? Math.random;
 
-  let ids = fit(encodePrompt(history), model.config.maxSeq);
+  let ids = fitContext(encodePrompt(history), model.config.maxSeq).ids;
   const generated: number[] = [];
   let finished = false;
   for (let step = 0; step < maxNew; step++) {
@@ -105,7 +98,7 @@ export async function generateReply(
       finished = true;
       break;
     }
-    if (ids.length > model.config.maxSeq) ids = fit(ids, model.config.maxSeq);
+    if (ids.length > model.config.maxSeq) ids = fitContext(ids, model.config.maxSeq).ids;
     const logits = Float64Array.from(await model.lastLogits(ids));
     logits[Pad] = -Infinity;
     logits[Bos] = -Infinity;

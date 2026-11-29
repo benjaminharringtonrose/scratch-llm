@@ -36,6 +36,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from context import fit_context
 from model import ScratchGPT
 from text import BOS, BOT, EOS, PAD, UNK, USER, Tokenizer
 
@@ -83,13 +84,8 @@ def encode_chat(tokenizer: Tokenizer, turns: list[str]) -> list[int]:
 
 
 def fit(ids: list[int], max_seq: int) -> list[int]:
-    if len(ids) <= max_seq:
-        return ids
-    tail = ids[-max_seq:]
-    tail[0] = BOS
-    if ids[-1] == BOT:
-        tail[-1] = BOT
-    return tail
+    """Same turn-aware fit as src/llm/context.ts. Drops oldest whole turns first."""
+    return fit_context(ids, max_seq)["ids"]
 
 
 def pick(logits: np.ndarray, rng: np.random.Generator) -> int:

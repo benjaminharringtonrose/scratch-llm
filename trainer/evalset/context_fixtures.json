@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "already fits",
+      "maxSeq": 8,
+      "ids": [1, 3, 10, 4],
+      "expect": [1, 3, 10, 4],
+      "dropped": 0
+    },
+    {
+      "name": "exact fit is unchanged",
+      "maxSeq": 4,
+      "ids": [1, 3, 10, 4],
+      "expect": [1, 3, 10, 4],
+      "dropped": 0
+    },
+    {
+      "name": "long user turn keeps its marker and the tail",
+      "maxSeq": 8,
+      "ids": [1, 3, 10, 11, 12, 13, 14, 15, 16, 4],
+      "expect": [1, 3, 12, 13, 14, 15, 16, 4],
+      "dropped": 2
+    },
+    {
+      "name": "oldest whole turns are dropped first",
+      "maxSeq": 12,
+      "ids": [1, 3, 10, 11, 4, 12, 2, 3, 13, 14, 15, 4, 16, 17],
+      "expect": [1, 4, 12, 2, 3, 13, 14, 15, 4, 16, 17],
+      "dropped": 3
+    },
+    {
+      "name": "an overlong reply keeps bos, bot, and the reply tail",
+      "maxSeq": 4,
+      "ids": [1, 3, 10, 4, 11, 12, 13, 14],
+      "expect": [1, 4, 13, 14],
+      "dropped": 4
+    },
+    {
+      "name": "a gap before the first marker is not kept",
+      "maxSeq": 4,
+      "ids": [1, 9, 9, 3, 10, 4],
+      "expect": [1, 3, 10, 4],
+      "dropped": 2
+    },
+    {
+      "name": "closed turns drop the oldest span",
+      "maxSeq": 8,
+      "ids": [1, 3, 10, 11, 4, 12, 2, 3, 13, 4, 14, 2],
+      "expect": [1, 4, 2, 3, 13, 4, 14, 2],
+      "dropped": 4
+    },
+    {
+      "name": "maxSeq 2 keeps bos and the bot cue",
+      "maxSeq": 2,
+      "ids": [1, 3, 10, 4, 11, 12],
+      "expect": [1, 4],
+      "dropped": 4
+    },
+    {
+      "name": "a row with no leading bos still starts with bos",
+      "maxSeq": 3,
+      "ids": [3, 10, 11, 4],
+      "expect": [1, 4],
+      "dropped": 2
+    }
+  ]
+}
