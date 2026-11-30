@@ -1,0 +1,669 @@
+{
+ "source": "checkpoints/medium/best.pt",
+ "trained": {
+  "checkpoint": "checkpoints/medium/best.pt",
+  "step": 5000,
+  "val": {
+   "chat": 1.8310116529464722,
+   "cosmopedia": 2.1566078662872314,
+   "fineweb_edu": 3.114175319671631,
+   "scratch": 0.27125680446624756,
+   "stories": 1.5866459608078003,
+   "wikipedia": 2.5636982917785645
+  }
+ },
+ "knowledge": 0.45,
+ "conversation": 0.5833333333333334,
+ "answers": [
+  {
+   "question": "What is the capital of France?",
+   "answer": "The capital of France is Paris.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Japan?",
+   "answer": "The capital of Japan is Osaka.",
+   "pass": false
+  },
+  {
+   "question": "What is the capital of Italy?",
+   "answer": "The capital of Italy is Rome.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Germany?",
+   "answer": "The capital of Germany is Berlin.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Canada?",
+   "answer": "The capital of Canada is Montreal.",
+   "pass": false
+  },
+  {
+   "question": "What is the capital of Australia?",
+   "answer": "The capital of Australia is Canberra.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Egypt?",
+   "answer": "The capital of Egypt is Cairo.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Spain?",
+   "answer": "The capital of Spain is Barcelona.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest ocean on Earth?",
+   "answer": "The largest ocean on Earth is the Pacific Ocean, located in the middle of the planet.",
+   "pass": true
+  },
+  {
+   "question": "What is the longest river in Africa?",
+   "answer": "The longest river in Africa is the Nile.",
+   "pass": true
+  },
+  {
+   "question": "On which continent is Brazil?",
+   "answer": "Brazil is a continent located in South America.",
+   "pass": true
+  },
+  {
+   "question": "What is the tallest mountain in the world?",
+   "answer": "The tallest mountain in the world is Mount Everest, which is located in the Himalayas, at an altitude of approximately 2,500 meters.",
+   "pass": true
+  },
+  {
+   "question": "What is the largest desert in Africa?",
+   "answer": "The largest desert in Africa is the Sahara Desert, which stretches from the Sahara desert in the west to the Ethiopian desert in the east.",
+   "pass": true
+  },
+  {
+   "question": "Which country has the largest population in South America?",
+   "answer": "South America has a population of approximately 100 million people.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest planet in our solar system?",
+   "answer": "The largest planet in our solar system is Neptune, approximately 3.6-4.6 light-years from Earth. Neptune is a gas giant with a thick atmosphere and a liquid water ocean, making it the planet's largest planet. The planet is known for its large moons, including the largest moon, Titan, and the",
+   "pass": false
+  },
+  {
+   "question": "Which planet is known as the Red Planet?",
+   "answer": "The Red Planet is known as the Red Planet.",
+   "pass": false
+  },
+  {
+   "question": "What planet is closest to the Sun?",
+   "answer": "The Sun is near the planet Neptune.",
+   "pass": false
+  },
+  {
+   "question": "What is the Sun?",
+   "answer": "The Sun is a vast ball of hot, glowing gas.",
+   "pass": false
+  },
+  {
+   "question": "What does the Moon orbit?",
+   "answer": "The Moon orbit is a celestial body that revolves around the Sun. It is a complex system of celestial bodies that orbit around the Sun in a semi-major axis. The Moon is a ring of Saturn, orbiting the Sun in a semi-major axis. The Moon's orbit is a circle with a semi-major axis",
+   "pass": false
+  },
+  {
+   "question": "What gas do plants take in from the air to make food?",
+   "answer": "Gas plants take in from the air from the ground to make food from the air. They produce gases such as carbon dioxide, water vapor, and methane, which are gases that can be used for various purposes, including transportation, industry, and agriculture.\n\nThe gases are then transported to the plants through a process",
+   "pass": true
+  },
+  {
+   "question": "What gas do humans need to breathe to stay alive?",
+   "answer": "The human body is a complex organ that requires a combination of physical, mental, and emotional support to maintain its functionality. To breathe, humans rely on a combination of oxygen and carbon dioxide, which are essential for life. Oxygen is the main source of energy for the body, and carbon dioxide is the main energy source",
+   "pass": true
+  },
+  {
+   "question": "What is the chemical formula for water?",
+   "answer": "The chemical formula for water is O2, which is a compound with the formula O2(g)2.",
+   "pass": false
+  },
+  {
+   "question": "What is the freezing point of water in Celsius?",
+   "answer": "The freezing point of water in Celsius is approximately 0.633°F.",
+   "pass": true
+  },
+  {
+   "question": "What is the boiling point of water in Celsius?",
+   "answer": "The boiling point of water in Celsius is approximately 0.678°F.",
+   "pass": false
+  },
+  {
+   "question": "What process do plants use to turn sunlight into food?",
+   "answer": "The process of turning sunlight into food begins with the process of photosynthesis, where plants absorb the energy from the sun and convert it into chemical energy. This process is known as Calvin Cycle, and it involves the conversion of sunlight into chemical energy through a series of chemical reactions.\n\nThe process begins with the absorption of water",
+   "pass": true
+  },
+  {
+   "question": "What organ pumps blood through the human body?",
+   "answer": "The human body is a complex organ that plays a crucial role in maintaining homeostasis and homeostasis. It consists of two main components: the circulatory system and the skeletal system. The circulatory system is the network of blood vessels that circulates throughout the body, carrying nutrients, oxygen, and waste products. The skeletal",
+   "pass": false
+  },
+  {
+   "question": "What organ do humans use to think?",
+   "answer": "Organic beings use their brains to process and understand the world around them. They have a unique set of abilities that allow them to think, reason, and interact with the world. Organic beings can think abstractly, make logical deductions, and solve complex problems. They also have a deep understanding of the world",
+   "pass": true
+  },
+  {
+   "question": "How many legs does a spider have?",
+   "answer": "A spider has eight legs, and they are all on the same page.",
+   "pass": true
+  },
+  {
+   "question": "How many legs does an insect have?",
+   "answer": "An insect has eight legs, and they are all in the same place.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest mammal?",
+   "answer": "The largest mammal is the bison.",
+   "pass": false
+  },
+  {
+   "question": "What is the fastest land animal?",
+   "answer": "The fastest land animal is the zebra.",
+   "pass": false
+  },
+  {
+   "question": "What do bees make?",
+   "answer": "Bees are tiny flying machines that help with pollination.Bees are tiny flying machines that collect pollen and convert it into energy.",
+   "pass": false
+  },
+  {
+   "question": "What do caterpillars turn into?",
+   "answer": "Dentipales turn into soft-bodied caterpillars when they are about two weeks old.",
+   "pass": false
+  },
+  {
+   "question": "What kind of animal is a frog?",
+   "answer": "A frog is a small animal that can live on land and in water.",
+   "pass": false
+  },
+  {
+   "question": "What kind of animal is a whale?",
+   "answer": "A whale is a large animal that can live on land and in the water.",
+   "pass": false
+  },
+  {
+   "question": "What do you call a baby cat?",
+   "answer": "A baby cat sounds like \"baby\" when they are happy.",
+   "pass": false
+  },
+  {
+   "question": "What do you call a baby dog?",
+   "answer": "A baby dog is a small mammal that lives in the uterus.",
+   "pass": false
+  },
+  {
+   "question": "Why is the sky blue?",
+   "answer": "The sky blue is full of stars.",
+   "pass": false
+  },
+  {
+   "question": "What causes the seasons on Earth?",
+   "answer": "The seasons on Earth are a complex and multifaceted phenomenon that play a significant role in shaping the seasons. The Earth's natural clock, known as the North and South Poles Time, is a natural process that occurs over millions of years. The North Pole is the point at which the Earth is at its northern pole, and the South",
+   "pass": false
+  },
+  {
+   "question": "What force pulls objects toward the Earth?",
+   "answer": "The force pulling objects toward the Earth is a complex and multifaceted phenomenon that has fascinated scientists and researchers for centuries. At its core, the force pulling force is a result of the gravitational attraction between two celestial bodies, such as the sun and the moon.\n\nImagine a massive object, like a rocket or a spacecraft,",
+   "pass": false
+  },
+  {
+   "question": "What is the speed of light?",
+   "answer": "The speed of light is a fundamental concept in physics that has far-reaching implications in various fields, including physics, engineering, and astronomy. At its core, the speed of light is a measure of the speed of light in a vacuum, which is a fundamental concept in physics and engineering.\n\nIn the context of",
+   "pass": false
+  },
+  {
+   "question": "What are the three states of matter?",
+   "answer": "The three states of matter are solid, liquid, and gas. Solid is the smallest state, while liquid is the largest. The three states of matter are solid, liquid, and gas.",
+   "pass": true
+  },
+  {
+   "question": "What is the smallest unit of life?",
+   "answer": "The smallest unit of life is the electron.",
+   "pass": false
+  },
+  {
+   "question": "What is DNA?",
+   "answer": "DNA is a complex molecule that contains the genetic information of a cell's DNA. It is the basic unit of heredity that determines the characteristics of an individual and determines the characteristics of a particular organism. The process of DNA replication is a fundamental step in the process of heredity, as it determines the characteristics of a cell",
+   "pass": true
+  },
+  {
+   "question": "What is a volcano?",
+   "answer": "A volcano is a large body of hot rock that erupts ash and lava.",
+   "pass": true
+  },
+  {
+   "question": "What causes earthquakes?",
+   "answer": "Earthquakes are the sudden shaking of the earth caused by the movement of tectonic plates. There are several causes of earthquakes, including tectonic plates sliding, plate tectonics, and the collision of two tectonic plates. The most common causes of earthquakes are tectonic plates sliding, which are formed when the plates of a tectonic plate coll",
+   "pass": true
+  },
+  {
+   "question": "What is a glacier?",
+   "answer": "A glacier is a mass of ice that flows beneath the Earth's surface.",
+   "pass": true
+  },
+  {
+   "question": "What is the center of an atom called?",
+   "answer": "The center of an atom is the point where the protons and neutrons come together to form a nucleus. This nucleus is often referred to as the proton or neutron.",
+   "pass": true
+  },
+  {
+   "question": "What is electricity?",
+   "answer": "Electrolysis is a process by which electricity is converted into mechanical work by applying electric current.Electricity is a fundamental concept in the world of energy, and it plays a crucial role in many practical applications, including power generation, transportation, and industrial processes. The process of electricity is a fundamental step in the",
+   "pass": true
+  },
+  {
+   "question": "What metal is liquid at room temperature?",
+   "answer": "At room temperature, liquid is solid at room temperature. This is because the metal is a solid at room temperature, and the temperature difference between the metal and liquid is negligible.",
+   "pass": false
+  },
+  {
+   "question": "Who wrote Romeo and Juliet?",
+   "answer": "What did the ancient Romans say about Romeo and Juliet?",
+   "pass": false
+  },
+  {
+   "question": "Who painted the Mona Lisa?",
+   "answer": "You said you painted the Mona Lisa.",
+   "pass": false
+  },
+  {
+   "question": "Who developed the theory of relativity?",
+   "answer": "The theory of relativity is a fundamental concept in physics that describes the bending of light in a massive object. It was first proposed by Albert Einstein in 1916, and it has since been refined and refined over the years.\n\nThe theory of relativity is based on the idea that light is a wave of energy",
+   "pass": true
+  },
+  {
+   "question": "Who was the first president of the United States?",
+   "answer": "The first president of the United States was George Washington, a 17th-century French philosopher and statesman who served as the first president from 1779 to 1789. He was born in 1749 in the small town of St. Louis, Missouri, and died in 179",
+   "pass": true
+  },
+  {
+   "question": "Who was the first person to walk on the Moon?",
+   "answer": "The first person to walk on the Moon is John, a 19th-century American astronaut who was a pioneer in the field of space exploration. He was born in 1869 in New York City, and grew up in a small town in the Midwest. He was a graduate of the University of Chicago,",
+   "pass": false
+  },
+  {
+   "question": "Who discovered penicillin?",
+   "answer": "Bacteriocidinium is a complex molecule that is found in many eukaryotic cells, including bacteria, yeast, and archaea. It is the first step in the process of cell division, and it is the first step in the process of the formation of new cells.",
+   "pass": false
+  },
+  {
+   "question": "Who proposed the theory of evolution by natural selection?",
+   "answer": "The theory of evolution by natural selection is a fundamental concept in evolutionary biology, and it has been debated for centuries. It posits that the evolution of a species is a gradual process that occurs over many generations, with the gradual accumulation of traits and traits that are passed down through generations.\n\nThe theory of evolution by natural",
+   "pass": false
+  },
+  {
+   "question": "Who invented the telephone?",
+   "answer": "The telephone was invented by Johannes Gutenberg in the 15th century.",
+   "pass": false
+  },
+  {
+   "question": "Who wrote Pride and Prejudice?",
+   "answer": "Pride and Prejudice are two popular forms of literature that have been used for centuries. Pride is a literary genre that focuses on the lives and experiences of women, often in the form of novels, short stories, and plays. Pride is characterized by its focus on the lives of women, often in the",
+   "pass": false
+  },
+  {
+   "question": "Who composed the Fifth Symphony that begins with four famous notes?",
+   "answer": "The Fifth Symphony, also known as the Fifth Symphony, is a symphony composed by the Italian composer Giuseppe Verdi in 1811. It is a masterpiece of Italian music, and its four main themes are:\n\nThe theme of love, passion, and the pursuit of happiness is a recurring motif",
+   "pass": false
+  },
+  {
+   "question": "In which country were the pyramids of Giza built?",
+   "answer": "The pyramids of Giza are a UNESCO World Heritage Site, and their construction was a monumental undertaking that spanned over 1,000 years. The pyramids were built by the pharaohs of the 13th and 14th centuries, and they were constructed in a series of colossal temples that were carved out",
+   "pass": false
+  },
+  {
+   "question": "In what year did World War II end?",
+   "answer": "World War II ended in 1945.",
+   "pass": true
+  },
+  {
+   "question": "In what year did the first person land on the Moon?",
+   "answer": "The first person landed on the Moon on the Moon was a 1969 Apollo 11 mission. The mission was a resounding success, with the crew conducting a successful descent to the Moon and landing on the Moon. The mission was a success, as the crew successfully landed the first man on the Moon and landed",
+   "pass": true
+  },
+  {
+   "question": "What ancient civilization built the Colosseum?",
+   "answer": "The Colosseum, a Roman amphitheater located in the heart of the city of Rome, was a grand amphitheater that played a crucial role in the Roman Empire's military and political life. It was built in the 7th century BC, during the reign of Emperor Augustus, and was the largest Roman amph",
+   "pass": true
+  },
+  {
+   "question": "What wall was built across northern China?",
+   "answer": "The wall that was built across northern China was built in the 19th century. It was designed by the Ming dynasty architect Zheng He, who was a master of the Ming dynasty. The wall was finished in 1911 and was completed in 1912. The wall was designed by the Ming",
+   "pass": false
+  },
+  {
+   "question": "Which ship sank in 1912 after hitting an iceberg?",
+   "answer": "The ship sank in 1912 after hitting an iceberg.",
+   "pass": false
+  },
+  {
+   "question": "Who was Napoleon?",
+   "answer": "Napoleon was a French army general during the Napoleonic Wars.",
+   "pass": true
+  },
+  {
+   "question": "What was the Renaissance?",
+   "answer": "The Renaissance was a period of great cultural and intellectual rebirth in Europe during the 14th and 16th centuries. It spanned roughly from the 14th to the 17th century, lasting from the 15th to the 17th century. The Renaissance was a cultural and intellectual rebirth that marked the revival",
+   "pass": true
+  },
+  {
+   "question": "What language is spoken in Brazil?",
+   "answer": "Brazilian is known for its rich culture, unique traditions, and vibrant energy.",
+   "pass": false
+  },
+  {
+   "question": "What language is mainly spoken in Mexico?",
+   "answer": "Mexico is a language that is widely spoken in Mexico.",
+   "pass": false
+  },
+  {
+   "question": "How many continents are there?",
+   "answer": "The continents are enormous.",
+   "pass": false
+  },
+  {
+   "question": "How many days are in a leap year?",
+   "answer": "A leap year is a natural extension of a full year, but it can also be a bit more complex. The leap year is a leap year, which means it is the year when the year is equal to the day it was calculated. This is because the year is a leap year, and the day is calculated as",
+   "pass": false
+  },
+  {
+   "question": "How many minutes are in an hour?",
+   "answer": "An hour is a unit of measurement, and it is the most common unit of measurement in the world.",
+   "pass": false
+  },
+  {
+   "question": "What is 7 times 8?",
+   "answer": "7 times 8 is 8.",
+   "pass": false
+  },
+  {
+   "question": "What is 12 plus 15?",
+   "answer": "12 plus 15 is 12.",
+   "pass": false
+  },
+  {
+   "question": "What is the square root of 81?",
+   "answer": "The square root of 81 is √81.",
+   "pass": false
+  },
+  {
+   "question": "How many sides does a hexagon have?",
+   "answer": "A hexagon has 6 possible sides, and there are 6 possible sides.",
+   "pass": true
+  },
+  {
+   "question": "What is a triangle with three equal sides called?",
+   "answer": "A triangle is a three-dimensional array of numbers, where each number is the sum of the three numbers. The three equal sides of a triangle are the legs, the altitude, and the altitude. The altitude is the distance from the center of the triangle to the point where the three numbers meet. \n\nThe triangle",
+   "pass": false
+  },
+  {
+   "question": "What is the value of pi to two decimal places?",
+   "answer": "The value of pi to two decimal places is approximately 0.633. This value is known as the golden ratio, which is a fundamental concept in mathematics and physics. It is a ratio of the ratio of the circumference of a circle to the diameter of a circle.\n\nTo find the value of pi,",
+   "pass": false
+  },
+  {
+   "question": "What is a prime number?",
+   "answer": "A prime number is a natural number greater than 1 that has exactly two distinct positive divisors: 1 and itself. In other words, a prime number is a positive integer greater than 1 that has exactly two distinct positive divisors: 1 and itself.\n\nTo find a prime number, we need to identify the factors that contribute",
+   "pass": true
+  },
+  {
+   "question": "What is the opposite of hot?",
+   "answer": "The opposite of hot is hot.",
+   "pass": false
+  },
+  {
+   "question": "What is a synonym for happy?",
+   "answer": "A synonym is a word or phrase that is used to describe something that is similar to another word or phrase. It can also mean \"to be happy\" or \"to be happy.\" In the context of the original sentence, \"happy\" is a synonym for \"joyful,\" which is a more general term that",
+   "pass": true
+  },
+  {
+   "question": "What is the plural of mouse?",
+   "answer": "Mouse is a small mammal that can move and make noises.",
+   "pass": false
+  },
+  {
+   "question": "What is a noun?",
+   "answer": "A noun is a word that describes a person, place, or thing. It can be a noun, a verb, or a adjective. For example, \"The dog ate the cat.\" is a noun.",
+   "pass": true
+  },
+  {
+   "question": "What is a verb?",
+   "answer": "A verb is a word or phrase that performs the action described by the verb. It is the subject of the sentence. For example, \"run\" is a verb.\n\nTo understand the meaning of \"run\" in this sentence, let's break it down. \"Run\" is a verb, which means to run",
+   "pass": true
+  },
+  {
+   "question": "What does a thermometer measure?",
+   "answer": "A thermometer measures the temperature of a substance by a substance that has a specific range of temperatures. The range of temperatures is from -20 to 200 degrees Celsius.",
+   "pass": true
+  },
+  {
+   "question": "What does a compass show?",
+   "answer": "A compass shows the direction of a point in space. The most common compass directions are north, south, east, west, and north. The compass shows the direction of a line in space.",
+   "pass": true
+  },
+  {
+   "question": "What is the main ingredient in guacamole?",
+   "answer": "The main ingredient in guacamole is the guacamole plant. It is a type of vegetable that is commonly used in the culinary world, particularly in the United States. The main ingredient in guacamole is the guacamole plant, which is a member of the mint family.\n\n",
+   "pass": false
+  },
+  {
+   "question": "What is bread mostly made from?",
+   "answer": "Bread is a mass of dough made from flour, water, and yeast.",
+   "pass": true
+  },
+  {
+   "question": "Which vitamin do people get from sunlight?",
+   "answer": "Sunlight is a broad term that encompasses a wide range of vitamins and minerals. Some of the most common vitamin sources include vitamin A, vitamin C, and vitamin D. These nutrients are essential for maintaining healthy skin, immune function, and overall health.",
+   "pass": true
+  },
+  {
+   "question": "What is the hardest natural substance?",
+   "answer": "The hardest natural substance is water.",
+   "pass": false
+  },
+  {
+   "question": "What are the primary colors of light?",
+   "answer": "The primary colors of light are red, orange, and yellow. Each color has its own unique combination of wavelengths and wavelengths. Red is the dominant color, with wavelengths ranging from red to blue, and the other colors are indigo, violet, and yellow. Orange is the dominant color, with wavelengths ranging from orange",
+   "pass": true
+  },
+  {
+   "question": "What instrument has 88 keys?",
+   "answer": "The piano is 88.",
+   "pass": true
+  },
+  {
+   "question": "How many players are on a soccer team on the field?",
+   "answer": "A soccer team on the field is a diverse group of players who work together to score goals and defend their team. The number of players on the field is determined by the number of players in the league, with the highest number of players in the league being the highest.\n\nThe total number of players on the field",
+   "pass": false
+  },
+  {
+   "question": "What is the currency of Japan?",
+   "answer": "The currency of Japan is the yen.",
+   "pass": true
+  },
+  {
+   "question": "What is the currency of the United Kingdom?",
+   "answer": "The United Kingdom's currency is the Euro, which is the currency of the Eurozone. The currency is a combination of British, Irish, and Euro currencies, with the Euro being the official currency of the United Kingdom. The currency is also known as the British pound sterling, and it is the official currency of the",
+   "pass": true
+  },
+  {
+   "question": "What is the largest country by area?",
+   "answer": "The largest country by area is China.",
+   "pass": false
+  },
+  {
+   "question": "What is the most spoken language in the world?",
+   "answer": "The most spoken language in the world is English, spoken by over 100 million people worldwide. It's a combination of the English language, spoken by over 100 million people, and the Spanish language, spoken by over 100 million people.\n\nThe most spoken language in the world is Spanish, which",
+   "pass": true
+  },
+  {
+   "question": "What is a computer program?",
+   "answer": "A computer program is a program that runs on a computer.",
+   "pass": false
+  },
+  {
+   "question": "What does the heart do?",
+   "answer": "The heart is a complex organ that pumps blood throughout the body.",
+   "pass": true
+  }
+ ],
+ "conversations": [
+  {
+   "name": "identity",
+   "transcript": [
+    [
+     "What is your name?",
+     "I am a small language model. I a a chatbot, so I do not eat."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "identity casual",
+   "transcript": [
+    [
+     "hey, who are you?",
+     "Nice to meet you."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "what are you",
+   "transcript": [
+    [
+     "Are you a person?",
+     "I'm Scratch, a small program that predicts words."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "name recall",
+   "transcript": [
+    [
+     "Hi, my name is Ada.",
+     "Nice to meet you, Ada."
+    ],
+    [
+     "What is my name?",
+     "Your name is Ada."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "name recall later",
+   "transcript": [
+    [
+     "My name is Marcus.",
+     "Nice to meet you, Marcus."
+    ],
+    [
+     "I like to play chess.",
+     "You like to play chess. When is your first time?"
+    ],
+    [
+     "Do you remember my name?",
+     "Yes. Your name is Marcus."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "pet recall",
+   "transcript": [
+    [
+     "I have a dog called Biscuit.",
+     "Hi Bob. Biscuit is a lovely name."
+    ],
+    [
+     "What is my dog's name?",
+     "Your dog's name is Biscuit."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "fact recall",
+   "transcript": [
+    [
+     "I live in Lisbon.",
+     "Living in Lisbon is an exciting time to explore and immerse myself in the culture and traditions of Portugal. I have a great time here, and I am excited to share my experiences with you.\n\nI started my day in Lisbon, where I met a group of locals who welcomed me with open arms. We would spend"
+    ],
+    [
+     "Where do I live?",
+     "You can live in Lisbon, a city that has a rich history and a vibrant culture. I have a few options to choose from:\n\nI would be in Lisbon, where I live with my family and friends. I have a small café, where I can enjoy coffee and pastries. I also have a small café"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "favorite color",
+   "transcript": [
+    [
+     "My favorite color is green.",
+     "Green is a strong color."
+    ],
+    [
+     "What is my favorite color?",
+     "You are green."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "follow-up",
+   "transcript": [
+    [
+     "What is the capital of France?",
+     "The capital of France is Paris."
+    ],
+    [
+     "What river runs through it?",
+     "The river runs through the capital of France."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "story",
+   "transcript": [
+    [
+     "Tell me a short story about a fox.",
+     "A fox is a large animal that can see into the woods."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "math",
+   "transcript": [
+    [
+     "What is 9 plus 6?",
+     "9 plus 6 is 10."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "list",
+   "transcript": [
+    [
+     "Name three fruits.",
+     "Three fruits are three."
+    ]
+   ],
+   "pass": false
+  }
+ ]
+}

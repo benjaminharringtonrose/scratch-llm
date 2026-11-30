@@ -1,63 +1,62 @@
 ---
 name: scratch-chat
 description: >-
-  Map of the Scratch chatbot: the from-scratch transformer, training data
-  pipeline, PyTorch trainer, ExecuTorch .pte, and React Navigation app. Use when
+  Map of the Scratch chatbot: the Llama-style transformer trained from scratch,
+  the sharded Hugging Face data pipeline, the PyTorch pretraining and SFT
+  trainers, the KV-cache ExecuTorch program, and the app runtimes. Use when
   editing src/llm, trainer, assets/scratch.pte, weights.bin, ChatScreen,
-  navigation, generation, tokenization, datasets, or training runs, or when the
-  on-device model crashes or disagrees with training.
+  generation, tokenization, datasets, run configs, or training on Runpod, or
+  when the on-device model crashes or disagrees with training.
 ---
 
 # Scratch
 
-Scratch is an Expo app whose chatbot is a small decoder transformer written in this repo. Read the reference that matches the task. Do not infer the live model from `trainer/model.py` alone.
+Scratch is an Expo app whose chatbot is a decoder transformer trained in this repo. The same code trains every size: a run config in `trainer/runs/` names a preset from `trainer/model.py` and a data mix, and nothing else changes.
 
 ## Find the current state first
 
 ```bash
-head -c 200 src/llm/story.json                    # shape and size of the model the app ships
-head -c 80 src/llm/vocab.json                     # '{"kind":"bpe"' or a word list (older model)
-npm run -s check:weights                          # shipped weights work in TypeScript; greedy reply to "hello"
-ps -ax | grep -E "prepare.py|train.py" | grep -v grep   # is a data or training run in progress?
-cat trainer/data/info.json                        # what the last prepare produced (may be a smoke run)
-ls -la trainer/checkpoints/                       # best.pt is what export would ship
+node -e "const m=require('./src/llm/manifest.json');console.log(m.paramCount,m.config,m.trained)"  # what the app ships
+ls trainer/checkpoints/*/                              # local runs: best.pt, final.pt, log.jsonl
+cat trainer/data/manifest.json                         # what the last data build produced
+ps -ax | grep -E "data.py|train.py|sft.py" | grep -v grep   # is anything running locally?
 ```
 
-Training logs live in whichever terminal started the run. A run is safe to leave alone; do not start a second one.
+Big runs happen on a Runpod pod (see [pipeline.md](pipeline.md)); `scripts/pod.sh logs <run>` shows them.
 
-## Which file is the model
+## Which file is what
 
 | File | Role |
 | --- | --- |
-| `trainer/model.py` `CONFIG` | Shape of the run `trainer/train.py` is training. Not what the app loads until export. |
-| `trainer/checkpoints/best.pt` | Best-validation weights and tokenizer. What `model:export` reads. |
-| `assets/weights.bin` | Float16 weights the web app fetches. |
-| `src/llm/story.json` | Config, parameter count, and the `weights.bin` layout. Both runtimes read it. |
-| `src/llm/vocab.json` | Tokenizer both runtimes install (BPE object, or a word list from older exports). |
-| `assets/scratch.pte` | ExecuTorch program the phone runs. |
+| `trainer/model.py` | The model (`Scratch`), presets, the cached `step()` path, weight file helpers |
+| `trainer/text.py` | Tokenizer (32k case-preserving byte-level BPE) and special ids |
+| `trainer/data.py` | Downloads and tokenizes every source into `trainer/data/<source>/` shards |
+| `trainer/train.py` | Pretraining from `trainer/runs/<run>.json` (DDP, bf16, Muon, WSD) |
+| `trainer/sft.py` | Chat fine-tuning from a pretrained checkpoint |
+| `trainer/eval.py` | Knowledge and conversation scores for any checkpoint or `assets/weights.bin` |
+| `trainer/export.py` | Checkpoint to `assets/scratch.pte`, `assets/weights.bin`, `src/llm/manifest.json`, `src/llm/vocab.json` |
+| `trainer/kv_program.py` | The module export lowers: KV cache inside the program |
+| `src/llm/engine.native.ts` | Runs `scratch.pte` with react-native-executorch |
+| `src/llm/engine.ts`, `src/llm/model.ts` | Web runtime: TypeScript Float32 model reading `weights.bin` |
+| `src/llm/session.ts` | Prefix reuse shared by both engines |
+| `src/llm/generate.ts`, `src/llm/context.ts` | Sampling and fitting a chat into the context window |
 
-`story.json` can be an older, smaller model while `CONFIG` is the next one. Read `story.json` before changing native tensor shapes.
+`manifest.json` describes the model the app ships. `trainer/model.py` may already be ahead of it.
 
-## Keep `weights.bin` in git
+## Large files are not in git
 
-`assets/scratch.pte` is gitignored. A Mac build reads it from disk, and `trainer/.venv/bin/python trainer/export_pte.py --source assets/weights.bin` rebuilds it. `src/llm/engine.native.ts` imports that local file, so a clone needs the export before a phone build. `trainer/data/` and `trainer/checkpoints/` are the other regenerable local files and are already ignored.
-
-After `npm run model:export`, commit `assets/weights.bin`, `src/llm/vocab.json`, and `src/llm/story.json` together. Leave `assets/scratch.pte` untracked. Export reads `trainer/checkpoints/best.pt`, so it can run while training continues or after a stopped run.
+`assets/scratch.pte` (about 400 MB) and `assets/weights.bin` (about 200 MB) are gitignored. `manifest.json` records their sha256. `npm run model:pull` downloads them from the GitHub release `model-<first 12 of weights.bin sha256>`; `npm run model:export` rebuilds them from a checkpoint. Commit `manifest.json` and `vocab.json` with every export.
 
 ## Do not
 
-- Start a second `trainer/train.py` while one is running. Both would write the same checkpoints. Stopping a run is safe; `best.pt` keeps the best weights so far.
-- Add `babel.config.js`. `babel-preset-expo` already adds `react-native-worklets/plugin`. An extra config disables Expo's default transformer.
-- Edit `ios/` or `android/`. They are generated. Change `app.json` and config plugins.
-- Upgrade `react-native-reanimated` past 4.7.0 or `react-native-worklets` past 0.13.0. ExecuTorch 0.11 requires worklets `<0.14`, and Reanimated 4.8 requires 0.14.
-- Put an XNNPACK delegate back into `assets/scratch.pte`. The iOS XNNPACK runtime SIGSEGVs inside `xnn_invoke_runtime` on this graph. Export uses portable kernels and rejects a file that still contains `Xnnpack`.
+- Start a second `train.py` or `sft.py` on the same run. Both write the same checkpoints.
+- Edit `ios/` or `android/`. They are generated.
+- Upgrade `react-native-reanimated` past 4.7.0 or `react-native-worklets` past 0.13.0 (ExecuTorch 0.11 needs worklets below 0.14).
+- Drop `get_model_schema` or `ConvertToLinearPass` from `export.py`. Without the schema react-native-executorch treats every input dimension as fixed; without the pass each linear layer copies its weight every call (9x slower).
+- Leave a Runpod pod or volume running after a job. They bill until deleted.
 
 ## References
 
-- [architecture.md](architecture.md) — file map, two runtimes, and the train-to-app path
-- [model.md](model.md) — tokenizer, weight layout, loss, and the `.pte` contract
-- [app.md](app.md) — navigation, ExecuTorch call, sampling, and the TypeScript tokenizer
-- [training.md](training.md) — data sources, split, packing, `PASSES`, running and reading a training run
-- [checks.md](checks.md) — every verification command, what it proves, and what nothing covers
-- [runbook.md](runbook.md) — recipes: ship a model, retrain, resize, add a source, debug the phone, cloud GPU
-- [decisions.md](decisions.md) — why things are the way they are, speed measurements, model history
+- [pipeline.md](pipeline.md): data, pretraining, SFT, eval, export, Runpod, and recipes
+- [runtime.md](runtime.md): the `.pte` contract, both app engines, tokenizer parity, checks
+- [decisions.md](decisions.md): why things are the way they are, with measurements

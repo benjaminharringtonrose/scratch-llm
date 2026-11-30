@@ -1,7 +1,7 @@
 """Generate conversations in Scratch's voice with a large hosted model, for the `synthetic` source.
 
 Writes trainer/synthetic/<category>.jsonl, one {"turns": [[user, bot], ...]} per line, which
-prepare.py reads on the next data build. Reruns append and skip duplicates, so it can be
+scratch_chats.py reads on the next data build (data.py). Reruns append and skip duplicates, so it can be
 stopped and resumed. Questions from evalset/prompts.json are filtered out.
 
 Needs ANTHROPIC_API_KEY or OPENAI_API_KEY (environment or trainer/.env) and SYNTH_MODEL, a

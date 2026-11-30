@@ -1,6 +1,6 @@
 """Write trainer/synthetic/*.jsonl: conversations in Scratch's voice, with no hosted model.
 
-prepare.py reads every jsonl file in that directory on the next data build. Questions from
+scratch_chats.py reads these files on the next data build (data.py). Questions from
 evalset/prompts.json, and close paraphrases of those fact questions, are left out so the eval
 still measures generalization.
 

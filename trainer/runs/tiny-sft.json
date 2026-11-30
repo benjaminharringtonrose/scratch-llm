@@ -1,0 +1,14 @@
+{
+  "init": "tiny/final.pt",
+  "seqLen": 256,
+  "tokens": 1e6,
+  "batchRows": 32,
+  "microBatch": 16,
+  "lr": 3e-4,
+  "warmupSteps": 10,
+  "evalEvery": 50,
+  "evalBatches": 4,
+  "mix": {"chat": 0.8, "scratch": 0.2},
+  "replay": {"wikipedia": 0.5, "fineweb_edu": 0.5},
+  "replayFraction": 0.125
+}

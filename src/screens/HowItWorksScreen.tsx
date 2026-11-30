@@ -13,10 +13,12 @@ import { BlockDiagram } from "@/components/BlockDiagram";
 import { Flow } from "@/components/Flow";
 import { Section } from "@/components/Section";
 import { Table } from "@/components/Table";
-import story from "@/llm/story.json";
+import manifestJson from "@/llm/manifest.json";
+import type { Manifest } from "@/llm/model";
 import { colors } from "@/theme";
 
-const config = story.config;
+const manifest = manifestJson as unknown as Manifest;
+const config = manifest.config;
 
 export function HowItWorksScreen() {
   const navigation = useNavigation();
@@ -50,130 +52,98 @@ export function HowItWorksScreen() {
         >
           <Text style={styles.lead}>
             Scratch does not call a chatbot service. A decoder transformer
-            written in this repository turns the conversation into numbers, and
-            the same math either runs in JavaScript or in a compiled program on
-            the phone. A reply is produced one piece at a time.
+            written and trained in this repository turns the conversation into
+            numbers, and the same math runs either in TypeScript or in a
+            compiled program on the phone. A reply is produced one piece at a
+            time.
           </Text>
 
           <Section title="What happens when you send a message">
             <Text style={styles.paragraph}>
-              The visible thread is the whole prompt. Older turns stay in the
-              row until it no longer fits. Then the model is asked only for the
-              next piece, that piece is appended, and the model is asked again.
+              The visible thread is the whole prompt. The model reads it once,
+              keeping what it computed for every token in a cache. Each new
+              piece then costs one small step instead of rereading the thread,
+              and the next message only adds its own tokens.
             </Text>
             <Flow
               steps={[
                 "The thread is encoded into token ids",
-                "The row is fitted to the context window",
+                "Tokens the cache has not seen are fed to the model",
                 "The model scores every piece in the vocabulary",
-                "An allowed piece is sampled and appended",
-                "Stop, or run the model again",
+                "A piece is sampled, shown, and fed back in",
+                "Stop at the end token, or run one more step",
               ]}
             />
             <Text style={styles.paragraph}>
-              Generation stops when the model emits the end token, when it tries
-              to emit a banned token, or after 80 new pieces. A reply cut off by
-              that limit is trimmed back to its last full sentence. The bubble
-              updates after every piece. Capitalization is applied afterward, at
-              the start of the reply, after a sentence, and for the word I.
-              Placeholder text such as an error message is never sent back to the
-              model as something it said.
+              Generation stops when the model emits the end token, when it
+              starts repeating the same few pieces, or after 256 new pieces. A
+              reply cut off by that limit is trimmed back to its last full
+              sentence. The model writes its own capital letters and line
+              breaks. Placeholder text such as an error message is never sent
+              back to the model as something it said.
             </Text>
           </Section>
 
           <Section title="Text becomes tokens">
             <Text style={styles.paragraph}>
-              The vocabulary is installed with the weights. Text is lowercased,
-              curly apostrophes become straight apostrophes, and runs of spaces
-              collapse to one. The current tokenizer is byte-level BPE: text is
-              split into words with their leading space, each word becomes UTF-8
-              bytes, and learned merges join frequent byte pairs into larger
-              pieces. Any input, including names, typos, and emoji, encodes
-              without an unknown id, and decoding is exact. Older exports used a
-              word vocabulary instead, where a word outside the list became the
-              unknown id.
+              The tokenizer is byte-level BPE with a vocabulary learned from the
+              training text. Text is split into words with their leading space,
+              single digits, punctuation, and whitespace; each piece becomes
+              UTF-8 bytes; learned merges join frequent byte pairs into larger
+              pieces. Case and newlines are kept, curly quotes become straight
+              ones, and any input, including names, typos, and emoji, encodes
+              without an unknown id.
             </Text>
             <Table
               headers={["Id", "Piece", "Role"]}
               rows={[
-                ["0", "pad", "Fills the row after the real tokens"],
-                ["1", "bos", "Marks the start of the prompt"],
+                ["0", "pad", "Fills unused space in a training row"],
+                ["1", "bos", "Marks the start of the conversation"],
                 ["2", "eos", "Ends a bot reply"],
                 ["3", "user", "Starts something you typed"],
                 ["4", "bot", "Starts a reply"],
-                ["5", "unk", "Unused with BPE. An unknown word in a word vocabulary"],
+                ["5", "unk", "Never produced by byte-level BPE"],
                 ["6+", "pieces", "The learned vocabulary"],
               ]}
             />
             <Text style={styles.paragraph}>
-              A new Hello is stored as bos, user, hello, bot. The bot id is the
-              cue that a reply should follow. If the row is longer than the
+              A new Hello is stored as bos, user, Hello, bot. The bot id is the
+              cue that a reply should follow. If the thread is longer than the
               context window, the oldest whole turns are dropped and the row
-              still starts with bos. Newer turns stay whole, with their user
-              and bot markers. A single message that is itself too long keeps
-              its marker and the end of its text. A prompt that is waiting on a
-              reply still ends on bot.
+              still starts with bos. Newer turns stay whole, with their user and
+              bot markers.
             </Text>
           </Section>
 
           <Section title="One forward pass">
             <Text style={styles.paragraph}>
-              Each token id looks up a learned vector. A second table adds a
-              vector for the position in the row. The sum passes through a stack
-              of identical blocks. The vector from the last block, at the chosen
-              position, is multiplied by the transpose of the token table, so
-              the vectors that read tokens are also the vectors that score them.
+              Each token id looks up a learned vector. The vector passes through
+              a stack of identical blocks. The vector from the last block is
+              multiplied by the transpose of the token table, so the vectors
+              that read tokens are also the vectors that score them.
             </Text>
             <BlockDiagram />
-            <Text style={styles.paragraph}>
-              Attention is causal. A score for any future position is replaced
-              with a large negative number before the softmax, so a token cannot
-              read what comes after it. That is why the row can be padded on the
-              right: padding after the index of the last real token does not
-              change the result at that position. The phone therefore runs a
-              fixed-length program and passes that index separately.
-            </Text>
             <Table
               headers={["Piece", "What it does"]}
               rows={[
-                [
-                  "LayerNorm",
-                  "Rescales a vector before attention and again before the MLP. Epsilon is 1e-5.",
-                ],
-                [
-                  "Q, K, V",
-                  "Three linear maps of the normalized vector, then split into heads.",
-                ],
-                [
-                  "Attention",
-                  "Scores are QKᵀ / √(head size), masked, then softmax, then applied to V.",
-                ],
-                [
-                  "Residual",
-                  "The attention output is added back onto the block input.",
-                ],
-                [
-                  "MLP",
-                  "A wider linear map, GELU with the tanh approximation, then a map back down.",
-                ],
-                [
-                  "Output",
-                  "The final vector times the transposed token table. One score per vocabulary piece.",
-                ],
+                ["RMSNorm", "Rescales a vector to unit size before attention and before the MLP, then applies a learned gain."],
+                ["Q, K, V", "Linear maps of the normalized vector. Several query heads share each key and value head."],
+                ["Rotary positions", "Q and K are rotated by an angle that grows with the position, so attention sees how far apart two tokens are."],
+                ["Attention", "Scores are QKᵀ / √(head size) over the current and earlier tokens only, then softmax, then applied to V."],
+                ["SwiGLU MLP", "Two wide linear maps; one passes through SiLU and gates the other. A third map comes back down."],
+                ["Output", "The final vector times the transposed token table. One score per vocabulary piece."],
               ]}
             />
             <Text style={styles.paragraph}>
-              A linear weight is stored as [inputs, outputs] and applied as x
-              times W. That layout is the same in the JavaScript model and in
-              the PyTorch trainer. It is not the [outputs, inputs] layout common
-              in other PyTorch code.
+              Keys and values for every earlier token are kept in a cache, so a
+              new token attends to the whole thread without recomputing it.
             </Text>
           </Section>
 
           <Section title="The model loaded by this app">
             <Text style={styles.paragraph}>
-              These figures are read from the weights bundled with the app. A
-              training run can use a different shape. The app keeps showing the
+              These figures are read from the manifest written with the weights.
+              A training run can use a different shape. The app keeps showing the
               old shape until a new export replaces the weights, the vocabulary,
               and the on-device program together.
             </Text>
@@ -181,12 +151,12 @@ export function HowItWorksScreen() {
               headers={["Setting", "Value"]}
               rows={[
                 ["Vocabulary", config.vocabSize.toLocaleString()],
-                ["Width (dModel)", String(config.dModel)],
+                ["Width", String(config.dModel)],
                 ["Layers", String(config.nLayers)],
-                ["Heads", String(config.nHeads)],
+                ["Query / key-value heads", `${config.nHeads} / ${config.nKvHeads}`],
                 ["MLP width", config.dFf.toLocaleString()],
-                ["Context", `${config.maxSeq} tokens`],
-                ["Weights", story.paramCount.toLocaleString()],
+                ["Context", `${config.maxSeq.toLocaleString()} tokens`],
+                ["Weights", manifest.paramCount.toLocaleString()],
               ]}
             />
           </Section>
@@ -196,72 +166,60 @@ export function HowItWorksScreen() {
               The model returns one score per vocabulary piece. Pad, bos, user,
               and unk are set to negative infinity, so the reply cannot start a
               new user turn. A piece already in the reply has its score divided
-              by 1.2, and a piece that would repeat a three-piece phrase from
-              the reply is banned. The scores are divided by a temperature of
-              0.7 and turned into probabilities. Scratch keeps the 40 most
-              likely pieces, then the smallest group of those that covers 90% of
-              the probability, and samples one. The same message can therefore
-              get a different reply each time.
+              by 1.1. The scores are divided by a temperature of 0.7 and turned
+              into probabilities. Scratch keeps the 40 most likely pieces, then
+              the smallest group of those that covers 90% of the probability,
+              and samples one. The same message can therefore get a different
+              reply each time.
             </Text>
           </Section>
 
-          <Section title="JavaScript and the phone">
+          <Section title="TypeScript and the phone">
             <Text style={styles.paragraph}>
-              The chat screen asks one function for the scores of the current
-              row. Which function that is depends on the platform. The
-              tokenizer, the prompt format, and the sampling loop are shared.
+              The chat screen asks one function for the scores after the current
+              thread. Which function that is depends on the platform. The
+              tokenizer, the prompt format, the cache bookkeeping, and the
+              sampling loop are shared.
             </Text>
             <Table
               headers={["", "Web", "iPhone and Android"]}
               rows={[
-                ["Runtime", "JavaScript", "ExecuTorch"],
+                ["Runtime", "TypeScript", "ExecuTorch"],
                 ["Weights", "weights.bin (float16)", "scratch.pte"],
                 ["Math", "src/llm/model.ts", "The exported program"],
-                ["Output", "Scores for the last real token", "The same scores"],
+                ["Cache", "Float32 arrays", "Buffers inside the program"],
               ]}
             />
             <Text style={styles.paragraph}>
-              The phone program takes two inputs: a row of token ids padded out
-              to the context length, and the index of the last real token. It
-              returns one vector of scores. The export checks those scores
-              against PyTorch and refuses the file if they differ by more than a
-              thousandth. The program uses portable CPU kernels. The XNNPACK
-              delegate crashes this graph on iOS, so it is left out on purpose.
+              The phone program takes a run of new token ids and the position of
+              the first one, writes their keys and values into its cache, and
+              returns the scores after the last one. The export runs it against
+              PyTorch on fresh prompts, single steps, and a rewound cache, and
+              refuses the file if any score differs by more than 0.002.
             </Text>
             <Flow
               steps={[
-                "prepare.py trains the tokenizer and packs every source into rows",
-                "train.py keeps the checkpoint with the best validation loss",
-                "export_pte.py rounds it to float16",
-                "It writes the phone program, weights.bin, the vocabulary, and this table",
+                "data.py trains the tokenizer and tokenizes every source",
+                "train.py pretrains on the mix; sft.py teaches conversation",
+                "export.py rounds the weights to float16 and checks the program",
+                "It writes the phone program, weights.bin, the vocabulary, and the manifest",
               ]}
             />
           </Section>
 
-          <Section title="What the loss teaches">
+          <Section title="What it learned from">
             <Text style={styles.paragraph}>
-              Each training row holds several stories or conversations back to
-              back, each starting with bos and written with the same special
-              tokens the app uses, so almost no position is padding. The model
-              still predicts a distribution for every position, but the loss
-              ignores your side of the dialogue, the padding, and whatever
-              follows an end token. Only the bot reply, including the closing
-              end token, receives a gradient. The optimizer is AdamW. The
-              learning rate warms up and then follows a cosine curve. Gradients
-              are clipped.
+              Pretraining reads billions of tokens of English Wikipedia,
+              educational web pages from FineWeb-Edu, synthetic textbooks from
+              Cosmopedia, and TinyStories, predicting every next token. That is
+              where its knowledge comes from. Fine-tuning then trains only on the
+              bot side of conversations: SmolTalk chats, with other assistants&apos;
+              names filtered out, and Scratch&apos;s own conversations about who it is
+              and what you told it earlier in the chat.
             </Text>
             <Text style={styles.paragraph}>
-              The training mix is stories for children from TinyStories, split
-              at sentence boundaries; everyday exchanges from DailyDialog,
-              Empathetic Dialogues, PersonaChat, and Blended Skill Talk; short
-              assistant chats; Dolly questions; and the opening sentences of
-              Simple English Wikipedia articles. A small identity set is sampled
-              often so the bot can answer that its name is Scratch. Duplicates
-              are removed, and 1% of documents are held out to measure
-              validation loss. Training stops when that loss stops improving.
-              Checkpoints do not change the app. The weights you are talking to
-              are the last export, which can be an older model while a new run
-              is in progress.
+              The weights you are talking to are the last export, which can be an
+              older model while a new run is in progress.
             </Text>
           </Section>
         </ScrollView>

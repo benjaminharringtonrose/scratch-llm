@@ -25,23 +25,24 @@ Run lint and typecheck before declaring any task done.
 
 ## Codebase
 
-Scratch is a chat app whose language model is written and trained in this repo: a TypeScript transformer for web, an ExecuTorch program for iOS and Android, and a PyTorch trainer in `trainer/`.
+Scratch is a chat app whose language model is written and trained in this repo: a Llama-style transformer trained from scratch with the PyTorch trainer in `trainer/`, run on device as a KV-cache ExecuTorch program (iOS and Android) and by a TypeScript inference model on web.
 
-Before changing the model, trainer, data, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. It starts with commands that show what the app currently ships and whether a training run is in progress. The shipped weights and `assets/scratch.pte` can be an older model than `trainer/model.py`. Keep `assets/weights.bin` in git. `assets/scratch.pte` is gitignored and rebuilt locally from `weights.bin`.
+Before changing the model, trainer, data, ExecuTorch export, or chat runtime, read `.cursor/skills/scratch-chat/SKILL.md`. It starts with commands that show what the app currently ships and whether a training run is in progress. `src/llm/manifest.json` describes the shipped model, which can be older than `trainer/model.py`. `assets/scratch.pte` and `assets/weights.bin` are gitignored; `npm run model:pull` downloads them for the committed manifest, and `npm run model:export` rebuilds them from a checkpoint.
 
-Model commands (Python lives in `trainer/.venv`):
+Model commands (Python lives in `trainer/.venv`; run configs in `trainer/runs/`):
 
 ```bash
-npm run model:data        # build training data and tokenizer
-npm run model:train       # train (hours); resumable; never run two at once
-npm run model:export      # best checkpoint -> scratch.pte, weights.bin, story.json, vocab.json
-npm run check             # TypeScript autodiff and generation self-test
-npm run check:forward     # TypeScript forward == PyTorch
-npm run check:tokenizer   # TypeScript BPE == Python BPE
-npm run check:weights     # shipped weights give the same logits in TypeScript and PyTorch
+npm run model:data                       # download and tokenize training data, train the tokenizer
+npm run model:train -- trainer/runs/X.json   # pretrain (resumable; never run two on one run)
+npm run model:sft -- trainer/runs/sft.json   # chat fine-tuning
+npm run model:eval -- <checkpoint>       # knowledge and conversation scores
+npm run model:export -- <checkpoint>     # -> scratch.pte, weights.bin, manifest.json, vocab.json
+npm run model:pull                       # download the shipped scratch.pte and weights.bin
+npm run check                            # Python and TypeScript agree on model, tokenizer, weights
+npm run pod -- <command>                 # drive training on a Runpod pod (scripts/pod.sh)
 ```
 
-`docs/model-improvements.md` is the model review and its implementation status.
+`docs/scaling-plan.md` is the plan behind the current model and its results.
 
 ## Navigation & Routing
 

@@ -43,16 +43,17 @@ yarn-error.*
 # Python trainer
 trainer/.venv/
 trainer/data/
+trainer/data.*/
 trainer/checkpoints/
+trainer/runs/*.local.json
+trainer/checks/parity.json
+trainer/checks/tiny_weights.bin
 trainer/.env
 __pycache__/
 *.py[cod]
 
-# Legacy JSON weights and the character demo model from scripts/train.ts.
-# weights.bin stays tracked. scratch.pte is rebuilt locally from it and is not pushed.
-src/llm/weights.json
-src/llm/weights.chat.json
+# Model files are too large for git. src/llm/manifest.json records their sizes and sha256;
+# npm run model:pull downloads them, npm run model:export writes them.
 assets/scratch.pte
-
-# Left behind if export_pte.py fails verification
+assets/weights.bin
 assets/*.staged.pte

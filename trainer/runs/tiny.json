@@ -1,0 +1,16 @@
+{
+  "preset": "tiny",
+  "seqLen": 256,
+  "tokens": 4e6,
+  "batchTokens": 16384,
+  "microBatch": 16,
+  "lr": 3e-3,
+  "weightDecay": 0.1,
+  "warmupSteps": 20,
+  "decayFraction": 0.2,
+  "evalEvery": 100,
+  "evalSequences": 32,
+  "logEvery": 10,
+  "mix": {"fineweb_edu": 0.45, "cosmopedia": 0.15, "wikipedia": 0.25, "stories": 0.05, "chat": 0.08, "scratch": 0.02},
+  "decayMix": {"fineweb_edu": 0.3, "cosmopedia": 0.15, "wikipedia": 0.25, "stories": 0.05, "chat": 0.2, "scratch": 0.05}
+}

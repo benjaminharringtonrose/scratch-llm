@@ -1,44 +1,33 @@
 import { useEffect, useState } from 'react';
 import { Asset } from 'expo-asset';
-import { loadModel, tensor, wrapAsync, type Tensor } from 'react-native-executorch';
+import { loadModel, tensor, wrapAsync } from 'react-native-executorch';
 import scratchPte from '../../assets/scratch.pte';
-import story from './story.json';
-import vocab from './vocab.json';
-import type { ModelConfig } from './model';
-import type { StoryEngineState } from './storyEngine';
+import manifestJson from './manifest.json';
+import type { Manifest } from './model';
+import { cachedLastLogits, type EngineState } from './session';
 import { installVocab, type VocabFile } from './tokenizer';
+import vocab from './vocab.json';
 
-export type { StoryEngine, StoryEngineState } from './storyEngine';
+export type { Engine, EngineState } from './session';
 
-const config = story.config as ModelConfig;
-const paramCount = story.paramCount;
+const manifest = manifestJson as unknown as Manifest;
+const { config } = manifest;
+// The program's token dimension stops one short of the context; see trainer/export.py.
+const MAX_CHUNK = config.maxSeq - 1;
 
 function filesystemPath(uri: string): string {
   const path = uri.startsWith('file://') ? uri.slice('file://'.length) : uri;
   return decodeURI(path);
 }
 
-export function useStoryEngine(): StoryEngineState {
-  const [state, setState] = useState<StoryEngineState>({
-    engine: null,
-    status: 'loading',
-    error: null,
-  });
+export function useEngine(): EngineState {
+  const [state, setState] = useState<EngineState>({ engine: null, status: 'loading', error: null });
 
   useEffect(() => {
     let disposed = false;
-    const resources: Tensor[] = [];
     let releaseModel = () => {};
 
     const release = () => {
-      for (const resource of resources) {
-        try {
-          resource.dispose();
-        } catch {
-          // A second teardown can run after the model has already been released.
-        }
-      }
-      resources.length = 0;
       try {
         releaseModel();
       } catch {
@@ -55,25 +44,23 @@ export function useStoryEngine(): StoryEngineState {
         if (!uri) throw new Error('The model file is not on this device yet.');
         const model = await wrapAsync(loadModel)(filesystemPath(uri));
         releaseModel = () => model.dispose();
-        const tokens = tensor('int64', [1, config.maxSeq]);
-        const index = tensor('int64', [1]);
-        const logits = tensor('float32', [config.vocabSize]);
-        resources.push(tokens, index, logits);
 
-        const score = (ids: number[]): Float32Array => {
+        const step = (ids: number[], start: number): Float32Array => {
           'worklet';
-          if (ids.length < 1 || ids.length > config.maxSeq) throw new Error(`sequence length ${ids.length}`);
-          // Fresh buffers every call. The worklet runtime caches a returned
-          // typed array, so handing back the same logits buffer makes the next
-          // token fail when that copy is reused.
-          const tokenBuffer = new BigInt64Array(config.maxSeq);
-          for (let i = 0; i < ids.length; i++) tokenBuffer[i] = BigInt(ids[i]!);
-          tokens.setData(tokenBuffer);
-          index.setData(new BigInt64Array([BigInt(ids.length - 1)]));
-          model.execute('forward', [tokens, index], [logits]);
-          return logits.getData(new Float32Array(config.vocabSize));
+          const tokens = tensor('int64', [1, ids.length], BigInt64Array.from(ids, (id) => BigInt(id)));
+          const position = tensor('int64', [1], BigInt64Array.of(BigInt(start)));
+          const logits = tensor('float32', [1, config.vocabSize]);
+          try {
+            model.execute('forward', [tokens, position], [logits]);
+            // A fresh array every call: the worklet runtime caches a returned typed array.
+            return logits.getData(new Float32Array(config.vocabSize));
+          } finally {
+            tokens.dispose();
+            position.dispose();
+            logits.dispose();
+          }
         };
-        const run = wrapAsync(score);
+        const runStep = wrapAsync(step);
         if (disposed) {
           release();
           return;
@@ -83,11 +70,10 @@ export function useStoryEngine(): StoryEngineState {
           error: null,
           engine: {
             config,
-            paramCount,
+            paramCount: manifest.paramCount,
             runtime: 'executorch',
-            // The worklet runtime freezes arrays it is given, so keep the
-            // generator's own copy free for the next token.
-            lastLogits: (ids) => run(ids.slice()),
+            // The worklet runtime freezes arrays it is given, so each call gets its own copy.
+            lastLogits: cachedLastLogits((ids, start) => runStep(ids.slice(), start), config.maxSeq, MAX_CHUNK),
           },
         });
       } catch (error) {

@@ -1,497 +1,313 @@
-"""Train ScratchGPT on the packed rows from prepare.py.
+"""Pretrain Scratch from a run config.
 
-Rows are sampled by source. PASSES is the expected number of times each row of
-a source is seen; a row that mixes sources gets the token-weighted average.
-Each packed row is trained as separate documents (positions restart and attention
-stops at every bos), which is how the app runs the model.
+    python train.py runs/base.json                      one GPU, the Mac (MPS), or CPU
+    torchrun --nproc_per_node=4 train.py runs/base.json  several GPUs on one machine
 
-What is supervised (`targets`): plain text always, bot replies always, and with
-LOSS=all (the default, for pretraining) user turns too. LOSS=reply supervises only
-replies and plain text; finetune.py uses that.
+The run config (see runs/*.json) names a model preset, a token budget, a batch size in tokens, the
+learning-rate schedule, and the data mix per source. Gradient accumulation keeps the batch the same
+on any number of GPUs. Checkpoints go to checkpoints/<run>/: latest.pt (resume), best.pt (lowest
+validation loss), final.pt (end of the schedule), and log.jsonl.
 
-Learning rate: linear warmup, constant, then a linear decay to 10% over the last
-DECAY share of steps (warmup-stable-decay). Validation loss is measured every
-EVAL_EVERY steps. The best one is saved to checkpoints/best.pt, and training stops
-early after PATIENCE evaluations without improvement. Export with
-`npm run model:export`, which reads best.pt.
+The schedule is warmup, stable, decay (WSD). The token budget can be lowered while a run is still in
+the stable phase: resume with the edited config and the decay starts at the new point. The last
+`decayFraction` of steps also switches to `decayMix`, which adds chat data so the model already knows
+the user and bot layout before SFT.
 
-Environment: BATCH (default 32), LR (default 2e-3), LOSS (all or reply), PASSES (JSON
-overrides, for example '{"web": 0}'), MAX_STEPS (cap, for smoke tests and sweeps),
-EVAL_EVERY, COMPILE=0 (skip torch.compile on CUDA), SCRATCH_DATA and SCRATCH_CHECKPOINTS
-(directories, default trainer/data and trainer/checkpoints).
+Hidden weight matrices train with Muon, embeddings and norms with AdamW.
 """
 
 from __future__ import annotations
 
-import hashlib
+import argparse
+import contextlib
 import json
 import math
 import os
 import time
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import torch
-import torch.nn.functional as F
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel
 
-from model import CONFIG, ScratchGPT, count_parameters
-from text import BOS, BOT, EOS, FILM_CREDIT, PAD, USER, Tokenizer
+from model import Scratch, count_parameters, make_config
+from text import BOS, BOT, EOS, USER, Tokenizer
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("SCRATCH_DATA", ROOT / "data"))
-CHECKPOINTS = Path(os.environ.get("SCRATCH_CHECKPOINTS", ROOT / "checkpoints"))
-LATEST = CHECKPOINTS / "latest.pt"
-BEST = CHECKPOINTS / "best.pt"
-BATCH = int(os.environ.get("BATCH", 32))
-MAX_STEPS = int(os.environ.get("MAX_STEPS", 0))
-COMPILE = os.environ.get("COMPILE", "1") != "0"
-LR = float(os.environ.get("LR", 2e-3))
-LOSS = os.environ.get("LOSS", "all")
-WARMUP = 300
-DECAY = 0.2
-EVAL_ROWS = 4096
-PATIENCE = 6
-# Long stories yield about as many continuation tokens as whole stories, so continuations are down-weighted.
-PASSES = {
-    "stories": 1,
-    "continue": 0.3,
-    "chat": 2,
-    "assistant": 3,
-    "qa": 3,
-    "wiki": 2,
-    "scratch": 20,
-    "synthetic": 3,
-    "web": 1,
-    "textbook": 1,
-    "wikitext": 2,
-}
-PASSES.update(json.loads(os.environ.get("PASSES", "{}")))
-PROMPTS = [
-    "hello",
-    "how are you?",
-    "what is your name?",
-    "tell me a joke",
-    "tell me a story about a cat",
-    "what is the sun?",
+DATA = ROOT / "data"
+CHECKPOINTS = ROOT / "checkpoints"
+PROBES = [
+    "What is the capital of France?",
+    "Why is the sky blue?",
+    "Who wrote Romeo and Juliet?",
+    "What is photosynthesis?",
+    "Tell me a short story about a fox.",
 ]
 
 
-def device() -> torch.device:
-    if torch.cuda.is_available():
-        return torch.device("cuda")
-    if torch.backends.mps.is_available():
-        return torch.device("mps")
-    return torch.device("cpu")
+def env_int(name: str, default: int) -> int:
+    return int(os.environ.get(name, default))
 
 
-def learning_rate(step: int, steps_total: int, peak: float = LR, warmup: int = WARMUP) -> float:
-    """Warmup-stable-decay: linear warmup, constant, then linear decay to 10% over the last DECAY of steps."""
+class Mixture:
+    """Random windows of seq_len + 1 tokens from each source's shards, chosen by mix weight."""
+
+    def __init__(self, split: str, seq_len: int, sources: list[str]) -> None:
+        self.seq_len = seq_len
+        self.shards: dict[str, tuple[list[np.memmap], np.ndarray]] = {}
+        for name in sources:
+            files = sorted((DATA / name).glob(f"{split}_*.bin"))
+            maps = [np.memmap(path, dtype=np.uint16, mode="r") for path in files]
+            maps = [m for m in maps if len(m) > seq_len + 1]
+            if not maps:
+                raise SystemExit(f"no {split} data for {name}; run data.py build")
+            ends = np.cumsum([len(m) - seq_len - 1 for m in maps])
+            self.shards[name] = (maps, ends)
+
+    def tokens(self, name: str) -> int:
+        return sum(len(m) for m in self.shards[name][0])
+
+    def window(self, name: str, rng: np.random.Generator) -> np.ndarray:
+        maps, ends = self.shards[name]
+        offset = int(rng.integers(0, ends[-1]))
+        file = int(np.searchsorted(ends, offset, side="right"))
+        start = offset - (int(ends[file - 1]) if file else 0)
+        return np.asarray(maps[file][start : start + self.seq_len + 1], dtype=np.int64)
+
+    def batch(self, mix: dict[str, float], size: int, rng: np.random.Generator) -> torch.Tensor:
+        names = list(mix)
+        weights = np.array([mix[name] for name in names], dtype=np.float64)
+        picks = rng.choice(len(names), size=size, p=weights / weights.sum())
+        return torch.from_numpy(np.stack([self.window(names[i], rng) for i in picks]))
+
+
+def learning_rate_scale(step: int, total: int, warmup: int, decay_fraction: float) -> float:
+    decay_start = int(total * (1 - decay_fraction))
     if step < warmup:
-        return peak * (step + 1) / warmup
-    decay_start = max(warmup, int(steps_total * (1 - DECAY)))
+        return (step + 1) / warmup
     if step < decay_start:
-        return peak
-    progress = (step - decay_start) / max(1, steps_total - decay_start)
-    return peak * (1 - 0.9 * min(progress, 1))
+        return 1.0
+    return max(0.0, (total - step) / max(1, total - decay_start))
 
 
-def targets(batch: torch.Tensor, loss: str = LOSS) -> torch.Tensor:
-    """Next-token targets, PAD where unsupervised.
-
-    Always supervised: bot replies with their closing eos, and plain text (tokens after a bos
-    with no user or bot marker since). With loss="all", user turns too. Never: predicting
-    pad or bos, which only start or fill rows, and the token after a reply's eos in "reply" mode.
-    """
-    length = batch.shape[1]
-    index = torch.arange(length, device=batch.device).view(1, -1).expand_as(batch)
-    missing = torch.full_like(index, -1)
-    last_bot = torch.cummax(torch.where(batch == BOT, index, missing), dim=1).values
-    starts = (batch == USER) | (batch == BOS)
-    last_user = torch.cummax(torch.where(starts, index, missing), dim=1).values
-    last_bos = torch.cummax(torch.where(batch == BOS, index, missing), dim=1).values
-    last_marker = torch.cummax(torch.where((batch == USER) | (batch == BOT), index, missing), dim=1).values
-    supervised = ((last_bot > last_user) | (last_bos > last_marker)) & (batch != EOS)
-    if loss == "all":
-        supervised = torch.ones_like(supervised)
-    following = batch[:, 1:].clone()
-    skip = ~supervised[:, :-1] | (following == PAD) | (following == BOS)
-    return following.masked_fill(skip, PAD)
-
-
-class DocumentBatches:
-    """Samples rows in proportion to `weights`, one document shape per batch.
-
-    About 90% of packed rows hold a single document. A whole batch of those uses the causal
-    kernel, which matches the document mask. Multi-document rows keep the mask. Each row is
-    drawn as often as `torch.multinomial` over all rows would draw it.
-    """
-
-    def __init__(self, rows: np.ndarray, weights: np.ndarray, dev: torch.device) -> None:
-        single = (rows[:, 0] == BOS) & ((rows == BOS).sum(axis=1) == 1)
-        self.tokens = torch.from_numpy(np.ascontiguousarray(rows, dtype=np.int32)).to(dev)
-        self._pools: list[tuple[torch.Tensor, torch.Tensor, bool]] = []
-        masses: list[float] = []
-        for mask, fast in ((single, True), (~single, False)):
-            if not mask.any():
-                continue
-            chosen = torch.from_numpy(np.ascontiguousarray(weights[mask], dtype=np.float32)).to(dev)
-            mass = float(chosen.sum())
-            if mass <= 0:
-                continue
-            index = torch.from_numpy(np.flatnonzero(mask).astype(np.int64)).to(dev)
-            self._pools.append((index, chosen, fast))
-            masses.append(mass)
-        if not self._pools:
-            raise ValueError("no rows to sample")
-        self._mass = torch.tensor(masses, device=dev)
-        self.fast_share = masses[0] / sum(masses) if self._pools[0][2] else 0.0
-
-    def batch(self, size: int) -> tuple[torch.Tensor, bool]:
-        pick = int(torch.multinomial(self._mass, 1).item()) if len(self._pools) > 1 else 0
-        index, chosen, fast = self._pools[pick]
-        return self.tokens[index[torch.multinomial(chosen, size, replacement=True)]].long(), fast
-
-
-def document_logits(model: torch.nn.Module, token_ids: torch.Tensor) -> torch.Tensor:
-    """Logits of `forward(segmented=True)`, using the causal kernel for single-document rows.
-
-    A single document starts at bos and is followed only by padding, so causal attention
-    matches the document mask. Calls go through `model(...)` so a compiled module stays compiled.
-    """
-    single = (token_ids[:, 0] == BOS) & ((token_ids == BOS).sum(dim=1) == 1)
-    if bool(single.all()):
-        return model(token_ids, segmented=False)
-    if not bool(single.any()):
-        return model(token_ids, segmented=True)
-    fast = model(token_ids[single], segmented=False)
-    slow = model(token_ids[~single], segmented=True)
-    logits = fast.new_empty(token_ids.shape[0], token_ids.shape[1], fast.shape[-1])
-    logits[single] = fast
-    logits[~single] = slow
-    return logits
-
-
-def loss_on(
-    model: torch.nn.Module,
-    batch: torch.Tensor,
-    autocast: torch.autocast,
-    loss: str = LOSS,
-    fast: bool | None = None,
-) -> torch.Tensor:
-    with autocast:
-        logits = model(batch, segmented=not fast) if fast is not None else document_logits(model, batch)
-    return F.cross_entropy(
-        logits[:, :-1].float().reshape(-1, logits.shape[-1]), targets(batch, loss).reshape(-1), ignore_index=PAD
+def make_optimizers(model: Scratch, run: dict[str, Any]) -> list[torch.optim.Optimizer]:
+    hidden = [p for name, p in model.named_parameters() if p.ndim == 2 and name.startswith("layers.")]
+    other = [p for name, p in model.named_parameters() if not (p.ndim == 2 and name.startswith("layers."))]
+    fused = next(model.parameters()).is_cuda
+    adamw = torch.optim.AdamW(
+        other, lr=run["lr"], betas=(0.9, 0.95), eps=1e-8, weight_decay=0.0, fused=fused
     )
+    if run.get("optimizer", "muon") == "adamw":
+        adamw.add_param_group({"params": hidden, "weight_decay": run["weightDecay"]})
+        return [adamw]
+    muon = torch.optim.Muon(
+        hidden, lr=run["lr"], weight_decay=run["weightDecay"], momentum=0.95, adjust_lr_fn="match_rms_adamw"
+    )
+    return [adamw, muon]
 
 
 @torch.no_grad()
-def evaluate(model: torch.nn.Module, rows: torch.Tensor, autocast: torch.autocast) -> float:
+def evaluate(model: torch.nn.Module, mixture: Mixture, run: dict[str, Any], device: str, rank: int, world: int) -> dict[str, float]:
     model.eval()
-    total = 0.0
-    count = 0
-    for start in range(0, rows.shape[0], 64):
-        batch = rows[start : start + 64].long()
-        supervised = int((targets(batch) != PAD).sum())
-        total += float(loss_on(model, batch, autocast)) * supervised
-        count += supervised
+    losses = {}
+    per_rank = max(1, run["evalSequences"] // world)
+    for name in mixture.shards:
+        rng = np.random.default_rng([1234, rank, list(mixture.shards).index(name)])
+        total = torch.zeros(2, device=device)
+        for start in range(0, per_rank, run["microBatch"]):
+            size = min(run["microBatch"], per_rank - start)
+            rows = mixture.batch({name: 1.0}, size, rng).to(device)
+            with autocast(device):
+                loss = model(rows[:, :-1], rows[:, 1:])
+            total += torch.stack([loss.float() * size, torch.tensor(float(size), device=device)])
+        if world > 1:
+            dist.all_reduce(total)
+        losses[name] = (total[0] / total[1]).item()
     model.train()
-    return total / max(1, count)
+    return losses
 
 
 @torch.no_grad()
-def sample(model: ScratchGPT, tokenizer: Tokenizer, prompt: str, dev: torch.device) -> str:
-    ids = [BOS, USER, *tokenizer.encode(prompt), BOT]
-    start = len(ids)
+def probe(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int = 40) -> list[str]:
+    """Greedy answers to a few fixed questions, to watch knowledge appear during training."""
     model.eval()
-    for _ in range(64):
-        window = ids[-model.config["maxSeq"] :]
-        window[0] = BOS
-        logits = model(torch.tensor([window], dtype=torch.long, device=dev))[0, -1].float()
-        logits[[PAD, BOS, USER, 5]] = -1e9
-        nxt = int(torch.argmax(logits).item())
-        if nxt == EOS:
-            break
-        ids.append(nxt)
+    answers = []
+    for question in PROBES:
+        ids = [BOS, USER, *tokenizer.encode(question), BOT]
+        cache = model.new_cache(device)
+        logits = model.step(torch.tensor([ids], device=device), cache, 0)
+        out: list[int] = []
+        for position in range(len(ids), min(len(ids) + max_new, model.config["maxSeq"])):
+            token = int(logits.argmax())
+            if token == EOS:
+                break
+            out.append(token)
+            logits = model.step(torch.tensor([[token]], device=device), cache, position)
+        answers.append(f"{question} -> {tokenizer.decode(out)!r}")
     model.train()
-    return tokenizer.decode(ids[start:]).strip()
+    return answers
 
 
-def _wiki_turns(ids: list[int]) -> list[list[list[int]]]:
-    """Documents in a packed wiki row, each a list of user/bot turns."""
-    docs: list[list[list[int]]] = []
-    turns: list[list[int]] = []
-    current: list[int] = []
-    for token in ids:
-        if token == BOS:
-            if current:
-                turns.append(current)
-            if turns:
-                docs.append(turns)
-            turns = []
-            current = []
-            continue
-        if token == USER and current:
-            turns.append(current)
-            current = [token]
-        else:
-            current.append(token)
-    if current:
-        turns.append(current)
-    if turns:
-        docs.append(turns)
-    return docs
+def autocast(device: str) -> contextlib.AbstractContextManager:
+    if device.startswith("cuda"):
+        return torch.autocast("cuda", dtype=torch.bfloat16)
+    return contextlib.nullcontext()
 
 
-def _sentence_ends(tokenizer: Tokenizer) -> np.ndarray:
-    ends = np.zeros(len(tokenizer.pieces), dtype=bool)
-    for index in range(6, len(tokenizer.pieces)):
-        piece = tokenizer.decode([index]).rstrip().rstrip("\"'")
-        ends[index] = bool(piece) and piece[-1] in ".!?"
-    return ends
-
-
-def _without_film_sentences(ids: list[int], ends: np.ndarray, tokenizer: Tokenizer) -> tuple[list[int], int]:
-    """Drop film-credit sentences from plain-text documents. Other sentences in the row stay."""
-    dropped = 0
-    rebuilt: list[int] = []
-
-    def emit(tokens: list[int]) -> None:
-        nonlocal dropped
-        if not tokens:
-            return
-        eos = tokens[-1] == EOS
-        body = tokens[:-1] if eos else tokens
-        kept: list[int] = []
-        sentence: list[int] = []
-        for token in body:
-            sentence.append(token)
-            if ends[token]:
-                if FILM_CREDIT.search(tokenizer.decode(sentence)):
-                    dropped += 1
-                else:
-                    kept.extend(sentence)
-                sentence = []
-        if sentence:
-            if FILM_CREDIT.search(tokenizer.decode(sentence)):
-                dropped += 1
-            else:
-                kept.extend(sentence)
-        if kept:
-            rebuilt.append(BOS)
-            rebuilt.extend(kept)
-            if eos:
-                rebuilt.append(EOS)
-
-    document: list[int] = []
-    started = False
-    for token in ids:
-        if token == BOS:
-            if started:
-                emit(document)
-            started = True
-            document = []
-        else:
-            document.append(token)
-    if started:
-        emit(document)
-    return rebuilt, dropped
-
-
-def strip_film_credits(
-    rows: np.ndarray, mix: np.ndarray, sources: list[str], tokenizer: Tokenizer
-) -> tuple[np.ndarray, np.ndarray]:
-    """Remove the film-credit sentence and leave the rest of the row.
-
-    Wikipedia questions lose a film answer packed beside ordinary definitions. Plain text
-    loses a film's opening credit and keeps the article's other sentences.
-    """
-    wiki = sources.index("wiki")
-    plain = [sources.index(name) for name in ("web", "textbook", "wikitext") if name in sources]
-    ends = _sentence_ends(tokenizer)
-    answers = sentences = 0
-
-    wiki_rows = (mix[:, wiki] > 0) & np.isclose(mix.sum(axis=1), mix[:, wiki])
-    for index in np.flatnonzero(wiki_rows):
-        ids = [int(token) for token in rows[index] if int(token) != PAD]
-        kept_docs: list[list[int]] = []
-        for turns in _wiki_turns(ids):
-            kept: list[list[int]] = []
-            for turn in turns:
-                bot = turn.index(BOT) if BOT in turn else -1
-                end = turn.index(EOS) if EOS in turn else len(turn)
-                reply = tokenizer.decode(turn[bot + 1 : end]) if bot >= 0 else ""
-                if bot >= 0 and FILM_CREDIT.search(reply):
-                    answers += 1
-                    continue
-                kept.append(turn)
-            if kept:
-                kept_docs.append([BOS, *(token for turn in kept for token in turn)])
-        rebuilt = [token for doc in kept_docs for token in doc]
-        rows[index] = PAD
-        rows[index, : len(rebuilt)] = rebuilt
-        mix[index, wiki] = int((rows[index] != PAD).sum())
-
-    for label in plain:
-        chosen = (mix[:, label] > 0) & np.isclose(mix.sum(axis=1), mix[:, label])
-        for index in np.flatnonzero(chosen):
-            ids = [int(token) for token in rows[index] if int(token) != PAD]
-            if not FILM_CREDIT.search(tokenizer.decode(ids)):
-                continue
-            rebuilt, dropped = _without_film_sentences(ids, ends, tokenizer)
-            sentences += dropped
-            rows[index] = PAD
-            if len(rebuilt) > rows.shape[1]:
-                rebuilt = rebuilt[: rows.shape[1]]
-            rows[index, : len(rebuilt)] = rebuilt
-            mix[index, label] = int((rows[index] != PAD).sum())
-
-    keep = mix.sum(axis=1) > 0
-    removed = int((~keep).sum())
-    print(
-        f"dropped {answers} film-credit wiki answers and {sentences} film-credit sentences"
-        + (f", removing {removed} rows that had nothing else" if removed else ""),
-        flush=True,
-    )
-    if removed:
-        return rows[keep], mix[keep]
-    return rows, mix
+def save(path: Path, payload: dict[str, Any]) -> None:
+    staged = path.with_suffix(".tmp")
+    torch.save(payload, staged)
+    os.replace(staged, path)
 
 
 def main() -> None:
-    info = json.loads((DATA / "info.json").read_text(encoding="utf-8"))
-    tokenizer_text = (DATA / "tokenizer.json").read_text(encoding="utf-8")
-    tokenizer = Tokenizer.from_payload(json.loads(tokenizer_text))
-    sources: list[str] = info["sources"]
-    dev = device()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("config", type=Path)
+    parser.add_argument("--max-steps", type=int, default=None, help="stop early (smoke tests)")
+    args = parser.parse_args()
+    run = json.loads(args.config.read_text())
+    name = run.get("name", args.config.stem)
+    out = CHECKPOINTS / name
 
-    train_rows, train_mix = strip_film_credits(
-        np.load(DATA / "train.npy"),
-        np.load(DATA / "train_mix.npy").astype(np.float64),
-        sources,
-        tokenizer,
-    )
-    val_rows, _ = strip_film_credits(
-        np.load(DATA / "val.npy"),
-        np.load(DATA / "val_mix.npy").astype(np.float64),
-        sources,
-        tokenizer,
-    )
-    val_rows = val_rows[:EVAL_ROWS]
-    passes = np.array([PASSES[source] for source in sources], dtype=np.float64)
-    row_weights = (train_mix @ passes) / np.maximum(1, train_mix.sum(axis=1))
-    steps_total = math.ceil(row_weights.sum() / BATCH)
-    if MAX_STEPS:
-        steps_total = min(steps_total, MAX_STEPS)
-    eval_every = int(os.environ.get("EVAL_EVERY", max(1000, round(steps_total / 50, -3))))
+    rank, world, local = env_int("RANK", 0), env_int("WORLD_SIZE", 1), env_int("LOCAL_RANK", 0)
+    if world > 1:
+        dist.init_process_group("nccl")
+    if torch.cuda.is_available():
+        device = f"cuda:{local}"
+        torch.cuda.set_device(device)
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+    else:
+        device = "mps" if torch.backends.mps.is_available() else "cpu"
+    main_process = rank == 0
 
-    config = dict(CONFIG)
-    config["vocabSize"] = len(tokenizer.pieces)
-    raw_model = ScratchGPT(config).to(dev)
-    raw_model.use_fast_attention(True)
-    model: torch.nn.Module = torch.compile(raw_model) if dev.type == "cuda" and COMPILE else raw_model
-    autocast = torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda")
-    tokens_per_pass = int((train_rows != PAD).sum())
-    print(
-        f"{count_parameters(raw_model)} parameters on {dev}, {train_rows.shape[0]} rows "
-        f"({tokens_per_pass} real tokens), {val_rows.shape[0]} val rows, {steps_total} steps",
-        flush=True,
-    )
+    tokenizer = Tokenizer.from_payload(json.loads((DATA / "tokenizer.json").read_text()))
+    config = make_config(run["preset"], **run.get("model", {}))
+    if len(tokenizer) > config["vocabSize"]:
+        raise SystemExit(f"tokenizer has {len(tokenizer)} pieces, the model has {config['vocabSize']}")
+    seq_len = run.get("seqLen", config["maxSeq"])
+    sources = sorted(set(run["mix"]) | set(run.get("decayMix", {})))
+    train_data = Mixture("train", seq_len, sources)
+    val_data = Mixture("val", seq_len, sources)
 
-    decay = [param for param in raw_model.parameters() if param.ndim >= 2]
-    no_decay = [param for param in raw_model.parameters() if param.ndim < 2]
-    opt = torch.optim.AdamW(
-        [{"params": decay, "weight_decay": 0.1}, {"params": no_decay, "weight_decay": 0.0}],
-        lr=LR,
-        betas=(0.9, 0.95),
-        fused=dev.type == "cuda",
-    )
-    data_id = hashlib.sha1(tokenizer_text.encode() + str(train_rows.shape).encode()).hexdigest()[:12]
-    fingerprint = {
-        "config": config,
-        "steps": steps_total,
-        "data": data_id,
-        "passes": PASSES,
-        "lr": LR,
-        "loss": LOSS,
-        "schedule": "wsd",
-    }
-    start = 0
-    best_val = math.inf
-    stale_evals = 0
-    if LATEST.exists():
-        saved = torch.load(LATEST, map_location=dev, weights_only=False)
-        if saved.get("fingerprint") == fingerprint:
-            raw_model.load_state_dict(saved["model"])
-            opt.load_state_dict(saved["opt"])
-            start = int(saved["step"])
-            best_val = float(saved.get("best_val", math.inf))
-            stale_evals = int(saved.get("stale_evals", 0))
-            print(f"resuming at step {start}, best val {best_val:.3f}", flush=True)
-        else:
-            print("checkpoint is from another run, starting over", flush=True)
+    per_step = run["microBatch"] * seq_len * world
+    accum = max(1, round(run["batchTokens"] / per_step))
+    batch_tokens = accum * per_step
+    total_steps = int(run["tokens"] // batch_tokens)
 
-    batches = DocumentBatches(train_rows, row_weights, dev)
-    print(f"fast causal batches: {batches.fast_share:.0%} of steps", flush=True)
-    val = torch.from_numpy(val_rows.astype(np.int32)).to(dev)
-    running = torch.zeros((), device=dev)
-    step = start
-    begun = time.time()
-    model.train()
-    while step < steps_total:
-        batch, fast = batches.batch(BATCH)
-        lr = learning_rate(step, steps_total)
-        for group in opt.param_groups:
-            group["lr"] = lr
-        loss = loss_on(model, batch, autocast, fast=fast)
-        opt.zero_grad(set_to_none=True)
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
-        opt.step()
-        running += loss.detach()
+    torch.manual_seed(run.get("seed", 0))
+    model = Scratch(config).to(device)
+    optimizers = make_optimizers(model, run)
+    step = 0
+    best = math.inf
+    out.mkdir(parents=True, exist_ok=True)
+    latest = out / "latest.pt"
+    if latest.exists():
+        saved = torch.load(latest, map_location=device, weights_only=False)
+        model.load_state_dict(saved["model"])
+        for optimizer, state in zip(optimizers, saved["optimizers"]):
+            optimizer.load_state_dict(state)
+        step, best = saved["step"], saved.get("best", math.inf)
+        if main_process:
+            print(f"resumed {latest} at step {step}", flush=True)
+    for optimizer in optimizers:
+        for group in optimizer.param_groups:
+            group["initial_lr"] = run["lr"]
+
+    trained = model
+    if run.get("compile", True) and device.startswith("cuda"):
+        trained = torch.compile(model)
+    if world > 1:
+        trained = DistributedDataParallel(trained, device_ids=[local])
+
+    if main_process:
+        params = count_parameters(model)
+        print(
+            f"{name}: {params / 1e6:.1f}M parameters, {world} x {device.split(':')[0]}, "
+            f"{batch_tokens:,} tokens per step ({accum} micro-steps), {total_steps:,} steps, "
+            f"{total_steps * batch_tokens / 1e9:.2f}B tokens",
+            flush=True,
+        )
+        for source in sources:
+            print(f"  {source}: {train_data.tokens(source) / 1e6:,.0f}M train tokens", flush=True)
+        (out / "run.json").write_text(json.dumps({**run, "config": config, "world": world}, indent=1))
+
+    log = open(out / "log.jsonl", "a") if main_process else None
+    last_time = time.time()
+    tokens_since = 0
+    limit = min(total_steps, args.max_steps or total_steps)
+    while step < limit:
+        decaying = step >= int(total_steps * (1 - run["decayFraction"]))
+        mix = run.get("decayMix", run["mix"]) if decaying else run["mix"]
+        scale = learning_rate_scale(step, total_steps, run["warmupSteps"], run["decayFraction"])
+        for optimizer in optimizers:
+            for group in optimizer.param_groups:
+                group["lr"] = group["initial_lr"] * scale
+
+        rng = np.random.default_rng([run.get("seed", 0), rank, step])
+        loss_sum = torch.zeros((), device=device)
+        for micro in range(accum):
+            rows = train_data.batch(mix, run["microBatch"], rng)
+            rows = rows.pin_memory().to(device, non_blocking=True) if device.startswith("cuda") else rows.to(device)
+            sync = contextlib.nullcontext() if world == 1 or micro == accum - 1 else trained.no_sync()
+            with sync, autocast(device):
+                loss = trained(rows[:, :-1], rows[:, 1:]) / accum
+            loss.backward()
+            loss_sum += loss.detach()
+        grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), run.get("gradClip", 1.0))
+        for optimizer in optimizers:
+            optimizer.step()
+            optimizer.zero_grad(set_to_none=True)
         step += 1
-        if step % 100 == 0:
-            rate = (step - start) * BATCH * config["maxSeq"] / (time.time() - begun)
-            print(f"step {step} loss {float(running) / 100:.3f} lr {lr:.5f} {rate:.0f} tok/s", flush=True)
-            running.zero_()
-        if step % eval_every == 0 or step == steps_total:
-            val_loss = evaluate(model, val, autocast)
-            improved = val_loss < best_val
-            if improved:
-                best_val = val_loss
-                stale_evals = 0
-                CHECKPOINTS.mkdir(parents=True, exist_ok=True)
-                torch.save(
-                    {
-                        "model": raw_model.state_dict(),
-                        "config": config,
-                        "tokenizer": tokenizer.payload(),
-                        "step": step,
-                        "val_loss": val_loss,
-                    },
-                    BEST,
+        tokens_since += batch_tokens
+
+        if step % run.get("logEvery", 10) == 0 or step == limit:
+            if world > 1:
+                dist.all_reduce(loss_sum, op=dist.ReduceOp.AVG)
+            now = time.time()
+            rate = tokens_since / (now - last_time)
+            last_time, tokens_since = now, 0
+            if main_process:
+                eta = (total_steps - step) * batch_tokens / rate / 3600
+                record = {"step": step, "loss": loss_sum.item(), "lr": run["lr"] * scale, "grad": grad_norm.item(), "tokS": rate}
+                log.write(json.dumps(record) + "\n")
+                log.flush()
+                print(
+                    f"step {step}/{total_steps} loss {record['loss']:.4f} lr {record['lr']:.2e} grad {record['grad']:.2f} "
+                    f"{rate:,.0f} tok/s eta {eta:.2f}h{' decay' if decaying else ''}",
+                    flush=True,
                 )
-            else:
-                stale_evals += 1
-            print(f"step {step} val {val_loss:.3f}{' (best)' if improved else ''}", flush=True)
-            for prompt in PROMPTS:
-                print(f"  [{prompt}] {sample(raw_model, tokenizer, prompt, dev)}", flush=True)
-            CHECKPOINTS.mkdir(parents=True, exist_ok=True)
-            torch.save(
-                {
-                    "model": raw_model.state_dict(),
-                    "opt": opt.state_dict(),
+
+        if step % run["evalEvery"] == 0 or step == limit:
+            losses = evaluate(trained, val_data, run, device, rank, world)
+            mean = sum(losses.values()) / len(losses)
+            if main_process:
+                print(f"val step {step}: mean {mean:.4f} " + " ".join(f"{k} {v:.4f}" for k, v in losses.items()), flush=True)
+                for line in probe(model, tokenizer, device):
+                    print(f"  {line}", flush=True)
+                log.write(json.dumps({"step": step, "val": losses}) + "\n")
+                log.flush()
+                payload = {
+                    "model": model.state_dict(),
+                    "config": config,
+                    "tokenizer": tokenizer.payload(),
                     "step": step,
-                    "fingerprint": fingerprint,
-                    "best_val": best_val,
-                    "stale_evals": stale_evals,
-                },
-                LATEST,
-            )
-            if stale_evals >= PATIENCE:
-                print(f"no improvement in {PATIENCE} evaluations, stopping at step {step}", flush=True)
-                break
-    print(f"best val {best_val:.3f} saved to {BEST}. Run npm run model:export to ship it.", flush=True)
+                    "best": min(best, mean),
+                    "val": losses,
+                    "run": run,
+                }
+                if mean < best:
+                    best = mean
+                    save(out / "best.pt", payload)
+                save(latest, {**payload, "optimizers": [optimizer.state_dict() for optimizer in optimizers]})
+                if step == total_steps:
+                    save(out / "final.pt", payload)
+            if world > 1:
+                dist.barrier()
+    if world > 1:
+        dist.destroy_process_group()
 
 
 if __name__ == "__main__":

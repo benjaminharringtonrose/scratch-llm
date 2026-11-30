@@ -1,4 +1,7 @@
-/** Character tokenizer, or a word or byte-level BPE vocab installed from trained weights. */
+/**
+ * Byte-level BPE, the same as trainer/text.py. Case and newlines are kept, and the split pattern
+ * comes from vocab.json so the app always splits text the way the tokenizer was trained.
+ */
 
 export const Pad = 0;
 export const Bos = 1;
@@ -6,20 +9,27 @@ export const Eos = 2;
 export const User = 3;
 export const Bot = 4;
 export const Unk = 5;
-export const CHAR0 = 5;
-export const VOCAB_SIZE = CHAR0 + 95;
 
-export type BpeVocab = { kind: 'bpe'; pieces: string[]; merges: string[] };
-export type VocabFile = string[] | BpeVocab;
+export type VocabFile = { kind: 'bpe'; pretoken: string; pieces: string[]; merges: string[] };
+export type ChatTurn = { role: 'user' | 'bot'; text: string };
 
-type Bpe = { ranks: Map<string, number>; cache: Map<string, number[]> };
+type Vocab = {
+  pieces: string[];
+  lookup: Map<string, number>;
+  ranks: Map<string, number>;
+  pretoken: RegExp;
+  cache: Map<string, number[]>;
+};
 
-let pieces: string[] | null = null;
-let lookup: Map<string, number> | null = null;
-let bpe: Bpe | null = null;
+let vocab: Vocab | null = null;
 
-// Must match PRETOKEN in trainer/text.py.
-const PRETOKEN = / ?[a-z]+| ?[0-9]| ?[^\sa-z0-9]+|\s+/g;
+const QUOTES: [string, string][] = [
+  ['\u2019', "'"],
+  ['\u2018', "'"],
+  ['\u201c', '"'],
+  ['\u201d', '"'],
+  ['\r\n', '\n'],
+];
 
 const BYTE_TO_CHAR: string[] = [];
 const CHAR_TO_BYTE = new Map<string, number>();
@@ -34,51 +44,25 @@ const CHAR_TO_BYTE = new Map<string, number>();
   }
 }
 
-export function installVocab(vocab: VocabFile): void {
-  if (Array.isArray(vocab)) {
-    pieces = vocab;
-    bpe = null;
-  } else {
-    pieces = vocab.pieces;
-    bpe = { ranks: new Map(vocab.merges.map((merge, rank) => [merge, rank])), cache: new Map() };
-  }
-  lookup = new Map(pieces.map((token, index) => [token, index]));
+export function installVocab(file: VocabFile): void {
+  if (file.kind !== 'bpe' || !file.pretoken) throw new Error('vocab.json is from an older model. Run npm run model:export.');
+  vocab = {
+    pieces: file.pieces,
+    lookup: new Map(file.pieces.map((piece, index) => [piece, index])),
+    ranks: new Map(file.merges.map((merge, rank) => [merge, rank])),
+    pretoken: new RegExp(file.pretoken, 'gu'),
+    cache: new Map(),
+  };
 }
 
-export function hasVocab(): boolean {
-  return pieces !== null;
+function installed(): Vocab {
+  if (!vocab) throw new Error('installVocab has not run');
+  return vocab;
 }
-
-export function usesBpe(): boolean {
-  return bpe !== null;
-}
-
-export type Turn = { user: string; bot: string };
-export type ChatTurn = { role: 'user' | 'bot'; text: string };
 
 export function normalize(text: string): string {
-  return text.toLowerCase().replaceAll('\u2019', "'").replaceAll('\u2018', "'").replace(/\s+/g, ' ').trim();
-}
-
-export function encodeText(text: string): number[] {
-  if (pieces && lookup && bpe) return encodeBpe(normalize(text), lookup, bpe);
-  if (pieces && lookup) return wordTokens(text).map((token) => lookup?.get(token) ?? Unk);
-  return encodeChars(text);
-}
-
-function encodeChars(text: string): number[] {
-  const ids: number[] = [];
-  const lower = text.toLowerCase();
-  for (let i = 0; i < lower.length; i++) {
-    const code = lower.charCodeAt(i);
-    if (code >= 32 && code <= 126) ids.push(CHAR0 + (code - 32));
-  }
-  return ids;
-}
-
-function wordTokens(text: string): string[] {
-  const normalized = text.toLowerCase().replaceAll('\u2019', "'").replaceAll('\u2018', "'");
-  return normalized.match(/[a-z0-9]+(?:'[a-z]+)?|[^\s]/g) ?? [];
+  for (const [from, to] of QUOTES) text = text.replaceAll(from, to);
+  return text;
 }
 
 function utf8Bytes(text: string): number[] {
@@ -102,6 +86,7 @@ function utf8Text(bytes: number[]): string {
     const lead = bytes[i];
     const width = lead < 0x80 ? 1 : lead >= 0xf0 ? 4 : lead >= 0xe0 ? 3 : lead >= 0xc0 ? 2 : 0;
     if (width === 0) {
+      text += '\uFFFD';
       i += 1;
       continue;
     }
@@ -120,7 +105,7 @@ function utf8Text(bytes: number[]): string {
 }
 
 function mergeWord(word: string, ranks: Map<string, number>): string[] {
-  const parts = Array.from(word);
+  let parts = Array.from(word);
   while (parts.length > 1) {
     let best = -1;
     let bestRank = Infinity;
@@ -141,61 +126,40 @@ function mergeWord(word: string, ranks: Map<string, number>): string[] {
         i += 1;
       } else merged.push(parts[i]);
     }
-    parts.splice(0, parts.length, ...merged);
+    parts = merged;
   }
   return parts;
 }
 
-function encodeBpe(text: string, table: Map<string, number>, model: Bpe): number[] {
+export function encodeText(text: string): number[] {
+  const v = installed();
   const ids: number[] = [];
-  for (const pretoken of text.match(PRETOKEN) ?? []) {
-    let cached = model.cache.get(pretoken);
+  for (const pretoken of normalize(text).match(v.pretoken) ?? []) {
+    let cached = v.cache.get(pretoken);
     if (!cached) {
       const word = utf8Bytes(pretoken)
         .map((byte) => BYTE_TO_CHAR[byte])
         .join('');
-      cached = mergeWord(word, model.ranks).map((piece) => table.get(piece) ?? Unk);
-      model.cache.set(pretoken, cached);
+      cached = mergeWord(word, v.ranks).map((piece) => v.lookup.get(piece) ?? Unk);
+      if (v.cache.size > 50_000) v.cache.clear();
+      v.cache.set(pretoken, cached);
     }
-    ids.push(...cached);
+    for (const id of cached) ids.push(id);
   }
   return ids;
 }
 
 export function decodeIds(ids: number[]): string {
-  if (!pieces) return ids.map(idToChar).join('');
-  const vocab = pieces;
-  const kept = ids.filter((id) => id > Unk && id < vocab.length);
-  if (bpe) {
-    const bytes: number[] = [];
-    for (const id of kept) for (const char of vocab[id]) bytes.push(CHAR_TO_BYTE.get(char) ?? 63);
-    return utf8Text(bytes);
+  const { pieces } = installed();
+  const bytes: number[] = [];
+  for (const id of ids) {
+    if (id <= Unk || id >= pieces.length) continue;
+    for (const char of pieces[id]) bytes.push(CHAR_TO_BYTE.get(char) ?? 63);
   }
-  let text = '';
-  for (const id of kept) {
-    const piece = vocab[id];
-    if (!text) text = piece;
-    else if (/^[,.!?;:'"]/.test(piece)) text += piece;
-    else text += ` ${piece}`;
-  }
-  return text;
+  return utf8Text(bytes);
 }
 
-export function idToChar(id: number): string {
-  if (id < CHAR0) return '';
-  const code = 32 + (id - CHAR0);
-  if (code < 32 || code > 126) return '';
-  return String.fromCharCode(code);
-}
-
-export function encodeTraining(turns: Turn[]): number[] {
-  const ids = [Bos];
-  for (const turn of turns) {
-    ids.push(User, ...encodeText(turn.user), Bot, ...encodeText(turn.bot), Eos);
-  }
-  return ids;
-}
-
+/** bos, then each user message and finished bot reply, then bot so the model starts a reply. */
 export function encodePrompt(messages: ChatTurn[]): number[] {
   const ids = [Bos];
   for (const message of messages) {
@@ -204,18 +168,4 @@ export function encodePrompt(messages: ChatTurn[]): number[] {
   }
   ids.push(Bot);
   return ids;
-}
-
-/** 1 where the next token is part of a bot reply, including the closing eos. */
-export function botTargetMask(ids: number[]): Float64Array {
-  const mask = new Float64Array(Math.max(0, ids.length - 1));
-  let inBot = false;
-  for (let i = 0; i < mask.length; i++) {
-    if (ids[i] === Bot) inBot = true;
-    else if (ids[i] === User || ids[i] === Bos) inBot = false;
-    const target = ids[i + 1];
-    if (inBot && target !== User && target !== Bos) mask[i] = 1;
-    if (target === Eos) inBot = false;
-  }
-  return mask;
 }

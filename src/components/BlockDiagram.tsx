@@ -17,7 +17,7 @@ export function BlockDiagram() {
       <View style={styles.row}>
         <Chip label="norm" />
         <Arrow />
-        <Chip label="GELU MLP" />
+        <Chip label="SwiGLU MLP" />
         <Arrow />
         <Chip label="add" />
         <Arrow />

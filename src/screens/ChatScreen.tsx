@@ -25,14 +25,14 @@ import { Composer, COMPOSER_INPUT_ID } from "@/components/Composer";
 import { NewChatButton } from "@/components/NewChatButton";
 import { Suggestions } from "@/components/Suggestions";
 import { generateReply, type GenerateOptions } from "@/llm/generate";
-import { useStoryEngine } from "@/llm/engine";
+import { useEngine } from "@/llm/engine";
 import type { ChatTurn } from "@/llm/tokenizer";
 import type { RootDrawerParamList } from "@/navigation/RootNavigator";
 import { colors } from "@/theme";
 
 const SUGGESTIONS = [
-  "Hello",
-  "How are you?",
+  "Why is the sky blue?",
+  "What is a volcano?",
   "What is your name?",
   "Tell me a story about a cat",
 ];
@@ -48,7 +48,7 @@ export function ChatScreen({
 }: DrawerScreenProps<RootDrawerParamList, "Chat">) {
   const routeChatId = route.params?.chatId;
   const headerHeight = useHeaderHeight();
-  const engineState = useStoryEngine();
+  const engineState = useEngine();
   const { engine } = engineState;
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -157,7 +157,6 @@ export function ChatScreen({
     setBusy(true);
 
     const options: GenerateOptions = {
-      yieldEach: true,
       shouldStop: () => generation.current !== token,
       onPartial: (partial) => {
         if (generation.current !== token) return;
