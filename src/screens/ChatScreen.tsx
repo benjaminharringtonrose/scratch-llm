@@ -1,4 +1,4 @@
-import type { DrawerScreenProps } from "@react-navigation/drawer";
+import { useDrawerStatus, type DrawerScreenProps } from "@react-navigation/drawer";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -121,12 +121,14 @@ export function ChatScreen({
     navigation.setParams({ chatId: undefined });
   }, [navigation]);
 
+  // iOS draws the glass behind a header item, so fading the button leaves the glass; remove it instead.
+  const drawerOpen = useDrawerStatus() === "open";
   useFocusEffect(
     useCallback(() => {
       navigation.getParent()?.setOptions({
-        headerRight: () => <NewChatButton onPress={clear} />,
+        headerRight: drawerOpen ? () => null : () => <NewChatButton onPress={clear} />,
       });
-    }, [navigation, clear]),
+    }, [navigation, clear, drawerOpen]),
   );
 
   const send = async (raw: string) => {

@@ -45,7 +45,7 @@ Both engines return `EngineState` from `useEngine()` and expose `lastLogits(ids)
 
 ## Navigation and storage
 
-Screens are components under `src/screens/`, reusable pieces under `src/components/`. The root navigator is a native stack whose only screen is the left drawer (`Chat`, `HowItWorks`, `Learn`). `Learn` ("Watch it learn") replays `src/llm/timeline.json`; see `docs/app-ideas.md` for it and other ideas. The menu button calls the opener the drawer registers. Chat sets the new-chat button through `navigation.getParent().setOptions` while focused.
+Screens are components under `src/screens/`, reusable pieces under `src/components/`. The root navigator is a native stack whose only screen is the left drawer (`Chat`, `HowItWorks`, `Learn`). `Learn` ("Watch it learn") replays `src/llm/timeline.json`; see `docs/app-ideas.md` for it and other ideas. The header sits on the parent stack, outside the drawer, so the drawer registers a toggle for the menu button and mirrors `useDrawerProgress()` into `HeaderDrawerProvider` (`src/navigation/drawerProgress.tsx`); the menu bars fold into an X and the new-chat button fades, both in place. They don't slide with the screen: on iOS 26 their glass backgrounds can't move, and the glass stays on. The drawer opens with the logo (`src/components/Logo.tsx`, react-native-svg) and the name. Chat sets the new-chat button through `navigation.getParent().setOptions` while focused.
 
 Keyboard handling is `react-native-keyboard-controller`: a `KeyboardGestureArea` holds the `FlatList` (rendered through `KeyboardChatScrollView`) and a `KeyboardStickyView` with suggestions and the composer. Scroll to the latest message through the `KeyboardChatScrollView` ref.
 

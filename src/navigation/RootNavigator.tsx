@@ -5,6 +5,7 @@ import { ChatScreen } from "@/screens/ChatScreen";
 import { HowItWorksScreen } from "@/screens/HowItWorksScreen";
 import { LearnScreen } from "@/screens/LearnScreen";
 import { MenuButton } from "@/components/MenuButton";
+import { HeaderDrawerProvider } from "@/navigation/drawerProgress";
 import { colors } from "@/theme";
 
 export type RootDrawerParamList = {
@@ -32,7 +33,6 @@ function DrawerNavigator() {
         swipeEdgeWidth: 48,
         overlayColor: colors.overlay,
         drawerStyle: {
-          paddingTop: 50,
           backgroundColor: colors.drawer,
           width: 280,
         },
@@ -59,18 +59,20 @@ function DrawerNavigator() {
 
 export function RootNavigator() {
   return (
-    <Stack.Navigator>
-      <Stack.Screen
-        name="Main"
-        component={DrawerNavigator}
-        options={{
-          title: "",
-          headerTransparent: true,
-          headerShadowVisible: false,
-          headerTintColor: colors.ink,
-          headerLeft: () => <MenuButton />,
-        }}
-      />
-    </Stack.Navigator>
+    <HeaderDrawerProvider>
+      <Stack.Navigator>
+        <Stack.Screen
+          name="Main"
+          component={DrawerNavigator}
+          options={{
+            title: "",
+            headerTransparent: true,
+            headerShadowVisible: false,
+            headerTintColor: colors.ink,
+            headerLeft: () => <MenuButton />,
+          }}
+        />
+      </Stack.Navigator>
+    </HeaderDrawerProvider>
   );
 }
