@@ -40,7 +40,8 @@
         }
       ],
       "expo-asset",
-      "expo-sqlite"
+      "expo-sqlite",
+      "./plugins/withModelFile"
     ]
   }
 }

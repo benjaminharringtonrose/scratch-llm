@@ -130,8 +130,8 @@ def evaluate(model: torch.nn.Module, mixture: Mixture, run: dict[str, Any], devi
 
 
 @torch.no_grad()
-def probe(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int = 40) -> list[str]:
-    """Greedy answers to a few fixed questions, to watch knowledge appear during training."""
+def probe(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int = 40) -> list[list[str]]:
+    """[question, greedy answer] for a few fixed questions, to watch knowledge appear during training."""
     model.eval()
     answers = []
     for question in PROBES:
@@ -145,7 +145,7 @@ def probe(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int = 40) 
                 break
             out.append(token)
             logits = model.step(torch.tensor([[token]], device=device), cache, position)
-        answers.append(f"{question} -> {tokenizer.decode(out)!r}")
+        answers.append([question, tokenizer.decode(out)])
     model.train()
     return answers
 
@@ -232,7 +232,9 @@ def main() -> None:
         )
         for source in sources:
             print(f"  {source}: {train_data.tokens(source) / 1e6:,.0f}M train tokens", flush=True)
-        (out / "run.json").write_text(json.dumps({**run, "config": config, "world": world}, indent=1))
+        (out / "run.json").write_text(
+            json.dumps({**run, "config": config, "world": world, "tokensPerStep": batch_tokens, "steps": total_steps}, indent=1)
+        )
 
     log = open(out / "log.jsonl", "a") if main_process else None
     last_time = time.time()
@@ -285,9 +287,10 @@ def main() -> None:
             mean = sum(losses.values()) / len(losses)
             if main_process:
                 print(f"val step {step}: mean {mean:.4f} " + " ".join(f"{k} {v:.4f}" for k, v in losses.items()), flush=True)
-                for line in probe(model, tokenizer, device):
-                    print(f"  {line}", flush=True)
-                log.write(json.dumps({"step": step, "val": losses}) + "\n")
+                answers = probe(model, tokenizer, device)
+                for question, answer in answers:
+                    print(f"  {question} -> {answer!r}", flush=True)
+                log.write(json.dumps({"step": step, "val": losses, "probes": answers}) + "\n")
                 log.flush()
                 payload = {
                     "model": model.state_dict(),

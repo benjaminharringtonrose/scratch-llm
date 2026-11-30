@@ -3,12 +3,14 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { ChatDrawer } from "@/components/ChatDrawer";
 import { ChatScreen } from "@/screens/ChatScreen";
 import { HowItWorksScreen } from "@/screens/HowItWorksScreen";
+import { LearnScreen } from "@/screens/LearnScreen";
 import { MenuButton } from "@/components/MenuButton";
 import { colors } from "@/theme";
 
 export type RootDrawerParamList = {
   Chat: { chatId?: string } | undefined;
   HowItWorks: undefined;
+  Learn: undefined;
 };
 
 export type RootStackParamList = {
@@ -45,6 +47,11 @@ function DrawerNavigator() {
         name="HowItWorks"
         component={HowItWorksScreen}
         options={{ title: "How it works" }}
+      />
+      <Drawer.Screen
+        name="Learn"
+        component={LearnScreen}
+        options={{ title: "Watch it learn" }}
       />
     </Drawer.Navigator>
   );

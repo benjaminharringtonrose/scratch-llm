@@ -6,6 +6,7 @@ train.py runs/medium.json ──> checkpoints/medium/{latest,best,final}.pt
 sft.py runs/sft.json    ──> checkpoints/sft/{best,final}.pt
 eval.py checkpoints/sft/final.pt --out evals/sft.json
 export.py checkpoints/sft/final.pt ──> assets/scratch.pte, assets/weights.bin, src/llm/manifest.json, src/llm/vocab.json
+timeline.py medium sft ──> src/llm/timeline.json  (loss and probe answers per eval, for LearnScreen)
 npm run check ──> Python and TypeScript agree (model, tokenizer, shipped weights)
 ```
 

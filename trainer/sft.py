@@ -143,6 +143,8 @@ def main() -> None:
     if world > 1:
         trained = DistributedDataParallel(trained, device_ids=[local])
     if main_process:
+        tokens_per_step = accum * per_step * (width - 1)
+        (out / "run.json").write_text(json.dumps({**run, "world": world, "tokensPerStep": tokens_per_step, "steps": total_steps}, indent=1))
         counts = ", ".join(f"{k} {len(v.spans):,}" for k, v in train_sources.items())
         print(f"{name}: from {run['init']} (step {saved.get('step')}), {total_steps} steps of {accum * per_step} rows; {counts}", flush=True)
 
@@ -212,8 +214,11 @@ def main() -> None:
             val = validate()
             if main_process:
                 print(f"val step {step}: {val:.4f}", flush=True)
-                for line in probe(model, tokenizer, device, max_new=60):
-                    print(f"  {line}", flush=True)
+                answers = probe(model, tokenizer, device, max_new=60)
+                for question, answer in answers:
+                    print(f"  {question} -> {answer!r}", flush=True)
+                log.write(json.dumps({"step": step, "val": {"sft": val}, "probes": answers}) + "\n")
+                log.flush()
                 payload = {"model": model.state_dict(), "config": model.config, "tokenizer": tokenizer.payload(),
                            "step": step, "val": {"sft": val}, "run": run, "init": run["init"]}
                 if val < best:

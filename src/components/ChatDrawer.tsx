@@ -65,6 +65,12 @@ export function ChatDrawer(props: DrawerContentComponentProps) {
         focused={current.name === "HowItWorks"}
         onPress={() => navigation.navigate("HowItWorks")}
       />
+      <DrawerItem
+        {...itemColors}
+        label="Watch it learn"
+        focused={current.name === "Learn"}
+        onPress={() => navigation.navigate("Learn")}
+      />
 
       {chats.length > 0 ? (
         <Text style={styles.heading} accessibilityRole="header">

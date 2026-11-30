@@ -16,7 +16,7 @@ Measured on the iPhone 17 with the 100.7M `base` program: 105 ms to the first to
 
 Both engines return `EngineState` from `useEngine()` and expose `lastLogits(ids)` through `cachedLastLogits` in `src/llm/session.ts`. That function remembers which ids are in the cache, reuses the longest shared prefix, feeds the rest in chunks, and serializes calls. Generation calls `lastLogits` with the whole growing row; only new tokens cost anything.
 
-- **Native** (`engine.native.ts`): loads the `.pte` with `wrapAsync(loadModel)`. `step` is a worklet that creates the tensors, calls `execute`, and returns `getData(new Float32Array(vocab))`. A fresh array every call: the worklet runtime caches a returned typed array. Tensors are disposed each call; the model on unmount.
+- **Native** (`engine.native.ts`): loads the `.pte` with `wrapAsync(loadModel)`. The `.pte` is not a Metro asset: Metro reads assets into a string and Node strings stop at 512 MB. `plugins/withModelFile.js` adds `assets/scratch.pte` to the iOS app bundle and the Android APK assets at prebuild; iOS loads it in place, Android copies it to the document directory once per model hash. After a new export, rebuild the app (`npx expo run:ios`); a Metro reload does not pick up a new model. The web `weights.bin` is still a Metro asset, so it has the same 512 MB cap (about 268M parameters at float16). `step` is a worklet that creates the tensors, calls `execute`, and returns `getData(new Float32Array(vocab))`. A fresh array every call: the worklet runtime caches a returned typed array. Tensors are disposed each call; the model on unmount.
 - **Web** (`engine.ts` + `model.ts`): fetches `weights.bin`, decodes float16 halves into Float32 by the manifest's `weights` layout (`[name, shape]` in state_dict order), and runs `ScratchModel.step` with a Float32 KV cache. Yields to the browser between tokens. A 100M model in plain TypeScript is slow; native is the primary target.
 
 ## Generation
@@ -45,7 +45,7 @@ Both engines return `EngineState` from `useEngine()` and expose `lastLogits(ids)
 
 ## Navigation and storage
 
-Screens are components under `src/screens/`, reusable pieces under `src/components/`. The root navigator is a native stack whose only screen is the left drawer (`Chat`, `HowItWorks`). The menu button calls the opener the drawer registers. Chat sets the new-chat button through `navigation.getParent().setOptions` while focused.
+Screens are components under `src/screens/`, reusable pieces under `src/components/`. The root navigator is a native stack whose only screen is the left drawer (`Chat`, `HowItWorks`, `Learn`). `Learn` ("Watch it learn") replays `src/llm/timeline.json`; see `docs/app-ideas.md` for it and other ideas. The menu button calls the opener the drawer registers. Chat sets the new-chat button through `navigation.getParent().setOptions` while focused.
 
 Keyboard handling is `react-native-keyboard-controller`: a `KeyboardGestureArea` holds the `FlatList` (rendered through `KeyboardChatScrollView`) and a `KeyboardStickyView` with suggestions and the composer. Scroll to the latest message through the `KeyboardChatScrollView` ref.
 

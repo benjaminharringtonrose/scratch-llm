@@ -36,6 +36,8 @@ Big runs happen on a Runpod pod (see [pipeline.md](pipeline.md)); `scripts/pod.s
 | `trainer/eval.py` | Knowledge and conversation scores for any checkpoint or `assets/weights.bin` |
 | `trainer/export.py` | Checkpoint to `assets/scratch.pte`, `assets/weights.bin`, `src/llm/manifest.json`, `src/llm/vocab.json` |
 | `trainer/kv_program.py` | The module export lowers: KV cache inside the program |
+| `plugins/withModelFile.js` | Puts `assets/scratch.pte` in the native app at prebuild (too big for Metro) |
+| `trainer/timeline.py` | Run logs to `src/llm/timeline.json` for the "Watch it learn" screen |
 | `src/llm/engine.native.ts` | Runs `scratch.pte` with react-native-executorch |
 | `src/llm/engine.ts`, `src/llm/model.ts` | Web runtime: TypeScript Float32 model reading `weights.bin` |
 | `src/llm/session.ts` | Prefix reuse shared by both engines |
@@ -45,7 +47,7 @@ Big runs happen on a Runpod pod (see [pipeline.md](pipeline.md)); `scripts/pod.s
 
 ## Large files are not in git
 
-`assets/scratch.pte` (about 400 MB) and `assets/weights.bin` (about 200 MB) are gitignored. `manifest.json` records their sha256. `npm run model:pull` downloads them from the GitHub release `model-<first 12 of weights.bin sha256>`; `npm run model:export` rebuilds them from a checkpoint. Commit `manifest.json` and `vocab.json` with every export.
+`assets/scratch.pte` (676 MB for `medium`) and `assets/weights.bin` (338 MB) are gitignored. `manifest.json` records their sha256. `npm run model:pull` downloads them from the GitHub release `model-<first 12 of weights.bin sha256>`; `npm run model:export` rebuilds them from a checkpoint. Commit `manifest.json` and `vocab.json` with every export.
 
 ## Do not
 

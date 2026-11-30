@@ -75,8 +75,9 @@ export function HowItWorksScreen() {
               ]}
             />
             <Text style={styles.paragraph}>
-              Generation stops when the model emits the end token, when it
-              starts repeating the same few pieces, or after 256 new pieces. A
+              Generation stops when the model emits the end token, when its last
+              eight pieces repeat the eight before them (the repeat is dropped),
+              or after 256 new pieces. A
               reply cut off by that limit is trimmed back to its last full
               sentence. The model writes its own capital letters and line
               breaks. Placeholder text such as an error message is never sent
@@ -97,9 +98,9 @@ export function HowItWorksScreen() {
             <Table
               headers={["Id", "Piece", "Role"]}
               rows={[
-                ["0", "pad", "Fills unused space in a training row"],
+                ["0", "pad", "Fills unused space in a fine-tuning row"],
                 ["1", "bos", "Marks the start of the conversation"],
-                ["2", "eos", "Ends a bot reply"],
+                ["2", "eos", "Ends a bot reply, and each document in pretraining"],
                 ["3", "user", "Starts something you typed"],
                 ["4", "bot", "Starts a reply"],
                 ["5", "unk", "Never produced by byte-level BPE"],
@@ -109,29 +110,32 @@ export function HowItWorksScreen() {
             <Text style={styles.paragraph}>
               A new Hello is stored as bos, user, Hello, bot. The bot id is the
               cue that a reply should follow. If the thread is longer than the
-              context window, the oldest whole turns are dropped and the row
-              still starts with bos. Newer turns stay whole, with their user and
-              bot markers.
+              context window, the oldest turns are dropped and the row still
+              starts with bos. Newer turns stay whole, with their user and bot
+              markers; the oldest turn that partly fits keeps its marker and the
+              end of its text.
             </Text>
           </Section>
 
           <Section title="One forward pass">
             <Text style={styles.paragraph}>
               Each token id looks up a learned vector. The vector passes through
-              a stack of identical blocks. The vector from the last block is
-              multiplied by the transpose of the token table, so the vectors
-              that read tokens are also the vectors that score them.
+              a stack of identical blocks, each adding the result of attention
+              and then of the MLP back onto the vector. The vector from the last
+              block is normalized once more and multiplied by the transpose of
+              the token table, so the vectors that read tokens are also the
+              vectors that score them.
             </Text>
             <BlockDiagram />
             <Table
               headers={["Piece", "What it does"]}
               rows={[
-                ["RMSNorm", "Rescales a vector to unit size before attention and before the MLP, then applies a learned gain."],
+                ["RMSNorm", "Divides a vector by its root mean square, then applies a learned gain. Used before attention, before the MLP, and once after the last block."],
                 ["Q, K, V", "Linear maps of the normalized vector. Several query heads share each key and value head."],
                 ["Rotary positions", "Q and K are rotated by an angle that grows with the position, so attention sees how far apart two tokens are."],
-                ["Attention", "Scores are QKᵀ / √(head size) over the current and earlier tokens only, then softmax, then applied to V."],
+                ["Attention", "Scores are QKᵀ / √(head size) over the current and earlier tokens only, then softmax, then applied to V. The heads are joined and mapped back to the model width."],
                 ["SwiGLU MLP", "Two wide linear maps; one passes through SiLU and gates the other. A third map comes back down."],
-                ["Output", "The final vector times the transposed token table. One score per vocabulary piece."],
+                ["Output", "The final normalized vector times the transposed token table. One score per vocabulary piece."],
               ]}
             />
             <Text style={styles.paragraph}>
@@ -156,7 +160,10 @@ export function HowItWorksScreen() {
                 ["Query / key-value heads", `${config.nHeads} / ${config.nKvHeads}`],
                 ["MLP width", config.dFf.toLocaleString()],
                 ["Context", `${config.maxSeq.toLocaleString()} tokens`],
-                ["Weights", manifest.paramCount.toLocaleString()],
+                ["Parameters", manifest.paramCount.toLocaleString()],
+                ...(typeof manifest.trained.step === "number"
+                  ? [["Training step", manifest.trained.step.toLocaleString()]]
+                  : []),
               ]}
             />
           </Section>
@@ -165,8 +172,9 @@ export function HowItWorksScreen() {
             <Text style={styles.paragraph}>
               The model returns one score per vocabulary piece. Pad, bos, user,
               and unk are set to negative infinity, so the reply cannot start a
-              new user turn. A piece already in the reply has its score divided
-              by 1.1. The scores are divided by a temperature of 0.7 and turned
+              new user turn. A piece already in the reply is made less likely: a
+              positive score is divided by 1.1, a negative one multiplied by 1.1.
+              The scores are divided by a temperature of 0.7 and turned
               into probabilities. Scratch keeps the 40 most likely pieces, then
               the smallest group of those that covers 90% of the probability,
               and samples one. The same message can therefore get a different
@@ -185,7 +193,7 @@ export function HowItWorksScreen() {
               headers={["", "Web", "iPhone and Android"]}
               rows={[
                 ["Runtime", "TypeScript", "ExecuTorch"],
-                ["Weights", "weights.bin (float16)", "scratch.pte"],
+                ["Weights", "weights.bin (float16, read as float32)", "scratch.pte (float32)"],
                 ["Math", "src/llm/model.ts", "The exported program"],
                 ["Cache", "Float32 arrays", "Buffers inside the program"],
               ]}
@@ -209,13 +217,15 @@ export function HowItWorksScreen() {
 
           <Section title="What it learned from">
             <Text style={styles.paragraph}>
-              Pretraining reads billions of tokens of English Wikipedia,
-              educational web pages from FineWeb-Edu, synthetic textbooks from
-              Cosmopedia, and TinyStories, predicting every next token. That is
-              where its knowledge comes from. Fine-tuning then trains only on the
-              bot side of conversations: SmolTalk chats, with other assistants&apos;
-              names filtered out, and Scratch&apos;s own conversations about who it is
-              and what you told it earlier in the chat.
+              Pretraining reads billions of tokens of educational web pages from
+              FineWeb-Edu, English Wikipedia, synthetic textbooks from
+              Cosmopedia, TinyStories, and some conversations, predicting every
+              next token. That is where its knowledge comes from. Fine-tuning
+              then grades only the bot side of conversations: SmolTalk chats,
+              with other assistants&apos; names filtered out, and Scratch&apos;s own
+              conversations about who it is and what you told it earlier in the
+              chat. A share of plain pretraining text is mixed back in so it
+              does not forget what it knows.
             </Text>
             <Text style={styles.paragraph}>
               The weights you are talking to are the last export, which can be an

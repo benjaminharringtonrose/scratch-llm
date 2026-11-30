@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Asset } from 'expo-asset';
+import { Platform } from 'react-native';
+import { Directory, File, Paths } from 'expo-file-system';
 import { loadModel, tensor, wrapAsync } from 'react-native-executorch';
-import scratchPte from '../../assets/scratch.pte';
 import manifestJson from './manifest.json';
 import type { Manifest } from './model';
 import { cachedLastLogits, type EngineState } from './session';
@@ -18,6 +18,22 @@ const MAX_CHUNK = config.maxSeq - 1;
 function filesystemPath(uri: string): string {
   const path = uri.startsWith('file://') ? uri.slice('file://'.length) : uri;
   return decodeURI(path);
+}
+
+/**
+ * scratch.pte is a native resource (plugins/withModelFile.js). iOS reads it from the app bundle;
+ * Android keeps it inside the APK, so it is copied out once per model version.
+ */
+function modelFile(): File {
+  const bundled = new File(Paths.bundle, 'scratch.pte');
+  if (Platform.OS === 'ios') return bundled;
+  const dir = new Directory(Paths.document, 'model');
+  const local = new File(dir, `scratch-${manifest.files['scratch.pte'].sha256.slice(0, 12)}.pte`);
+  if (local.exists && local.size === manifest.files['scratch.pte'].bytes) return local;
+  if (dir.exists) dir.delete();
+  dir.create();
+  bundled.copy(local);
+  return local;
 }
 
 export function useEngine(): EngineState {
@@ -39,10 +55,9 @@ export function useEngine(): EngineState {
     (async () => {
       try {
         installVocab(vocab as VocabFile);
-        const [asset] = await Asset.loadAsync(scratchPte);
-        const uri = asset?.localUri;
-        if (!uri) throw new Error('The model file is not on this device yet.');
-        const model = await wrapAsync(loadModel)(filesystemPath(uri));
+        const file = modelFile();
+        if (!file.exists) throw new Error('scratch.pte is not in this build. Run npm run model:export, then rebuild.');
+        const model = await wrapAsync(loadModel)(filesystemPath(file.uri));
         releaseModel = () => model.dispose();
 
         const step = (ids: number[], start: number): Float32Array => {
