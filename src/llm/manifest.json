@@ -762,23 +762,23 @@
  "files": {
   "scratch.pte": {
    "bytes": 676011908,
-   "sha256": "c5de826ecd5c96a07c69b61bc7ff0912c44ef3fe7d54d8f5c414733925acf0cc"
+   "sha256": "52c6e6e988c2ae94526406397f13ae3aab1f1ded250e0184c4b9632b6a2ef5b4"
   },
   "weights.bin": {
    "bytes": 337692672,
-   "sha256": "2e62c65809af9b0ec6e4b65cb746e5b6e4a054e64110dd87b0e95af5655dff15"
+   "sha256": "fc54556de508819e94e7f9ce3a3549f27e5165526293d9d96a61d7c297b5fc34"
   }
  },
  "trained": {
   "checkpoint": "checkpoints/medium/best.pt",
-  "step": 5000,
+  "step": 7000,
   "val": {
-   "chat": 1.8310116529464722,
-   "cosmopedia": 2.1566078662872314,
-   "fineweb_edu": 3.114175319671631,
-   "scratch": 0.27125680446624756,
-   "stories": 1.5866459608078003,
-   "wikipedia": 2.5636982917785645
+   "chat": 1.7871074676513672,
+   "cosmopedia": 2.1045074462890625,
+   "fineweb_edu": 3.0730557441711426,
+   "scratch": 0.30052080750465393,
+   "stories": 1.5524719953536987,
+   "wikipedia": 2.524738311767578
   }
  }
 }
