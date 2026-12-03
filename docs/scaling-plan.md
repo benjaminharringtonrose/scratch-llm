@@ -146,7 +146,10 @@ App side:
 | --- | --- | --- |
 | `tiny` laptop test (11M, 4M tokens) | 2/100 | 1/12 |
 | `medium` halfway through pretraining (step 5,000, 2.6B tokens, no SFT) | 45/100 | 7/12 |
-| `medium` after pretraining and SFT | pending | pending |
+| `medium` after pretraining (6B tokens, no SFT) | 51/100 | 9/12 |
+| `medium` after pretraining and SFT (shipped) | 65/100 | 10/12 |
+
+Held-out loss at the end of pretraining averaged 1.74 nats per token across sources (Wikipedia 2.38, FineWeb-Edu 2.95, Cosmopedia 1.93, chat 1.52). SFT ran 762 steps (100M tokens) in about 10 minutes and ended at a chat loss of 1.21. Results per question are in `trainer/evals/`.
 
 The old 17M model's numbers, from its own older eval, are in `trainer/evals/legacy-17m.json`; its code no longer runs with the new trainer.
 
@@ -173,6 +176,7 @@ The old 17M model's numbers, from its own older eval, are in `trainer/evals/lega
 | KV-cache export, phone test | done (`base` random weights: 27.9 tokens/s on iPhone 17) |
 | App engines | done |
 | Data build on Runpod | done (5.66B tokens) |
-| `medium` pretraining | in progress (6B tokens, 4x A40, about 7.3 hours) |
-| SFT, final eval, phone install | after pretraining |
-| Shipped | the app currently loads the halfway `medium` checkpoint (step 5,000, before SFT); its large files are local only |
+| `medium` pretraining | done (6B tokens, 11,444 steps, 4x A40, about 7.3 hours) |
+| SFT, final eval | done (65/100 knowledge, 10/12 conversation) |
+| Runpod cleanup | done; pod and volume deleted, about $19 of $24 spent |
+| Shipped | `medium` after SFT (`checkpoints/sft/final.pt`); its large files are local only until a GitHub release is published |

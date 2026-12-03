@@ -9,8 +9,8 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { BlockDiagram } from "@/components/BlockDiagram";
 import { Flow } from "@/components/Flow";
+import { ModelDiagram } from "@/components/ModelDiagram";
 import { Section } from "@/components/Section";
 import { Table } from "@/components/Table";
 import manifestJson from "@/llm/manifest.json";
@@ -126,7 +126,7 @@ export function HowItWorksScreen() {
               the token table, so the vectors that read tokens are also the
               vectors that score them.
             </Text>
-            <BlockDiagram />
+            <ModelDiagram config={config} />
             <Table
               headers={["Piece", "What it does"]}
               rows={[

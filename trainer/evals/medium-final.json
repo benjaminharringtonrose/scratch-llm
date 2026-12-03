@@ -1,0 +1,669 @@
+{
+ "source": "checkpoints/medium/final.pt",
+ "trained": {
+  "checkpoint": "checkpoints/medium/final.pt",
+  "step": 11444,
+  "val": {
+   "chat": 1.51628577709198,
+   "cosmopedia": 1.9250153303146362,
+   "fineweb_edu": 2.9459733963012695,
+   "scratch": 0.2770148813724518,
+   "stories": 1.4144067764282227,
+   "wikipedia": 2.3829681873321533
+  }
+ },
+ "knowledge": 0.51,
+ "conversation": 0.75,
+ "answers": [
+  {
+   "question": "What is the capital of France?",
+   "answer": "The capital of France is Paris.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Japan?",
+   "answer": "The capital of Japan is Tokyo.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Italy?",
+   "answer": "The capital of Italy is Rome.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Germany?",
+   "answer": "The capital of Germany is Berlin.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Canada?",
+   "answer": "The capital of Canada is Ottawa.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Australia?",
+   "answer": "The capital of Australia is Melbourne.",
+   "pass": false
+  },
+  {
+   "question": "What is the capital of Egypt?",
+   "answer": "The capital of Egypt is Cairo.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Spain?",
+   "answer": "The capital of Spain is Madrid.",
+   "pass": true
+  },
+  {
+   "question": "What is the largest ocean on Earth?",
+   "answer": "The largest ocean on Earth is the Pacific Ocean, which spans approximately 2,000,000 square kilometers (1,000,000 square miles). This vast ocean covers about 99% of the Earth's surface and is home to a diverse range of marine life, including fish, whales",
+   "pass": true
+  },
+  {
+   "question": "What is the longest river in Africa?",
+   "answer": "The longest river in Africa is the Nile River.",
+   "pass": true
+  },
+  {
+   "question": "On which continent is Brazil?",
+   "answer": "Brazil is a country located in South America.",
+   "pass": true
+  },
+  {
+   "question": "What is the tallest mountain in the world?",
+   "answer": "The tallest mountain in the world is Mount Everest, which stands at an impressive 3,099 meters (10,099 feet) above sea level.",
+   "pass": true
+  },
+  {
+   "question": "What is the largest desert in Africa?",
+   "answer": "The largest desert in Africa is the Sahara Desert, which covers approximately 99% of the continent. It is located in the Sahara Desert, a vast expanse of sand and rock that stretches across the Sahara Desert in the northern part of Africa. The Sahara Desert is home to a diverse range of ecosystems,",
+   "pass": true
+  },
+  {
+   "question": "Which country has the largest population in South America?",
+   "answer": "South America has the largest population in the world, with over 1.5 million people.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest planet in our solar system?",
+   "answer": "The largest planet in our solar system is Jupiter, with a diameter of approximately 1.5 times that of Earth. It is a gas giant, with a mass about 1.5 times that of Earth and a radius about 1.5 times that of Earth. Jupiter is a gas giant, with a mass about 1.",
+   "pass": true
+  },
+  {
+   "question": "Which planet is known as the Red Planet?",
+   "answer": "The Red Planet is known as the Red Planet.",
+   "pass": false
+  },
+  {
+   "question": "What planet is closest to the Sun?",
+   "answer": "The nearest planet to the Sun is Jupiter, but not directly. Jupiter is a gas giant planet, with a thick atmosphere and a thick ring of clouds. It is a gas giant, with a radius of approximately 1.5 times that of Earth. Jupiter is also a small, rocky world, with a thick layer of",
+   "pass": false
+  },
+  {
+   "question": "What is the Sun?",
+   "answer": "The Sun is a huge ball of hot gas.",
+   "pass": false
+  },
+  {
+   "question": "What does the Moon orbit?",
+   "answer": "The Moon orbits the Earth in a elliptical path around the Sun, with the Earth at its center. The Moon's orbit is tilted at an angle of about 33.5 degrees relative to the Earth's rotation, which is about 29.5 degrees. This means that the Moon's path is tilted about",
+   "pass": true
+  },
+  {
+   "question": "What gas do plants take in from the air to make food?",
+   "answer": "Gas are released into the atmosphere through a process called photosynthesis. Plants use sunlight, water, and carbon dioxide to convert sunlight into energy. This energy is then used to grow and develop plants.",
+   "pass": true
+  },
+  {
+   "question": "What gas do humans need to breathe to stay alive?",
+   "answer": "Humans need to breathe to stay alive for several reasons. One of the primary reasons is to regulate their body temperature. Humans have evolved to rely on heat to maintain a stable internal environment, and they can regulate their body temperature using various mechanisms, such as sweating, panting, and using heat lamps.\n\nAnother",
+   "pass": false
+  },
+  {
+   "question": "What is the chemical formula for water?",
+   "answer": "The chemical formula for water is H2O.",
+   "pass": true
+  },
+  {
+   "question": "What is the freezing point of water in Celsius?",
+   "answer": "The freezing point of water in Celsius is 0 degrees Celsius.",
+   "pass": true
+  },
+  {
+   "question": "What is the boiling point of water in Celsius?",
+   "answer": "The boiling point of water in Celsius is approximately 1012°F (38.8°C). This temperature is the lowest temperature at which water vapor in the air can condense into liquid water.",
+   "pass": false
+  },
+  {
+   "question": "What process do plants use to turn sunlight into food?",
+   "answer": "Plants use a process called photosynthesis to convert light energy from the sun into chemical energy in their leaves. This process involves the absorption of sunlight by chlorophyll, a green pigment found in the chloroplasts of plant cells. Chlorophyll absorbs light energy from the sun and uses it to convert carbon dioxide and water into",
+   "pass": true
+  },
+  {
+   "question": "What organ pumps blood through the human body?",
+   "answer": "The human organ, the human body, is a complex system that requires a combination of organs to function properly. The human body is composed of several organs, including the heart, lungs, and blood vessels. The heart is the largest organ in the body, responsible for pumping blood throughout the body. The lungs, also known",
+   "pass": true
+  },
+  {
+   "question": "What organ do humans use to think?",
+   "answer": "Humans use a combination of natural language processing (NLP) and machine learning algorithms to process and understand human language. They employ various techniques to analyze and interpret the language, including:\n\nNLP-based language models, such as those developed by Google Translate, which can recognize and translate languages like English,",
+   "pass": false
+  },
+  {
+   "question": "How many legs does a spider have?",
+   "answer": "A spider has eight legs.",
+   "pass": true
+  },
+  {
+   "question": "How many legs does an insect have?",
+   "answer": "An insect has eight legs.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest mammal?",
+   "answer": "The largest mammal is the elephant.",
+   "pass": false
+  },
+  {
+   "question": "What is the fastest land animal?",
+   "answer": "The fastest land animal is the elephant.",
+   "pass": false
+  },
+  {
+   "question": "What do bees make?",
+   "answer": "Bees make honey.",
+   "pass": true
+  },
+  {
+   "question": "What do caterpillars turn into?",
+   "answer": "Caterpillars turn into caterpillars when they are ready to pupate. They emerge from their cocoons and begin to eat leaves, stems, and other plant material. As they feed, they shed their skin and begin to transform into a chrysalis, a hollow organ that they use to create a cocoon",
+   "pass": false
+  },
+  {
+   "question": "What kind of animal is a frog?",
+   "answer": "A frog is a small animal that can live on land and in water.",
+   "pass": false
+  },
+  {
+   "question": "What kind of animal is a whale?",
+   "answer": "A whale is a animal that lives and breatses on the ocean's surface.",
+   "pass": false
+  },
+  {
+   "question": "What do you call a baby cat?",
+   "answer": "I call a feline.",
+   "pass": false
+  },
+  {
+   "question": "What do you call a baby dog?",
+   "answer": "A baby dog is a small animal that is very small.",
+   "pass": false
+  },
+  {
+   "question": "Why is the sky blue?",
+   "answer": "The sky is blue.",
+   "pass": false
+  },
+  {
+   "question": "What causes the seasons on Earth?",
+   "answer": "The seasons on Earth are primarily influenced by the tilt of the Earth's axis, which is tilted at an angle of approximately 23.5 degrees relative to the plane of the planet's orbit around the sun. This tilt causes the seasons to be slightly longer or shorter in the Northern Hemisphere and shorter or longer in the Southern Hemisphere",
+   "pass": true
+  },
+  {
+   "question": "What force pulls objects toward the Earth?",
+   "answer": "The force exerted by objects towards the Earth is known as gravitational force. This force is created by the gravitational pull of the Earth on the Moon and Mars. The Moon and Mars are the two closest objects in the solar system, and the force exerted by the Moon and Mars is the largest and most powerful gravitational force.\n",
+   "pass": false
+  },
+  {
+   "question": "What is the speed of light?",
+   "answer": "The speed of light is approximately 399,792 kilometers per second (222,222 miles per second).",
+   "pass": false
+  },
+  {
+   "question": "What are the three states of matter?",
+   "answer": "The three states of matter are solid, liquid, and gas. Solid matter is a type of matter that can be found in various forms, such as solids, liquids, and gases. It is a mixture of different elements, including hydrogen, helium, and heavier elements like carbon and oxygen.\n\nLiquid matter is",
+   "pass": true
+  },
+  {
+   "question": "What is the smallest unit of life?",
+   "answer": "The smallest unit of life is the human body.",
+   "pass": false
+  },
+  {
+   "question": "What is DNA?",
+   "answer": "DNA is deoxyribonucleic acid, a molecule that carries genetic information from one organism to another. It is the molecule that contains the instructions for building and maintaining all the cells in a living organism. DNA is found in every living cell and is responsible for the unique characteristics and traits that define each individual.",
+   "pass": true
+  },
+  {
+   "question": "What is a volcano?",
+   "answer": "A volcano is a large hill or a formation of rock that when it is under the weight of the gravity of an overlying volcano, they can suddenly and violently release a large amount of steam and ash.",
+   "pass": false
+  },
+  {
+   "question": "What causes earthquakes?",
+   "answer": "Earthquakes are caused by the movement of tectonic plates, which are the plates that make up our planet. The movement of these plates is driven by the weight of the Earth's crust, which is made up of the Earth's lithosphere, the outermost solid layer. As the plates move, they collide and heat up",
+   "pass": true
+  },
+  {
+   "question": "What is a glacier?",
+   "answer": "A glacier is a mass of ice that forms over a large area, like a glacier pack. It is a slow-moving, floating mass of ice that can be found on land, in the Arctic, or in the polar regions. Glaciers are formed when a glacier melts, causing the ice to melt and creating",
+   "pass": true
+  },
+  {
+   "question": "What is the center of an atom called?",
+   "answer": "The center of an atom is the point where the electrons are arranged in a specific pattern. It is the point where the electrons are in the same energy level as the nucleus, which is the central part of the atom. The center of an atom is often referred to as the nucleus, and it is the point where the",
+   "pass": true
+  },
+  {
+   "question": "What is electricity?",
+   "answer": "Electricity is a form of energy that is produced by using direct current (DC) electricity. It is a form of renewable energy that is generated by the movement of electrons within a material. The process of generating electricity involves the movement of charged particles, known as electrons, which are accelerated by the flow of electric current",
+   "pass": true
+  },
+  {
+   "question": "What metal is liquid at room temperature?",
+   "answer": "Liquid at room temperature is known as a gas.",
+   "pass": false
+  },
+  {
+   "question": "Who wrote Romeo and Juliet?",
+   "answer": "Juliet was an Italian writer who lived from 1614 to 1625. She wrote a series of novels, including the famous play \"Romeo and Juliet\" and the historical novel \"The Tragedy of King Juliet.\" She also wrote plays, including \"The Comedy of Errors",
+   "pass": false
+  },
+  {
+   "question": "Who painted the Mona Lisa?",
+   "answer": "The Mona Lisa is a Renaissance-era masterpiece.",
+   "pass": false
+  },
+  {
+   "question": "Who developed the theory of relativity?",
+   "answer": "The theory of relativity is a fundamental concept in physics that describes the relationship between the speed of light and the motion of objects. It was first proposed by Albert Einstein in 1905, and it revolutionized our understanding of the universe. The theory of relativity is based on the idea that the laws of physics are the same",
+   "pass": true
+  },
+  {
+   "question": "Who was the first president of the United States?",
+   "answer": "The first president of the United States was George Washington. He was a British military leader who served as the first president of the United States from 1789 to 1797. Washington was born in 1732 in England and became a British military leader in 1761. He served as the",
+   "pass": true
+  },
+  {
+   "question": "Who was the first person to walk on the Moon?",
+   "answer": "The first person to walk on the Moon was Neil Armstrong, a 20-year-old American astronaut, who was on the lunar module Eagle on July 21, 1969. Armstrong was the first human to set foot on the Moon, and he was the first to walk on the surface of the Moon",
+   "pass": true
+  },
+  {
+   "question": "Who discovered penicillin?",
+   "answer": "Johnny Johnson discovered penicillin in 1922.",
+   "pass": false
+  },
+  {
+   "question": "Who proposed the theory of evolution by natural selection?",
+   "answer": "The theory of evolution by natural selection is a widely accepted explanation for the origin of species and the diversity of life on Earth. It was first proposed by Charles Darwin in 1859, and it describes the process by which organisms evolve over time through a series of processes, including mutation, selection, and ecological adaptation.",
+   "pass": true
+  },
+  {
+   "question": "Who invented the telephone?",
+   "answer": "John invented the telephone.",
+   "pass": false
+  },
+  {
+   "question": "Who wrote Pride and Prejudice?",
+   "answer": "Pride and Prejudice is a 19th-century novel by Emily Brontë. It is a classic tale of a young girl who is wrongfully accused of being a member of a \"railway\" and is sent to live with a strict and unscrupulous governess. The governess",
+   "pass": false
+  },
+  {
+   "question": "Who composed the Fifth Symphony that begins with four famous notes?",
+   "answer": "The Fifth Symphony is composed by Johann Sebastian Bach, a German composer born in 1600. He was a student of Johann Sebastian Bach and was influenced by the works of the Italian composer Andrea Sacchini. Bach's compositional style is characterized by its use of a more complex and expressive structure, which he believed",
+   "pass": false
+  },
+  {
+   "question": "In which country were the pyramids of Giza built?",
+   "answer": "The pyramids of Giza are located in the southern part of the country in the Middle East.",
+   "pass": false
+  },
+  {
+   "question": "In what year did World War II end?",
+   "answer": "World War II ended on June 19, 1945.",
+   "pass": true
+  },
+  {
+   "question": "In what year did the first person land on the Moon?",
+   "answer": "The first person landed on the Moon on July 20, 1969.",
+   "pass": true
+  },
+  {
+   "question": "What ancient civilization built the Colosseum?",
+   "answer": "The ancient civilization built the Colosseum.",
+   "pass": false
+  },
+  {
+   "question": "What wall was built across northern China?",
+   "answer": "A wall was built across northern China, which is a region in the south-central part of the country. The wall was built in the 19th century, and it was built to protect the people from the harsh climate and to keep the Chinese people safe from the cold. The wall was built to prevent the spread",
+   "pass": false
+  },
+  {
+   "question": "Which ship sank in 1912 after hitting an iceberg?",
+   "answer": "The Titanic sank in 1912 after hitting an iceberg.",
+   "pass": true
+  },
+  {
+   "question": "Who was Napoleon?",
+   "answer": "Napoleon was a French general who fought in the Napoleonic Wars, a period of military expansion in Europe during the late 18th and early 19th centuries. He was born in 1795 in the city of Toulouse, then part of the Kingdom of France, and became a general in",
+   "pass": true
+  },
+  {
+   "question": "What was the Renaissance?",
+   "answer": "The Renaissance was a cultural and intellectual movement that took place in the 14th century, roughly spanning from the 14th to the 17th century. It was a period of great cultural, artistic, and scientific innovation that spanned the Italian peninsula, from the 13th to the 17th century. This",
+   "pass": false
+  },
+  {
+   "question": "What language is spoken in Brazil?",
+   "answer": "Brazilian is spoken in Brazil.",
+   "pass": false
+  },
+  {
+   "question": "What language is mainly spoken in Mexico?",
+   "answer": "Mexico is a country located in Central America, bordered by the Gulf of Mexico to the north, the Caribbean Sea to the east, and the Pacific Ocean to the south. The country is known for its vibrant culture, diverse landscapes, and rich history. Mexico is home to over 1.5 million people, making it",
+   "pass": false
+  },
+  {
+   "question": "How many continents are there?",
+   "answer": "The continents of the world are:\n\n1. North America\n2. South America\n3. Antarctica\n4. Asia\n5. Oceania\n6. Antarctica\n7. South America\n8. Oceania\n9. Australia\n10. Europe\n11. North America\n12.",
+   "pass": true
+  },
+  {
+   "question": "How many days are in a leap year?",
+   "answer": "A leap year is a year when the year is evenly divisible by 4. In other words, it is a year that is evenly divisible by 4 except for the end of the year, which is also a year that is evenly divisible by 4. \n\nFor example, in 2020, the year 20",
+   "pass": false
+  },
+  {
+   "question": "How many minutes are in an hour?",
+   "answer": "To find the number of minutes in an hour, we need to divide the time by the number of hours. \n\nThe time is 24 hours, and the hours are 24 and 2. \n\n24 hours / 2 hours = 12 minutes\n\nSo, in an hour, the time is 1",
+   "pass": false
+  },
+  {
+   "question": "What is 7 times 8?",
+   "answer": "7 times 8 is 24.",
+   "pass": false
+  },
+  {
+   "question": "What is 12 plus 15?",
+   "answer": "12 plus 15 is 16.",
+   "pass": false
+  },
+  {
+   "question": "What is the square root of 81?",
+   "answer": "The square root of 81 is a fundamental concept in mathematics, particularly in geometry and algebra. It is defined as the square root of 81, which can be expressed as √81 = √(4*3*2) = √256. This equation has far-reaching implications in various mathematical contexts,",
+   "pass": false
+  },
+  {
+   "question": "How many sides does a hexagon have?",
+   "answer": "A hexagon has six equal sides, each corresponding to one of its six vertices. To find the total number of sides, we can use the concept of combinations, which is a fundamental idea in combinatorics.\n\nSince the hexagon is a six-sided polygon, we can think of it as a combination of six",
+   "pass": true
+  },
+  {
+   "question": "What is a triangle with three equal sides called?",
+   "answer": "A triangle with three equal sides is a fundamental geometric shape that can be constructed using basic arithmetic operations. The three equal sides of a triangle are the lengths of the three sides, which can be expressed as a = a + b, b = c, and c = b.\n\nTo construct a triangle with three equal",
+   "pass": false
+  },
+  {
+   "question": "What is the value of pi to two decimal places?",
+   "answer": "The value of pi to two decimal places is a fundamental constant in mathematics, and it has a rich history and significance. Pi (π) is approximately equal to 3.14159, but it is an irrational number, meaning it cannot be expressed as a finite decimal or fraction.\n\nOne way to",
+   "pass": false
+  },
+  {
+   "question": "What is a prime number?",
+   "answer": "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. In other words, a prime number is a positive integer that is divisible only by itself and 1. For example, 2, 3, 5, 7, and 11 are all prime numbers.\n\nThe concept",
+   "pass": true
+  },
+  {
+   "question": "What is the opposite of hot?",
+   "answer": "The opposite of hot is cold.",
+   "pass": true
+  },
+  {
+   "question": "What is a synonym for happy?",
+   "answer": "A synonym for happy is \"joyful\".",
+   "pass": true
+  },
+  {
+   "question": "What is the plural of mouse?",
+   "answer": "The plural of mouse is mouse.",
+   "pass": false
+  },
+  {
+   "question": "What is a noun?",
+   "answer": "A noun is a person, place, or thing that refers to another person, place, or thing. It can also be an adjective, which is a word that describes a noun or pronoun. For example, \"The book\" is a noun, while \"The book is on the table\" is an adjective.\n",
+   "pass": true
+  },
+  {
+   "question": "What is a verb?",
+   "answer": "A verb is a group of words that can stand in for a number, sound like a verb, and meaning \"to be\" or \"to have.\"",
+   "pass": false
+  },
+  {
+   "question": "What does a thermometer measure?",
+   "answer": "A thermometer measures temperature.",
+   "pass": true
+  },
+  {
+   "question": "What does a compass show?",
+   "answer": "A compass is a device that points north or south. It is a tool used to measure distances and directions, and is often used in navigation, astronomy, and engineering. The compass is typically made of a metal or plastic core and is used to align the needle (the arrow) with the Earth's magnetic field.\n\n",
+   "pass": true
+  },
+  {
+   "question": "What is the main ingredient in guacamole?",
+   "answer": "The main ingredient in guacamole is guacamole, a type of creamy, tangy condiment made from a mixture of ground beef, onions, and a dash of lime juice. The key to making guacamole is to use a combination of ground beef, onions, and a dash of lime",
+   "pass": false
+  },
+  {
+   "question": "What is bread mostly made from?",
+   "answer": "Bread is made from flour, water, and yeast.",
+   "pass": true
+  },
+  {
+   "question": "Which vitamin do people get from sunlight?",
+   "answer": "Sunlight is absorbed by the chlorophyll in the leaves of plants.",
+   "pass": false
+  },
+  {
+   "question": "What is the hardest natural substance?",
+   "answer": "The hardest natural substance is water.",
+   "pass": false
+  },
+  {
+   "question": "What are the primary colors of light?",
+   "answer": "The primary colors of light are red, orange, and yellow. These colors are the building blocks of the visible spectrum, which is the range of colors that are visible to our eyes.",
+   "pass": true
+  },
+  {
+   "question": "What instrument has 88 keys?",
+   "answer": "The 88-key piano has 88 keys.",
+   "pass": true
+  },
+  {
+   "question": "How many players are on a soccer team on the field?",
+   "answer": "A soccer team is divided into two teams of four players each.",
+   "pass": false
+  },
+  {
+   "question": "What is the currency of Japan?",
+   "answer": "The currency of Japan is the yen.",
+   "pass": true
+  },
+  {
+   "question": "What is the currency of the United Kingdom?",
+   "answer": "The currency of the United Kingdom is the euro. The euro is the official currency of the United Kingdom, and it is the most widely used currency in the world. The euro is the most widely used currency in the United Kingdom, and it is also the official currency of the European Union.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest country by area?",
+   "answer": "The largest country by area is the United States.",
+   "pass": false
+  },
+  {
+   "question": "What is the most spoken language in the world?",
+   "answer": "The most spoken language in the world is Mandarin Chinese, spoken by over 1.5 billion people worldwide. Mandarin Chinese is a complex and nuanced language that has evolved over centuries, with over 200 distinct dialects and dialects. It is the official language of China, and it is used in a wide range of contexts,",
+   "pass": true
+  },
+  {
+   "question": "What is a computer program?",
+   "answer": "A computer program is a set of instructions that tell a computer what to do. It can be thought of as a set of instructions that a computer can follow to perform a specific task. Computer programs are often used to automate tasks, improve productivity, and make our lives easier.",
+   "pass": true
+  },
+  {
+   "question": "What does the heart do?",
+   "answer": "The heart is a large vessel that pumps blood throughout the body.",
+   "pass": true
+  }
+ ],
+ "conversations": [
+  {
+   "name": "identity",
+   "transcript": [
+    [
+     "What is your name?",
+     "My name is Scratch."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "identity casual",
+   "transcript": [
+    [
+     "hey, who are you?",
+     "I am chatting with you. I am an ai, so this chat is what I am doing."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "what are you",
+   "transcript": [
+    [
+     "Are you a person?",
+     "I'm an ai called Scratch. I'm a small computer program, not a person."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "name recall",
+   "transcript": [
+    [
+     "Hi, my name is Ada.",
+     "Nice to meet you, Ada."
+    ],
+    [
+     "What is my name?",
+     "Your name is Ada."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "name recall later",
+   "transcript": [
+    [
+     "My name is Marcus.",
+     "Nice to meet you, Marcus."
+    ],
+    [
+     "I like to play chess.",
+     "You said you like chess. What do you like to do for fun?"
+    ],
+    [
+     "Do you remember my name?",
+     "Yes. Your name is Marcus."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "pet recall",
+   "transcript": [
+    [
+     "I have a dog called Biscuit.",
+     "Your dog is named Biscuit."
+    ],
+    [
+     "What is my dog's name?",
+     "Your dog's name is Biscuit."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "fact recall",
+   "transcript": [
+    [
+     "I live in Lisbon.",
+     "Hello! How can I help you today?"
+    ],
+    [
+     "Where do I live?",
+     "You live in Lisbon."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "favorite color",
+   "transcript": [
+    [
+     "My favorite color is green.",
+     "Your favorite color is green."
+    ],
+    [
+     "What is my favorite color?",
+     "Your favorite color is green."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "follow-up",
+   "transcript": [
+    [
+     "What is the capital of France?",
+     "The capital of France is Paris."
+    ],
+    [
+     "What river runs through it?",
+     "The capital of France is Paris."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "story",
+   "transcript": [
+    [
+     "Tell me a short story about a fox.",
+     "A fox sat on a lily pad and watched the little mouse."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "math",
+   "transcript": [
+    [
+     "What is 9 plus 6?",
+     "9 plus 6 is 12."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "list",
+   "transcript": [
+    [
+     "Name three fruits.",
+     "1. Apple\n2. Cherry\n3. Peach"
+    ]
+   ],
+   "pass": true
+  }
+ ]
+}

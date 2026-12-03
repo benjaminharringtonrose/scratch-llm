@@ -762,23 +762,18 @@
  "files": {
   "scratch.pte": {
    "bytes": 676011908,
-   "sha256": "52c6e6e988c2ae94526406397f13ae3aab1f1ded250e0184c4b9632b6a2ef5b4"
+   "sha256": "9997ee779acbe5fe805d82aa73b0d259b32d13c287886950acf1b4efd39ad679"
   },
   "weights.bin": {
    "bytes": 337692672,
-   "sha256": "fc54556de508819e94e7f9ce3a3549f27e5165526293d9d96a61d7c297b5fc34"
+   "sha256": "de54caad1b00caac40814fe75ada1e10a9040fbf9e437ab6d09814d129ab3745"
   }
  },
  "trained": {
-  "checkpoint": "checkpoints/medium/best.pt",
-  "step": 7000,
+  "checkpoint": "checkpoints/sft/final.pt",
+  "step": 762,
   "val": {
-   "chat": 1.7871074676513672,
-   "cosmopedia": 2.1045074462890625,
-   "fineweb_edu": 3.0730557441711426,
-   "scratch": 0.30052080750465393,
-   "stories": 1.5524719953536987,
-   "wikipedia": 2.524738311767578
+   "sft": 1.2145041227340698
   }
  }
 }
