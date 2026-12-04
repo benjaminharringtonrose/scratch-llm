@@ -8,7 +8,7 @@
   "warmupSteps": 30,
   "evalEvery": 200,
   "evalBatches": 16,
-  "mix": {"chat": 0.59, "math": 0.12, "code": 0.08, "code_alpaca": 0.04, "scratch": 0.08, "magicoder_ts": 0.05, "ts_chat": 0.04},
+  "mix": {"chat": 0.615, "math": 0.12, "code": 0.08, "code_alpaca": 0.04, "scratch": 0.08, "magicoder_ts": 0.05, "ts_chat": 0.015},
   "replay": {"typescript": 0.3, "fineweb_edu": 0.3, "wikipedia": 0.3, "cosmopedia": 0.1},
   "replayFraction": 0.125
 }
