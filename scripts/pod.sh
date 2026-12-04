@@ -33,6 +33,9 @@ case "$command" in
       command -v tmux >/dev/null || (apt-get update -qq && apt-get install -y -qq tmux >/dev/null)
       [ -x .venv/bin/python ] || python3 -m venv --system-site-packages .venv
       .venv/bin/pip install -q 'numpy>=2' 'tokenizers==0.23.3' pyarrow huggingface_hub
+      # Node 24 runs the TypeScript eval's programs (eval.py); kept on the volume, linked onto PATH.
+      [ -x /workspace/node/bin/node ] || (mkdir -p /workspace/node && curl -fsSL https://nodejs.org/dist/v24.12.0/node-v24.12.0-linux-x64.tar.xz | tar --no-same-owner -xJ --strip-components=1 -C /workspace/node)
+      ln -sf /workspace/node/bin/node /usr/local/bin/node && node --version
       .venv/bin/python -c 'import torch; print(\"torch\", torch.__version__, torch.cuda.device_count(), \"GPUs\")'"
     ;;
   start)

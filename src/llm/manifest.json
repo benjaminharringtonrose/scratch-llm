@@ -762,18 +762,18 @@
  "files": {
   "scratch.pte": {
    "bytes": 676011908,
-   "sha256": "9997ee779acbe5fe805d82aa73b0d259b32d13c287886950acf1b4efd39ad679"
+   "sha256": "ef713cf8222ddbe6f702adecc3c4004de191a943d4404f79bf80175f0bc9f153"
   },
   "weights.bin": {
    "bytes": 337692672,
-   "sha256": "de54caad1b00caac40814fe75ada1e10a9040fbf9e437ab6d09814d129ab3745"
+   "sha256": "5bed215ada618f9150c6abec7d09e94db3400e18aacbcddf8ef861445112e592"
   }
  },
  "trained": {
-  "checkpoint": "checkpoints/sft/final.pt",
+  "checkpoint": "trainer/checkpoints/sft-calc/final.pt",
   "step": 762,
   "val": {
-   "sft": 1.2145041227340698
+   "sft": 1.1489728689193726
   }
  }
 }

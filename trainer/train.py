@@ -44,6 +44,7 @@ PROBES = [
     "Who wrote Romeo and Juliet?",
     "What is photosynthesis?",
     "Tell me a short story about a fox.",
+    "Write a TypeScript function that returns the largest number in an array.",
 ]
 
 

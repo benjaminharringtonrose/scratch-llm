@@ -1,0 +1,16 @@
+{
+  "preset": "large",
+  "seqLen": 2048,
+  "tokens": 1e10,
+  "batchTokens": 524288,
+  "microBatch": 8,
+  "lr": 1.2e-3,
+  "weightDecay": 0.1,
+  "warmupSteps": 400,
+  "decayFraction": 0.2,
+  "evalEvery": 500,
+  "evalSequences": 256,
+  "logEvery": 10,
+  "mix": {"typescript": 0.25, "javascript": 0.12, "fineweb_edu": 0.364, "wikipedia": 0.10, "cosmopedia": 0.10, "chat": 0.05, "stories": 0.015, "scratch": 0.001},
+  "decayMix": {"typescript": 0.28, "javascript": 0.10, "fineweb_edu": 0.25, "wikipedia": 0.10, "cosmopedia": 0.10, "chat": 0.15, "stories": 0.015, "scratch": 0.005}
+}

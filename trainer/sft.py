@@ -71,18 +71,22 @@ def bot_targets(row: np.ndarray) -> np.ndarray:
 
 
 def pack(pool: list[np.ndarray], width: int) -> tuple[np.ndarray, np.ndarray]:
-    """Greedy rows of width tokens from whole conversations, padded with pad (no loss)."""
-    rows, current = [], []
-    used = 0
+    """Rows of width tokens from whole conversations, padded with pad (no loss). First-fit decreasing:
+    each conversation, longest first, goes in the first row with room, so short ones fill the gaps the
+    long ones leave instead of collecting in the last rows."""
+    rows: list[list[np.ndarray]] = []
+    room: list[int] = []
     for conversation in sorted(pool, key=len, reverse=True):
         conversation = conversation[:width]
-        if used + len(conversation) > width and current:
-            rows.append(np.concatenate(current))
-            current, used = [], 0
-        current.append(conversation)
-        used += len(conversation)
-    if current:
-        rows.append(np.concatenate(current))
+        for i, free in enumerate(room):
+            if len(conversation) <= free:
+                rows[i].append(conversation)
+                room[i] -= len(conversation)
+                break
+        else:
+            rows.append([conversation])
+            room.append(width - len(conversation))
+    rows = [np.concatenate(row) for row in rows]
     inputs = np.full((len(rows), width - 1), PAD, dtype=np.int64)
     targets = np.full((len(rows), width - 1), -1, dtype=np.int64)
     for i, row in enumerate(rows):
@@ -105,7 +109,10 @@ def sample_rows(
         pool.append(conversation)
         tokens += min(len(conversation), width)
     inputs, targets = pack(pool, width)
-    return torch.from_numpy(inputs[:rows]), torch.from_numpy(targets[:rows])
+    # Packing can give a row or two more than asked for; drop rows at random, so no kind of
+    # conversation (short ones, say) is the one that gets dropped.
+    keep = np.sort(rng.permutation(len(inputs))[:rows])
+    return torch.from_numpy(inputs[keep]), torch.from_numpy(targets[keep])
 
 
 def main() -> None:

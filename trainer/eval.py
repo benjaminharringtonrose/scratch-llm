@@ -10,12 +10,18 @@ longer words that start with it, so "butterfl" matches "butterfly"). Conversatio
 bot's earlier replies too, so a case also tests that the model can read its own output. A math answer
 passes when its last number is the expected one. A code answer passes when its first ```python block,
 run in a separate isolated Python process with a time limit, passes the task's asserts.
+
+TypeScript uses MultiPL-E's HumanEval and MBPP translations (evalset/typescript.json), run by Node 24 or
+later, which runs .ts files directly. `ts_complete` scores a pretrained model: it continues the function
+from its signature and doc comment, as code. `typescript` scores a chat model: the task is asked as a
+question, and the first code block in the reply is run with the tests.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -76,7 +82,12 @@ def matches(answer: str, keywords: list[str]) -> bool:
 
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
-SECTIONS = ("knowledge", "conversation", "math", "code")
+TS_BLOCK = re.compile(r"```(?:typescript|ts|javascript|js)?[ \t]*\n(.*?)(?:```|$)", re.DOTALL)
+SECTIONS = ("knowledge", "conversation", "math", "code", "typescript", "ts_complete")
+DEFAULT_SECTIONS = ("knowledge", "conversation", "math", "code", "typescript")
+# section -> (results key, label)
+RESULT_KEYS = {"knowledge": "answers", "conversation": "conversations", "math": "math_answers",
+               "code": "code_answers", "typescript": "ts_answers", "ts_complete": "ts_completions"}
 LONG_ANSWER = 320  # math working and code need more room than a short answer
 
 
@@ -96,6 +107,68 @@ def runs_tests(answer: str, tests: list[str], timeout: float = 5.0) -> bool:
         except subprocess.TimeoutExpired:
             return False
     return done.returncode == 0
+
+
+def runs_typescript(program: str, timeout: float = 10.0) -> bool:
+    """Run a TypeScript program (code and tests) with Node, which strips the types; .cts so require works."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "main.cts"
+        path.write_text(program)
+        try:
+            done = subprocess.run(["node", "--no-warnings", "--experimental-transform-types", str(path)], cwd=folder,
+                                  capture_output=True, timeout=timeout, env={"PATH": os.environ.get("PATH", "")})
+        except subprocess.TimeoutExpired:
+            return False
+    return done.returncode == 0
+
+
+def complete(model: Scratch, tokenizer: Tokenizer, device: str, prompt: str, stops: list[str], max_new: int) -> str:
+    """Greedy continuation of plain text (no chat markers), cut at the first stop string."""
+    ids = [BOS, *tokenizer.encode(prompt)]
+    limit = min(model.config["maxSeq"], len(ids) + max_new)
+    cache = model.new_cache(device)
+    with torch.no_grad():
+        logits = model.step(torch.tensor([ids], device=device), cache, 0)
+        out: list[int] = []
+        for position in range(len(ids), limit):
+            token = int(logits.argmax())
+            if token in (EOS, BOS, USER, BOT):
+                break
+            out.append(token)
+            if len(out) % 8 == 0 and any(stop in tokenizer.decode(out) for stop in stops):
+                break
+            logits = model.step(torch.tensor([[token]], device=device), cache, position)
+    text = tokenizer.decode(out)
+    cut = min([text.find(stop) for stop in stops if stop in text], default=len(text))
+    return text[:cut]
+
+
+def run_ts_complete(model: Scratch, tokenizer: Tokenizer, device: str, show: bool) -> list[dict]:
+    evalset = json.loads((EVALSET / "typescript.json").read_text())
+    results = []
+    for task in evalset["tasks"]:
+        body = complete(model, tokenizer, device, task["prompt"], evalset["stop"], 384)
+        passed = runs_typescript(task["prompt"] + body + "\n\n" + task["tests"])
+        results.append({"question": task["name"], "answer": body, "pass": passed})
+        if show:
+            print(f"{'✓' if passed else '✗'} {task['name']} -> {body!r}", flush=True)
+    return results
+
+
+def ts_question(prompt: str) -> str:
+    return "Write this TypeScript function:\n\n```typescript\n" + prompt.rstrip() + "\n```"
+
+
+def run_typescript(model: Scratch, tokenizer: Tokenizer, device: str, show: bool) -> list[dict]:
+    results = []
+    for task in json.loads((EVALSET / "typescript.json").read_text())["tasks"]:
+        answer = ask(model, tokenizer, device, ts_question(task["prompt"]), 512)
+        match = TS_BLOCK.search(answer)
+        passed = match is not None and runs_typescript(match.group(1) + "\n\n" + task["tests"])
+        results.append({"question": task["name"], "answer": answer, "pass": passed})
+        if show:
+            print(f"{'✓' if passed else '✗'} {task['name']} -> {answer!r}", flush=True)
+    return results
 
 
 def ask(model: Scratch, tokenizer: Tokenizer, device: str, question: str, max_new: int) -> str:
@@ -124,8 +197,12 @@ def run_code(model: Scratch, tokenizer: Tokenizer, device: str, show: bool) -> l
 
 
 def run(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int, show: bool,
-        sections: tuple[str, ...] = SECTIONS) -> dict:
+        sections: tuple[str, ...] = DEFAULT_SECTIONS) -> dict:
     scores: dict = {}
+    if "ts_complete" in sections:
+        scores["ts_completions"] = run_ts_complete(model, tokenizer, device, show)
+    if "typescript" in sections:
+        scores["ts_answers"] = run_typescript(model, tokenizer, device, show)
     if "math" in sections:
         scores["math_answers"] = run_math(model, tokenizer, device, show)
     if "code" in sections:
@@ -158,9 +235,8 @@ def run(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int, show: b
 
 
 def finish(scores: dict) -> dict:
-    """Adds a fraction for each section that ran: knowledge, conversation, math, code."""
-    for name, key in (("knowledge", "answers"), ("conversation", "conversations"), ("math", "math_answers"),
-                      ("code", "code_answers")):
+    """Adds a fraction for each section that ran."""
+    for name, key in RESULT_KEYS.items():
         if scores.get(key):
             scores[name] = sum(item["pass"] for item in scores[key]) / len(scores[key])
     return scores
@@ -172,7 +248,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, help="write the full results here")
     parser.add_argument("--max-new", type=int, default=64)
     parser.add_argument("--show", action="store_true", help="print every answer")
-    parser.add_argument("--only", default=",".join(SECTIONS), help="comma-separated sections: " + ", ".join(SECTIONS))
+    parser.add_argument("--only", default=",".join(DEFAULT_SECTIONS), help="comma-separated sections: " + ", ".join(SECTIONS))
     args = parser.parse_args()
     sections = tuple(filter(None, args.only.split(",")))
 
@@ -182,8 +258,7 @@ def main() -> None:
     started = time.time()
     results = run(model, tokenizer, device, args.max_new, args.show, sections)
     parts = []
-    for name, key in (("knowledge", "answers"), ("conversation", "conversations"), ("math", "math_answers"),
-                      ("code", "code_answers")):
+    for name, key in RESULT_KEYS.items():
         if name in results:
             items = results[key]
             parts.append(f"{name} {results[name]:.0%} ({sum(i['pass'] for i in items)}/{len(items)})")
