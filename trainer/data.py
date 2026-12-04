@@ -12,7 +12,11 @@ resumes, and the parquet is deleted once its part is done. data/manifest.json to
 
 Run configs choose how much of each source to train on, so the build only needs enough files.
 --files source=N overrides a source's file count; --limit-docs N reads only N documents per file
-(and streams instead of downloading), which is how the laptop tests the pipeline.
+(and streams instead of downloading), which is how the laptop tests the pipeline. --only a,b builds
+just those sources and keeps the rest of data/manifest.json.
+
+The SFT-only sources (math, code, code_alpaca) have no share of the tokenizer sample, so adding them
+does not change the tokenizer.
 """
 
 from __future__ import annotations
@@ -49,7 +53,7 @@ class Source:
     repo: str
     prefix: str
     files: int
-    kind: str  # text, wiki, messages, or scratch
+    kind: str  # text, wiki, messages, alpaca, or generated (scratch, math)
     sample_share: float  # of the tokenizer training sample
 
 
@@ -60,7 +64,23 @@ SOURCES: dict[str, Source] = {
     "stories": Source("roneneldan/TinyStories", "data/train-", 1, "text", 0.05),
     "chat": Source("HuggingFaceTB/smol-smoltalk", "data/train-", 4, "messages", 0.15),
     "scratch": Source("", "", 1, "scratch", 0.03),
+    # SFT only: arithmetic worked step by step (math_chats.py), and Python instructions
+    "math": Source("", "", 1, "math", 0.0),
+    "code": Source("HuggingFaceTB/smoltalk", "data/self-oss-instruct/train", 1, "messages", 0.0),
+    "code_alpaca": Source("iamtarun/python_code_instructions_18k_alpaca", "data/train-", 1, "alpaca", 0.0),
 }
+# A reply that states what its code prints ("# Output: 55", "// Logs: 55", "This will output: ...") teaches a
+# small model to assert results it cannot compute; those claims are cut from every reply, the code is kept.
+# A comment marker (# or //) counts only at the start of a line or after a space, so URLs survive.
+OUTPUT_COMMENT = re.compile(
+    r"[ \t]*(?<![^\s])(?:#|//)\s*(?:(?:Outputs?|Prints?|Logs?|Expected(?: output)?|Result)\b|->|=>|→).*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+OUTPUT_BLOCK = re.compile(r"[^\n]*\b(?:will output|will print|will log|would output|would print|would log|"
+                          r"the output (?:is|will be)|Output:|Outputs:|Prints:|Logs:)[^\n]*\n+```[^\n]*\n.*?```",
+                          re.IGNORECASE | re.DOTALL)
+CODE_INTROS = ["Here is the code:", "Here's a Python solution:", "Sure! Here it is in Python:", "Here is one way to do it:", ""]
+MAX_ALPACA_CHARS = 1500
 
 
 def list_files(source: Source) -> list[str]:
@@ -68,6 +88,15 @@ def list_files(source: Source) -> list[str]:
 
     files = HfApi().list_repo_files(source.repo, repo_type="dataset")
     return sorted(f for f in files if f.startswith(source.prefix) and f.endswith(".parquet"))[: source.files]
+
+
+def without_claimed_outputs(reply: str) -> str:
+    if "```" not in reply:
+        return reply
+    reply = OUTPUT_BLOCK.sub("", reply)
+    parts = reply.split("```")
+    parts[1::2] = [OUTPUT_COMMENT.sub("", part) for part in parts[1::2]]
+    return re.sub(r"\n{3,}", "\n\n", "```".join(parts)).strip()
 
 
 def chat_turns(messages: Any) -> list[tuple[str, str]] | None:
@@ -83,11 +112,26 @@ def chat_turns(messages: Any) -> list[tuple[str, str]] | None:
         elif role == "assistant" and pending is not None:
             if OTHER_ASSISTANTS.search(content):
                 return None
-            turns.append((pending, content))
+            turns.append((pending, without_claimed_outputs(content)))
             pending = None
         else:
             return None
     return turns or None
+
+
+def alpaca_turns(row: dict[str, str]) -> list[tuple[str, str]] | None:
+    """One instruction and its code, fenced as Python, or None when the code is long."""
+    instruction, extra = row["instruction"].strip(), (row.get("input") or "").strip()
+    code = row["output"].strip()
+    if code.startswith("# Python code"):
+        code = code.split("\n", 1)[-1].strip()
+    if not instruction or not code or len(code) > MAX_ALPACA_CHARS or "```" in code:
+        return None
+    if extra and extra.lower() not in ("not applicable", "none", "n/a"):
+        instruction = f"{instruction}\n\n{extra}"
+    intro = CODE_INTROS[sum(map(ord, instruction)) % len(CODE_INTROS)]
+    reply = f"```python\n{code}\n```"
+    return [(instruction, f"{intro}\n\n{reply}" if intro else reply)]
 
 
 def documents(name: str, path: str | None, limit: int | None, stream: bool = False) -> Iterator[Any]:
@@ -101,9 +145,15 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
 
         yield from scratch_conversations()[:limit]
         return
+    if source.kind == "math":
+        from math_chats import math_conversations
+
+        yield from math_conversations(limit or 200_000)
+        return
     import pyarrow.parquet as pq
 
-    columns = {"text": ["text"], "wiki": ["title", "text"], "messages": ["messages"]}[source.kind]
+    columns = {"text": ["text"], "wiki": ["title", "text"], "messages": ["messages"],
+               "alpaca": ["instruction", "input", "output"]}[source.kind]
     download = limit is None and not stream
     if download:
         from huggingface_hub import hf_hub_download
@@ -121,6 +171,8 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
                 doc = row["text"].strip()
             elif source.kind == "wiki":
                 doc = f"{row['title']}\n\n{row['text'].strip()}"
+            elif source.kind == "alpaca":
+                doc = alpaca_turns(row)
             else:
                 doc = chat_turns(row["messages"])
             if not doc:
@@ -192,8 +244,10 @@ def train_tokenizer(sample_chars: int, limit: int | None) -> None:
     def sample() -> Iterator[str]:
         for name, source in SOURCES.items():
             quota = int(sample_chars * source.sample_share)
+            if quota == 0:
+                continue
             taken = 0
-            files = [None] if source.kind == "scratch" else list_files(source)
+            files = [None] if not source.repo else list_files(source)
             for path in files:
                 for doc in documents(name, path, limit, stream=True):
                     texts = [doc] if isinstance(doc, str) else [text for turn in doc for text in turn]
@@ -213,11 +267,13 @@ def train_tokenizer(sample_chars: int, limit: int | None) -> None:
     print(f"tokenizer: {len(tokenizer)} pieces in {time.time() - started:.0f}s", flush=True)
 
 
-def build(workers: int, limit: int | None) -> None:
+def build(workers: int, limit: int | None, only: list[str] | None = None) -> None:
     tasks = []
     for name, source in SOURCES.items():
+        if only and name not in only:
+            continue
         (DATA / name).mkdir(parents=True, exist_ok=True)
-        files = [None] if source.kind == "scratch" else list_files(source)
+        files = [None] if not source.repo else list_files(source)
         tasks += [(name, part, path, limit) for part, path in enumerate(files)]
     print(f"{len(tasks)} parts on {workers} workers", flush=True)
     with Pool(workers) as pool:
@@ -228,6 +284,8 @@ def build(workers: int, limit: int | None) -> None:
         for key in ("docs", "train", "val"):
             total[key] += stats[key]
         total["parts"] += 1
+    if only and (DATA / "manifest.json").exists():
+        sources = {**json.loads((DATA / "manifest.json").read_text())["sources"], **sources}
     manifest = {"dtype": "uint16", "vocabSize": VOCAB_SIZE, "valEvery": VAL_EVERY, "sources": sources}
     (DATA / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     for name, total in sources.items():
@@ -241,6 +299,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 4)
     parser.add_argument("--limit-docs", type=int, default=None)
     parser.add_argument("--files", default="", help="source=N,... overrides the number of files per source")
+    parser.add_argument("--only", default="", help="source,... builds only these sources")
     args = parser.parse_args()
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     for item in filter(None, args.files.split(",")):
@@ -251,7 +310,11 @@ def main() -> None:
         train_tokenizer(int(args.sample_chars), args.limit_docs)
         os.environ["TOKENIZERS_PARALLELISM"] = "false"
     if args.stage in ("build", "all"):
-        build(args.workers, args.limit_docs)
+        only = [name for name in args.only.split(",") if name]
+        unknown = set(only) - set(SOURCES)
+        if unknown:
+            raise SystemExit(f"unknown sources: {', '.join(sorted(unknown))}")
+        build(args.workers, args.limit_docs, only or None)
 
 
 if __name__ == "__main__":

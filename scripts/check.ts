@@ -2,12 +2,14 @@
  * TypeScript half of `npm run check`. trainer/check.py runs first and writes trainer/checks/parity.json.
  *
  * - Context fitting against the shared fixtures.
+ * - The calculator against Python.
  * - Prompt layout, the generation loop, and the KV-cache session bookkeeping.
  * - The web model against PyTorch: a tiny random model, and the shipped weights when present.
  * - The tokenizer against Python on tricky text.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { callResult, evaluate } from '../src/llm/calculator';
 import { fitContext } from '../src/llm/context';
 import { generateReply } from '../src/llm/generate';
 import { ScratchModel, weightsFromHalves, type Manifest } from '../src/llm/model';
@@ -20,6 +22,10 @@ type Parity = {
   tiny: { manifest: Manifest; cases: LogitCase[] };
   tokenizer?: { text: string; ids: number[] }[];
   shipped?: LogitCase[];
+  calculator: {
+    expressions: { text: string; value: string | null }[];
+    calls: { text: string; insert: string | null }[];
+  };
 };
 
 const root = resolve(__dirname, '..');
@@ -73,6 +79,25 @@ async function checkGeneration(): Promise<void> {
   console.log('generation ok');
 }
 
+/** A fake model that spells out a calculator call: the reply must come back with the result inserted. */
+async function checkCalculatorGeneration(): Promise<void> {
+  const script = [...encodeText('So <<2 × 3>>'), ...encodeText(' apples.')];
+  const fed: number[][] = [];
+  const model = {
+    config: { maxSeq: 256 },
+    async lastLogits(ids: number[]) {
+      fed.push(ids.slice());
+      const written = fed.length - 1;
+      const logits = new Float32Array(32768).fill(-1);
+      logits[written < script.length ? script[written] : Eos] = 5;
+      return logits;
+    },
+  };
+  const reply = await generateReply(model, [{ role: 'user', text: 'What is 2 times 3?' }], { temperature: 0 });
+  if (reply !== 'So <<2 × 3>> = 6 apples.') fail(`calculator reply: ${JSON.stringify(reply)}`);
+  console.log('calculator generation ok');
+}
+
 async function checkSession(): Promise<void> {
   const fed: [number[], number][] = [];
   const step = async (tokens: number[], start: number) => {
@@ -120,6 +145,13 @@ async function main(): Promise<void> {
   checkContext();
   await checkSession();
   const parity = JSON.parse(read('trainer/checks/parity.json').toString('utf8')) as Parity;
+  for (const { text, value } of parity.calculator.expressions) {
+    if (evaluate(text) !== value) fail(`calculator ${JSON.stringify(text)}: got ${evaluate(text)} expected ${value}`);
+  }
+  for (const { text, insert } of parity.calculator.calls) {
+    if (callResult(text) !== insert) fail(`calculator call ${JSON.stringify(text)}: got ${callResult(text)} expected ${insert}`);
+  }
+  console.log(`calculator ok (${parity.calculator.expressions.length + parity.calculator.calls.length} cases)`);
 
   const tiny = parity.tiny.manifest;
   await compareLogits(
@@ -148,6 +180,7 @@ async function main(): Promise<void> {
   );
   console.log(`tokenizer ok (${parity.tokenizer.length} texts)`);
   await checkGeneration();
+  await checkCalculatorGeneration();
 
   if (parity.shipped && existsSync(resolve(root, 'assets/weights.bin'))) {
     const manifest = JSON.parse(read('src/llm/manifest.json').toString('utf8')) as Manifest;

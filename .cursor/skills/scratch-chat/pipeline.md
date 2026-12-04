@@ -24,6 +24,12 @@ All Python runs from `trainer/` with `trainer/.venv/bin/python` (or the `npm run
 | `stories` | `roneneldan/TinyStories` | simple stories |
 | `chat` | `HuggingFaceTB/smol-smoltalk` | conversations; other assistants' names filtered out |
 | `scratch` | `scratch_chats.py` (from `scratch_data.json` and `synthetic/*.jsonl`) | Scratch's identity and voice, recased |
+| `math` | `math_chats.py` (generated) | SFT only: arithmetic, word problems, and follow-ups, every calculation a calculator call |
+| `code` | `HuggingFaceTB/smoltalk` self-oss-instruct | SFT only: Python instructions (also about 10% of `chat`) |
+| `code_alpaca` | `iamtarun/python_code_instructions_18k_alpaca` | SFT only: short everyday Python tasks, fenced as code |
+
+- Every reply loses any claim about what its code prints (`# Output: 55`, `// Logs: 55`, "This will output: ..."): the model cannot run code, so it learned to state wrong outputs. `math_chats.py` output is verified equation by equation; it never generates questions or operands from `evalset/math.json`.
+- `data.py build --only math,code,code_alpaca` builds some sources and keeps the rest of `data/manifest.json`. SFT-only sources have no tokenizer-sample share, so they never change the tokenizer.
 
 - `data.py tokenizer` trains the BPE on a sample of every source (`--sample-chars`, default 4e8; 50 s on a pod). `data.py build` tokenizes; one worker per parquet file. `data.py all` does both. `--files source=N` changes file counts; `--limit-docs N` streams N docs per file for laptop tests.
 - Every document is `bos text eos`. A conversation is `bos (user text bot reply eos)*`. One document in 100 goes to val.
@@ -46,11 +52,11 @@ Run config keys: `preset`, `model` (overrides), `seqLen`, `tokens` (budget), `ba
 
 ## SFT (`sft.py`)
 
-`python sft.py runs/sft.json`. `init` is a checkpoint path under `checkpoints/`. Whole conversations are packed into rows; loss only on bot replies and their eos. `replay` plus `replayFraction` mixes plain pretraining windows into each micro-batch so knowledge is not forgotten. AdamW, warmup then cosine.
+`python sft.py runs/sft.json`. `init` is a checkpoint path under `checkpoints/`. Whole conversations are packed into rows; loss only on bot replies and their eos. A calculator result (" = 445" after `<<156 + 289>>`) is not a target either: the runtime writes it (`calculator.py`, `src/llm/calculator.ts`). `replay` plus `replayFraction` mixes plain pretraining windows into each micro-batch so knowledge is not forgotten. AdamW, warmup then cosine.
 
 ## Eval (`eval.py`)
 
-`python eval.py <checkpoint or ../assets/weights.bin> [--out evals/x.json] [--show]`. Greedy answers to `evalset/knowledge.json` (100 questions, keyword graded) and multi-turn cases in `evalset/conversation.json` (identity, recalling a name or fact, follow-ups). The 17M model it replaced is recorded in `evals/legacy-17m.json` with its own, older metrics.
+`python eval.py <checkpoint or ../assets/weights.bin> [--out evals/x.json] [--show]`. Greedy answers to `evalset/knowledge.json` (100 questions, keyword graded) and multi-turn cases in `evalset/conversation.json` (identity, recalling a name or fact, follow-ups), 40 arithmetic and word problems in `evalset/math.json` (pass when the last number is right), and 20 Python tasks in `evalset/code.json` (the first code block runs in an isolated `python -I` subprocess with the task's asserts). `--only math,code` runs some sections. The 17M model it replaced is recorded in `evals/legacy-17m.json` with its own, older metrics.
 
 `evalset/prompts.json`, `body.json`, `memory.json`, `definitions.json` are what `build_conversations.py` and `synth.py` keep out of the synthetic Scratch conversations.
 

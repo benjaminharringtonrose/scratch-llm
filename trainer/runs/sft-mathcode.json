@@ -1,0 +1,14 @@
+{
+  "init": "sft/final.pt",
+  "seqLen": 1024,
+  "tokens": 5e6,
+  "batchRows": 16,
+  "microBatch": 4,
+  "lr": 1e-4,
+  "warmupSteps": 8,
+  "evalEvery": 25,
+  "evalBatches": 4,
+  "mix": {"chat": 0.45, "math": 0.3, "code": 0.12, "code_alpaca": 0.08, "scratch": 0.05},
+  "replay": {"wikipedia": 0.5, "fineweb_edu": 0.3, "cosmopedia": 0.2},
+  "replayFraction": 0.25
+}

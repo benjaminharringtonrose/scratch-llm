@@ -1,0 +1,315 @@
+{
+ "about": "Arithmetic and word problems. An answer passes when the last number in it is the expected value. math_chats.py never generates these questions or their operands.",
+ "questions": [
+  {
+   "question": "What is 7 plus 5?",
+   "answer": 12,
+   "key": [
+    "+",
+    7,
+    5
+   ]
+  },
+  {
+   "question": "What is 9 + 8?",
+   "answer": 17,
+   "key": [
+    "+",
+    9,
+    8
+   ]
+  },
+  {
+   "question": "What is 15 minus 7?",
+   "answer": 8,
+   "key": [
+    "-",
+    15,
+    7
+   ]
+  },
+  {
+   "question": "What is 6 times 7?",
+   "answer": 42,
+   "key": [
+    "*",
+    6,
+    7
+   ]
+  },
+  {
+   "question": "What is 8 * 9?",
+   "answer": 72,
+   "key": [
+    "*",
+    8,
+    9
+   ]
+  },
+  {
+   "question": "What is 56 divided by 8?",
+   "answer": 7,
+   "key": [
+    "/",
+    56,
+    8
+   ]
+  },
+  {
+   "question": "what's 12 x 12",
+   "answer": 144,
+   "key": [
+    "*",
+    12,
+    12
+   ]
+  },
+  {
+   "question": "What is 3 + 4?",
+   "answer": 7,
+   "key": [
+    "+",
+    3,
+    4
+   ]
+  },
+  {
+   "question": "What is 23 + 48?",
+   "answer": 71,
+   "key": [
+    "+",
+    23,
+    48
+   ]
+  },
+  {
+   "question": "What is 156 + 289?",
+   "answer": 445,
+   "key": [
+    "+",
+    156,
+    289
+   ]
+  },
+  {
+   "question": "Add 67 and 85.",
+   "answer": 152,
+   "key": [
+    "+",
+    67,
+    85
+   ]
+  },
+  {
+   "question": "What is 1234 + 567?",
+   "answer": 1801,
+   "key": [
+    "+",
+    1234,
+    567
+   ]
+  },
+  {
+   "question": "What's 999 + 1?",
+   "answer": 1000,
+   "key": [
+    "+",
+    999,
+    1
+   ]
+  },
+  {
+   "question": "Calculate 408 + 395.",
+   "answer": 803,
+   "key": [
+    "+",
+    408,
+    395
+   ]
+  },
+  {
+   "question": "What is 100 minus 37?",
+   "answer": 63,
+   "key": [
+    "-",
+    100,
+    37
+   ]
+  },
+  {
+   "question": "What is 82 - 47?",
+   "answer": 35,
+   "key": [
+    "-",
+    82,
+    47
+   ]
+  },
+  {
+   "question": "What is 500 - 123?",
+   "answer": 377,
+   "key": [
+    "-",
+    500,
+    123
+   ]
+  },
+  {
+   "question": "Subtract 58 from 91.",
+   "answer": 33,
+   "key": [
+    "-",
+    91,
+    58
+   ]
+  },
+  {
+   "question": "What is 1000 - 1?",
+   "answer": 999,
+   "key": [
+    "-",
+    1000,
+    1
+   ]
+  },
+  {
+   "question": "What is 731 - 286?",
+   "answer": 445,
+   "key": [
+    "-",
+    731,
+    286
+   ]
+  },
+  {
+   "question": "What is 23 times 4?",
+   "answer": 92,
+   "key": [
+    "*",
+    23,
+    4
+   ]
+  },
+  {
+   "question": "What is 125 * 3?",
+   "answer": 375,
+   "key": [
+    "*",
+    125,
+    3
+   ]
+  },
+  {
+   "question": "What is 47 \u00d7 6?",
+   "answer": 282,
+   "key": [
+    "*",
+    47,
+    6
+   ]
+  },
+  {
+   "question": "What is 12 times 15?",
+   "answer": 180,
+   "key": [
+    "*",
+    12,
+    15
+   ]
+  },
+  {
+   "question": "What is 34 * 21?",
+   "answer": 714,
+   "key": [
+    "*",
+    34,
+    21
+   ]
+  },
+  {
+   "question": "Multiply 250 by 4.",
+   "answer": 1000,
+   "key": [
+    "*",
+    250,
+    4
+   ]
+  },
+  {
+   "question": "What is 84 divided by 4?",
+   "answer": 21,
+   "key": [
+    "/",
+    84,
+    4
+   ]
+  },
+  {
+   "question": "What is 144 / 6?",
+   "answer": 24,
+   "key": [
+    "/",
+    144,
+    6
+   ]
+  },
+  {
+   "question": "What is 225 \u00f7 5?",
+   "answer": 45,
+   "key": [
+    "/",
+    225,
+    5
+   ]
+  },
+  {
+   "question": "What is 96 divided by 8?",
+   "answer": 12,
+   "key": [
+    "/",
+    96,
+    8
+   ]
+  },
+  {
+   "question": "Sam has 5 apples and buys 3 more. How many apples does he have?",
+   "answer": 8
+  },
+  {
+   "question": "A pen costs $2. How much do 4 pens cost?",
+   "answer": 8
+  },
+  {
+   "question": "I had 20 cookies and ate 6. How many are left?",
+   "answer": 14
+  },
+  {
+   "question": "There are 6 bags with 8 marbles in each. How many marbles are there in total?",
+   "answer": 48
+  },
+  {
+   "question": "If 24 candies are shared equally among 4 kids, how many does each kid get?",
+   "answer": 6
+  },
+  {
+   "question": "Lucy has 45 stickers and her brother has 28. How many more stickers does Lucy have?",
+   "answer": 17
+  },
+  {
+   "question": "A book costs $7 and I pay with a $20 bill. How much change do I get?",
+   "answer": 13
+  },
+  {
+   "question": "A school has 128 boys and 135 girls. How many students are there?",
+   "answer": 263
+  },
+  {
+   "question": "Tom reads 12 pages a day. How many pages does he read in 7 days?",
+   "answer": 84
+  },
+  {
+   "question": "I have 3 boxes of 10 crayons and give away 7 crayons. How many crayons do I have now?",
+   "answer": 23
+  }
+ ]
+}

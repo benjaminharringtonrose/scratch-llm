@@ -1,4 +1,4 @@
-"""Score a model on the knowledge questions and the multi-turn checks.
+"""Score a model on knowledge questions, multi-turn checks, arithmetic, and Python tasks.
 
     python eval.py checkpoints/sft/final.pt              a checkpoint
     python eval.py ../assets/weights.bin                 what the app ships
@@ -7,7 +7,9 @@
 Answers are greedy, so two runs of the same model give the same score. A knowledge answer passes when
 it contains one of the question's keywords as a whole word (a keyword ending in a letter also matches
 longer words that start with it, so "butterfl" matches "butterfly"). Conversation cases generate the
-bot's earlier replies too, so a case also tests that the model can read its own output.
+bot's earlier replies too, so a case also tests that the model can read its own output. A math answer
+passes when its last number is the expected one. A code answer passes when its first ```python block,
+run in a separate isolated Python process with a time limit, passes the task's asserts.
 """
 
 from __future__ import annotations
@@ -15,11 +17,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
+import sys
+import tempfile
 import time
 from pathlib import Path
 
 import torch
 
+import calculator
 from export import load_source
 from model import Scratch
 from text import BOS, BOT, EOS, USER, Tokenizer
@@ -35,17 +41,28 @@ def device_name() -> str:
 
 @torch.no_grad()
 def reply(model: Scratch, tokenizer: Tokenizer, ids: list[int], device: str, max_new: int) -> list[int]:
+    """Greedy reply. A calculator call (<<156 + 289>>) gets its result inserted, as in the app."""
     limit = model.config["maxSeq"]
     ids = ids[-(limit - max_new) :]
     cache = model.new_cache(device)
     logits = model.step(torch.tensor([ids], device=device), cache, 0)
     out: list[int] = []
-    for position in range(len(ids), min(len(ids) + max_new, limit)):
+    position = len(ids)
+    while len(out) < max_new:
         token = int(logits.argmax())
         if token == EOS:
             break
         out.append(token)
-        logits = model.step(torch.tensor([[token]], device=device), cache, position)
+        feed = [token]
+        if tokenizer.decode([token]).endswith(calculator.CLOSE):
+            inserted = calculator.call_result(tokenizer.decode(out))
+            if inserted is not None:
+                feed += tokenizer.encode(inserted)
+                out += feed[1:]
+        if position + len(feed) > limit:
+            break
+        logits = model.step(torch.tensor([feed], device=device), cache, position)
+        position += len(feed)
     return out
 
 
@@ -57,37 +74,96 @@ def matches(answer: str, keywords: list[str]) -> bool:
     return False
 
 
-def run(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int, show: bool) -> dict:
-    knowledge = json.loads((EVALSET / "knowledge.json").read_text())["questions"]
-    answers = []
-    for question, keywords in knowledge:
-        ids = [BOS, USER, *tokenizer.encode(question), BOT]
-        answer = tokenizer.decode(reply(model, tokenizer, ids, device, max_new))
-        answers.append({"question": question, "answer": answer, "pass": matches(answer, keywords)})
-        if show:
-            print(f"{'✓' if answers[-1]['pass'] else '✗'} {question} -> {answer!r}", flush=True)
+NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
+CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
+SECTIONS = ("knowledge", "conversation", "math", "code")
+LONG_ANSWER = 320  # math working and code need more room than a short answer
 
-    cases = json.loads((EVALSET / "conversation.json").read_text())["cases"]
-    conversations = []
-    for case in cases:
-        ids = [BOS]
-        transcript = []
-        for turn in case["turns"]:
-            ids += [USER, *tokenizer.encode(turn), BOT]
-            out = reply(model, tokenizer, ids, device, max_new)
-            ids += [*out, EOS]
-            transcript.append([turn, tokenizer.decode(out)])
-        passed = matches(transcript[-1][1], case["expect"])
-        conversations.append({"name": case["name"], "transcript": transcript, "pass": passed})
-        if show:
-            print(f"{'✓' if passed else '✗'} {case['name']}: {transcript}", flush=True)
 
-    return {
-        "knowledge": sum(a["pass"] for a in answers) / len(answers),
-        "conversation": sum(c["pass"] for c in conversations) / len(conversations),
-        "answers": answers,
-        "conversations": conversations,
-    }
+def last_number(answer: str) -> float | None:
+    found = NUMBER.findall(answer)
+    return float(found[-1].replace(",", "")) if found else None
+
+
+def runs_tests(answer: str, tests: list[str], timeout: float = 5.0) -> bool:
+    """Run the answer's first Python block and then the asserts, in a fresh isolated interpreter."""
+    match = CODE_BLOCK.search(answer)
+    code = match.group(1) if match else answer
+    program = code + "\n\n" + "\n".join(tests) + "\n"
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            done = subprocess.run([sys.executable, "-I", "-c", program], cwd=folder, capture_output=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return False
+    return done.returncode == 0
+
+
+def ask(model: Scratch, tokenizer: Tokenizer, device: str, question: str, max_new: int) -> str:
+    ids = [BOS, USER, *tokenizer.encode(question), BOT]
+    return tokenizer.decode(reply(model, tokenizer, ids, device, max_new))
+
+
+def run_math(model: Scratch, tokenizer: Tokenizer, device: str, show: bool) -> list[dict]:
+    results = []
+    for case in json.loads((EVALSET / "math.json").read_text())["questions"]:
+        answer = ask(model, tokenizer, device, case["question"], LONG_ANSWER)
+        results.append({"question": case["question"], "answer": answer, "pass": last_number(answer) == case["answer"]})
+        if show:
+            print(f"{'✓' if results[-1]['pass'] else '✗'} {case['question']} -> {answer!r}", flush=True)
+    return results
+
+
+def run_code(model: Scratch, tokenizer: Tokenizer, device: str, show: bool) -> list[dict]:
+    results = []
+    for task in json.loads((EVALSET / "code.json").read_text())["tasks"]:
+        answer = ask(model, tokenizer, device, task["prompt"], LONG_ANSWER)
+        results.append({"question": task["prompt"], "answer": answer, "pass": runs_tests(answer, task["tests"])})
+        if show:
+            print(f"{'✓' if results[-1]['pass'] else '✗'} {task['prompt']} -> {answer!r}", flush=True)
+    return results
+
+
+def run(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int, show: bool,
+        sections: tuple[str, ...] = SECTIONS) -> dict:
+    scores: dict = {}
+    if "math" in sections:
+        scores["math_answers"] = run_math(model, tokenizer, device, show)
+    if "code" in sections:
+        scores["code_answers"] = run_code(model, tokenizer, device, show)
+    if "knowledge" in sections:
+        answers = []
+        for question, keywords in json.loads((EVALSET / "knowledge.json").read_text())["questions"]:
+            answer = ask(model, tokenizer, device, question, max_new)
+            answers.append({"question": question, "answer": answer, "pass": matches(answer, keywords)})
+            if show:
+                print(f"{'✓' if answers[-1]['pass'] else '✗'} {question} -> {answer!r}", flush=True)
+        scores["answers"] = answers
+
+    if "conversation" in sections:
+        conversations = []
+        for case in json.loads((EVALSET / "conversation.json").read_text())["cases"]:
+            ids = [BOS]
+            transcript = []
+            for turn in case["turns"]:
+                ids += [USER, *tokenizer.encode(turn), BOT]
+                out = reply(model, tokenizer, ids, device, max_new)
+                ids += [*out, EOS]
+                transcript.append([turn, tokenizer.decode(out)])
+            passed = matches(transcript[-1][1], case["expect"])
+            conversations.append({"name": case["name"], "transcript": transcript, "pass": passed})
+            if show:
+                print(f"{'✓' if passed else '✗'} {case['name']}: {transcript}", flush=True)
+        scores["conversations"] = conversations
+    return finish(scores)
+
+
+def finish(scores: dict) -> dict:
+    """Adds a fraction for each section that ran: knowledge, conversation, math, code."""
+    for name, key in (("knowledge", "answers"), ("conversation", "conversations"), ("math", "math_answers"),
+                      ("code", "code_answers")):
+        if scores.get(key):
+            scores[name] = sum(item["pass"] for item in scores[key]) / len(scores[key])
+    return scores
 
 
 def main() -> None:
@@ -96,19 +172,22 @@ def main() -> None:
     parser.add_argument("--out", type=Path, help="write the full results here")
     parser.add_argument("--max-new", type=int, default=64)
     parser.add_argument("--show", action="store_true", help="print every answer")
+    parser.add_argument("--only", default=",".join(SECTIONS), help="comma-separated sections: " + ", ".join(SECTIONS))
     args = parser.parse_args()
+    sections = tuple(filter(None, args.only.split(",")))
 
     device = device_name()
     model, tokenizer, trained = load_source(argparse.Namespace(source=args.source, random=None))
     model.to(device).eval()
     started = time.time()
-    results = run(model, tokenizer, device, args.max_new, args.show)
-    print(
-        f"{args.source}: knowledge {results['knowledge']:.0%} ({sum(a['pass'] for a in results['answers'])}/"
-        f"{len(results['answers'])}), conversation {results['conversation']:.0%} "
-        f"({sum(c['pass'] for c in results['conversations'])}/{len(results['conversations'])}) in {time.time() - started:.0f}s",
-        flush=True,
-    )
+    results = run(model, tokenizer, device, args.max_new, args.show, sections)
+    parts = []
+    for name, key in (("knowledge", "answers"), ("conversation", "conversations"), ("math", "math_answers"),
+                      ("code", "code_answers")):
+        if name in results:
+            items = results[key]
+            parts.append(f"{name} {results[name]:.0%} ({sum(i['pass'] for i in items)}/{len(items)})")
+    print(f"{args.source}: {', '.join(parts)} in {time.time() - started:.0f}s", flush=True)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"source": args.source, "trained": trained, **results}, indent=1, ensure_ascii=False))

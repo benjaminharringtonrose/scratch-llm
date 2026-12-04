@@ -25,6 +25,7 @@ import torch
 import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel
 
+import calculator
 from model import load_checkpoint
 from text import BOS, BOT, EOS, PAD, USER, Tokenizer
 from train import CHECKPOINTS, DATA, Mixture, autocast, env_int, probe, save
@@ -51,14 +52,21 @@ class Conversations:
         return np.asarray(self.maps[shard][start:end], dtype=np.int64)
 
 
+# Set in main() from the run's tokenizer: hides calculator results (" = 445" after >>) from the loss.
+RESULT_MASK: calculator.ResultMask | None = None
+
+
 def bot_targets(row: np.ndarray) -> np.ndarray:
-    """Targets for row[:-1]: the next token where it belongs to a bot reply, else -1."""
+    """Targets for row[:-1]: the next token where it belongs to a bot reply, else -1. A calculator's
+    inserted result is not a target either: the runtime writes it, not the model."""
     inputs, targets = row[:-1], row[1:].copy()
     marker = np.where(np.isin(inputs, (BOS, USER, BOT)), inputs, -1)
     index = np.where(marker >= 0, np.arange(len(inputs)), 0)
     last = marker[np.maximum.accumulate(index)]
     keep = (last == BOT) & ~np.isin(targets, (BOS, USER, BOT, PAD))
     targets[~keep] = -1
+    if RESULT_MASK is not None:
+        RESULT_MASK.apply(inputs, targets)
     return targets
 
 
@@ -123,7 +131,13 @@ def main() -> None:
 
     model, saved = load_checkpoint(str(CHECKPOINTS / run["init"]), device)
     tokenizer = Tokenizer.from_payload(saved["tokenizer"])
-    width = run.get("seqLen", model.config["maxSeq"]) + 1
+    global RESULT_MASK
+    RESULT_MASK = calculator.ResultMask(tokenizer)
+    built_with = DATA / "tokenizer.json"
+    if built_with.exists() and json.loads(built_with.read_text()) != saved["tokenizer"]:
+        raise SystemExit(f"{built_with} is not the tokenizer of {run['init']}, so the shards hold the wrong ids; "
+                         "write the checkpoint's tokenizer there and rebuild the data")
+    width =run.get("seqLen", model.config["maxSeq"]) + 1
     train_sources = {source: Conversations(source, "train") for source in run["mix"]}
     val_sources = {source: Conversations(source, "val") for source in run["mix"]}
     replay = run.get("replay", {})

@@ -1,6 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Message } from "@/chats/store";
 import { colors } from "@/theme";
+import { MessageText } from "@/components/MessageText";
+import { hasCode } from "@/llm/codeBlocks";
 
 export function Bubble({
   message,
@@ -17,8 +19,14 @@ export function Bubble({
           <Text style={styles.avatarLabel}>S</Text>
         </View>
       ) : null}
-      <View style={[styles.bubble, mine ? styles.user : styles.bot]}>
-        <Text style={styles.text}>{pending ? "…" : message.text}</Text>
+      <View
+        style={[
+          styles.bubble,
+          mine ? styles.user : styles.bot,
+          !pending && hasCode(message.text) && styles.wide,
+        ]}
+      >
+        {pending ? <Text style={styles.text}>…</Text> : <MessageText text={message.text} />}
       </View>
     </View>
   );
@@ -51,6 +59,9 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
+  },
+  wide: {
+    width: "82%",
   },
   user: {
     backgroundColor: colors.userBubble,

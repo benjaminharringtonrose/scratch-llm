@@ -1,5 +1,6 @@
+import { callResult } from './calculator';
 import { fitContext } from './context';
-import { Bos, Eos, Pad, Unk, User, decodeIds, encodePrompt, type ChatTurn } from './tokenizer';
+import { Bos, Eos, Pad, Unk, User, decodeIds, encodePrompt, encodeText, type ChatTurn } from './tokenizer';
 
 type LogitModel = {
   config: { maxSeq: number };
@@ -14,7 +15,7 @@ export type GenerateOptions = {
   temperature?: number;
   topK?: number;
   topP?: number;
-  /** Divides the logit of a piece already in the reply. */
+  /** Divides the logit of a piece already in the reply (not digits or arithmetic signs). */
   repetitionPenalty?: number;
   random?: () => number;
 };
@@ -51,6 +52,23 @@ function pick(logits: Float64Array, temperature: number, topK: number, topP: num
   return candidates[kept - 1];
 }
 
+/**
+ * Pieces the repetition penalty leaves alone. Every digit is its own piece, so
+ * an answer like "156 + 289 = 445" has to repeat digits and signs; penalizing
+ * them pushed the model toward wrong digits.
+ */
+const UNPENALIZED = /^\s?(?:\d|[+\-×÷*/=]|<<|>>)$/;
+const unpenalized = new Map<number, boolean>();
+
+function penalized(id: number): boolean {
+  let exempt = unpenalized.get(id);
+  if (exempt === undefined) {
+    exempt = UNPENALIZED.test(decodeIds([id]));
+    unpenalized.set(id, exempt);
+  }
+  return !exempt;
+}
+
 /** Cuts an unfinished last sentence, unless that would leave nothing. */
 function lastFullSentence(text: string): string {
   const end = Math.max(text.lastIndexOf('.'), text.lastIndexOf('!'), text.lastIndexOf('?'), text.lastIndexOf('\n'));
@@ -84,7 +102,9 @@ export async function generateReply(
     logits[User] = -Infinity;
     logits[Unk] = -Infinity;
     if (penalty !== 1) {
-      for (const id of new Set(generated)) logits[id] = logits[id] > 0 ? logits[id] / penalty : logits[id] * penalty;
+      for (const id of new Set(generated)) {
+        if (penalized(id)) logits[id] = logits[id] > 0 ? logits[id] / penalty : logits[id] * penalty;
+      }
     }
 
     const next = pick(logits, temperature, topK, topP, random);
@@ -94,6 +114,15 @@ export async function generateReply(
     }
     ids.push(next);
     generated.push(next);
+    // The model called the calculator ("<<156 + 289>>"): put the result in and let it go on from there.
+    if (decodeIds([next]).endsWith('>>')) {
+      const inserted = callResult(decodeIds(generated));
+      if (inserted !== null) {
+        const extra = encodeText(inserted);
+        ids.push(...extra);
+        generated.push(...extra);
+      }
+    }
     // A loop of the same few pieces never ends on its own.
     const looping = generated.length >= 16 && generated.slice(-8).join() === generated.slice(-16, -8).join();
     if (looping) {

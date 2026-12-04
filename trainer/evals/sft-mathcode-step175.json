@@ -1,0 +1,316 @@
+{
+ "source": "checkpoints/sft-mathcode/best.pt",
+ "trained": {
+  "checkpoint": "checkpoints/sft-mathcode/best.pt",
+  "step": 150,
+  "val": {
+   "sft": 1.2472869157791138
+  }
+ },
+ "math_answers": [
+  {
+   "question": "What is 7 plus 5?",
+   "answer": "7 plus 5 is 8.",
+   "pass": false
+  },
+  {
+   "question": "What is 9 + 8?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 9 + 8 = 14. Write 4, carry 1.\nTens: 9 + 8 + 1 = 13. Write 3, carry 1.\nHundreds: 9 + 8 + 1 = 13. Write 13.\n\nSo 9 + 8 = 13.",
+   "pass": false
+  },
+  {
+   "question": "What is 15 minus 7?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 5 + 7 = 13. Write 3, carry 1.\nTens: 5 + 7 + 1 = 11. Write 11.\n\nSo 15 - 7 = 11.",
+   "pass": false
+  },
+  {
+   "question": "What is 6 times 7?",
+   "answer": "6 times 7 is 7.",
+   "pass": false
+  },
+  {
+   "question": "What is 8 * 9?",
+   "answer": "8 * 9 is 80.",
+   "pass": false
+  },
+  {
+   "question": "What is 56 divided by 8?",
+   "answer": "Let's use long division.\n\n56 ÷ 8 = 1 remainder 1.\n\nSo 56 ÷ 8 = 1 remainder 1.",
+   "pass": false
+  },
+  {
+   "question": "what's 12 x 12",
+   "answer": "12 x 12 is 120.",
+   "pass": false
+  },
+  {
+   "question": "What is 3 + 4?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 3 + 4 = 8. Write 8.\nTens: 4 + 4 = 12. Write 2.\nHundreds: 3 + 4 + 1 = 5. Write 5.\n\nSo 3 + 4 = 5.",
+   "pass": false
+  },
+  {
+   "question": "What is 23 + 48?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 4 + 8 = 12. Write 2, carry 1.\nTens: 3 + 4 = 8. Write 8.\nHundreds: 2 + 0 = 2. Write 2.\n\nSo 23 + 48 = 28.",
+   "pass": false
+  },
+  {
+   "question": "What is 156 + 289?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 1 + 2 = 3. Write 3.\nTens: 5 + 0 = 5. Write 5.\nHundreds: 6 + 0 = 6. Write 6.\n\nSo 156 + 289 = 655.",
+   "pass": false
+  },
+  {
+   "question": "Add 67 and 85.",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 5 + 7 = 11. Write 1, carry 1.\nTens: 6 + 5 + 1 = 11. Write 1, carry 1.\nHundreds: 6 + 8 + 1 = 12. Write 2, carry 1.\n\nSo 67 + 85 = 121.",
+   "pass": false
+  },
+  {
+   "question": "What is 1234 + 567?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 5 + 6 = 12. Write 2, carry 1.\nTens: 4 + 0 + 1 = 5. Write 5.\nHundreds: 1 + 0 + 1 = 1. Write 1.\n\nSo 1234 + 567 = 1235.",
+   "pass": false
+  },
+  {
+   "question": "What's 999 + 1?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 9 + 1 = 9. Write 9.\nTens: 9 + 1 = 10. Write 10.\n\nSo 999 + 1 = 1000.",
+   "pass": true
+  },
+  {
+   "question": "Calculate 408 + 395.",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 4 + 9 = 13. Write 3, carry 1.\nTens: 5 + 5 + 1 = 11. Write 11.\nHundreds: 4 + 0 + 1 = 5. Write 5.\n\nSo 408 + 395 = 511.",
+   "pass": false
+  },
+  {
+   "question": "What is 100 minus 37?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 7 + 7 = 13. Write 3, carry 1.\nTens: 5 + 7 = 12. Write 2, carry 1.\nHundreds: 3 + 7 = 12. Write 2.\n\nSo 100 - 37 = 120.",
+   "pass": false
+  },
+  {
+   "question": "What is 82 - 47?",
+   "answer": "Let's subtract column by column, starting from the ones.\n\nOnes: 4 is less than 7, so borrow 1 from the tens: 14 - 7 = 7. Write 7.\nTens: 8 - 4 = 6. Write 6.\nHundreds: 8 - 4 = 6. Write 6.\n\nSo 82 - 47 = 66.",
+   "pass": false
+  },
+  {
+   "question": "What is 500 - 123?",
+   "answer": "Let's add column by column, starting from the ones.\n\nOnes: 5 + 3 = 8. Write 8.\nTens: 5 + 0 = 5. Write 5.\nHundreds: 5 + 0 = 5. Write 5.\n\nSo 500 + 80 = 550.",
+   "pass": false
+  },
+  {
+   "question": "Subtract 58 from 91.",
+   "answer": "Let's subtract column by column, starting from the ones.\n\nOnes: 9 - 1 = 8. Write 8.\nTens: 5 - 8 = 4. Write 4.\nHundreds: 9 - 5 = 1. Write 1.\n\nSo 91 - 58 = 14.",
+   "pass": false
+  },
+  {
+   "question": "What is 1000 - 1?",
+   "answer": "Let's start by simplifying the equation. 1000 - 1 = 1000. \n\nNow, we can subtract 1 from both sides of the equation to isolate the term with the variable. 1000 - 1 - 1 = 1000. \n\nNext, we can divide both sides of the equation by 100 to solve for the variable. 100 / 100 = 100 / 100. \n\nWe can simplify this by dividing both sides of the equation by 100, which gives us 100 / 100 = 10. \n\nFinally, we can divide both sides of the equation by 10 to solve for the variable. 10 / 10 = 10 / 10.\n\nThis simplifies to 10 / 10 = 10 / 10.\n\nNow we can solve for the variable by dividing both sides of the equation by 10.\n\n10 / 10 = 10 / 10.\n\nThis simplifies to 10 / 10 = 10 / 10.\n\nNow we can solve for the variable by dividing both sides of the equation by 10.\n\n10 / 10 = 10 / 10.\n\nThis simplifies to 10 / 10 = 10 / 10.\n\nThis simplifies to 10 / 10 = 10 / 10.\n\nNow we can solve for the variable by dividing both sides of the equation by 10.\n\n10 / 1",
+   "pass": false
+  },
+  {
+   "question": "What is 731 - 286?",
+   "answer": "Let's subtract column by column, starting from the ones.\n\nOnes: 1 is less than 8, so borrow 1 from the hundreds: 11 - 8 = 9. Write 9.\nTens: 7 - 2 = 4. Write 4.\nHundreds: 7 - 1 = 6. Write 6.\n\nSo 731 - 286 = 694.",
+   "pass": false
+  },
+  {
+   "question": "What is 23 times 4?",
+   "answer": "Let's multiply column by column, starting from the ones.\n\nOnes: 4 × 4 = 12. Write 2, carry 1.\nTens: 3 × 4 + 1 = 12. Write 2.\nHundreds: 2 × 4 + 1 = 12. Write 2.\n\nSo 23 × 4 = 12.",
+   "pass": false
+  },
+  {
+   "question": "What is 125 * 3?",
+   "answer": "Let's multiply column by column, starting from the ones.\n\nOnes: 5 × 3 = 15. Write 5, carry 1.\nTens: 1 × 3 + 1 = 5. Write 5.\nHundreds: 3 × 3 + 1 = 12. Write 12.\n\nSo 125 × 3 = 155.",
+   "pass": false
+  },
+  {
+   "question": "What is 47 × 6?",
+   "answer": "Let's multiply column by column, starting from the ones.\n\nOnes: 4 × 6 = 24. Write 4, carry 2.\nTens: 2 × 6 = 12. Write 2, carry 1.\nHundreds: 4 × 6 = 24. Write 2, carry 1.\n\nSo 47 × 6 = 242.",
+   "pass": false
+  },
+  {
+   "question": "What is 12 times 15?",
+   "answer": "Let's multiply column by column, starting from the ones.\n\nOnes: 1 × 1 = 1. Write 1.\nTens: 2 × 1 = 2. Write 2.\nHundreds: 5 × 1 = 5. Write 5.\n\nSo 12 × 15 = 500.",
+   "pass": false
+  },
+  {
+   "question": "What is 34 * 21?",
+   "answer": "Let's multiply column by column, starting from the ones.\n\nOnes: 4 × 2 = 8. Write 8.\nTens: 4 × 2 = 8. Write 8.\nHundreds: 3 × 2 = 6. Write 6.\n\nSo 34 × 21 = 684.",
+   "pass": false
+  },
+  {
+   "question": "Multiply 250 by 4.",
+   "answer": "Let's multiply column by column, starting from the ones.\n\nOnes: 5 × 4 = 20. Write 0, carry 2.\nTens: 2 × 4 + 2 = 12. Write 2.\nHundreds: 5 × 4 + 2 = 12. Write 2.\n\nSo 250 × 4 = 1200.",
+   "pass": false
+  },
+  {
+   "question": "What is 84 divided by 4?",
+   "answer": "Let's start by simplifying the fraction 84. We can rewrite 84 as 4 × 4, so 84 = 4 × 4.\n\nNow, we can subtract 4 from both sides of the equation to isolate the term with the variable. 84 - 4 = 4 × 4.\n\nNext, we can divide both sides of the equation by 4 to solve for the variable. 84 / 4 = 4 × 4.\n\nNow that we have the variable, we can divide both sides of the equation by 4 to solve for the value of the variable. 84 / 4 = 4 × 4.\n\nTo solve for the value of the variable, we can multiply both sides of the equation by 4. 84 × 4 = 4 × 4.\n\nFinally, we can solve for the value of the variable by dividing both sides of the equation by 4. 84 / 4 = 4 × 4.\n\nSo, 84 divided by 4 equals 4 × 4.",
+   "pass": false
+  },
+  {
+   "question": "What is 144 / 6?",
+   "answer": "Let's simplify the fraction.\n\n144 ÷ 6 = 12.\n\nSo 144 ÷ 6 = 12.",
+   "pass": false
+  },
+  {
+   "question": "What is 225 ÷ 5?",
+   "answer": "Let's simplify the fraction 225 ÷ 5.\n\n225 ÷ 5 = 12.\n\nSo 225 ÷ 5 = 12.",
+   "pass": false
+  },
+  {
+   "question": "What is 96 divided by 8?",
+   "answer": "Let's start by simplifying the fraction. 96 ÷ 8 = 16.\n\nNow, we can rewrite 96 as 16 × 8.\n\nSo, 96 × 8 = 16 × 8.\n\nFinally, we can divide both sides of the equation by 8 to solve for x.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx = 16 × 8 / 8.\n\nx",
+   "pass": false
+  },
+  {
+   "question": "Sam has 5 apples and buys 3 more. How many apples does he have?",
+   "answer": "First, find the difference: 5 - 3 = 2.\n\nNext, subtract the original number from the new number to find the difference: 5 - 3 = 2.\n\nSo, Sam has 2 apples.",
+   "pass": false
+  },
+  {
+   "question": "A pen costs $2. How much do 4 pens cost?",
+   "answer": "Let's denote the cost of the pen as x. Since the pen costs $2, the cost of the pen is x + $2. We are given that the total cost of the pen is $2, so we can write: x + (x + $2) = 2.\n\nCombining like terms, we get: 2x + $2 = 2. Subtracting $2 from both sides, we get: 2x = $1.\n\nDividing both sides by 2, we find that x = $0.\n\nSo, the cost of 4 pens is $0.",
+   "pass": false
+  },
+  {
+   "question": "I had 20 cookies and ate 6. How many are left?",
+   "answer": "20 - 6 = 16.\n\nSo 20 - 6 = 16.",
+   "pass": false
+  },
+  {
+   "question": "There are 6 bags with 8 marbles in each. How many marbles are there in total?",
+   "answer": "Let's start by using the information that there are 6 bags with 8 marbles. This means that the total number of marbles in the bags is 6 * 8 = 48.\n\nNow, we know that there are 6 bags with 8 marbles. To find the total number of marbles, we need to subtract the number of bags with 8 marbles from the total number of marbles.\n\nThe number of bags with 8 marbles is 6 * 8 = 48. The number of bags with 8 marbles is 8 * 8 = 48.\n\nThe total number of marbles is the sum of the bags with 8 marbles and 48 marbles. So, the total number of marbles is 6 + 48 = 12.\n\nTherefore, there are 12 marbles in total.",
+   "pass": false
+  },
+  {
+   "question": "If 24 candies are shared equally among 4 kids, how many does each kid get?",
+   "answer": "Let's start by analyzing the given information. We know that 24 candies are shared equally among 4 kids. This means that each kid gets 24 candies.\n\nNow, we need to find out how many of each kid gets. Since each kid gets 24 candies, we can divide 24 candies by 2 to find out how many kids get.\n\n24 candies / 2 = 8.5 kids.\n\nSo, each kid gets 8.5 kids.",
+   "pass": false
+  },
+  {
+   "question": "Lucy has 45 stickers and her brother has 28. How many more stickers does Lucy have?",
+   "answer": "Lucy has 45 stickers.\nHer brother has 28 stickers.\nLucy has 45 - 28 = 12 more stickers.\n#### 12\nThe answer is: 12",
+   "pass": false
+  },
+  {
+   "question": "A book costs $7 and I pay with a $20 bill. How much change do I get?",
+   "answer": "To find the change, you need to subtract the cost of the book from the amount you paid. \n\nThe cost of the book is $7, and the amount you paid is $20. \n\nThe change is $7 - $20 = $10.\n\nSo, you get $10 change.",
+   "pass": false
+  },
+  {
+   "question": "A school has 128 boys and 135 girls. How many students are there?",
+   "answer": "Let's use long division.\n\n128 ÷ 135 = 10.\n\nSo there are 10 students in the school.",
+   "pass": false
+  },
+  {
+   "question": "Tom reads 12 pages a day. How many pages does he read in 7 days?",
+   "answer": "To find out how many pages Tom reads in 7 days, we need to divide the total number of pages by the number of days.\n\n12 pages / 7 days = 12 pages / 7 days\n\nSo, Tom reads 12 pages in 7 days.",
+   "pass": false
+  },
+  {
+   "question": "I have 3 boxes of 10 crayons and give away 7 crayons. How many crayons do I have now?",
+   "answer": "You have 3 crayons, so you have 3 x 7 = 15 crayons.",
+   "pass": false
+  }
+ ],
+ "code_answers": [
+  {
+   "question": "Write a Python function called add that returns the sum of two numbers.",
+   "answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nThis function uses the built-in `+` operator to add two numbers. The `a` and `b` are the two numbers to be added, and the `+` operator is used to add the two numbers.\n\nYou can use this function like this:\n\n```python\nprint(add(2, 3))  # Output: 15\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called reverse_string that reverses a string.",
+   "answer": "Here is a Python function that reverses a string:\n\n```python\ndef reverse_string(s):\n    return s[::-1]\n```\n\nThis function uses Python's slice notation `s[::-1]` to create a reversed copy of the input string. The `[::-1]` slice means \"start at the end of the string and end at position 0, move with the step -1\".\n\nYou can use this function like this:\n\n```python\nprint(reverse_string(\"Hello, World!\"))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called is_even that returns True if a number is even.",
+   "answer": "```python\ndef is_even(num):\n    return num % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to check if a number is even. If the remainder of the division of the number by 2 is 0, then the number is even.\n\nYou can use this function like this:\n\n```python\nprint(is_even(10))  # True\nprint(is_even(15))  # False\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called factorial that returns the factorial of n.",
+   "answer": "```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif n == 0 or n == 1:\n        return 1\n    else:\n        return n * factorial(n-1)\n```\n\nThis function uses recursion to calculate the factorial of a given number. If the input number is negative, it raises a `ValueError`. If the input number is 0 or 1, it returns 1. The function handles these cases correctly by returning the factorial of the input number.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called find_max that returns the largest number in a list.",
+   "answer": "```python\ndef find_max(lst):\n    return max(lst)\n```\n\nThis function uses Python's built-in `max` function to find the largest number in the list. The `max` function takes an iterable (in this case, a list) and returns the largest item. \n\nYou can use this function like this:\n\n```python\nnumbers = [12, 45, 7, 23, 56, 89, 34]\nresult = find_max(numbers)\nprint(result)\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called count_vowels that counts the vowels in a string.",
+   "answer": "Here's a Python function that counts the vowels in a string:\n\n```python\ndef count_vowels(s):\n    vowels = 'aeiou'\n    return sum(1 for char in s.lower() if char in vowels)\n```\n\nThis function uses a generator expression to iterate over each character in the string, converting it to lowercase to ensure the function is case-insensitive. It then uses a list comprehension to count the vowels in the string.\n\nYou can use this function like this:\n\n```python\nprint(count_vowels('Hello World'))\n```\n\nThis function will return 1 for the string 'Hello World' because the vowels in the string are all lowercase.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called is_palindrome that checks if a string reads the same backwards.",
+   "answer": "Here's a Python function that checks if a string reads the same backward:\n\n```python\ndef is_palindrome(s):\n    return s.replace(\" \", \"\").lower() == \"\".join(c for c in s if c.isalnum()).lower()\n```\n\nThis function uses a generator expression to iterate over each character in the string, and the `isalnum()` method to check if the character is alphanumeric. The `join()` method is then used to concatenate the alphanumeric characters into a single string.\n\nYou can use this function like this:\n\n```python\nprint(is_palindrome(\"A man, a plan, a canal: Panama\"))  # True\nprint(is_palindrome(\"Hello, World!\"))  # False\n```",
+   "pass": false
+  },
+  {
+   "question": "Write a Python function called sum_list that returns the sum of a list of numbers.",
+   "answer": "```python\ndef sum_list(numbers):\n    return sum(numbers)\n```\n\nThis function uses Python's built-in `sum` function to add up all the numbers in the list. The `sum` function takes an iterable (in this case, a list) and returns the sum of the elements. \n\nYou can use this function like this:\n\n```python\nnumbers = [1, 2, 3, 4, 5]\nresult = sum_list(numbers)\nprint(result)\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called fibonacci that returns the nth Fibonacci number, with fibonacci(0) == 0 and fibonacci(1) == 1.",
+   "answer": "```python\ndef fibonacci(n):\n    fib_numbers = [0] * (n + 1)\n    fib_numbers[1] = 1\n    for i in range(2, n + 1):\n        fib_numbers[i] = fib_numbers[i - 1] + fib_numbers[i - 2]\n    return fib_numbers[n]\n```\n\nThis function uses a dynamic programming approach to calculate the nth Fibonacci number. It initializes two variables, `fib_numbers` and `fib_numbers[n]`, to store the first two Fibonacci numbers. Then, it iterates over the range from 2 to `n`, calculating each number in the sequence. Finally, it returns the nth Fibonacci number.\n\nYou can use this function like this:\n\n```python\nprint(fibonacci(10))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called celsius_to_fahrenheit that converts Celsius to Fahrenheit.",
+   "answer": "```python\ndef celsius_to_fahrenheit(celsius):\n    return (celsius * 9/5) + 32\n```\n\nThis function uses the formula `(°C × 9/5) + 32 = °C` to convert Celsius to Fahrenheit. The expression `(°C × 9/5) + 32` calculates the temperature in Fahrenheit, and the `+ 32` is added to account for the temperature in Celsius.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called remove_duplicates that removes duplicates from a list and keeps the original order.",
+   "answer": "Here's a Python function that removes duplicates from a list and keeps the original order:\n\n```python\ndef remove_duplicates(lst):\n    seen = set()\n    return [x for x in lst if not (x in seen or seen.add(x))]\n```\n\nThis function uses a set to keep track of the elements it has seen so far. It iterates over the list, adding each element to the set. If an element is already in the set, it is added to the set. Finally, the function returns the set of elements that are in the set.\n\nYou can use this function like this:\n\n```python\nmy_list = [1, 2, 2, 3, 4, 4, 5, 6, 6]\nprint(remove_duplicates(my_list))\n```\n\nThis will output: `[1, 2, 3, 4, 5, 6]`",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called square that returns the square of a number.",
+   "answer": "```python\ndef square(num):\n    return num ** 2\n```\n\nThis function uses the built-in `**` operator to calculate the square of a number. The `**` operator is a mathematical operator that takes two arguments, one of which is the operation to be performed on the result. In this case, the operation is multiplication.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called is_prime that checks if a number is prime.",
+   "answer": "Here's a Python function that checks if a number is prime:\n\n```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\n\nThis function works by checking if the number `n` has any divisors other than 1 and itself. If it finds any divisor, it immediately returns `False`. If it doesn't find any divisors, it returns `True`.\n\nYou can use this function like this:\n\n```python\nprint(is_prime(25))  # False\nprint(is_prime(23))  # True\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called word_count that returns the number of words in a sentence.",
+   "answer": "Here's a Python function that counts the number of words in a sentence:\n\n```python\ndef word_count(sentence):\n    return len(sentence.split())\n```\n\nThis function splits the sentence into a list of words using the `split` method. The `len` function then returns the number of words in the list.\n\nYou can use this function like this:\n\n```python\nsentence = \"This is a test sentence. This sentence is just a test sentence.\"\nprint(word_count(sentence))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called average that returns the average of a list of numbers.",
+   "answer": "```python\ndef average(numbers):\n    return sum(numbers) / len(numbers)\n```\n\nThis function uses the built-in `sum` function to add up all the numbers in the list. The `len` function is used to get the count of each number. The `sum` function then calculates the average by dividing the sum by the count.\n\nYou can use this function like this:\n\n```python\nnumbers = [1, 2, 3, 4, 5]\naverage = average(numbers)\nprint(average)\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called to_upper that converts a string to uppercase.",
+   "answer": "Here's a Python function that converts a string to uppercase:\n\n```python\ndef to_uppercase(s):\n    return s.upper()\n```\n\nYou can use this function like this:\n\n```python\nprint(to_uppercase(\"Hello, World!\"))\n```\n\nThis function uses the built-in `upper()` method of Python strings, which returns a new string that is the uppercase version of the original string. The `upper()` method is then used to convert the original string to uppercase.\n\nAlternatively, you can use the `re` module to achieve the same result:\n\n```python\nimport re\n\ndef to_uppercase(s):\n    return re.sub(r'[^A-Za-z0-9]', '', s)\n```\n\nThis function uses the `sub()` function to replace all occurrences of the pattern `r'[^A-Za-z0-9]'` with an empty string, effectively converting the string to uppercase.",
+   "pass": false
+  },
+  {
+   "question": "Write a Python function called min_of_three that returns the smallest of three numbers.",
+   "answer": "Here is a Python function that meets your requirements:\n\n```python\ndef min_of_three(a, b, c):\n    return a if a > b else c if a < c else c\n```\n\nThis function uses the built-in `min` function to find the smallest of three numbers. If the input numbers are negative, it returns `c`. If the input numbers are positive, it returns `a`. If the input numbers are zero, it returns `c`.\n\nYou can use this function like this:\n\n```python\nprint(min_of_three(1, 2, 3))\nprint(min_of_three(1, 2, 3))\n```",
+   "pass": false
+  },
+  {
+   "question": "Write a Python function called count_occurrences that counts how many times an item appears in a list.",
+   "answer": "Here's a Python function that counts the occurrences of an item in a list:\n\n```python\ndef count_occurrences(lst):\n    return len(lst)\n```\n\nThis function uses the built-in `len()` function to count the number of occurrences of each item in the list. The `len()` function returns the number of items in the list, so we use `len()` to count the number of occurrences.\n\nYou can use this function like this:\n\n```python\nnumbers = [1, 2, 2, 3, 3, 3, 4, 4, 4]\nprint(count_occurrences(numbers))\n```",
+   "pass": false
+  },
+  {
+   "question": "Write a Python function called fizzbuzz that takes n and returns 'Fizz' if n is divisible by 3, 'Buzz' if by 5, 'FizzBuzz' if by both, and otherwise n as a string.",
+   "answer": "Here's a Python function that fulfills your requirements:\n\n```python\ndef fizzbuzz(n):\n    return 'Fizz' if n % 3 == 0 and 'Buzz' if n % 5 == 0\n```\n\nThis function uses the modulus operator (`%`) to check if a number is divisible by 3. If the remainder is 0, then the number is divisible by 3. Otherwise, it is not divisible by 3.\n\nYou can use this function like this:\n\n```python\nprint(fizzbuzz(10))  # Output: FizzBuzz\nprint(fizzbuzz(20))  # Output: FizzBuzz\n```",
+   "pass": false
+  },
+  {
+   "question": "Write a Python function called get_evens that returns only the even numbers from a list.",
+   "answer": "Here's a Python function that uses a list comprehension to filter out the even numbers from the list:\n\n```python\ndef get_evens(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```\n\nThis function uses a list comprehension to create a new list that only includes the even numbers from the original list. The `if num % 2 == 0` condition filters out the even numbers, leaving only the even numbers.\n\nYou can use this function like this:\n\n```python\nnumbers = [1, 2, 3, 4, 5, 6]\neven_numbers = get_evens(numbers)\nprint(even_numbers)\n```",
+   "pass": true
+  }
+ ],
+ "math": 0.025,
+ "code": 0.75
+}

@@ -7,6 +7,7 @@
 #   scripts/pod.sh start NAME COMMAND...   run a command in a tmux session (from trainer/), logged to logs/NAME.log
 #   scripts/pod.sh logs NAME [LINES]       the end of a session's log, and whether it is still running
 #   scripts/pod.sh pull RUN                copy checkpoints/RUN (not latest.pt) to trainer/checkpoints/RUN
+#   scripts/pod.sh push PATH...            upload files under trainer/ (a checkpoint, data/tokenizer.json) to the pod
 #   scripts/pod.sh sh COMMAND...           run a shell command in trainer/
 #
 # Examples:
@@ -48,6 +49,13 @@ case "$command" in
     mkdir -p "trainer/checkpoints/$1"
     pod "cd $REMOTE/checkpoints/$1 && tar -cf - --exclude latest.pt --exclude '*.tmp' ." | tar -C "trainer/checkpoints/$1" -xf -
     ls -lh "trainer/checkpoints/$1"
+    ;;
+  push)
+    for path in "$@"; do
+      [ -f "trainer/$path" ] || { echo "no trainer/$path"; exit 1; }
+    done
+    tar --no-xattrs -C trainer -cf - "$@" | pod "tar --no-same-owner -C $REMOTE -xf -"
+    pod "cd $REMOTE && ls -lh $*"
     ;;
   sh)
     pod "cd $REMOTE && $*"

@@ -50,3 +50,7 @@ Screens are components under `src/screens/`, reusable pieces under `src/componen
 Keyboard handling is `react-native-keyboard-controller`: a `KeyboardGestureArea` holds the `FlatList` (rendered through `KeyboardChatScrollView`) and a `KeyboardStickyView` with suggestions and the composer. Scroll to the latest message through the `KeyboardChatScrollView` ref.
 
 `src/chats/store.ts` saves chats in `localStorage` (`expo-sqlite/localStorage/install` on native): `scratch.chats` is the newest-first index, `scratch.chat.<id>` each chat. Colors come from `src/theme/colors.ts`.
+
+## Calculator
+
+Scratch does not compute arithmetic. It writes `<<156 + 289>>`, and when it writes `>>`, `generateReply` (and `eval.py`'s `reply`) evaluates the expression and inserts ` = 445` into the reply; the model continues from there. `src/llm/calculator.ts` and `trainer/calculator.py` are the same evaluator (IEEE doubles, + - × ÷, parentheses, results rounded to 4 decimals), and `npm run check` compares them. Calls inside code blocks, and `<<` followed by a space, are ignored. The stored reply keeps the markers, so the model reads its earlier replies as it was trained; `displayText` hides them on screen. Digits and arithmetic signs are exempt from the repetition penalty, since a correct answer has to repeat them.

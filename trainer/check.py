@@ -2,6 +2,7 @@
 which scripts/check.ts replays in TypeScript.
 
 - Context fitting against trainer/checks/context_fixtures.json (shared with the app).
+- The calculator: expressions, finding a call in a reply, and the result to insert.
 - A small random model: causal mask, cached decode equals a full forward, chunked prefill.
 - Fixtures for the app: the tiny model's weights and logits, tokenizer ids for tricky text,
   and, when assets/weights.bin and src/llm/manifest.json exist, logits from the shipped model.
@@ -15,6 +16,7 @@ from pathlib import Path
 
 import torch
 
+import calculator
 from context import fit_context
 from model import Scratch, make_config, read_weights, write_weights
 from text import BOS, BOT, EOS, USER, Tokenizer, normalize
@@ -28,6 +30,14 @@ VOCAB = ROOT / "src" / "llm" / "vocab.json"
 MANIFEST = ROOT / "src" / "llm" / "manifest.json"
 SHIPPED = ROOT / "assets" / "weights.bin"
 
+EXPRESSIONS = [
+    "156 + 289", "47 × 6", "25 - 37", "100 ÷ 7", "7/2", "(2 + 3) * 4", "-5 + 2", "1,000 + 1", "3 x 4", "5 / 0",
+    "abc", "2 +", "999999999 * 9999999", "0.1 + 0.2", "2.5 × 4", "2 / 3", "1 - 0.0001", "10 ÷ 4 × 2", "((7))",
+]
+CALL_TEXTS = [
+    "Add them: <<156 + 289>>", "x = a << 2 >>", "```js\nconst y = <<1 + 2>>", "<<1 + 2>> = 3 then <<4 × 5>>",
+    "no call>>", "<<>>", "<<12 ÷ 0>>", "```js\nx\n```\nThen <<6 * 7>>",
+]
 TEXTS = [
     "Hello, World!",
     "what's my name?",
@@ -124,6 +134,12 @@ def main() -> None:
     rng = random.Random(3)
     rows = [[BOS, USER, *[rng.randrange(6, 64) for _ in range(n)], BOT] for n in (3, 9, 20)]
     parity: dict = {"tiny": {"manifest": manifest, "cases": logit_cases(tiny, rows)}}
+    parity["calculator"] = {
+        "expressions": [{"text": text, "value": calculator.evaluate(text)} for text in EXPRESSIONS],
+        "calls": [{"text": text, "insert": calculator.call_result(text)} for text in CALL_TEXTS],
+    }
+    if calculator.evaluate("156 + 289") != "445" or calculator.call_result("Add <<2 × 3>>") != " = 6":
+        fail("calculator")
 
     if VOCAB.exists():
         payload = json.loads(VOCAB.read_text(encoding="utf-8"))

@@ -1,0 +1,14 @@
+{
+  "init": "medium/final.pt",
+  "seqLen": 1024,
+  "tokens": 1e8,
+  "batchRows": 64,
+  "microBatch": 32,
+  "lr": 2e-4,
+  "warmupSteps": 30,
+  "evalEvery": 200,
+  "evalBatches": 16,
+  "mix": {"chat": 0.65, "math": 0.15, "code": 0.1, "code_alpaca": 0.05, "scratch": 0.05},
+  "replay": {"wikipedia": 0.5, "fineweb_edu": 0.3, "cosmopedia": 0.2},
+  "replayFraction": 0.125
+}
