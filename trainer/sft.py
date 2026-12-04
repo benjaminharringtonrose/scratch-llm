@@ -97,15 +97,33 @@ def pack(pool: list[np.ndarray], width: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def sample_rows(
-    sources: dict[str, Conversations], mix: dict[str, float], rows: int, width: int, rng: np.random.Generator
+    sources: dict[str, Conversations], mix: dict[str, float], rows: int, width: int, rng: np.random.Generator,
+    stitch: float = 0.0,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """About `rows` packed rows: draws conversations until their tokens fill that many rows."""
+    """About `rows` packed rows: draws conversations until their tokens fill that many rows.
+
+    A `stitch` share of the draws become one conversation made of 2 or 3 unrelated ones, each from a
+    source picked by the mix: the user changes the subject, and the bot must answer the new question
+    instead of continuing the old topic. The real follow-ups in the data teach the opposite case."""
     names = list(mix)
     weights = np.array([mix[name] for name in names])
+    weights = weights / weights.sum()
+
+    def draw() -> np.ndarray:
+        source = sources[names[rng.choice(len(names), p=weights)]]
+        return source.get(int(rng.integers(len(source.spans))))
+
     pool, tokens = [], 0
     while tokens < rows * width * 0.97:
-        source = sources[names[rng.choice(len(names), p=weights / weights.sum())]]
-        conversation = source.get(int(rng.integers(len(source.spans))))
+        conversation = draw()
+        if rng.random() < stitch:
+            for _ in range(int(rng.integers(1, 3))):
+                more = draw()
+                if len(conversation) + len(more) - 1 > width:
+                    pool.append(more)
+                    tokens += min(len(more), width)
+                    continue
+                conversation = np.concatenate([conversation, more[1:]])  # drop its bos
         pool.append(conversation)
         tokens += min(len(conversation), width)
     inputs, targets = pack(pool, width)
@@ -202,7 +220,9 @@ def main() -> None:
         rng = np.random.default_rng([run.get("seed", 0), rank, step])
         batches = []
         for _ in range(accum):
-            inputs, targets = sample_rows(train_sources, run["mix"], run["microBatch"] - replay_rows, width, rng)
+            inputs, targets = sample_rows(
+                train_sources, run["mix"], run["microBatch"] - replay_rows, width, rng, run.get("stitch", 0.0)
+            )
             if replay_rows:
                 windows = replay_data.batch(replay, replay_rows, rng)
                 inputs = torch.cat([inputs, windows[:, :-1]])

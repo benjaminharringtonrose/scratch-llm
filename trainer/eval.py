@@ -226,7 +226,8 @@ def run(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int, show: b
                 out = reply(model, tokenizer, ids, device, max_new)
                 ids += [*out, EOS]
                 transcript.append([turn, tokenizer.decode(out)])
-            passed = matches(transcript[-1][1], case["expect"])
+            last = transcript[-1][1]
+            passed = matches(last, case["expect"]) and not matches(last, case.get("avoid", []))
             conversations.append({"name": case["name"], "transcript": transcript, "pass": passed})
             if show:
                 print(f"{'✓' if passed else '✗'} {case['name']}: {transcript}", flush=True)

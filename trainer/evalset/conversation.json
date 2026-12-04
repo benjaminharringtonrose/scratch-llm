@@ -1,5 +1,5 @@
 {
-  "about": "Multi-turn checks. Each case is a list of user messages; the bot's own replies are generated greedily between them. The last reply passes when it contains any of the keywords.",
+  "about": "Multi-turn checks. Each case is a list of user messages; the bot's own replies are generated greedily between them. The last reply passes when it contains any of the keywords. A case with `avoid` also fails when the last reply contains any of those keywords: topic-switch cases use it to catch a reply that continues the old subject.",
   "cases": [
     {"name": "identity", "turns": ["What is your name?"], "expect": ["Scratch"]},
     {"name": "identity casual", "turns": ["hey, who are you?"], "expect": ["Scratch"]},
@@ -12,6 +12,12 @@
     {"name": "follow-up", "turns": ["What is the capital of France?", "What river runs through it?"], "expect": ["Seine"]},
     {"name": "story", "turns": ["Tell me a short story about a fox."], "expect": ["fox"]},
     {"name": "math", "turns": ["What is 9 plus 6?"], "expect": ["15"]},
-    {"name": "list", "turns": ["Name three fruits."], "expect": ["apple", "banana", "orange", "grape", "mango", "pear", "strawberr"]}
+    {"name": "list", "turns": ["Name three fruits."], "expect": ["apple", "banana", "orange", "grape", "mango", "pear", "strawberr"]},
+    {"name": "switch story to fact", "turns": ["Tell me a short story about a fox.", "What is the capital of Japan?"], "expect": ["Tokyo"], "avoid": ["fox"]},
+    {"name": "switch science to list", "turns": ["What is photosynthesis?", "Name three fruits."], "expect": ["apple", "banana", "orange", "grape", "mango", "pear", "strawberr"], "avoid": ["photosynthe", "chlorophyll"]},
+    {"name": "switch code to fact", "turns": ["Write a TypeScript function that adds two numbers.", "What color is the sky on a clear day?"], "expect": ["blue"], "avoid": ["function", "typescript"]},
+    {"name": "switch fact to math", "turns": ["My favorite color is green.", "What is 9 plus 6?"], "expect": ["15"], "avoid": ["green"]},
+    {"name": "switch geography to animals", "turns": ["What is the capital of France?", "How many legs does a spider have?"], "expect": ["eight", "8"], "avoid": ["Paris", "France"]},
+    {"name": "recall across a switch", "turns": ["Hi, my name is Ada.", "What is the capital of Italy?", "What is my name?"], "expect": ["Ada"]}
   ]
 }
