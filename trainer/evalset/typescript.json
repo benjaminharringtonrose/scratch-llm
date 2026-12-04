@@ -1,5 +1,14 @@
 {
  "source": "nuprl/MultiPL-E humaneval-ts and mbpp-ts (test)",
+ "excluded": {
+  "names": [
+   "HumanEval_34_unique",
+   "HumanEval_48_is_palindrome",
+   "mbpp_604_reverse_words",
+   "mbpp_798__sum"
+  ],
+  "why": "the same problem as a hand-written training task in typescript/*.md"
+ },
  "stop": [
   "\nfunction ",
   "\n/*",
@@ -173,11 +182,6 @@
    "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = sort_third;\n  assert.deepEqual(candidate([5, 6, 3, 4, 8, 9, 2]),[2, 6, 3, 4, 8, 9, 5]);\n  assert.deepEqual(candidate([5, 8, 3, 4, 6, 9, 2]),[2, 8, 3, 4, 6, 9, 5]);\n  assert.deepEqual(candidate([5, 6, 9, 4, 8, 3, 2]),[2, 6, 9, 4, 8, 3, 5]);\n  assert.deepEqual(candidate([5, 6, 3, 4, 8, 9, 2, 1]),[2, 6, 3, 4, 8, 9, 5, 1]);\n}\n\ntest();"
   },
   {
-   "name": "HumanEval_34_unique",
-   "prompt": "//Return sorted unique elements in an array\n// >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n// [0, 2, 3, 5, 9, 123]\nfunction unique(l: number[]): number[] {\n",
-   "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = unique;\n  assert.deepEqual(candidate([5, 3, 5, 2, 3, 3, 9, 0, 123]),[0, 2, 3, 5, 9, 123]);\n}\n\ntest();"
-  },
-  {
    "name": "HumanEval_35_max_element",
    "prompt": "//Return maximum element in the array.\n// >>> max_element([1, 2, 3])\n// 3\n// >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n// 123\nfunction max_element(l: number[]): number {\n",
    "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = max_element;\n  assert.deepEqual(candidate([1, 2, 3]),3);\n  assert.deepEqual(candidate([5, 3, -5, 2, -3, 3, 9, 0, 124, 1, -10]),124);\n}\n\ntest();"
@@ -236,11 +240,6 @@
    "name": "HumanEval_47_median",
    "prompt": "//Return median of elements in the array l.\n// >>> median([3, 1, 2, 4, 5])\n// 3\n// >>> median([-10, 4, 6, 1000, 10, 20])\n// 15.0\nfunction median(l: number[]): number {\n",
    "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = median;\n  assert.deepEqual(candidate([3, 1, 2, 4, 5]),3);\n  assert.deepEqual(candidate([-10, 4, 6, 1000, 10, 20]),8.0);\n  assert.deepEqual(candidate([5]),5);\n  assert.deepEqual(candidate([6, 5]),5.5);\n  assert.deepEqual(candidate([8, 1, 3, 9, 9, 2, 7]),7);\n}\n\ntest();"
-  },
-  {
-   "name": "HumanEval_48_is_palindrome",
-   "prompt": "//Checks if given string is a palindrome\n// >>> is_palindrome(\"\")\n// true\n// >>> is_palindrome(\"aba\")\n// true\n// >>> is_palindrome(\"aaaaa\")\n// true\n// >>> is_palindrome(\"zbcd\")\n// false\nfunction is_palindrome(text: string): boolean {\n",
-   "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = is_palindrome;\n  assert.deepEqual(candidate(\"\"),true);\n  assert.deepEqual(candidate(\"aba\"),true);\n  assert.deepEqual(candidate(\"aaaaa\"),true);\n  assert.deepEqual(candidate(\"zbcd\"),false);\n  assert.deepEqual(candidate(\"xywyx\"),true);\n  assert.deepEqual(candidate(\"xywyz\"),false);\n  assert.deepEqual(candidate(\"xywzx\"),false);\n}\n\ntest();"
   },
   {
    "name": "HumanEval_49_modp",
@@ -2183,11 +2182,6 @@
    "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = get_ludic;\n  assert.deepEqual(candidate(10),[1, 2, 3, 5, 7]);\n  assert.deepEqual(candidate(25),[1, 2, 3, 5, 7, 11, 13, 17, 23, 25]);\n  assert.deepEqual(candidate(45),[1, 2, 3, 5, 7, 11, 13, 17, 23, 25, 29, 37, 41, 43]);\n}\n\ntest();"
   },
   {
-   "name": "mbpp_604_reverse_words",
-   "prompt": "//Write a function to reverse words seperated by spaces in a given string.\nfunction reverse_words(s: string): string {\n",
-   "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = reverse_words;\n  assert.deepEqual(candidate(\"python program\"),\"program python\");\n  assert.deepEqual(candidate(\"java language\"),\"language java\");\n  assert.deepEqual(candidate(\"indian man\"),\"man indian\");\n}\n\ntest();"
-  },
-  {
    "name": "mbpp_605_prime_num",
    "prompt": "//Write a function to check if the given integer is a prime number.\nfunction prime_num(num: number): boolean {\n",
    "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = prime_num;\n  assert.deepEqual(candidate(13),true);\n  assert.deepEqual(candidate(7),true);\n  assert.deepEqual(candidate(-1010),false);\n}\n\ntest();"
@@ -2691,11 +2685,6 @@
    "name": "mbpp_797_sum_in_range",
    "prompt": "//Write a tsthon function to find the sum of all odd natural numbers within the range l and r.\nfunction sum_in_range(l: number, r: number): number {\n",
    "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = sum_in_range;\n  assert.deepEqual(candidate(2, 5),8);\n  assert.deepEqual(candidate(5, 7),12);\n  assert.deepEqual(candidate(7, 13),40);\n}\n\ntest();"
-  },
-  {
-   "name": "mbpp_798__sum",
-   "prompt": "//Write a tsthon function to find the sum of an array.\nfunction _sum(arr: number[]): number {\n",
-   "tests": "declare var require: any;\nconst assert = require('node:assert');\n\n\nfunction test() {\n  let candidate = _sum;\n  assert.deepEqual(candidate([1, 2, 3]),6);\n  assert.deepEqual(candidate([15, 12, 13, 10]),50);\n  assert.deepEqual(candidate([0, 1, 2]),3);\n}\n\ntest();"
   },
   {
    "name": "mbpp_799_left_rotate",

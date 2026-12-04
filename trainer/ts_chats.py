@@ -17,12 +17,14 @@ A task file holds tasks like this:
     --- test
     assert.equal(reverseWords("one two"), "two one");
 
-Each `ask` line is one way to ask; every one becomes a conversation with the same answer. A
+Each `ask` line is one way to ask (`ask: |` takes the indented lines after it, for a question that
+includes code); every one becomes a conversation with the same answer. A
 `--- follow-up` section, then its own `--- answer`, makes a second turn (its code joins the first
 answer's code in the check). The check runs every ```typescript block of the answers, then the tests,
 with Node (`assert` is node:assert), and type-checks the same program with `tsc --strict` (the repo's
 TypeScript). A task with no tests only has to run without an error; one with `run: no` (a React
-component, a program that needs a server) is only type-checked.
+component, a program that needs a server) is only type-checked, and one with `check: no` (examples
+spread over several files) is not checked at all.
 """
 
 from __future__ import annotations
@@ -40,8 +42,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "typescript"
 TSC = ROOT.parent / "node_modules" / ".bin" / "tsc"
-CODE = re.compile(r"```(?:typescript|ts)\n(.*?)```", re.DOTALL)
+CODE = re.compile(r"```(typescript|ts|tsx)\n(.*?)```", re.DOTALL)
 PRELUDE = 'import assert = require("node:assert");\n'
+ESM_PRELUDE = 'import assert from "node:assert";\n'
+ESM_IMPORT = re.compile(r"^import .* from ", re.MULTILINE)
 TSC_FLAGS = ["--ignoreConfig", "--noEmit", "--strict", "--target", "es2023", "--lib", "es2023,dom", "--module", "nodenext",
              "--types", "node", "--skipLibCheck", "--jsx", "react-jsx"]
 
@@ -55,11 +59,26 @@ class Task:
     answer: str = ""
     test: str = ""
     run: bool = True
+    check: bool = True
 
     def program(self) -> str:
         answers = [self.answer, *(answer for _, answer in self.turns)]
-        code = "\n\n".join(block for answer in answers for block in CODE.findall(answer))
-        return PRELUDE + code + "\n\n" + self.test + "\n"
+        code = "\n\n".join(block for answer in answers for _, block in CODE.findall(answer))
+        prelude = "" if re.search(r"^import .*\bassert\b.* from \"node:assert", code, re.MULTILINE) else \
+            ESM_PRELUDE if self.is_esm() else PRELUDE
+        return prelude + code + "\n\n" + self.test + "\n"
+
+    def is_esm(self) -> bool:
+        """Code with `import ... from` runs as an ES module (.mts); the rest as CommonJS (.cts)."""
+        answers = [self.answer, *(answer for _, answer in self.turns)]
+        return any(ESM_IMPORT.search(block) for answer in answers for _, block in CODE.findall(answer))
+
+    def extension(self) -> str:
+        return "tsx" if self.uses_jsx() else "mts" if self.is_esm() else "cts"
+
+    def uses_jsx(self) -> bool:
+        answers = [self.answer, *(answer for _, answer in self.turns)]
+        return any(language == "tsx" for answer in answers for language, _ in CODE.findall(answer))
 
 
 def parse(path: Path) -> list[Task]:
@@ -67,6 +86,7 @@ def parse(path: Path) -> list[Task]:
     section = ""
     lines: list[str] = []
     follow_up = ""
+    block_ask: list[str] | None = None
 
     def close() -> None:
         nonlocal follow_up
@@ -85,6 +105,12 @@ def parse(path: Path) -> list[Task]:
             task.test = text
 
     for line in path.read_text().splitlines():
+        if block_ask is not None:
+            if line.startswith("  ") or line == "":
+                block_ask.append(line[2:])
+                continue
+            tasks[-1].asks.append("\n".join(block_ask).strip())
+            block_ask = None
         if line.startswith("=== "):
             close()
             tasks.append(Task(line[4:].strip(), path.name))
@@ -92,10 +118,14 @@ def parse(path: Path) -> list[Task]:
         elif line.startswith("--- "):
             close()
             section, lines = line[4:].strip(), []
+        elif not section and line.strip() == "ask: |":
+            block_ask = []
         elif not section and line.startswith("ask: "):
             tasks[-1].asks.append(line[5:].strip())
         elif not section and line.strip() == "run: no":
             tasks[-1].run = False
+        elif not section and line.strip() == "check: no":
+            tasks[-1].run = tasks[-1].check = False
         elif section:
             lines.append(line)
     close()
@@ -119,7 +149,7 @@ def check(task: Task, timeout: float = 20.0) -> str | None:
     if not task.run:
         return None
     with tempfile.TemporaryDirectory() as folder:
-        path = Path(folder) / "main.cts"
+        path = Path(folder) / f"main.{task.extension()}"
         path.write_text(task.program())
         try:
             done = subprocess.run(["node", "--no-warnings", "--experimental-transform-types", str(path)],
@@ -136,7 +166,9 @@ def typecheck(tasks: list[Task]) -> dict[str, str]:
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         files = {}
         for task in tasks:
-            path = Path(folder) / f"{task.name}.cts"
+            if not task.check:
+                continue
+            path = Path(folder) / f"{task.name}.{task.extension()}"
             path.write_text(task.program())
             files[path.name] = task.name
         done = subprocess.run([str(TSC), *TSC_FLAGS, *files], cwd=folder, capture_output=True, text=True)
