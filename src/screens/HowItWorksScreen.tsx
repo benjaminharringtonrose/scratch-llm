@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Flow } from "@/components/Flow";
+import { MlpDiagram } from "@/components/MlpDiagram";
 import { ModelDiagram } from "@/components/ModelDiagram";
 import { Section } from "@/components/Section";
 import { Table } from "@/components/Table";
@@ -71,6 +72,7 @@ export function HowItWorksScreen() {
                 "Tokens the cache has not seen are fed to the model",
                 "The model scores every piece in the vocabulary",
                 "A piece is sampled, shown, and fed back in",
+                "If it closes a calculator call, the app adds the result",
                 "Stop at the end token, or run one more step",
               ]}
             />
@@ -139,6 +141,13 @@ export function HowItWorksScreen() {
               ]}
             />
             <Text style={styles.paragraph}>
+              Attention moves information between tokens. The MLP then works on
+              each token&apos;s vector on its own: it widens the vector, decides
+              what to keep, and narrows it back. Most of the model&apos;s weights
+              are in these MLPs.
+            </Text>
+            <MlpDiagram config={config} />
+            <Text style={styles.paragraph}>
               Keys and values for every earlier token are kept in a cache, so a
               new token attends to the whole thread without recomputing it.
             </Text>
@@ -179,6 +188,51 @@ export function HowItWorksScreen() {
               the smallest group of those that covers 90% of the probability,
               and samples one. The same message can therefore get a different
               reply each time.
+            </Text>
+            <Text style={styles.paragraph}>
+              Digits, arithmetic signs, and the calculator markers are not made
+              less likely when they repeat. Every digit is its own piece, so an
+              answer like 156 + 289 = 445 has to reuse them.
+            </Text>
+          </Section>
+
+          <Section title="Arithmetic">
+            <Text style={styles.paragraph}>
+              A model this small cannot reliably add 156 and 289 digit by digit,
+              so Scratch does not try. It writes the calculation between two
+              markers, as in {"<<156 + 289>>"}. When the closing marker arrives,
+              the app works out the answer, adds {'" = 445"'} to the reply, and
+              the model carries on from there, so the rest of the reply uses the
+              right number. On screen the markers are hidden and the reply reads
+              156 + 289 = 445.
+            </Text>
+            <Table
+              headers={["", "Calculator"]}
+              rows={[
+                ["Handles", "+ − × ÷ (also * and /), parentheses, negative numbers, decimals, and thousands commas"],
+                ["Answers", "Whole numbers when exact, otherwise rounded to 4 decimal places"],
+                ["Adds nothing for", "Division by zero, results of 10¹⁵ or more, anything that is not arithmetic, calls inside a code block, and a space right after the opening marker (code such as a << 2 >> 1)"],
+              ]}
+            />
+            <Text style={styles.paragraph}>
+              Fine-tuning includes 200,000 generated math conversations in which
+              every calculation is a call: sums, decimals, percentages, averages,
+              word problems, and follow-ups. The results the app would insert are
+              not graded, so the model learns which calculation to write, not to
+              guess its answer. Training and the evals use a Python copy of the
+              calculator, and a check confirms both copies give the same answers.
+            </Text>
+          </Section>
+
+          <Section title="Code in replies">
+            <Text style={styles.paragraph}>
+              Text between triple backticks is shown as code: a dark block in a
+              monospace font, labeled with its language, that scrolls sideways
+              instead of wrapping. JavaScript, TypeScript, Python, and shell code
+              are colored: keywords, strings, comments, numbers, built-ins such
+              as console and print, function names, and capitalized type names.
+              Text in single backticks is shown as inline code. A block still
+              being written is shown as code as soon as it opens.
             </Text>
           </Section>
 
@@ -224,8 +278,13 @@ export function HowItWorksScreen() {
               then grades only the bot side of conversations: SmolTalk chats,
               with other assistants&apos; names filtered out, and Scratch&apos;s own
               conversations about who it is and what you told it earlier in the
-              chat. A share of plain pretraining text is mixed back in so it
-              does not forget what it knows.
+              chat. It also learns from the math conversations above and from
+              Python coding answers (SmolTalk&apos;s self-oss-instruct set and
+              18,000 Python instructions). Comments in those answers that claim
+              what a program prints are removed: Scratch cannot run code, so it
+              would only learn to invent the output. A share of plain
+              pretraining text is mixed back in so it does not forget what it
+              knows.
             </Text>
             <Text style={styles.paragraph}>
               The weights you are talking to are the last export, which can be an
