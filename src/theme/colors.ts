@@ -26,6 +26,10 @@ export const colors = {
   syntaxFunction: '#8fb8d8',
   syntaxType: '#c9a2d9',
   placeholder: '#7d756b',
+  success: '#9fcf86',
+  successBackground: '#1f2a1a',
+  danger: '#ef8a7a',
+  dangerBackground: '#2e1c18',
   overlay: 'rgba(0, 0, 0, 0.45)',
 } as const;
 

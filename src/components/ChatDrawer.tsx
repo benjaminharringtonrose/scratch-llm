@@ -34,6 +34,7 @@ function drawerIcon(name: ComponentProps<typeof SymbolView>["name"]) {
 const newChatIcon = drawerIcon({ ios: "square.and.pencil", android: "edit_square", web: "edit_square" });
 const howItWorksIcon = drawerIcon({ ios: "lightbulb", android: "lightbulb", web: "lightbulb" });
 const learnIcon = drawerIcon({ ios: "chart.line.uptrend.xyaxis", android: "trending_up", web: "trending_up" });
+const playgroundIcon = drawerIcon({ ios: "chevron.left.forwardslash.chevron.right", android: "code", web: "code" });
 
 function confirmDelete(chat: ChatSummary, onConfirm: () => void) {
   const message = `Delete "${chat.title}"?`;
@@ -99,6 +100,13 @@ export function ChatDrawer(props: DrawerContentComponentProps) {
         icon={learnIcon}
         focused={current.name === "Learn"}
         onPress={() => navigation.navigate("Learn")}
+      />
+      <DrawerItem
+        {...itemColors}
+        label="Playground"
+        icon={playgroundIcon}
+        focused={current.name === "Playground"}
+        onPress={() => navigation.navigate("Playground")}
       />
 
       {chats.length > 0 ? (

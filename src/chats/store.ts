@@ -1,12 +1,16 @@
 import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
-/** `synthetic` marks app-written placeholder text the model must not see as its own reply. */
+/**
+ * `synthetic` marks app-written placeholder text the model must not see as its own reply. `status`
+ * is a note shown under a reply while the app works on it ("Checking the code…"); it isn't saved.
+ */
 export type Message = {
   id: string;
   role: "user" | "bot";
   text: string;
   synthetic?: boolean;
+  status?: string;
 };
 
 export type ChatSummary = {
@@ -60,7 +64,7 @@ function titleFor(messages: Message[]): string {
 
 /** Empty bot bubbles (a reply stopped before its first word) are not saved. */
 export function saveChat(id: string, messages: Message[]) {
-  const kept = messages.filter((message) => message.text.trim());
+  const kept = messages.filter((message) => message.text.trim()).map(({ status: _status, ...message }) => message);
   if (kept.length === 0) return;
   globalThis.localStorage.setItem(chatKey(id), JSON.stringify(kept));
   const existing = listChats().find((chat) => chat.id === id);

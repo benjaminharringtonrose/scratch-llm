@@ -25,6 +25,10 @@ import { Composer, COMPOSER_INPUT_ID } from "@/components/Composer";
 import { NewChatButton } from "@/components/NewChatButton";
 import { Suggestions } from "@/components/Suggestions";
 import { generateReply, type GenerateOptions } from "@/llm/generate";
+import { MAX_ATTEMPTS, checkReply, failureWords, type CodeCheck } from "@/playground/chatCode";
+import { passed, problem } from "@/playground/sandbox";
+import { getSettings } from "@/playground/settings";
+import { record } from "@/playground/trainingLog";
 import { useEngine } from "@/llm/engine";
 import type { ChatTurn } from "@/llm/tokenizer";
 import type { RootDrawerParamList } from "@/navigation/RootNavigator";
@@ -47,6 +51,7 @@ export function ChatScreen({
   route,
 }: DrawerScreenProps<RootDrawerParamList, "Chat">) {
   const routeChatId = route.params?.chatId;
+  const routeDraft = route.params?.draft;
   const headerHeight = useHeaderHeight();
   const engineState = useEngine();
   const { engine } = engineState;
@@ -117,6 +122,17 @@ export function ChatScreen({
     setMessages(loaded);
   }, [routeChatId, stop]);
 
+  // "Ask Scratch to fix it" in the playground opens a chat with the question already written. The
+  // draft is taken once (state adjusted during render), then cleared from the route.
+  const [takenDraft, setTakenDraft] = useState<string | undefined>(undefined);
+  if (routeDraft !== takenDraft) {
+    setTakenDraft(routeDraft);
+    if (routeDraft !== undefined) setDraft(routeDraft);
+  }
+  useEffect(() => {
+    if (routeDraft !== undefined) navigation.setParams({ draft: undefined });
+  }, [routeDraft, navigation]);
+
   const clear = useCallback(() => {
     navigation.setParams({ chatId: undefined });
   }, [navigation]);
@@ -170,9 +186,74 @@ export function ChatScreen({
       },
     };
 
-    try {
-      const reply = await generateReply(engine, history, options);
+    const setStatus = (status: string | undefined) => {
       if (generation.current !== token) return;
+      setMessages((current) =>
+        current.map((message) => (message.id === botId ? { ...message, status } : message)),
+      );
+    };
+    const logFailure = (reply: string, check: CodeCheck) => {
+      if (passed(check.result) || check.result.unavailable) return;
+      record({
+        kind: "chat-failure",
+        prompt: text,
+        reply,
+        language: check.language,
+        code: check.code,
+        status: check.result.status,
+        problem: problem(check.result) ?? undefined,
+      });
+    };
+
+    try {
+      let reply = await generateReply(engine, history, options);
+      if (generation.current !== token) return;
+      if (getSettings().autoRetry) {
+        // Check the reply's code, and write another reply while it fails, up to MAX_ATTEMPTS in all.
+        setStatus("Checking the code…");
+        const first = { reply, check: await checkReply(reply) };
+        let check = first.check;
+        let attempt = 1;
+        while (check && !passed(check.result) && !check.result.unavailable && attempt < MAX_ATTEMPTS) {
+          if (generation.current !== token) return;
+          attempt += 1;
+          setStatus(`The code ${failureWords(check.result)}. Writing another version (${attempt} of ${MAX_ATTEMPTS})…`);
+          const again = await generateReply(engine, history, options);
+          if (generation.current !== token) return;
+          const againCheck = await checkReply(again);
+          if (!againCheck) continue;
+          reply = again;
+          check = againCheck;
+        }
+        if (generation.current !== token) return;
+        if (first.check) logFailure(first.reply, first.check);
+        if (first.check && check && passed(check.result) && attempt > 1) {
+          record({
+            kind: "retry-fix",
+            prompt: text,
+            reply: first.reply,
+            language: first.check.language,
+            code: first.check.code,
+            status: first.check.result.status,
+            problem: problem(first.check.result) ?? undefined,
+            fixedReply: reply,
+            fixedCode: check.code,
+          });
+          setStatus(`Rewritten: the first version ${failureWords(first.check.result).replace("has", "had")}.`);
+        } else if (check && !passed(check.result) && !check.result.unavailable) {
+          // None ran: show the first reply, whose badge says what went wrong.
+          reply = first.reply;
+          setStatus(undefined);
+        } else {
+          setStatus(undefined);
+        }
+      } else {
+        // Checked in the background anyway, for the training log; the badges reuse the result.
+        const answered = reply;
+        checkReply(answered).then((check) => {
+          if (check) logFailure(answered, check);
+        });
+      }
       setMessages((current) =>
         current.map((message) =>
           message.id === botId
@@ -228,10 +309,19 @@ export function ChatScreen({
           onContentSizeChange={() => scrollToLatest(false)}
           onLayout={() => scrollToLatest(false)}
           ListEmptyComponent={<ChatEmptyState {...engineState} />}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <Bubble
               message={item}
               pending={item.role === "bot" && item.text === "" && busy}
+              context={
+                item.role === "bot"
+                  ? {
+                      streaming: busy && index === messages.length - 1,
+                      chatId: chatId.current,
+                      prompt: messages[index - 1]?.role === "user" ? messages[index - 1].text : undefined,
+                    }
+                  : undefined
+              }
             />
           )}
         />

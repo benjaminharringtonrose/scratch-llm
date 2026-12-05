@@ -1,15 +1,17 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Message } from "@/chats/store";
 import { colors } from "@/theme";
-import { MessageText } from "@/components/MessageText";
+import { MessageText, type MessageContext } from "@/components/MessageText";
 import { hasCode } from "@/llm/codeBlocks";
 
 export function Bubble({
   message,
   pending,
+  context,
 }: {
   message: Message;
   pending: boolean;
+  context?: MessageContext;
 }) {
   const mine = message.role === "user";
   return (
@@ -26,7 +28,8 @@ export function Bubble({
           !pending && hasCode(message.text) && styles.wide,
         ]}
       >
-        {pending ? <Text style={styles.text}>…</Text> : <MessageText text={message.text} />}
+        {pending ? <Text style={styles.text}>…</Text> : <MessageText text={message.text} context={context} />}
+        {message.status ? <Text style={styles.status}>{message.status}</Text> : null}
       </View>
     </View>
   );
@@ -75,5 +78,11 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontSize: 16,
     lineHeight: 22,
+  },
+  status: {
+    color: colors.muted,
+    fontSize: 13,
+    fontStyle: "italic",
+    marginTop: 8,
   },
 });

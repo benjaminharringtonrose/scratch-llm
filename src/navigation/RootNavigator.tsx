@@ -4,14 +4,20 @@ import { ChatDrawer } from "@/components/ChatDrawer";
 import { ChatScreen } from "@/screens/ChatScreen";
 import { HowItWorksScreen } from "@/screens/HowItWorksScreen";
 import { LearnScreen } from "@/screens/LearnScreen";
+import { PlaygroundScreen } from "@/screens/PlaygroundScreen";
 import { MenuButton } from "@/components/MenuButton";
 import { HeaderDrawerProvider } from "@/navigation/drawerProgress";
+import type { RunLanguage } from "@/playground/sandbox";
+import type { SnippetOrigin } from "@/playground/snippets";
 import { colors } from "@/theme";
 
 export type RootDrawerParamList = {
-  Chat: { chatId?: string } | undefined;
+  /** `draft` fills the composer, for the playground's "Ask Scratch to fix it". */
+  Chat: { chatId?: string; draft?: string } | undefined;
   HowItWorks: undefined;
   Learn: undefined;
+  /** `open` makes a snippet from a chat reply's code and runs it. */
+  Playground: { open?: { code: string; language: RunLanguage; origin?: SnippetOrigin } } | undefined;
 };
 
 export type RootStackParamList = {
@@ -52,6 +58,11 @@ function DrawerNavigator() {
         name="Learn"
         component={LearnScreen}
         options={{ title: "Watch it learn" }}
+      />
+      <Drawer.Screen
+        name="Playground"
+        component={PlaygroundScreen}
+        options={{ title: "Playground" }}
       />
     </Drawer.Navigator>
   );

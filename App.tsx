@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootNavigator } from '@/navigation/RootNavigator';
+import { SandboxHost } from '@/playground/SandboxHost';
 import { colors, navigationTheme } from '@/theme';
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
           <NavigationContainer theme={navigationTheme}>
             <RootNavigator />
           </NavigationContainer>
+          <SandboxHost />
         </KeyboardProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
