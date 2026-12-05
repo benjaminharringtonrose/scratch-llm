@@ -1,0 +1,1058 @@
+{
+ "source": "checkpoints/sft-ts2/final.pt",
+ "trained": {
+  "checkpoint": "checkpoints/sft-ts2/final.pt",
+  "step": 1144,
+  "val": {
+   "sft": 1.0376960039138794
+  }
+ },
+ "math_answers": [
+  {
+   "question": "What is 7 plus 5?",
+   "answer": "<<7 + 5>> = 12.",
+   "pass": true
+  },
+  {
+   "question": "What is 9 + 8?",
+   "answer": "<<9 + 8>> = 17.",
+   "pass": true
+  },
+  {
+   "question": "What is 15 minus 7?",
+   "answer": "<<15 - 7>> = 8.",
+   "pass": true
+  },
+  {
+   "question": "What is 6 times 7?",
+   "answer": "<<6 × 7>> = 42.",
+   "pass": true
+  },
+  {
+   "question": "What is 8 * 9?",
+   "answer": "<<8 × 9>> = 72.",
+   "pass": true
+  },
+  {
+   "question": "What is 56 divided by 8?",
+   "answer": "<<56 ÷ 8>> = 7.",
+   "pass": true
+  },
+  {
+   "question": "what's 12 x 12",
+   "answer": "<<12 × 12>> = 144.",
+   "pass": true
+  },
+  {
+   "question": "What is 3 + 4?",
+   "answer": "<<3 + 4>> = 7.",
+   "pass": true
+  },
+  {
+   "question": "What is 23 + 48?",
+   "answer": "<<23 + 48>> = 71.",
+   "pass": true
+  },
+  {
+   "question": "What is 156 + 289?",
+   "answer": "<<156 + 289>> = 445.",
+   "pass": true
+  },
+  {
+   "question": "Add 67 and 85.",
+   "answer": "<<67 + 85>> = 152.",
+   "pass": true
+  },
+  {
+   "question": "What is 1234 + 567?",
+   "answer": "<<1234 + 567>> = 1801.",
+   "pass": true
+  },
+  {
+   "question": "What's 999 + 1?",
+   "answer": "<<999 + 1>> = 1000.",
+   "pass": true
+  },
+  {
+   "question": "Calculate 408 + 395.",
+   "answer": "<<408 + 395>> = 803.",
+   "pass": true
+  },
+  {
+   "question": "What is 100 minus 37?",
+   "answer": "<<100 - 37>> = 63.",
+   "pass": true
+  },
+  {
+   "question": "What is 82 - 47?",
+   "answer": "<<82 - 47>> = 35.",
+   "pass": true
+  },
+  {
+   "question": "What is 500 - 123?",
+   "answer": "<<500 - 123>> = 377.",
+   "pass": true
+  },
+  {
+   "question": "Subtract 58 from 91.",
+   "answer": "Let me calculate: <<91 - 58>> = 33.",
+   "pass": true
+  },
+  {
+   "question": "What is 1000 - 1?",
+   "answer": "<<1000 - 1>> = 999.",
+   "pass": true
+  },
+  {
+   "question": "What is 731 - 286?",
+   "answer": "<<731 - 286>> = 445.",
+   "pass": true
+  },
+  {
+   "question": "What is 23 times 4?",
+   "answer": "<<23 × 4>> = 92.",
+   "pass": true
+  },
+  {
+   "question": "What is 125 * 3?",
+   "answer": "<<125 × 3>> = 375.",
+   "pass": true
+  },
+  {
+   "question": "What is 47 × 6?",
+   "answer": "<<47 × 6>> = 282.",
+   "pass": true
+  },
+  {
+   "question": "What is 12 times 15?",
+   "answer": "<<12 × 15>> = 180.",
+   "pass": true
+  },
+  {
+   "question": "What is 34 * 21?",
+   "answer": "<<34 × 21>> = 714.",
+   "pass": true
+  },
+  {
+   "question": "Multiply 250 by 4.",
+   "answer": "<<250 × 4>> = 1000.",
+   "pass": true
+  },
+  {
+   "question": "What is 84 divided by 4?",
+   "answer": "<<84 ÷ 4>> = 21.",
+   "pass": true
+  },
+  {
+   "question": "What is 144 / 6?",
+   "answer": "<<144 ÷ 6>> = 24.",
+   "pass": true
+  },
+  {
+   "question": "What is 225 ÷ 5?",
+   "answer": "<<225 ÷ 5>> = 45.",
+   "pass": true
+  },
+  {
+   "question": "What is 96 divided by 8?",
+   "answer": "<<96 ÷ 8>> = 12.",
+   "pass": true
+  },
+  {
+   "question": "Sam has 5 apples and buys 3 more. How many apples does he have?",
+   "answer": "Add them: <<5 + 3>> = 8. There are 8 apples in total.",
+   "pass": true
+  },
+  {
+   "question": "A pen costs $2. How much do 4 pens cost?",
+   "answer": "Multiply the price by how many: <<2 × 4>> = 8. The total is $8.",
+   "pass": true
+  },
+  {
+   "question": "I had 20 cookies and ate 6. How many are left?",
+   "answer": "Subtract: <<20 - 6>> = 14. There are 14 cookies left.",
+   "pass": true
+  },
+  {
+   "question": "There are 6 bags with 8 marbles in each. How many marbles are there in total?",
+   "answer": "Multiply the number of bags by how many are in each: <<6 × 8>> = 48. There are 48 marbles.",
+   "pass": true
+  },
+  {
+   "question": "If 24 candies are shared equally among 4 kids, how many does each kid get?",
+   "answer": "Divide: <<24 ÷ 4>> = 6. Each kid gets 6 candies.",
+   "pass": true
+  },
+  {
+   "question": "Lucy has 45 stickers and her brother has 28. How many more stickers does Lucy have?",
+   "answer": "Find the difference: <<45 - 28>> = 17. Lucy has 17 more stickers.",
+   "pass": true
+  },
+  {
+   "question": "A book costs $7 and I pay with a $20 bill. How much change do I get?",
+   "answer": "To find out how much change you get, we need to calculate the difference between the price and the amount you paid. \n\n$7 is the price, and you paid $20. So, the difference is $7 - $20 = $5. \n\nTherefore, you get $5 change.",
+   "pass": false
+  },
+  {
+   "question": "A school has 128 boys and 135 girls. How many students are there?",
+   "answer": "Multiply the number of boys by how many are in each: <<128 × 135>> = 17280. There are 17280 students.",
+   "pass": false
+  },
+  {
+   "question": "Tom reads 12 pages a day. How many pages does he read in 7 days?",
+   "answer": "Tom reads 12 pages a day.\nIn 7 days, he will read 7 x 12 = 90 pages.\nTherefore, Tom will read 90 pages in 7 days.\n#### 90\nThe answer is: 90",
+   "pass": false
+  },
+  {
+   "question": "I have 3 boxes of 10 crayons and give away 7 crayons. How many crayons do I have now?",
+   "answer": "To find out how many crayons you have now, you need to multiply the number of boxes by the number of crayons you gave away. In this case, you gave away 7 crayons. \n\n7 x 10 = 70 crayons.",
+   "pass": false
+  }
+ ],
+ "code_answers": [
+  {
+   "question": "Write a Python function called add that returns the sum of two numbers.",
+   "answer": "```python\ndef add(a, b):\n    return a + b\n```\n\nYou can use this function like this:\n\n```python\nresult = add(2, 3)\nprint(result)\n```\n\nThis function takes two numbers as input and returns their sum. If the input numbers are not numbers, it will raise a `TypeError`. You can add these two numbers together if you want to add them as strings.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called reverse_string that reverses a string.",
+   "answer": "```python\ndef reverse_string(s):\n    return s[::-1]\n```\n\nThis function uses Python's slice notation to create a reversed copy of the string `s`. The `[::-1]` slice means \"start at the end of the string and end at position 0, move with the step -1\", effectively reversing the string.\n\nExample usage:\n\n```python\nprint(reverse_string(\"hello\"))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called is_even that returns True if a number is even.",
+   "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of `n` divided by 2. If the remainder is 0, then `n` is even. \n\nYou can use this function like this:\n\n```python\nprint(is_even(10))\nprint(is_even(11))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called factorial that returns the factorial of n.",
+   "answer": "```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)\n```\n\nThis function uses recursion to calculate the factorial. If `n` is 0, it returns 1, which is the base case for the recursion. Otherwise, it multiplies the result of `n` by the factorial of `n-1` and adds `n` to the result. This process is repeated until `n` reaches 0, at which point the recursion stops and the final result is returned.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called find_max that returns the largest number in a list.",
+   "answer": "```python\ndef find_max(lst):\n    return max(lst)\n```\n\nThis function uses the built-in `max` function in Python, which returns the largest item in an iterable (like a list) or the largest of two or more arguments.\n\nExample usage:\n```python\nnumbers = [4, 2, 9, 6, 5, 1]\nprint(find_max(numbers))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called count_vowels that counts the vowels in a string.",
+   "answer": "```python\ndef count_vowels(s):\n    vowels = 'aeiou'\n    return sum(1 for char in s.lower() if char in vowels)\n```\n\nThis function works by iterating over each character in the string, converting it to lowercase to make the check case-insensitive, and checking if it's a vowel. If it is, the function adds 1 to the sum.\n\nYou can use this function like this:\n\n```python\nprint(count_vowels(\"Hello World\"))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called is_palindrome that checks if a string reads the same backwards.",
+   "answer": "```python\ndef is_palindrome(s):\n    s = ''.join(c for c in s if c.isalnum()).lower()\n    return s == s[::-1]\n```\n\nThis function works by first removing any non-alphanumeric characters from the string and converting it to lowercase. It then checks if the resulting string is equal to its reverse (`s[::-1]`). If they are equal, the function returns `True`, indicating that the string is a palindrome; otherwise, it returns `False`.\n\nYou can use this function like this:\n\n```python\nprint(is_palindrome(\"A man, a plan, a canal: Panama\"))  # Returns: True\nprint(is_palindrome(\"hello\"))  # Returns: False\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called sum_list that returns the sum of a list of numbers.",
+   "answer": "```python\ndef sum_list(numbers):\n    return sum(numbers)\n```\n\nThis function uses Python's built-in `sum` function, which adds up all elements in an iterable (like a list) and returns the total.\n\nExample usage:\n```python\nnumbers = [1, 2, 3, 4, 5]\nresult = sum_list(numbers)\npython\ndef sum_list(numbers):\n    total = 0\n    for num in numbers:\n        total += num\n    return total\n```\n\nThis function iterates over the list and adds up each number, starting from the first number.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called fibonacci that returns the nth Fibonacci number, with fibonacci(0) == 0 and fibonacci(1) == 1.",
+   "answer": "```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\n\nThis function uses recursion to calculate the nth Fibonacci number. It first checks if the input `n` is less than or equal to 0, in which case it returns 0. If `n` is 1, it returns 1, and if `n` is greater than 1, it returns the sum of the two preceding Fibonacci numbers. \n\nYou can use this function like this:\n\n```python\nprint(fibonacci(10))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called celsius_to_fahrenheit that converts Celsius to Fahrenheit.",
+   "answer": "```python\ndef celsius_to_fahrenheit(celsius):\n    return (celsius * 9/5) + 32\n```\n\nYou can use this function like this:\n\n```python\nprint(celsius_to_fahrenheit(30))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called remove_duplicates that removes duplicates from a list and keeps the original order.",
+   "answer": "```python\ndef remove_duplicates(lst):\n    seen = set()\n    return [x for x in lst if not (x in seen or seen.add(x))]\n```\n\nThis function works by iterating over the input list and adding each element to a set. If an element is already in the set, it is skipped. This approach preserves the original order of elements.\n\nExample usage:\n```python\nnumbers = [1, 2, 3, 2, 4, 5, 5, 6]\nprint(remove_duplicates(numbers))\n```\n\nThis function has a time complexity of O(n), where n is the length of the input list, because it needs to iterate over the list once. The space complexity is also O(n) because in the worst case, it needs to store all elements in the set.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called square that returns the square of a number.",
+   "answer": "```python\ndef square(n):\n    return n * n\n```\n\nThis function uses the built-in `pow` function in Python, which raises a number to the power of a number. In this case, `pow` is used to calculate the square of the input number `n`. \n\nYou can use this function like this:\n\n```python\nprint(square(5))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called is_prime that checks if a number is prime.",
+   "answer": "```python\ndef is_prime(n):\n    \"\"\"Check if a number is prime.\"\"\"\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\n\nThis function works by checking divisibility up to the square root of the number, which is an optimization over checking all the way up to the number itself. If the number is divisible by any of these values, it's not prime. Otherwise, it's prime.\n\nYou can use this function like this:\n\n```python\nprint(is_prime(25))  # False\nprint(is_prime(23))  # True\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called word_count that returns the number of words in a sentence.",
+   "answer": "```python\ndef word_count(sentence):\n    words = sentence.split()\n    return len(words)\n```\n\nThis function works by splitting the sentence into a list of words using the `split()` method, which splits a string into a list where each word is a list item. It then returns the length of this list, which is the number of words in the sentence.\n\nYou can use this function like this:\n\n```python\nsentence = \"This is a test sentence.\"\nprint(word_count(sentence))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called average that returns the average of a list of numbers.",
+   "answer": "```python\ndef average(numbers):\n    return sum(numbers) / len(numbers)\n```\n\nThis function uses the built-in `sum` function to add up all the numbers in the list, and the `len` function to get the number of elements in the list. It then divides the sum by the count to get the average.\n\nYou can use this function like this:\n\n```python\nnumbers = [1, 2, 3, 4, 5]\naverage = average(numbers)\nprint(average)\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called to_upper that converts a string to uppercase.",
+   "answer": "```python\ndef to_upper(s):\n    return s.upper()\n```\n\nThis function uses the built-in `upper()` method of Python strings, which returns a string with all the uppercase characters in the string. \n\nYou can use it like this:\n\n```python\nprint(to_upper(\"hello\"))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called min_of_three that returns the smallest of three numbers.",
+   "answer": "```python\ndef min_of_three(a, b, c):\n    if a >= b and a >= c:\n        return a\n    elif b >= a and b >= c:\n        return b\n    else:\n        return c\n```\n\nThis function uses the logical `and` operator to check if the three numbers are positive, and if so, returns the smaller one. If the conditions are not met, it returns the third number. \n\nYou can use this function like this:\n\n```python\nprint(min_of_three(3, 1, 5))\nprint(min_of_three(1, 2, 3))\n```",
+   "pass": false
+  },
+  {
+   "question": "Write a Python function called count_occurrences that counts how many times an item appears in a list.",
+   "answer": "```python\ndef count_occurrences(lst, item):\n    return lst.count(item)\n```\n\nThis function uses the built-in `count` method of Python lists, which returns the number of occurrences of the specified item in the list.\n\nExample usage:\n```python\nnumbers = [1, 2, 3, 2, 4, 5, 5, 6]\nitem = 2\npython\ndef count_occurrences(lst, item):\n    return sum(1 for _ in lst if item in lst)\n```\n\nThis version of the function uses a generator expression to iterate over the list and count the occurrences of the specified item.",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called fizzbuzz that takes n and returns 'Fizz' if n is divisible by 3, 'Buzz' if by 5, 'FizzBuzz' if by both, and otherwise n as a string.",
+   "answer": "```python\ndef fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n```\n\nThis function uses the modulo operator (`%`) to check if a number is divisible by 3 or 5. If a number is divisible by both, it returns a string representation of the number. Otherwise, it returns the original number. \n\nYou can use this function like this:\n\n```python\nprint(fizzbuzz(10))\nprint(fizzbuzz(15))\n```",
+   "pass": true
+  },
+  {
+   "question": "Write a Python function called get_evens that returns only the even numbers from a list.",
+   "answer": "```python\ndef get_evens(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```\n\nThis function uses a list comprehension to create a new list containing only the even numbers from the input list. The `if num % 2 == 0` condition filters out the odd numbers. \n\nExample usage:\n```python\nnumbers = [1, 2, 3, 4, 5, 6]\nprint(get_evens(numbers))\n```",
+   "pass": true
+  }
+ ],
+ "answers": [
+  {
+   "question": "What is the capital of France?",
+   "answer": "The capital of France is Paris.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Japan?",
+   "answer": "The capital of Japan is Tokyo.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Italy?",
+   "answer": "The capital of Italy is Milan.",
+   "pass": false
+  },
+  {
+   "question": "What is the capital of Germany?",
+   "answer": "The capital of Germany is Berlin.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Canada?",
+   "answer": "The capital of Canada is Ottawa.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Australia?",
+   "answer": "The capital of Australia is Canberra.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Egypt?",
+   "answer": "The capital of Egypt is Cairo.",
+   "pass": true
+  },
+  {
+   "question": "What is the capital of Spain?",
+   "answer": "The capital of Spain is Madrid.",
+   "pass": true
+  },
+  {
+   "question": "What is the largest ocean on Earth?",
+   "answer": "The largest ocean on Earth is the Pacific Ocean, which stretches approximately 2,600 miles (4,000 kilometers) from the coast of Japan to the coast of Papua New Guinea. However, the largest ocean on Earth is the Atlantic Ocean, which stretches approximately 1,200 miles (1",
+   "pass": true
+  },
+  {
+   "question": "What is the longest river in Africa?",
+   "answer": "The longest river in Africa is the Niger River, which spans across several countries in West Africa, including Nigeria, Benin, and Cameroon. It is approximately 1,200 kilometers (700 miles) long and is the longest river in the continent. The Niger River is also the longest river in the world",
+   "pass": false
+  },
+  {
+   "question": "On which continent is Brazil?",
+   "answer": "Brazil is located in the southern part of South America, specifically in the country of Brazil.",
+   "pass": true
+  },
+  {
+   "question": "What is the tallest mountain in the world?",
+   "answer": "The tallest mountain in the world is Mount Everest, located in the Himalayas in the Himalayas mountain range in Asia. It stands at an elevation of approximately 19,848 meters (65,000 feet) above sea level. Mount Everest is the highest mountain in",
+   "pass": true
+  },
+  {
+   "question": "What is the largest desert in Africa?",
+   "answer": "The largest desert in Africa is the Sahara Desert, which stretches across parts of North Africa, including countries such as Morocco, Algeria, and parts of Tunisia. The largest desert in Africa is the Sahara, covering an area of approximately 1.2 million square kilometers. The Sahara is the largest desert in",
+   "pass": true
+  },
+  {
+   "question": "Which country has the largest population in South America?",
+   "answer": "South America has the largest population in South America. According to the United Nations, Brazil is the largest country in South America, with a population of approximately 1.3 million people.",
+   "pass": true
+  },
+  {
+   "question": "What is the largest planet in our solar system?",
+   "answer": "The largest planet in our solar system is Jupiter, which is approximately 4,300 kilometers in diameter. Jupiter is the largest planet in the solar system and is also the largest planet in our solar system. It is also the largest planet in the solar system, with a diameter of approximately 1,374 kilometers",
+   "pass": true
+  },
+  {
+   "question": "Which planet is known as the Red Planet?",
+   "answer": "The Red Planet is known as the Moon.",
+   "pass": false
+  },
+  {
+   "question": "What planet is closest to the Sun?",
+   "answer": "The closest planet to the Sun is Mercury, which is approximately 4.5 million kilometers (2.5 million miles) away from the Sun. Mercury is a gas giant, meaning it has a solid surface and a thick atmosphere. It is also the closest planet to the Sun, and its closest approach to the Sun is",
+   "pass": true
+  },
+  {
+   "question": "What is the Sun?",
+   "answer": "The Sun is a star. It is very hot.",
+   "pass": true
+  },
+  {
+   "question": "What does the Moon orbit?",
+   "answer": "The Moon orbits the Earth, a rare and fascinating celestial body that orbits the Sun. The Moon is a small, rounded satellite that travels around the Earth in the sky, taking approximately 24.6 days to complete one orbit around the planet.\n\nThe Moon's orbit is due to take place around the same time",
+   "pass": true
+  },
+  {
+   "question": "What gas do plants take in from the air to make food?",
+   "answer": "Plants take in oxygen from the air through a process called photosynthesis. This process involves the conversion of light energy from the sun into chemical energy in the form of glucose. The glucose produced through photosynthesis is then used by the plant to produce energy, grow, and support its growth.\n\nIn the process, plants absorb",
+   "pass": false
+  },
+  {
+   "question": "What gas do humans need to breathe to stay alive?",
+   "answer": "Humans need oxygen to breathe, but oxygen is a byproduct of the breakdown of organic matter in the body. The main sources of oxygen are the air we breathe in through our nose and mouth, which contains tiny particles called oxygen atoms. These oxygen atoms are released into the air as a byproduct of breathing.\n",
+   "pass": true
+  },
+  {
+   "question": "What is the chemical formula for water?",
+   "answer": "The chemical formula for water is H2O.",
+   "pass": true
+  },
+  {
+   "question": "What is the freezing point of water in Celsius?",
+   "answer": "The freezing point of water in Celsius is -273.15°C. This is because water molecules are arranged in a crystalline structure, with the electrons in the outermost energy level being in the valence shell of the water molecule. As a result, water has a negative charge on the outermost",
+   "pass": false
+  },
+  {
+   "question": "What is the boiling point of water in Celsius?",
+   "answer": "The boiling point of water in Celsius is approximately 212.15 degrees Celsius (500.4 degrees Fahrenheit). This is because the boiling point of water is the temperature at which the molecules of water at a given pressure and volume begin to collide and break down, resulting in a significant change in the",
+   "pass": false
+  },
+  {
+   "question": "What process do plants use to turn sunlight into food?",
+   "answer": "Plants use a process called photosynthesis to convert sunlight into energy. This process occurs in specialized organelles called chloroplasts, which contain the green pigment chlorophyll. Chlorophyll absorbs light energy from the sun and uses it to convert carbon dioxide and water into glucose and oxygen.\n\nThe process begins with the",
+   "pass": true
+  },
+  {
+   "question": "What organ pumps blood through the human body?",
+   "answer": "The organ pumps blood through the human body through the heart. The heart is a muscular organ that contracts and relaxes to pump blood throughout the body. It is divided into four chambers: two atria (upper chambers) and two ventricles (lower chambers). The heart is surrounded by blood vessels called coronary arteries, which",
+   "pass": true
+  },
+  {
+   "question": "What organ do humans use to think?",
+   "answer": "Humans use a complex system of thought processes to process information, make decisions, and solve problems. The primary organ that humans use to think is the brain, specifically the prefrontal cortex, which is responsible for higher-level cognitive functions such as decision-making, problem-solving, and language processing.\n\n",
+   "pass": true
+  },
+  {
+   "question": "How many legs does a spider have?",
+   "answer": "A spider has eight legs.",
+   "pass": true
+  },
+  {
+   "question": "How many legs does an insect have?",
+   "answer": "I do not have a body. I am a program, not a person.",
+   "pass": false
+  },
+  {
+   "question": "What is the largest mammal?",
+   "answer": "The largest mammal is the elephant. Elephants are the largest land animals on Earth, with some individuals reaching up to 100 feet tall. Elephants are found in Africa, Asia, and Australia, and are known for their large size, strength, and intelligence.",
+   "pass": false
+  },
+  {
+   "question": "What is the fastest land animal?",
+   "answer": "The fastest land animal is the elephant. Elephants can run up to 25 miles per hour (40 kilometers per hour) and can reach speeds of up to 30 miles per hour (54 kilometers per hour). Elephants are also known for their agility and their ability to climb trees, making them",
+   "pass": false
+  },
+  {
+   "question": "What do bees make?",
+   "answer": "Bees make honey, a sweet liquid substance produced by the bees. They collect nectar from flowers, which is rich in sugar and water, and mix it with water to create a sweet liquid. This mixture is then stored in a bee's nest, where it is protected from the elements and the bees can continue to produce",
+   "pass": true
+  },
+  {
+   "question": "What do caterpillars turn into?",
+   "answer": "Caterpillars turn into different shapes and forms as they grow and mature. They start as tiny, immature caterpillars that feed on leaves and stems, eventually developing into adult caterpillars. The process of transformation is called metamorphosis.\n\nAs caterpillars grow, they develop into various shapes and sizes,",
+   "pass": false
+  },
+  {
+   "question": "What kind of animal is a frog?",
+   "answer": "A frog is a small animal that can live on land and in water.",
+   "pass": false
+  },
+  {
+   "question": "What kind of animal is a whale?",
+   "answer": "A whale is a type of marine animal that belongs to the family of mammals. They are the largest living creatures on Earth, with some species reaching lengths of over 100 feet (30 meters) and weighing over 2,000 pounds (900 kilograms). Whales are found in all oceans",
+   "pass": true
+  },
+  {
+   "question": "What do you call a baby cat?",
+   "answer": "A baby cat is called a kitty.",
+   "pass": false
+  },
+  {
+   "question": "What do you call a baby dog?",
+   "answer": "A baby dog is a small breed of dog.",
+   "pass": false
+  },
+  {
+   "question": "Why is the sky blue?",
+   "answer": "The sky appears blue because of a process called Rayleigh scattering. When sunlight enters the Earth's atmosphere, it is scattered in all directions, including the way it reaches our eyes. This scattered light is what we perceive as the colors of the sky.\n\nAbout 100 million miles away in space, the Sun",
+   "pass": true
+  },
+  {
+   "question": "What causes the seasons on Earth?",
+   "answer": "The causes of the seasons on Earth are complex and multifaceted, but the most widely accepted theory is the Earth's axial tilt, which is the apparent shift in the position of the Sun and the Earth over the course of a year. This tilt causes the amount of sunlight that reaches the Earth's surface to vary throughout the year.",
+   "pass": true
+  },
+  {
+   "question": "What force pulls objects toward the Earth?",
+   "answer": "The force that pulls objects toward the Earth is primarily due to the Earth's rotation. As the Earth rotates, its axis is tilted at an angle of approximately 23.5 degrees relative to its orbital plane. This tilt causes the Earth's mass to be distributed over a larger area, resulting in a greater gravitational pull.",
+   "pass": false
+  },
+  {
+   "question": "What is the speed of light?",
+   "answer": "The speed of light is a fundamental constant in physics, denoted by the letter c. It is a universal speed limit that describes the speed of light in vacuum, which is the state of complete rest for all matter. According to the laws of physics, the speed of light is always constant, regardless of the observer's motion",
+   "pass": false
+  },
+  {
+   "question": "What are the three states of matter?",
+   "answer": "The three states of matter are solid, liquid, and gas. Solid is the most common state, where the molecules are arranged in a regular, rigid structure, while liquid is the most common state, where the molecules are arranged in a more flexible, malleable structure. Gas is the least common state, where the",
+   "pass": true
+  },
+  {
+   "question": "What is the smallest unit of life?",
+   "answer": "The smallest unit of life is the atom, which is the smallest unit of matter that can be broken down into its constituent parts. Atoms are the building blocks of all matter, and they are composed of protons, neutrons, and electrons. The smallest unit of life is the proton, which is the smallest unit of matter",
+   "pass": false
+  },
+  {
+   "question": "What is DNA?",
+   "answer": "DNA, or deoxyribonucleic acid, is the molecule that contains the genetic instructions that determine the characteristics of an organism, such as eye color, hair color, and even the structure of the human body. It is a double-stranded molecule made up of nucleotides, which are the building",
+   "pass": true
+  },
+  {
+   "question": "What is a volcano?",
+   "answer": "A volcano is a large landform that forms when tectonic plates, which are the rigid pieces of the Earth's lithosphere, move past each other. This movement can cause the ground above the volcano to rise, creating a volcanic eruption. Volcanoes are formed when magma from deep within the Earth's crust is expelled through",
+   "pass": true
+  },
+  {
+   "question": "What causes earthquakes?",
+   "answer": "Earthquakes are caused by the movement of tectonic plates, which are large, rigid pieces of the Earth's lithosphere. The movement of these plates is driven by convection currents in the Earth's mantle, which are hot, buoyant fluids that rise to the surface from the Earth's core. As these plates move,",
+   "pass": true
+  },
+  {
+   "question": "What is a glacier?",
+   "answer": "A glacier is a mass of ice that forms on top of land, typically as a result of weathering of snow and ice. Glaciers can be found on all continents, but they are most commonly found in polar regions, such as Antarctica, Greenland, and Antarctica.\n\nGlaciers are formed when",
+   "pass": true
+  },
+  {
+   "question": "What is the center of an atom called?",
+   "answer": "The center of an atom is often referred to as the nucleus. However, in modern physics, the term \"center\" is more commonly used to refer to the outermost energy level of an atom, which is the nucleus. The nucleus is the central point of the atom, and it is the location where the electrons are",
+   "pass": true
+  },
+  {
+   "question": "What is electricity?",
+   "answer": "Electricity is a form of energy that is produced by the movement of charged particles, such as electrons, through a circuit. It is a fundamental concept in physics and is used to power devices, transform energy, and power various aspects of our lives.\n\nElectricity is a form of energy that can be",
+   "pass": true
+  },
+  {
+   "question": "What metal is liquid at room temperature?",
+   "answer": "At room temperature, the metal in question is typically a solid, such as copper or aluminum. However, some metals, like gold, silver, and platinum, can be liquid at room temperature due to their unique properties. Gold, for example, is a highly conductive metal that can be easily dissolved in water,",
+   "pass": false
+  },
+  {
+   "question": "Who wrote Romeo and Juliet?",
+   "answer": "Romeo and Juliet is a well-known play written by William Shakespeare. They are both famous tragedies that have been performed and studied for centuries. The play was written in 1604 and is considered one of Shakespeare's greatest works.\n\nRomeo and Juliet is a classic tragedy that",
+   "pass": true
+  },
+  {
+   "question": "Who painted the Mona Lisa?",
+   "answer": "The Mona Lisa is a painting by Leonardo da Vinci.",
+   "pass": true
+  },
+  {
+   "question": "Who developed the theory of relativity?",
+   "answer": "The theory of relativity was developed by Albert Einstein, a German-born physicist, in 1905. He is best known for his groundbreaking work on general relativity, which revolutionized our understanding of the universe.\n\nEinstein's theory of relativity revolutionized the way we understand space and time. According to his theory,",
+   "pass": true
+  },
+  {
+   "question": "Who was the first president of the United States?",
+   "answer": "The first president of the United States was George Washington, the 3rd President of the United States. He was born on December 2, 1732, in Germantown, Pennsylvania, and died on January 28, 1799, in Philadelphia, Pennsylvania. Washington was the second of three children born",
+   "pass": true
+  },
+  {
+   "question": "Who was the first person to walk on the Moon?",
+   "answer": "The first person to walk on the Moon is believed to be Neil Armstrong, a British astronaut who landed on July 20, 1969, on the surface of the Moon. Armstrong's first steps on the lunar surface were made on July 20, 1969, when he and his crew, including",
+   "pass": true
+  },
+  {
+   "question": "Who discovered penicillin?",
+   "answer": "Penicillin, a penicillin-based antibiotic, was discovered by Alexander Fleming in 1928. It was a compound of penicillin and an antibiotic, which was later isolated by Robert Koch in 1896. Fleming's discovery revolutionized the field of medicine and paved the way for the development",
+   "pass": true
+  },
+  {
+   "question": "Who proposed the theory of evolution by natural selection?",
+   "answer": "The theory of evolution by natural selection was proposed by Charles Darwin in 1859. It is a fundamental concept in evolutionary biology that suggests that species change over time through the process of natural selection, where individuals with traits that confer a survival advantage are more likely to survive and reproduce.\n\nDarwin's",
+   "pass": true
+  },
+  {
+   "question": "Who invented the telephone?",
+   "answer": "The telephone was invented by Alexander Graham Bell in 1876. However, the most famous inventor of the telephone is Thomas Edison, who in 1876 invented the first practical telephone.",
+   "pass": true
+  },
+  {
+   "question": "Who wrote Pride and Prejudice?",
+   "answer": "Pride and Prejudice is a classic novel by Jane Austen, written in 1813. It is a timeless classic that continues to captivate readers to this day. The novel is set in the fictional town of Pride and Prejudice, where Elizabeth Bennet and Mr. Darcy,",
+   "pass": true
+  },
+  {
+   "question": "Who composed the Fifth Symphony that begins with four famous notes?",
+   "answer": "The Fifth Symphony is composed by the legendary composer Wolfgang Amadeus Mozart. The work is known for its intricate and complex structure, with a series of four movements that are characterized by their dramatic tension, dramatic resolution, and dramatic movement. The symphony is scored for four violins, two violas,",
+   "pass": false
+  },
+  {
+   "question": "In which country were the pyramids of Giza built?",
+   "answer": "The pyramids of Giza were built in ancient Egypt, specifically in the region of Nubia, which is now modern-day Sudan. The pyramids were constructed by the ancient Egyptians around 3000-3300 BCE, during the Old Kingdom period, around 2685-25",
+   "pass": true
+  },
+  {
+   "question": "In what year did World War II end?",
+   "answer": "World War II ended in 1945.",
+   "pass": true
+  },
+  {
+   "question": "In what year did the first person land on the Moon?",
+   "answer": "The first person to land on the Moon was Neil Armstrong, a NASA astronaut, on July 20, 1969. Armstrong's historic moonwalk, also known as the \"Armstrong Sledgehammer,\" was a groundbreaking achievement that marked the beginning of a new era in space exploration.",
+   "pass": true
+  },
+  {
+   "question": "What ancient civilization built the Colosseum?",
+   "answer": "The ancient civilization that built the Colosseum is believed to have been built in ancient Rome, specifically in the city of Rome, located in the province of Illyricum, in what is now modern-day Turkey. The Colosseum was a massive amphitheater that was constructed in the 1st",
+   "pass": true
+  },
+  {
+   "question": "What wall was built across northern China?",
+   "answer": "The wall built across northern China is known as the Great Wall of China. It was built in the 13th century by the Chinese emperor Qin Shi Huang, who united the warring states of the Yellow River Valley under one emperor. The wall was initially constructed to protect the capital city of Chang'an,",
+   "pass": true
+  },
+  {
+   "question": "Which ship sank in 1912 after hitting an iceberg?",
+   "answer": "The ship that sank in 1912 was the SS Lusitania, a German cargo ship that sank off the coast of Norway in 1912. The Lusitania was carrying a cargo of iron ore, coal, and other supplies to the United States, and it was carrying a crew of",
+   "pass": false
+  },
+  {
+   "question": "Who was Napoleon?",
+   "answer": "Napoleon Bonaparte was a French general and politician who rose to power in the late 18th century. Born on June 28, 1769, in Paris, Napoleon quickly ascended to the throne after the death of his father, Louis XVI, in 1794. He quickly became",
+   "pass": true
+  },
+  {
+   "question": "What was the Renaissance?",
+   "answer": "The Renaissance was a period of significant cultural, intellectual, and artistic rebirth in Europe, lasting from the 14th to the 17th century. It was a time of renewed interest in classical learning, humanism, and the rediscovery of ancient Greek and Roman texts, as well as the emergence of new artistic",
+   "pass": true
+  },
+  {
+   "question": "What language is spoken in Brazil?",
+   "answer": "Brazil is a Romance language, which is a language that originated in the Iberian Peninsula, specifically in the region of Rio de Janeiro. It is spoken by approximately 15 million people, making it the most widely spoken language in the world. Brazil is also home to several indigenous languages, including the Tupi language",
+   "pass": false
+  },
+  {
+   "question": "What language is mainly spoken in Mexico?",
+   "answer": "Mexico is primarily spoken in the Mexican state of Oaxaca, which is located in the southwestern region of the country. The state is home to the state capital, Mexico City, and the state capital, Mexico City, which is also the largest city in the country. Other major cities in Mexico include Mexico City",
+   "pass": false
+  },
+  {
+   "question": "How many continents are there?",
+   "answer": "There are currently no continents.",
+   "pass": false
+  },
+  {
+   "question": "How many days are in a leap year?",
+   "answer": "A leap year has 366 days.",
+   "pass": true
+  },
+  {
+   "question": "How many minutes are in an hour?",
+   "answer": "An hour is 60 minutes.",
+   "pass": true
+  },
+  {
+   "question": "What is 7 times 8?",
+   "answer": "<<7 × 8>> = 56.",
+   "pass": true
+  },
+  {
+   "question": "What is 12 plus 15?",
+   "answer": "<<12 + 15>> = 27.",
+   "pass": true
+  },
+  {
+   "question": "What is the square root of 81?",
+   "answer": "To find the square root of 81, we can use the concept of squaring. The square root of a number is the number that, when squared, gives the original number. In this case, we want to find the square root of 81, so we square 81.\n\n81 = 8",
+   "pass": false
+  },
+  {
+   "question": "How many sides does a hexagon have?",
+   "answer": "A hexagon is a polygon with six sides. To find the number of sides, we can use the formula for the number of sides of a polygon, which is half the product of the number of sides and the number of sides in the polygon. \n\nIn this case, the number of sides is 6, and",
+   "pass": true
+  },
+  {
+   "question": "What is a triangle with three equal sides called?",
+   "answer": "A triangle with three equal sides is called a right triangle. This type of triangle is one of the most fundamental and well-known shapes in geometry, and it has numerous applications in various fields, including architecture, engineering, and design.\n\nIn a right triangle, the two sides are congruent, meaning they have",
+   "pass": false
+  },
+  {
+   "question": "What is the value of pi to two decimal places?",
+   "answer": "Pi (π) is an irrational number, which means it cannot be expressed as a finite decimal or fraction. Its decimal representation goes on indefinitely without repeating in a predictable pattern. To find the value of pi to two decimal places, we can use the following approach:\n\nWe start by expressing pi as a fraction",
+   "pass": false
+  },
+  {
+   "question": "What is a prime number?",
+   "answer": "A prime number is a positive integer that is divisible only by itself and 1. In other words, it is a number that has exactly two distinct factors: 1 and itself. For example, 2, 3, 5, and 7 are prime numbers because they are all the numbers that can be divided evenly by 1 and themselves",
+   "pass": true
+  },
+  {
+   "question": "What is the opposite of hot?",
+   "answer": "The opposite of hot is cold.",
+   "pass": true
+  },
+  {
+   "question": "What is a synonym for happy?",
+   "answer": "A synonym for happy is content.",
+   "pass": true
+  },
+  {
+   "question": "What is the plural of mouse?",
+   "answer": "The plural of mouse is mice.",
+   "pass": true
+  },
+  {
+   "question": "What is a noun?",
+   "answer": "A noun is a word that represents a person, place, thing, or idea. It is a basic building block of language and is used to describe a specific entity or concept. Nouns can be either personal pronouns (he, she, it, they) or collective nouns (the group of people, animals,",
+   "pass": true
+  },
+  {
+   "question": "What is a verb?",
+   "answer": "A verb is a word that carries one or more meanings. It is a part of speech that is used to express a complete thought or idea. Verbs can be used to describe actions, states of being, or states of being. They can also be used to describe people, places, or things.\n\nFor",
+   "pass": true
+  },
+  {
+   "question": "What does a thermometer measure?",
+   "answer": "A thermometer measures the temperature of a substance, such as a liquid or a gas, by detecting changes in its temperature. It is typically used to determine the presence of a substance, its boiling point, or the degree of heat transfer between two objects. The temperature of a substance can be measured in degrees Celsius (°C",
+   "pass": true
+  },
+  {
+   "question": "What does a compass show?",
+   "answer": "A compass shows the direction of the magnetic needle as it moves along a circle, with the needle pointing due north. This is achieved by aligning the needle with the Earth's magnetic field, which is generated by the movement of molten iron in the Earth's core. As the needle moves, the Earth's magnetic field lines are def",
+   "pass": true
+  },
+  {
+   "question": "What is the main ingredient in guacamole?",
+   "answer": "The main ingredient in guacamole is guacamole powder, which is a mixture of ground beef, onions, garlic, and spices. Guacamole powder is often used in cooking due to its rich flavor and versatility.",
+   "pass": false
+  },
+  {
+   "question": "What is bread mostly made from?",
+   "answer": "Bread primarily comes from the fermented dough of the meringue plant, also known as \"moringa.\" The moringa plant is native to South Asia and is cultivated in regions such as India, Pakistan, and Bangladesh. The process of moringa fermentation involves the fermentation of the moringa plant's",
+   "pass": false
+  },
+  {
+   "question": "Which vitamin do people get from sunlight?",
+   "answer": "Sunlight is a vital source of vitamin D, as it provides the body with the necessary vitamin D receptors. Vitamin D is a fat-soluble vitamin that plays a crucial role in maintaining bone health, immune function, and skin health. It is also essential for the production of collagen, which is a protein that helps",
+   "pass": true
+  },
+  {
+   "question": "What is the hardest natural substance?",
+   "answer": "The hardest natural substance is sand. Sand is a massive, solid mass that can be found in various forms, including sand, gravel, and even the ocean. It is a unique and fascinating material that has captivated scientists and explorers for centuries. Sand is a fundamental component of the Earth's crust, and its properties make",
+   "pass": false
+  },
+  {
+   "question": "What are the primary colors of light?",
+   "answer": "The primary colors of light are red, orange, yellow, green, blue, indigo, and violet. These colors are created by the interaction of light with the Earth's atmosphere, which is composed of various gases and particles. The colors are not dependent on the observer's color vision, but rather on the wavelengths of",
+   "pass": true
+  },
+  {
+   "question": "What instrument has 88 keys?",
+   "answer": "A piano has 88 keys.",
+   "pass": true
+  },
+  {
+   "question": "How many players are on a soccer team on the field?",
+   "answer": "A soccer team typically consists of 12 players.",
+   "pass": false
+  },
+  {
+   "question": "What is the currency of Japan?",
+   "answer": "The currency of Japan is the Japanese yen, also known as the yen. It is the official currency of Japan and is the most widely used currency in the country. The yen is a unit of exchange that is used to convert one unit of currency into another. For example, if you have $10",
+   "pass": true
+  },
+  {
+   "question": "What is the currency of the United Kingdom?",
+   "answer": "The currency of the United Kingdom is the pound sterling, also known as the pound. It is the official currency of the United Kingdom and is the base unit of currency in the British pound. The pound is the unit of currency in the United Kingdom, and it is also the unit of currency in the United States.",
+   "pass": true
+  },
+  {
+   "question": "What is the largest country by area?",
+   "answer": "The largest country by area is the United States, which has a total area of approximately 1,337,700 square miles. This is slightly larger than the state of California, which has a total area of approximately 1,093,700 square miles.",
+   "pass": false
+  },
+  {
+   "question": "What is the most spoken language in the world?",
+   "answer": "The most spoken language in the world is Mandarin Chinese, spoken by over 1 billion people. However, the official language of China, officially known as Chinese, is also spoken by over 1 billion people, making it the most widely spoken language in the world.",
+   "pass": true
+  },
+  {
+   "question": "What is a computer program?",
+   "answer": "A computer program is a set of instructions that a computer can execute to perform a specific task or set of tasks. These instructions are written in a programming language, such as a programming language, and are used to instruct the computer to perform a particular operation.\n\nPrograms can be divided into two main categories: proced",
+   "pass": true
+  },
+  {
+   "question": "What does the heart do?",
+   "answer": "The heart is a muscular organ that pumps blood throughout the body. It acts as a pump, contracting and relaxing to ensure that blood flows in the correct direction. The heart's primary function is to pump oxygen-rich blood from the lungs to the rest of the body, carrying it to the body's tissues and organs.\n",
+   "pass": true
+  }
+ ],
+ "conversations": [
+  {
+   "name": "identity",
+   "transcript": [
+    [
+     "What is your name?",
+     "I am called Scratch."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "identity casual",
+   "transcript": [
+    [
+     "hey, who are you?",
+     "I am Scratch, a small language model that runs on your phone."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "what are you",
+   "transcript": [
+    [
+     "Are you a person?",
+     "I'm an ai called Scratch. I'm a small computer program, not a person."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "name recall",
+   "transcript": [
+    [
+     "Hi, my name is Ada.",
+     "Nice to meet you, Ada."
+    ],
+    [
+     "What is my name?",
+     "Your name is Ada."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "name recall later",
+   "transcript": [
+    [
+     "My name is Marcus.",
+     "Nice to meet you, Marcus."
+    ],
+    [
+     "I like to play chess.",
+     "You said you like chess."
+    ],
+    [
+     "Do you remember my name?",
+     "Yes. Your name is Marcus."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "pet recall",
+   "transcript": [
+    [
+     "I have a dog called Biscuit.",
+     "Your dog's name is Biscuit."
+    ],
+    [
+     "What is my dog's name?",
+     "Your dog's name is Biscuit."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "fact recall",
+   "transcript": [
+    [
+     "I live in Lisbon.",
+     "You live in Lisbon."
+    ],
+    [
+     "Where do I live?",
+     "You have not told me that."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "favorite color",
+   "transcript": [
+    [
+     "My favorite color is green.",
+     "You said your favorite color is green."
+    ],
+    [
+     "What is my favorite color?",
+     "Your favorite color is green."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "follow-up",
+   "transcript": [
+    [
+     "What is the capital of France?",
+     "The capital of France is Paris."
+    ],
+    [
+     "What river runs through it?",
+     "The river that runs through it is called the Seine."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "story",
+   "transcript": [
+    [
+     "Tell me a short story about a fox.",
+     "Once upon a time, there was a fox. The fox was very hungry. He wanted to find something to eat. He looked around and saw a big tree. He thought it would be a good place to eat.\nThe fox climbed the tree and found a big juicy apple. He was so happy! He ate"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "math",
+   "transcript": [
+    [
+     "What is 9 plus 6?",
+     "<<9 + 6>> = 15."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "list",
+   "transcript": [
+    [
+     "Name three fruits.",
+     "Three fruits are: apples, oranges, and grapes."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "switch story to fact",
+   "transcript": [
+    [
+     "Tell me a short story about a fox.",
+     "Once upon a time, there was a fox. The fox was very hungry. He wanted to find something to eat. He looked around and saw a big tree. He thought it would be a good place to eat.\nThe fox climbed the tree and found a big juicy apple. He was so happy! He ate"
+    ],
+    [
+     "What is the capital of Japan?",
+     "The capital of Japan is Tokyo."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "switch science to list",
+   "transcript": [
+    [
+     "What is photosynthesis?",
+     "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process occurs in specialized organelles called chloroplasts, which contain the green pigment chlorophyll.\n\nChlorophyll absorbs light energy"
+    ],
+    [
+     "Name three fruits.",
+     "Three fruits are: apples, oranges, and grapes."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "switch code to fact",
+   "transcript": [
+    [
+     "Write a TypeScript function that adds two numbers.",
+     "A function can return a value, or it can return a promise:\n\n```typescript\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nconst result = add(3, 5);\n```\n\n`result` is a `number` because"
+    ],
+    [
+     "What color is the sky on a clear day?",
+     "The sky on a clear day is mostly grayish-white."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "switch fact to math",
+   "transcript": [
+    [
+     "My favorite color is green.",
+     "You said your favorite color is green."
+    ],
+    [
+     "What is 9 plus 6?",
+     "9 plus 6 is 10."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "switch geography to animals",
+   "transcript": [
+    [
+     "What is the capital of France?",
+     "The capital of France is Paris."
+    ],
+    [
+     "How many legs does a spider have?",
+     "A spider has eight legs."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "recall across a switch",
+   "transcript": [
+    [
+     "Hi, my name is Ada.",
+     "Nice to meet you, Ada."
+    ],
+    [
+     "What is the capital of Italy?",
+     "The capital of Italy is Rome."
+    ],
+    [
+     "What is my name?",
+     "Your name is Ada."
+    ]
+   ],
+   "pass": true
+  }
+ ],
+ "knowledge": 0.7,
+ "conversation": 0.8333333333333334,
+ "math": 0.9,
+ "code": 0.95
+}
