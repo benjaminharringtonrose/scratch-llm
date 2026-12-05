@@ -55,8 +55,13 @@ export function titleFor(code: string): string {
 }
 
 export function newSnippet(code: string, language: RunLanguage, origin?: SnippetOrigin): Snippet {
-  // Opening the same reply twice opens the snippet it already made.
-  const existing = origin && listSnippets().find((s) => s.origin?.code === origin.code && s.origin.chatId === origin.chatId);
+  // Opening the same reply twice opens the snippet it already made, as does opening code that a
+  // snippet already holds word for word.
+  const existing = listSnippets().find(
+    (s) =>
+      (origin && s.origin?.code === origin.code && s.origin.chatId === origin.chatId) ||
+      (s.code === code && s.language === language),
+  );
   if (existing) return existing;
   const snippet: Snippet = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
