@@ -1,0 +1,1909 @@
+{
+ "source": "MBPP (google-research-datasets/mbpp, CC BY 4.0) train, validation and prompt splits, translated to TypeScript by ts_practice.py",
+ "problems": [
+  {
+   "id": "mbpp-1",
+   "name": "min_cost",
+   "text": "Write a function to find the minimum cost path to reach (m, n) from (0, 0) for the given cost matrix cost[][] and a position (m, n) in cost[][].",
+   "signature": "function min_cost(cost: number[][], m: number, n: number): number",
+   "test": "assert.deepEqual(min_cost([[1, 2, 3], [4, 8, 2], [1, 5, 3]], 2, 2), 8);\nassert.deepEqual(min_cost([[2, 3, 4], [5, 9, 3], [2, 6, 4]], 2, 2), 12);\nassert.deepEqual(min_cost([[3, 4, 5], [6, 10, 4], [3, 7, 5]], 2, 2), 16);"
+  },
+  {
+   "id": "mbpp-2",
+   "name": "similar_elements",
+   "text": "Write a function to find the similar elements from the given two array arrays.",
+   "signature": "function similar_elements(test_tup1: [number, number, number, number], test_tup2: [number, number, number, number]): [number, number]",
+   "test": "assert.deepEqual(similar_elements([3, 4, 5, 6], [5, 7, 4, 10]), [4, 5]);\nassert.deepEqual(similar_elements([1, 2, 3, 4], [5, 4, 3, 7]), [3, 4]);\nassert.deepEqual(similar_elements([11, 12, 14, 13], [17, 15, 14, 13]), [13, 14]);"
+  },
+  {
+   "id": "mbpp-5",
+   "name": "count_ways",
+   "text": "Write a function to find the number of ways to fill it with 2 x 1 dominoes for the given 3 x n board.",
+   "signature": "function count_ways(n: number): number",
+   "test": "assert.deepEqual(count_ways(2), 3);\nassert.deepEqual(count_ways(8), 153);\nassert.deepEqual(count_ways(12), 2131);"
+  },
+  {
+   "id": "mbpp-7",
+   "name": "find_char_long",
+   "text": "Write a function to find all words which are at least 4 characters long in a string by using regex.",
+   "signature": "function find_char_long(text: string): string[]",
+   "test": "assert.deepEqual(find_char_long(\"Please move back to stream\"), [\"Please\", \"move\", \"back\", \"stream\"]);\nassert.deepEqual(find_char_long(\"Jing Eco and Tech\"), [\"Jing\", \"Tech\"]);\nassert.deepEqual(find_char_long(\"Jhingai wulu road Zone 3\"), [\"Jhingai\", \"wulu\", \"road\", \"Zone\"]);"
+  },
+  {
+   "id": "mbpp-10",
+   "name": "small_nnum",
+   "text": "Write a function to get the n smallest items from a dataset.",
+   "signature": "function small_nnum(list1: number[], n: number): number[]",
+   "test": "assert.deepEqual(small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100], 2), [10, 20]);\nassert.deepEqual(small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100], 5), [10, 20, 20, 40, 50]);\nassert.deepEqual(small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100], 3), [10, 20, 20]);"
+  },
+  {
+   "id": "mbpp-604",
+   "name": "reverse_words",
+   "text": "Write a function to reverse words in a given string.",
+   "signature": "function reverse_words(s: string): string",
+   "test": "assert.deepEqual(reverse_words(\"python program\"), \"program python\");\nassert.deepEqual(reverse_words(\"java language\"), \"language java\");\nassert.deepEqual(reverse_words(\"indian man\"), \"man indian\");"
+  },
+  {
+   "id": "mbpp-609",
+   "name": "floor_Min",
+   "text": "Write a TypeScript function to find minimum possible value for the given periodic function.",
+   "signature": "function floor_Min(A: number, B: number, N: number): number",
+   "test": "assert.deepEqual(floor_Min(10, 20, 30), 15);\nassert.deepEqual(floor_Min(1, 2, 1), 0);\nassert.deepEqual(floor_Min(11, 10, 9), 9);"
+  },
+  {
+   "id": "mbpp-613",
+   "name": "maximum_value",
+   "text": "Write a function to find the maximum value in record array as array attribute in the given array array.",
+   "signature": "function maximum_value(test_list: [string, number[]][]): [string, number][]",
+   "test": "assert.deepEqual(maximum_value([[\"key1\", [3, 4, 5]], [\"key2\", [1, 4, 2]], [\"key3\", [9, 3]]]), [[\"key1\", 5], [\"key2\", 4], [\"key3\", 9]]);\nassert.deepEqual(maximum_value([[\"key1\", [4, 5, 6]], [\"key2\", [2, 5, 3]], [\"key3\", [10, 4]]]), [[\"key1\", 6], [\"key2\", 5], [\"key3\", 10]]);\nassert.deepEqual(maximum_value([[\"key1\", [5, 6, 7]], [\"key2\", [3, 6, 4]], [\"key3\", [11, 5]]]), [[\"key1\", 7], [\"key2\", 6], [\"key3\", 11]]);"
+  },
+  {
+   "id": "mbpp-620",
+   "name": "largest_subset",
+   "text": "Write a function to find the largest subset where each pair is divisible.",
+   "signature": "function largest_subset(a: number[], n: number): number",
+   "test": "assert.deepEqual(largest_subset([1, 3, 6, 13, 17, 18], 6), 4);\nassert.deepEqual(largest_subset([10, 5, 3, 15, 20], 5), 3);\nassert.deepEqual(largest_subset([18, 1, 3, 6, 13, 17], 6), 4);"
+  },
+  {
+   "id": "mbpp-621",
+   "name": "increment_numerics",
+   "text": "Write a function to increment the numeric values in the given strings by k.",
+   "signature": "function increment_numerics(test_list: string[], K: number): string[]",
+   "test": "assert.deepEqual(increment_numerics([\"MSM\", \"234\", \"is\", \"98\", \"123\", \"best\", \"4\"], 6), [\"MSM\", \"240\", \"is\", \"104\", \"129\", \"best\", \"10\"]);\nassert.deepEqual(increment_numerics([\"Dart\", \"356\", \"is\", \"88\", \"169\", \"Super\", \"6\"], 12), [\"Dart\", \"368\", \"is\", \"100\", \"181\", \"Super\", \"18\"]);\nassert.deepEqual(increment_numerics([\"Flutter\", \"451\", \"is\", \"44\", \"96\", \"Magnificent\", \"12\"], 33), [\"Flutter\", \"484\", \"is\", \"77\", \"129\", \"Magnificent\", \"45\"]);"
+  },
+  {
+   "id": "mbpp-636",
+   "name": "Check_Solution",
+   "text": "Write a TypeScript function to check if roots of a quadratic equation are reciprocal of each other or not.",
+   "signature": "function Check_Solution(a: number, b: number, c: number): string",
+   "test": "assert.deepEqual(Check_Solution(2, 0, 2), \"Yes\");\nassert.deepEqual(Check_Solution(2, -5, 2), \"Yes\");\nassert.deepEqual(Check_Solution(1, 2, 3), \"No\");"
+  },
+  {
+   "id": "mbpp-645",
+   "name": "find_k_product",
+   "text": "Write a function to find the product of it\u2019s kth index in the given arrays.",
+   "signature": "function find_k_product(test_list: [number, number, number][], K: number): number",
+   "test": "assert.deepEqual(find_k_product([[5, 6, 7], [1, 3, 5], [8, 9, 19]], 2), 665);\nassert.deepEqual(find_k_product([[6, 7, 8], [2, 4, 6], [9, 10, 20]], 1), 280);\nassert.deepEqual(find_k_product([[7, 8, 9], [3, 5, 7], [10, 11, 21]], 0), 210);"
+  },
+  {
+   "id": "mbpp-646",
+   "name": "No_of_cubes",
+   "text": "Write a TypeScript function to count number of cubes of size k in a cube of size n.",
+   "signature": "function No_of_cubes(N: number, K: number): number",
+   "test": "assert.deepEqual(No_of_cubes(2, 1), 8);\nassert.deepEqual(No_of_cubes(5, 2), 64);\nassert.deepEqual(No_of_cubes(1, 1), 1);"
+  },
+  {
+   "id": "mbpp-647",
+   "name": "split_upperstring",
+   "text": "Write a function to split a string at uppercase letters.",
+   "signature": "function split_upperstring(text: string): string[]",
+   "test": "assert.deepEqual(split_upperstring(\"PythonProgramLanguage\"), [\"Python\", \"Program\", \"Language\"]);\nassert.deepEqual(split_upperstring(\"PythonProgram\"), [\"Python\", \"Program\"]);\nassert.deepEqual(split_upperstring(\"ProgrammingLanguage\"), [\"Programming\", \"Language\"]);"
+  },
+  {
+   "id": "mbpp-648",
+   "name": "exchange_elements",
+   "text": "Write a function to exchange the position of every n-th value with (n+1)th value and (n+1)th value with n-th value in a given array.",
+   "signature": "function exchange_elements(lst: number[]): number[]",
+   "test": "assert.deepEqual(exchange_elements([0, 1, 2, 3, 4, 5]), [1, 0, 3, 2, 5, 4]);\nassert.deepEqual(exchange_elements([5, 6, 7, 8, 9, 10]), [6, 5, 8, 7, 10, 9]);\nassert.deepEqual(exchange_elements([25, 35, 45, 55, 75, 95]), [35, 25, 55, 45, 95, 75]);"
+  },
+  {
+   "id": "mbpp-649",
+   "name": "sum_Range_list",
+   "text": "Write a TypeScript function to calculate the sum of the numbers in a array between the indices of a specified range.",
+   "signature": "function sum_Range_list(nums: number[], m: number, n: number): number",
+   "test": "assert.deepEqual(sum_Range_list([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12], 8, 10), 29);\nassert.deepEqual(sum_Range_list([1, 2, 3, 4, 5], 1, 2), 5);\nassert.deepEqual(sum_Range_list([1, 0, 1, 2, 5, 6], 4, 5), 11);"
+  },
+  {
+   "id": "mbpp-650",
+   "name": "are_Equal",
+   "text": "Write a TypeScript function to check whether the given two arrays are equal or not.",
+   "signature": "function are_Equal(arr1: number[], arr2: number[], n: number, m: number): boolean",
+   "test": "assert.deepEqual(are_Equal([1, 2, 3], [3, 2, 1], 3, 3), true);\nassert.deepEqual(are_Equal([1, 1, 1], [2, 2, 2], 3, 3), false);\nassert.deepEqual(are_Equal([8, 9], [4, 5, 6], 2, 3), false);"
+  },
+  {
+   "id": "mbpp-651",
+   "name": "check_subset",
+   "text": "Write a function to check if one array is a subset of another array.",
+   "signature": "function check_subset(test_tup1: [number, number, number, number], test_tup2: [number, number]): boolean",
+   "test": "assert.deepEqual(check_subset([10, 4, 5, 6], [5, 10]), true);\nassert.deepEqual(check_subset([1, 2, 3, 4], [5, 6]), false);\nassert.deepEqual(check_subset([7, 8, 9, 10], [10, 8]), true);"
+  },
+  {
+   "id": "mbpp-652",
+   "name": "matrix_to_list",
+   "text": "Write a function to flatten the given array matrix into the array array with each array representing each column.",
+   "signature": "function matrix_to_list(test_list: [number, number][][]): string",
+   "test": "assert.deepEqual(matrix_to_list([[[4, 5], [7, 8]], [[10, 13], [18, 17]], [[0, 4], [10, 1]]]), \"[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]\");\nassert.deepEqual(matrix_to_list([[[5, 6], [8, 9]], [[11, 14], [19, 18]], [[1, 5], [11, 2]]]), \"[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]\");\nassert.deepEqual(matrix_to_list([[[6, 7], [9, 10]], [[12, 15], [20, 21]], [[23, 7], [15, 8]]]), \"[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]\");"
+  },
+  {
+   "id": "mbpp-653",
+   "name": "grouping_dictionary",
+   "text": "Write a function to group a sequence of key-value pairs into a dictionary of arrays using collections module.",
+   "signature": "function grouping_dictionary(l: [string, number][]): { [key: string]: number[] }",
+   "test": "assert.deepEqual(grouping_dictionary([[\"yellow\", 1], [\"blue\", 2], [\"yellow\", 3], [\"blue\", 4], [\"red\", 1]]), {\"yellow\": [1, 3], \"blue\": [2, 4], \"red\": [1]});\nassert.deepEqual(grouping_dictionary([[\"yellow\", 10], [\"blue\", 20], [\"yellow\", 30], [\"blue\", 40], [\"red\", 10]]), {\"yellow\": [10, 30], \"blue\": [20, 40], \"red\": [10]});\nassert.deepEqual(grouping_dictionary([[\"yellow\", 15], [\"blue\", 25], [\"yellow\", 35], [\"blue\", 45], [\"red\", 15]]), {\"yellow\": [15, 35], \"blue\": [25, 45], \"red\": [15]});"
+  },
+  {
+   "id": "mbpp-654",
+   "name": "rectangle_perimeter",
+   "text": "Write a function to find the perimeter of a rectangle.",
+   "signature": "function rectangle_perimeter(l: number, b: number): number",
+   "test": "assert.deepEqual(rectangle_perimeter(10, 20), 60);\nassert.deepEqual(rectangle_perimeter(10, 5), 30);\nassert.deepEqual(rectangle_perimeter(4, 2), 12);"
+  },
+  {
+   "id": "mbpp-655",
+   "name": "fifth_Power_Sum",
+   "text": "Write a TypeScript function to find the sum of fifth power of n natural numbers.",
+   "signature": "function fifth_Power_Sum(n: number): number",
+   "test": "assert.deepEqual(fifth_Power_Sum(2), 33);\nassert.deepEqual(fifth_Power_Sum(4), 1300);\nassert.deepEqual(fifth_Power_Sum(3), 276);"
+  },
+  {
+   "id": "mbpp-656",
+   "name": "find_Min_Sum",
+   "text": "Write a TypeScript function to find the minimum sum of absolute differences of two arrays.",
+   "signature": "function find_Min_Sum(a: number[], b: number[], n: number): number",
+   "test": "assert.deepEqual(find_Min_Sum([3, 2, 1], [2, 1, 3], 3), 0);\nassert.deepEqual(find_Min_Sum([1, 2, 3], [4, 5, 6], 3), 9);\nassert.deepEqual(find_Min_Sum([4, 1, 8, 7], [2, 3, 6, 5], 4), 6);"
+  },
+  {
+   "id": "mbpp-659",
+   "name": "Repeat",
+   "text": "Write a TypeScript function to print duplicants from a array of integers.",
+   "signature": "function Repeat(x: number[]): number[]",
+   "test": "assert.deepEqual(Repeat([10, 20, 30, 20, 20, 30, 40, 50, -20, 60, 60, -20, -20]), [20, 30, -20, 60]);\nassert.deepEqual(Repeat([-1, 1, -1, 8]), [-1]);\nassert.deepEqual(Repeat([1, 2, 3, 1, 2]), [1, 2]);"
+  },
+  {
+   "id": "mbpp-660",
+   "name": "find_Points",
+   "text": "Write a TypeScript function to choose points from two ranges such that no point lies in both the ranges.",
+   "signature": "function find_Points(l1: number, r1: number, l2: number, r2: number): [number, number]",
+   "test": "assert.deepEqual(find_Points(5, 10, 1, 5), [1, 10]);\nassert.deepEqual(find_Points(3, 5, 7, 9), [3, 9]);\nassert.deepEqual(find_Points(1, 5, 2, 8), [1, 8]);"
+  },
+  {
+   "id": "mbpp-661",
+   "name": "max_sum_of_three_consecutive",
+   "text": "Write a function to find the maximum sum that can be formed which has no three consecutive elements present.",
+   "signature": "function max_sum_of_three_consecutive(arr: number[], n: number): number",
+   "test": "assert.deepEqual(max_sum_of_three_consecutive([100, 1000, 100, 1000, 1], 5), 2101);\nassert.deepEqual(max_sum_of_three_consecutive([3000, 2000, 1000, 3, 10], 5), 5013);\nassert.deepEqual(max_sum_of_three_consecutive([1, 2, 3, 4, 5, 6, 7, 8], 8), 27);"
+  },
+  {
+   "id": "mbpp-662",
+   "name": "sorted_dict",
+   "text": "Write a function to sort a array in a dictionary.",
+   "signature": "function sorted_dict(dict1: { [key: string]: number[] }): { [key: string]: number[] }",
+   "test": "assert.deepEqual(sorted_dict({\"n1\": [2, 3, 1], \"n2\": [5, 1, 2], \"n3\": [3, 2, 4]}), {\"n1\": [1, 2, 3], \"n2\": [1, 2, 5], \"n3\": [2, 3, 4]});\nassert.deepEqual(sorted_dict({\"n1\": [25, 37, 41], \"n2\": [41, 54, 63], \"n3\": [29, 38, 93]}), {\"n1\": [25, 37, 41], \"n2\": [41, 54, 63], \"n3\": [29, 38, 93]});\nassert.deepEqual(sorted_dict({\"n1\": [58, 44, 56], \"n2\": [91, 34, 58], \"n3\": [100, 200, 300]}), {\"n1\": [44, 56, 58], \"n2\": [34, 58, 91], \"n3\": [100, 200, 300]});"
+  },
+  {
+   "id": "mbpp-663",
+   "name": "find_max_val",
+   "text": "Write a function to find the largest possible value of k such that k modulo x is y.",
+   "signature": "function find_max_val(n: number, x: number, y: number): number",
+   "test": "assert.deepEqual(find_max_val(15, 10, 5), 15);\nassert.deepEqual(find_max_val(187, 10, 5), 185);\nassert.deepEqual(find_max_val(16, 11, 1), 12);"
+  },
+  {
+   "id": "mbpp-664",
+   "name": "average_Even",
+   "text": "Write a TypeScript function to find the average of even numbers till a given even number.",
+   "signature": "function average_Even(n: number): number",
+   "test": "assert.deepEqual(average_Even(2), 2);\nassert.deepEqual(average_Even(4), 3);\nassert.deepEqual(average_Even(100), 51);"
+  },
+  {
+   "id": "mbpp-665",
+   "name": "move_last",
+   "text": "Write a TypeScript function to shift first element to the end of given array.",
+   "signature": "function move_last(num_list: number[]): number[]",
+   "test": "assert.deepEqual(move_last([1, 2, 3, 4]), [2, 3, 4, 1]);\nassert.deepEqual(move_last([2, 3, 4, 1, 5, 0]), [3, 4, 1, 5, 0, 2]);\nassert.deepEqual(move_last([5, 4, 3, 2, 1]), [4, 3, 2, 1, 5]);"
+  },
+  {
+   "id": "mbpp-666",
+   "name": "count_char",
+   "text": "Write a function to count occurrence of a character in a string.",
+   "signature": "function count_char(string: string, char: string): number",
+   "test": "assert.deepEqual(count_char(\"Python\", \"o\"), 1);\nassert.deepEqual(count_char(\"little\", \"t\"), 2);\nassert.deepEqual(count_char(\"assert\", \"s\"), 2);"
+  },
+  {
+   "id": "mbpp-667",
+   "name": "Check_Vow",
+   "text": "Write a TypeScript function to count number of vowels in the string.",
+   "signature": "function Check_Vow(string: string, vowels: string): number",
+   "test": "assert.deepEqual(Check_Vow(\"corner\", \"AaEeIiOoUu\"), 2);\nassert.deepEqual(Check_Vow(\"valid\", \"AaEeIiOoUu\"), 2);\nassert.deepEqual(Check_Vow(\"true\", \"AaEeIiOoUu\"), 2);"
+  },
+  {
+   "id": "mbpp-668",
+   "name": "replace",
+   "text": "Write a TypeScript function to replace multiple occurence of character by single.",
+   "signature": "function replace(string: string, char: string): string",
+   "test": "assert.deepEqual(replace(\"peep\", \"e\"), \"pep\");\nassert.deepEqual(replace(\"Greek\", \"e\"), \"Grek\");\nassert.deepEqual(replace(\"Moon\", \"o\"), \"Mon\");"
+  },
+  {
+   "id": "mbpp-669",
+   "name": "check_IP",
+   "text": "Write a function to check whether the given ip address is valid or not using regex.",
+   "signature": "function check_IP(Ip: string): string",
+   "test": "assert.deepEqual(check_IP(\"192.168.0.1\"), \"Valid IP address\");\nassert.deepEqual(check_IP(\"110.234.52.124\"), \"Valid IP address\");\nassert.deepEqual(check_IP(\"366.1.2.2\"), \"Invalid IP address\");"
+  },
+  {
+   "id": "mbpp-670",
+   "name": "decreasing_trend",
+   "text": "Write a TypeScript function to check whether a sequence of numbers has a decreasing trend or not.",
+   "signature": "function decreasing_trend(nums: number[]): boolean",
+   "test": "assert.deepEqual(decreasing_trend([-4, -3, -2, -1]), true);\nassert.deepEqual(decreasing_trend([1, 2, 3]), true);\nassert.deepEqual(decreasing_trend([3, 2, 1]), false);"
+  },
+  {
+   "id": "mbpp-671",
+   "name": "set_Right_most_Unset_Bit",
+   "text": "Write a TypeScript function to set the right most unset bit.",
+   "signature": "function set_Right_most_Unset_Bit(n: number): number",
+   "test": "assert.deepEqual(set_Right_most_Unset_Bit(21), 23);\nassert.deepEqual(set_Right_most_Unset_Bit(11), 15);\nassert.deepEqual(set_Right_most_Unset_Bit(15), 15);"
+  },
+  {
+   "id": "mbpp-672",
+   "name": "max_of_three",
+   "text": "Write a function to find maximum of three numbers.",
+   "signature": "function max_of_three(num1: number, num2: number, num3: number): number",
+   "test": "assert.deepEqual(max_of_three(10, 20, 30), 30);\nassert.deepEqual(max_of_three(55, 47, 39), 55);\nassert.deepEqual(max_of_three(10, 49, 30), 49);"
+  },
+  {
+   "id": "mbpp-674",
+   "name": "remove_duplicate",
+   "text": "Write a function to remove duplicate words from a given string using collections module.",
+   "signature": "function remove_duplicate(string: string): string",
+   "test": "assert.deepEqual(remove_duplicate(\"Python Exercises Practice Solution Exercises\"), \"Python Exercises Practice Solution\");\nassert.deepEqual(remove_duplicate(\"Python Exercises Practice Solution Python\"), \"Python Exercises Practice Solution\");\nassert.deepEqual(remove_duplicate(\"Python Exercises Practice Solution Practice\"), \"Python Exercises Practice Solution\");"
+  },
+  {
+   "id": "mbpp-675",
+   "name": "sum_nums",
+   "text": "Write a function to add two integers. however, if the sum is between the given range it will return 20.",
+   "signature": "function sum_nums(x: number, y: number, m: number, n: number): number",
+   "test": "assert.deepEqual(sum_nums(2, 10, 11, 20), 20);\nassert.deepEqual(sum_nums(15, 17, 1, 10), 32);\nassert.deepEqual(sum_nums(10, 15, 5, 30), 20);"
+  },
+  {
+   "id": "mbpp-676",
+   "name": "remove_extra_char",
+   "text": "Write a function to remove everything except alphanumeric characters from the given string by using regex.",
+   "signature": "function remove_extra_char(text1: string): string",
+   "test": "assert.deepEqual(remove_extra_char(\"**//Google Android// - 12. \"), \"GoogleAndroid12\");\nassert.deepEqual(remove_extra_char(\"****//Google Flutter//*** - 36. \"), \"GoogleFlutter36\");\nassert.deepEqual(remove_extra_char(\"**//Google Firebase// - 478. \"), \"GoogleFirebase478\");"
+  },
+  {
+   "id": "mbpp-677",
+   "name": "validity_triangle",
+   "text": "Write a function to check if the triangle is valid or not.",
+   "signature": "function validity_triangle(a: number, b: number, c: number): boolean",
+   "test": "assert.deepEqual(validity_triangle(60, 50, 90), false);\nassert.deepEqual(validity_triangle(45, 75, 60), true);\nassert.deepEqual(validity_triangle(30, 50, 100), true);"
+  },
+  {
+   "id": "mbpp-678",
+   "name": "remove_spaces",
+   "text": "Write a TypeScript function to remove spaces from a given string.",
+   "signature": "function remove_spaces(str1: string): string",
+   "test": "assert.deepEqual(remove_spaces(\"a b c\"), \"abc\");\nassert.deepEqual(remove_spaces(\"1 2 3\"), \"123\");\nassert.deepEqual(remove_spaces(\" b c\"), \"bc\");"
+  },
+  {
+   "id": "mbpp-679",
+   "name": "access_key",
+   "text": "Write a function to access dictionary key\u2019s element by index.",
+   "signature": "function access_key(ditionary: { [key: string]: number }, key: number): string",
+   "test": "assert.deepEqual(access_key({\"physics\": 80, \"math\": 90, \"chemistry\": 86}, 0), \"physics\");\nassert.deepEqual(access_key({\"python\": 10, \"java\": 20, \"C++\": 30}, 2), \"C++\");\nassert.deepEqual(access_key({\"program\": 15, \"computer\": 45}, 1), \"computer\");"
+  },
+  {
+   "id": "mbpp-680",
+   "name": "increasing_trend",
+   "text": "Write a TypeScript function to check whether a sequence of numbers has an increasing trend or not.",
+   "signature": "function increasing_trend(nums: number[]): boolean",
+   "test": "assert.deepEqual(increasing_trend([1, 2, 3, 4]), true);\nassert.deepEqual(increasing_trend([4, 3, 2, 1]), false);\nassert.deepEqual(increasing_trend([0, 1, 4, 9]), true);"
+  },
+  {
+   "id": "mbpp-681",
+   "name": "smallest_Divisor",
+   "text": "Write a TypeScript function to find the smallest prime divisor of a number.",
+   "signature": "function smallest_Divisor(n: number): number",
+   "test": "assert.deepEqual(smallest_Divisor(10), 2);\nassert.deepEqual(smallest_Divisor(25), 5);\nassert.deepEqual(smallest_Divisor(31), 31);"
+  },
+  {
+   "id": "mbpp-682",
+   "name": "mul_list",
+   "text": "Write a function to multiply two arrays using map and lambda function.",
+   "signature": "function mul_list(nums1: number[], nums2: number[]): number[]",
+   "test": "assert.deepEqual(mul_list([1, 2, 3], [4, 5, 6]), [4, 10, 18]);\nassert.deepEqual(mul_list([1, 2], [3, 4]), [3, 8]);\nassert.deepEqual(mul_list([90, 120], [50, 70]), [4500, 8400]);"
+  },
+  {
+   "id": "mbpp-683",
+   "name": "sum_Square",
+   "text": "Write a TypeScript function to check whether the given number can be represented by sum of two squares or not.",
+   "signature": "function sum_Square(n: number): boolean",
+   "test": "assert.deepEqual(sum_Square(25), true);\nassert.deepEqual(sum_Square(24), false);\nassert.deepEqual(sum_Square(17), true);"
+  },
+  {
+   "id": "mbpp-684",
+   "name": "count_Char",
+   "text": "Write a TypeScript function to count occurences of a character in a repeated string.",
+   "signature": "function count_Char(str: string, x: string): number",
+   "test": "assert.deepEqual(count_Char(\"abcac\", \"a\"), 4);\nassert.deepEqual(count_Char(\"abca\", \"c\"), 2);\nassert.deepEqual(count_Char(\"aba\", \"a\"), 7);"
+  },
+  {
+   "id": "mbpp-685",
+   "name": "sum_Of_Primes",
+   "text": "Write a TypeScript function to find sum of prime numbers between 1 to n.",
+   "signature": "function sum_Of_Primes(n: number): number",
+   "test": "assert.deepEqual(sum_Of_Primes(10), 17);\nassert.deepEqual(sum_Of_Primes(20), 77);\nassert.deepEqual(sum_Of_Primes(5), 10);"
+  },
+  {
+   "id": "mbpp-686",
+   "name": "freq_element",
+   "text": "Write a function to find the frequency of each element in the given array.",
+   "signature": "function freq_element(test_tup: [number, number, number, number, number, number, number, number, number] | [number, number, number, number, number, number, number, number, number, number]): string",
+   "test": "assert.deepEqual(freq_element([4, 5, 4, 5, 6, 6, 5, 5, 4]), \"{4: 3, 5: 4, 6: 2}\");\nassert.deepEqual(freq_element([7, 8, 8, 9, 4, 7, 6, 5, 4]), \"{7: 2, 8: 2, 9: 1, 4: 2, 6: 1, 5: 1}\");\nassert.deepEqual(freq_element([1, 4, 3, 1, 4, 5, 2, 6, 2, 7]), \"{1: 2, 4: 2, 3: 1, 5: 1, 2: 2, 6: 1, 7: 1}\");"
+  },
+  {
+   "id": "mbpp-687",
+   "name": "recur_gcd",
+   "text": "Write a function to find the greatest common divisor (gcd) of two integers by using recursion.",
+   "signature": "function recur_gcd(a: number, b: number): number",
+   "test": "assert.deepEqual(recur_gcd(12, 14), 2);\nassert.deepEqual(recur_gcd(13, 17), 1);\nassert.deepEqual(recur_gcd(9, 3), 3);"
+  },
+  {
+   "id": "mbpp-688",
+   "name": "len_complex",
+   "text": "Write a function to get the length of a complex number.",
+   "signature": "function len_complex(a: number, b: number): number",
+   "test": "assert.deepEqual(len_complex(3, 4), 5.0);\nassert.deepEqual(len_complex(9, 10), 13.45362404707371);\nassert.deepEqual(len_complex(7, 9), 11.40175425099138);"
+  },
+  {
+   "id": "mbpp-689",
+   "name": "min_jumps",
+   "text": "## write a function to find the minimum number of jumps to reach the end of the array for the given array of integers where each element represents the max number of steps that can be made forward from that element. > indented block > indented block",
+   "signature": "function min_jumps(arr: number[], n: number): number",
+   "test": "assert.deepEqual(min_jumps([1, 3, 6, 1, 0, 9], 6), 3);\nassert.deepEqual(min_jumps([1, 3, 5, 8, 9, 2, 6, 7, 6, 8, 9], 11), 3);\nassert.deepEqual(min_jumps([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 11), 10);"
+  },
+  {
+   "id": "mbpp-690",
+   "name": "mul_consecutive_nums",
+   "text": "Write a function to multiply consecutive numbers of a given array.",
+   "signature": "function mul_consecutive_nums(nums: number[]): number[]",
+   "test": "assert.deepEqual(mul_consecutive_nums([1, 1, 3, 4, 4, 5, 6, 7]), [1, 3, 12, 16, 20, 30, 42]);\nassert.deepEqual(mul_consecutive_nums([4, 5, 8, 9, 6, 10]), [20, 40, 72, 54, 60]);\nassert.deepEqual(mul_consecutive_nums([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [2, 6, 12, 20, 30, 42, 56, 72, 90]);"
+  },
+  {
+   "id": "mbpp-691",
+   "name": "group_element",
+   "text": "Write a function to group the 1st elements on the basis of 2nd elements in the given array array.",
+   "signature": "function group_element(test_list: [number, number][]): { [key: number]: number[] }",
+   "test": "assert.deepEqual(group_element([[6, 5], [2, 7], [2, 5], [8, 7], [9, 8], [3, 7]]), {\"5\": [6, 2], \"7\": [2, 8, 3], \"8\": [9]});\nassert.deepEqual(group_element([[7, 6], [3, 8], [3, 6], [9, 8], [10, 9], [4, 8]]), {\"6\": [7, 3], \"8\": [3, 9, 4], \"9\": [10]});\nassert.deepEqual(group_element([[8, 7], [4, 9], [4, 7], [10, 9], [11, 10], [5, 9]]), {\"7\": [8, 4], \"9\": [4, 10, 5], \"10\": [11]});"
+  },
+  {
+   "id": "mbpp-692",
+   "name": "last_Two_Digits",
+   "text": "Write a TypeScript function to find the last two digits in factorial of a given number.",
+   "signature": "function last_Two_Digits(N: number): number",
+   "test": "assert.deepEqual(last_Two_Digits(7), 40);\nassert.deepEqual(last_Two_Digits(5), 20);\nassert.deepEqual(last_Two_Digits(2), 2);"
+  },
+  {
+   "id": "mbpp-693",
+   "name": "remove_multiple_spaces",
+   "text": "Write a function to remove multiple spaces in a string by using regex.",
+   "signature": "function remove_multiple_spaces(text1: string): string",
+   "test": "assert.deepEqual(remove_multiple_spaces(\"Google      Assistant\"), \"Google Assistant\");\nassert.deepEqual(remove_multiple_spaces(\"Quad      Core\"), \"Quad Core\");\nassert.deepEqual(remove_multiple_spaces(\"ChromeCast      Built-in\"), \"ChromeCast Built-in\");"
+  },
+  {
+   "id": "mbpp-694",
+   "name": "extract_unique",
+   "text": "Write a function to extract unique values from the given dictionary values.",
+   "signature": "function extract_unique(test_dict: { [key: string]: number[] }): number[]",
+   "test": "assert.deepEqual(extract_unique({\"msm\": [5, 6, 7, 8], \"is\": [10, 11, 7, 5], \"best\": [6, 12, 10, 8], \"for\": [1, 2, 5]}), [1, 2, 5, 6, 7, 8, 10, 11, 12]);\nassert.deepEqual(extract_unique({\"Built\": [7, 1, 9, 4], \"for\": [11, 21, 36, 14, 9], \"ISP\": [4, 1, 21, 39, 47], \"TV\": [1, 32, 38]}), [1, 4, 7, 9, 11, 14, 21, 32, 36, 38, 39, 47]);\nassert.deepEqual(extract_unique({\"F\": [11, 13, 14, 17], \"A\": [12, 11, 15, 18], \"N\": [19, 21, 15, 36], \"G\": [37, 36, 35]}), [11, 12, 13, 14, 15, 17, 18, 19, 21, 35, 36, 37]);"
+  },
+  {
+   "id": "mbpp-696",
+   "name": "zip_list",
+   "text": "Write a function to zip two given arrays of arrays.",
+   "signature": "function zip_list(list1: number[][] | string[][], list2: number[][] | string[][]): number[][] | string[][]",
+   "test": "assert.deepEqual(zip_list([[1, 3], [5, 7], [9, 11]], [[2, 4], [6, 8], [10, 12, 14]]), [[1, 3, 2, 4], [5, 7, 6, 8], [9, 11, 10, 12, 14]]);\nassert.deepEqual(zip_list([[1, 2], [3, 4], [5, 6]], [[7, 8], [9, 10], [11, 12]]), [[1, 2, 7, 8], [3, 4, 9, 10], [5, 6, 11, 12]]);\nassert.deepEqual(zip_list([[\"a\", \"b\"], [\"c\", \"d\"]], [[\"e\", \"f\"], [\"g\", \"h\"]]), [[\"a\", \"b\", \"e\", \"f\"], [\"c\", \"d\", \"g\", \"h\"]]);"
+  },
+  {
+   "id": "mbpp-697",
+   "name": "count_even",
+   "text": "Write a function to find number of even elements in the given array using lambda function.",
+   "signature": "function count_even(array_nums: number[]): number",
+   "test": "assert.deepEqual(count_even([1, 2, 3, 5, 7, 8, 9, 10]), 3);\nassert.deepEqual(count_even([10, 15, 14, 13, -18, 12, -20]), 5);\nassert.deepEqual(count_even([1, 2, 4, 8, 9]), 3);"
+  },
+  {
+   "id": "mbpp-700",
+   "name": "count_range_in_list",
+   "text": "Write a function to count the number of elements in a array which are within a specific range.",
+   "signature": "function count_range_in_list(li: number[] | string[], min: number | string, max: number | string): number",
+   "test": "assert.deepEqual(count_range_in_list([10, 20, 30, 40, 40, 40, 70, 80, 99], 40, 100), 6);\nassert.deepEqual(count_range_in_list([\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"], \"a\", \"e\"), 5);\nassert.deepEqual(count_range_in_list([7, 8, 9, 15, 17, 19, 45], 15, 20), 3);"
+  },
+  {
+   "id": "mbpp-701",
+   "name": "equilibrium_index",
+   "text": "Write a function to find the equilibrium index of the given array.",
+   "signature": "function equilibrium_index(arr: number[]): number",
+   "test": "assert.deepEqual(equilibrium_index([1, 2, 3, 4, 1, 2, 3]), 3);\nassert.deepEqual(equilibrium_index([-7, 1, 5, 2, -4, 3, 0]), 3);\nassert.deepEqual(equilibrium_index([1, 2, 3]), -1);"
+  },
+  {
+   "id": "mbpp-702",
+   "name": "removals",
+   "text": "Write a function to find the minimum number of elements that should be removed such that amax-amin<=k.",
+   "signature": "function removals(arr: number[], n: number, k: number): number",
+   "test": "assert.deepEqual(removals([1, 3, 4, 9, 10, 11, 12, 17, 20], 9, 4), 5);\nassert.deepEqual(removals([1, 5, 6, 2, 8], 5, 2), 3);\nassert.deepEqual(removals([1, 2, 3, 4, 5, 6], 6, 3), 2);"
+  },
+  {
+   "id": "mbpp-703",
+   "name": "is_key_present",
+   "text": "Write a function to check whether the given key is present in the dictionary or not.",
+   "signature": "function is_key_present(d: { [key: number]: number }, x: number): boolean",
+   "test": "assert.deepEqual(is_key_present({\"1\": 10, \"2\": 20, \"3\": 30, \"4\": 40, \"5\": 50, \"6\": 60}, 5), true);\nassert.deepEqual(is_key_present({\"1\": 10, \"2\": 20, \"3\": 30, \"4\": 40, \"5\": 50, \"6\": 60}, 6), true);\nassert.deepEqual(is_key_present({\"1\": 10, \"2\": 20, \"3\": 30, \"4\": 40, \"5\": 50, \"6\": 60}, 10), false);"
+  },
+  {
+   "id": "mbpp-704",
+   "name": "harmonic_sum",
+   "text": "Write a function to calculate the harmonic sum of n-1.",
+   "signature": "function harmonic_sum(n: number): number",
+   "test": "assert.deepEqual(harmonic_sum(10), 2.9289682539682538);\nassert.deepEqual(harmonic_sum(4), 2.083333333333333);\nassert.deepEqual(harmonic_sum(7), 2.5928571428571425);"
+  },
+  {
+   "id": "mbpp-706",
+   "name": "is_subset",
+   "text": "Write a function to find whether an array is subset of another array.",
+   "signature": "function is_subset(arr1: number[], m: number, arr2: number[], n: number): boolean",
+   "test": "assert.deepEqual(is_subset([11, 1, 13, 21, 3, 7], 6, [11, 3, 7, 1], 4), true);\nassert.deepEqual(is_subset([1, 2, 3, 4, 5, 6], 6, [1, 2, 4], 3), true);\nassert.deepEqual(is_subset([10, 5, 2, 23, 19], 5, [19, 5, 3], 3), false);"
+  },
+  {
+   "id": "mbpp-708",
+   "name": "Convert",
+   "text": "Write a TypeScript function to convert a string to a array.",
+   "signature": "function Convert(string: string): string[]",
+   "test": "assert.deepEqual(Convert(\"python program\"), [\"python\", \"program\"]);\nassert.deepEqual(Convert(\"Data Analysis\"), [\"Data\", \"Analysis\"]);\nassert.deepEqual(Convert(\"Hadoop Training\"), [\"Hadoop\", \"Training\"]);"
+  },
+  {
+   "id": "mbpp-709",
+   "name": "get_unique",
+   "text": "Write a function to count unique keys for each value present in the array.",
+   "signature": "function get_unique(test_list: [number, number][]): string",
+   "test": "assert.deepEqual(get_unique([[3, 4], [1, 2], [2, 4], [8, 2], [7, 2], [8, 1], [9, 1], [8, 4], [10, 4]]), \"{4: 4, 2: 3, 1: 2}\");\nassert.deepEqual(get_unique([[4, 5], [2, 3], [3, 5], [9, 3], [8, 3], [9, 2], [10, 2], [9, 5], [11, 5]]), \"{5: 4, 3: 3, 2: 2}\");\nassert.deepEqual(get_unique([[6, 5], [3, 4], [2, 6], [11, 1], [8, 22], [8, 11], [4, 3], [14, 3], [11, 6]]), \"{5: 1, 4: 1, 6: 2, 1: 1, 22: 1, 11: 1, 3: 2}\");"
+  },
+  {
+   "id": "mbpp-710",
+   "name": "front_and_rear",
+   "text": "Write a function to access the initial and last data of the given array record.",
+   "signature": "function front_and_rear(test_tup: [number, number, number, number, number]): [number, number]",
+   "test": "assert.deepEqual(front_and_rear([10, 4, 5, 6, 7]), [10, 7]);\nassert.deepEqual(front_and_rear([1, 2, 3, 4, 5]), [1, 5]);\nassert.deepEqual(front_and_rear([6, 7, 8, 9, 10]), [6, 10]);"
+  },
+  {
+   "id": "mbpp-711",
+   "name": "product_Equal",
+   "text": "Write a TypeScript function to check whether the product of digits of a number at even and odd places is equal or not.",
+   "signature": "function product_Equal(n: number): boolean",
+   "test": "assert.deepEqual(product_Equal(2841), true);\nassert.deepEqual(product_Equal(1234), false);\nassert.deepEqual(product_Equal(1212), false);"
+  },
+  {
+   "id": "mbpp-712",
+   "name": "remove_duplicate",
+   "text": "Write a function to remove duplicates from a array of arrays.",
+   "signature": "function remove_duplicate(list1: number[][] | string[] | number[]): number[][] | string[] | number[]",
+   "test": "assert.deepEqual(remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]]), [[10, 20], [30, 56, 25], [33], [40]]);\nassert.deepEqual(remove_duplicate([\"a\", \"b\", \"a\", \"c\", \"c\"]), [\"a\", \"b\", \"c\"]);\nassert.deepEqual(remove_duplicate([1, 3, 5, 6, 3, 5, 6, 1]), [1, 3, 5, 6]);"
+  },
+  {
+   "id": "mbpp-713",
+   "name": "check_valid",
+   "text": "Write a function to check if the given array contains all valid values or not.",
+   "signature": "function check_valid(test_tup: [boolean, boolean, boolean, boolean]): boolean",
+   "test": "assert.deepEqual(check_valid([true, true, true, true]), true);\nassert.deepEqual(check_valid([true, false, true, true]), false);\nassert.deepEqual(check_valid([true, true, true, true]), true);"
+  },
+  {
+   "id": "mbpp-714",
+   "name": "count_Fac",
+   "text": "Write a TypeScript function to count the number of distinct power of prime factor of given number.",
+   "signature": "function count_Fac(n: number): number",
+   "test": "assert.deepEqual(count_Fac(24), 3);\nassert.deepEqual(count_Fac(12), 2);\nassert.deepEqual(count_Fac(4), 1);"
+  },
+  {
+   "id": "mbpp-715",
+   "name": "str_to_tuple",
+   "text": "Write a function to convert the given string of integers into a array.",
+   "signature": "function str_to_tuple(test_str: string): [number, number, number, number, number] | [number, number, number, number, number, number]",
+   "test": "assert.deepEqual(str_to_tuple(\"1, -5, 4, 6, 7\"), [1, -5, 4, 6, 7]);\nassert.deepEqual(str_to_tuple(\"1, 2, 3, 4, 5\"), [1, 2, 3, 4, 5]);\nassert.deepEqual(str_to_tuple(\"4, 6, 9, 11, 13, 14\"), [4, 6, 9, 11, 13, 14]);"
+  },
+  {
+   "id": "mbpp-716",
+   "name": "rombus_perimeter",
+   "text": "Write a function to find the perimeter of a rombus.",
+   "signature": "function rombus_perimeter(a: number): number",
+   "test": "assert.deepEqual(rombus_perimeter(10), 40);\nassert.deepEqual(rombus_perimeter(5), 20);\nassert.deepEqual(rombus_perimeter(4), 16);"
+  },
+  {
+   "id": "mbpp-717",
+   "name": "sd_calc",
+   "text": "Write a function to calculate the standard deviation.",
+   "signature": "function sd_calc(data: number[]): number",
+   "test": "assert.deepEqual(sd_calc([4, 2, 5, 8, 6]), 2.23606797749979);\nassert.deepEqual(sd_calc([1, 2, 3, 4, 5, 6, 7]), 2.160246899469287);\nassert.deepEqual(sd_calc([5, 9, 10, 15, 6, 4]), 4.070217029430577);"
+  },
+  {
+   "id": "mbpp-718",
+   "name": "alternate_elements",
+   "text": "Write a function to create a array taking alternate elements from another given array.",
+   "signature": "function alternate_elements(list1: string[] | number[]): string[] | number[]",
+   "test": "assert.deepEqual(alternate_elements([\"red\", \"black\", \"white\", \"green\", \"orange\"]), [\"red\", \"white\", \"orange\"]);\nassert.deepEqual(alternate_elements([2, 0, 3, 4, 0, 2, 8, 3, 4, 2]), [2, 3, 0, 8, 4]);\nassert.deepEqual(alternate_elements([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [1, 3, 5, 7, 9]);"
+  },
+  {
+   "id": "mbpp-719",
+   "name": "text_match",
+   "text": "Write a function that matches a string that has an a followed by zero or more b's.",
+   "signature": "function text_match(text: string): string",
+   "test": "assert.deepEqual(text_match(\"ac\"), \"Found a match!\");\nassert.deepEqual(text_match(\"dc\"), \"Not matched!\");\nassert.deepEqual(text_match(\"abba\"), \"Found a match!\");"
+  },
+  {
+   "id": "mbpp-722",
+   "name": "filter_data",
+   "text": "Write a function to filter the height and width of students which are stored in a dictionary.",
+   "signature": "function filter_data(students: { [key: string]: [number, number] }, h: number, w: number): { [key: string]: [number, number] }",
+   "test": "assert.deepEqual(filter_data({\"Cierra Vega\": [6.2, 70], \"Alden Cantrell\": [5.9, 65], \"Kierra Gentry\": [6.0, 68], \"Pierre Cox\": [5.8, 66]}, 6.0, 70), {\"Cierra Vega\": [6.2, 70]});\nassert.deepEqual(filter_data({\"Cierra Vega\": [6.2, 70], \"Alden Cantrell\": [5.9, 65], \"Kierra Gentry\": [6.0, 68], \"Pierre Cox\": [5.8, 66]}, 5.9, 67), {\"Cierra Vega\": [6.2, 70], \"Kierra Gentry\": [6.0, 68]});\nassert.deepEqual(filter_data({\"Cierra Vega\": [6.2, 70], \"Alden Cantrell\": [5.9, 65], \"Kierra Gentry\": [6.0, 68], \"Pierre Cox\": [5.8, 66]}, 5.7, 64), {\"Cierra Vega\": [6.2, 70], \"Alden Cantrell\": [5.9, 65], \"Kierra Gentry\": [6.0, 68], \"Pierre Cox\": [5.8, 66]});"
+  },
+  {
+   "id": "mbpp-727",
+   "name": "remove_char",
+   "text": "Write a function to remove all characters except letters and numbers using regex",
+   "signature": "function remove_char(S: string): string",
+   "test": "assert.deepEqual(remove_char(\"123abcjw:, .@! eiw\"), \"123abcjweiw\");\nassert.deepEqual(remove_char(\"Hello1234:, ! Howare33u\"), \"Hello1234Howare33u\");\nassert.deepEqual(remove_char(\"Cool543Triks@:, Make@987Trips\"), \"Cool543TriksMake987Trips\");"
+  },
+  {
+   "id": "mbpp-729",
+   "name": "add_list",
+   "text": "Write a function to add two arrays using map and lambda function.",
+   "signature": "function add_list(nums1: number[], nums2: number[]): number[]",
+   "test": "assert.deepEqual(add_list([1, 2, 3], [4, 5, 6]), [5, 7, 9]);\nassert.deepEqual(add_list([1, 2], [3, 4]), [4, 6]);\nassert.deepEqual(add_list([10, 20], [50, 70]), [60, 90]);"
+  },
+  {
+   "id": "mbpp-768",
+   "name": "check_Odd_Parity",
+   "text": "Write a TypeScript function to check for odd parity of a given number.",
+   "signature": "function check_Odd_Parity(x: number): boolean",
+   "test": "assert.deepEqual(check_Odd_Parity(13), true);\nassert.deepEqual(check_Odd_Parity(21), true);\nassert.deepEqual(check_Odd_Parity(18), false);"
+  },
+  {
+   "id": "mbpp-774",
+   "name": "check_email",
+   "text": "Write a function to check if the string is a valid email address or not using regex.",
+   "signature": "function check_email(email: string): string",
+   "test": "assert.deepEqual(check_email(\"ankitrai326@gmail.com\"), \"Valid Email\");\nassert.deepEqual(check_email(\"my.ownsite@ourearth.org\"), \"Valid Email\");\nassert.deepEqual(check_email(\"ankitaoie326.com\"), \"Invalid Email\");"
+  },
+  {
+   "id": "mbpp-789",
+   "name": "perimeter_polygon",
+   "text": "Write a function to calculate the perimeter of a regular polygon.",
+   "signature": "function perimeter_polygon(s: number, l: number): number",
+   "test": "assert.deepEqual(perimeter_polygon(4, 20), 80);\nassert.deepEqual(perimeter_polygon(10, 15), 150);\nassert.deepEqual(perimeter_polygon(9, 7), 63);"
+  },
+  {
+   "id": "mbpp-795",
+   "name": "cheap_items",
+   "text": "Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.",
+   "signature": "function cheap_items(items: ({ [key: string]: string | number })[], n: number): ({ [key: string]: string | number })[]",
+   "test": "assert.deepEqual(cheap_items([{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}], 1), [{\"name\": \"Item-1\", \"price\": 101.1}]);\nassert.deepEqual(cheap_items([{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}], 2), [{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}]);\nassert.deepEqual(cheap_items([{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}, {\"name\": \"Item-3\", \"price\": 45.09}, {\"name\": \"Item-4\", \"price\": 22.75}], 1), [{\"name\": \"Item-4\", \"price\": 22.75}]);"
+  },
+  {
+   "id": "mbpp-798",
+   "name": "_sum",
+   "text": "Write a TypeScript function to find the sum of an array.",
+   "signature": "function _sum(arr: number[]): number",
+   "test": "assert.deepEqual(_sum([1, 2, 3]), 6);\nassert.deepEqual(_sum([15, 12, 13, 10]), 50);\nassert.deepEqual(_sum([0, 1, 2]), 3);"
+  },
+  {
+   "id": "mbpp-810",
+   "name": "count_variable",
+   "text": "Write a function to iterate over elements repeating each as many times as its count.",
+   "signature": "function count_variable(a: number, b: number, c: number, d: number): string[]",
+   "test": "assert.deepEqual(count_variable(4, 2, 0, -2), [\"p\", \"p\", \"p\", \"p\", \"q\", \"q\"]);\nassert.deepEqual(count_variable(0, 1, 2, 3), [\"q\", \"r\", \"r\", \"s\", \"s\", \"s\"]);\nassert.deepEqual(count_variable(11, 15, 12, 23), [\"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"r\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\", \"s\"]);"
+  },
+  {
+   "id": "mbpp-811",
+   "name": "check_identical",
+   "text": "Write a function to check if two arrays of arrays are identical or not.",
+   "signature": "function check_identical(test_list1: [number, number][], test_list2: [number, number][]): boolean",
+   "test": "assert.deepEqual(check_identical([[10, 4], [2, 5]], [[10, 4], [2, 5]]), true);\nassert.deepEqual(check_identical([[1, 2], [3, 7]], [[12, 14], [12, 45]]), false);\nassert.deepEqual(check_identical([[2, 14], [12, 25]], [[2, 14], [12, 25]]), true);"
+  },
+  {
+   "id": "mbpp-812",
+   "name": "road_rd",
+   "text": "Write a function to abbreviate 'road' as 'rd.' in a given string.",
+   "signature": "function road_rd(street: string): string",
+   "test": "assert.deepEqual(road_rd(\"ravipadu Road\"), \"ravipadu Rd.\");\nassert.deepEqual(road_rd(\"palnadu Road\"), \"palnadu Rd.\");\nassert.deepEqual(road_rd(\"eshwar enclave Road\"), \"eshwar enclave Rd.\");"
+  },
+  {
+   "id": "mbpp-813",
+   "name": "string_length",
+   "text": "Write a function to find length of the string.",
+   "signature": "function string_length(str1: string): number",
+   "test": "assert.deepEqual(string_length(\"python\"), 6);\nassert.deepEqual(string_length(\"program\"), 7);\nassert.deepEqual(string_length(\"language\"), 8);"
+  },
+  {
+   "id": "mbpp-814",
+   "name": "rombus_area",
+   "text": "Write a function to find the area of a rombus.",
+   "signature": "function rombus_area(p: number, q: number): number",
+   "test": "assert.deepEqual(rombus_area(10, 20), 100);\nassert.deepEqual(rombus_area(10, 5), 25);\nassert.deepEqual(rombus_area(4, 2), 4);"
+  },
+  {
+   "id": "mbpp-815",
+   "name": "sort_by_dnf",
+   "text": "Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.",
+   "signature": "function sort_by_dnf(arr: number[], n: number): number[]",
+   "test": "assert.deepEqual(sort_by_dnf([1, 2, 0, 1, 0, 1, 2, 1, 1], 9), [0, 0, 1, 1, 1, 1, 1, 2, 2]);\nassert.deepEqual(sort_by_dnf([1, 0, 0, 1, 2, 1, 2, 2, 1, 0], 10), [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]);\nassert.deepEqual(sort_by_dnf([2, 2, 1, 0, 0, 0, 1, 1, 2, 1], 10), [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]);"
+  },
+  {
+   "id": "mbpp-816",
+   "name": "clear_tuple",
+   "text": "Write a function to clear the values of the given arrays.",
+   "signature": "function clear_tuple(test_tup: [number, number, number, number, number]): []",
+   "test": "assert.deepEqual(clear_tuple([1, 5, 3, 6, 8]), []);\nassert.deepEqual(clear_tuple([2, 1, 4, 5, 6]), []);\nassert.deepEqual(clear_tuple([3, 2, 5, 6, 8]), []);"
+  },
+  {
+   "id": "mbpp-817",
+   "name": "div_of_nums",
+   "text": "Write a function to find numbers divisible by m or n from a array of numbers using lambda function.",
+   "signature": "function div_of_nums(nums: number[], m: number, n: number): number[]",
+   "test": "assert.deepEqual(div_of_nums([19, 65, 57, 39, 152, 639, 121, 44, 90, 190], 19, 13), [19, 65, 57, 39, 152, 190]);\nassert.deepEqual(div_of_nums([1, 2, 3, 5, 7, 8, 10], 2, 5), [2, 5, 8, 10]);\nassert.deepEqual(div_of_nums([10, 15, 14, 13, 18, 12, 20], 10, 5), [10, 15, 20]);"
+  },
+  {
+   "id": "mbpp-818",
+   "name": "lower_ctr",
+   "text": "Write a TypeScript function to count lower case letters in a given string.",
+   "signature": "function lower_ctr(str: string): number",
+   "test": "assert.deepEqual(lower_ctr(\"abc\"), 3);\nassert.deepEqual(lower_ctr(\"string\"), 6);\nassert.deepEqual(lower_ctr(\"Python\"), 5);"
+  },
+  {
+   "id": "mbpp-819",
+   "name": "count_duplic",
+   "text": "Write a function to count the frequency of consecutive duplicate elements in a given array of numbers.",
+   "signature": "function count_duplic(lists: number[]): [number[], number[]]",
+   "test": "assert.deepEqual(count_duplic([1, 2, 2, 2, 4, 4, 4, 5, 5, 5, 5]), [[1, 2, 4, 5], [1, 3, 3, 4]]);\nassert.deepEqual(count_duplic([2, 2, 3, 1, 2, 6, 7, 9]), [[2, 3, 1, 2, 6, 7, 9], [2, 1, 1, 1, 1, 1, 1]]);\nassert.deepEqual(count_duplic([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12]), [[2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]);"
+  },
+  {
+   "id": "mbpp-820",
+   "name": "check_monthnum_number",
+   "text": "Write a function to check whether the given month number contains 28 days or not.",
+   "signature": "function check_monthnum_number(monthnum1: number): boolean",
+   "test": "assert.deepEqual(check_monthnum_number(2), true);\nassert.deepEqual(check_monthnum_number(1), false);\nassert.deepEqual(check_monthnum_number(3), false);"
+  },
+  {
+   "id": "mbpp-821",
+   "name": "merge_dictionaries",
+   "text": "Write a function to merge two dictionaries into a single expression.",
+   "signature": "function merge_dictionaries(dict1: { [key: string]: string }, dict2: { [key: string]: string }): { [key: string]: string }",
+   "test": "assert.deepEqual(merge_dictionaries({\"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\"}, {\"G\": \"Green\", \"W\": \"White\"}), {\"B\": \"Black\", \"R\": \"Red\", \"P\": \"Pink\", \"G\": \"Green\", \"W\": \"White\"});\nassert.deepEqual(merge_dictionaries({\"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\"}, {\"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\"}), {\"O\": \"Orange\", \"P\": \"Pink\", \"B\": \"Black\", \"W\": \"White\", \"R\": \"Red\"});\nassert.deepEqual(merge_dictionaries({\"G\": \"Green\", \"W\": \"White\"}, {\"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\"}), {\"W\": \"White\", \"O\": \"Orange\", \"G\": \"Green\", \"B\": \"Black\"});"
+  },
+  {
+   "id": "mbpp-822",
+   "name": "pass_validity",
+   "text": "Write a function to return true if the password is valid.",
+   "signature": "function pass_validity(p: string): boolean",
+   "test": "assert.deepEqual(pass_validity(\"password\"), false);\nassert.deepEqual(pass_validity(\"Password@10\"), true);\nassert.deepEqual(pass_validity(\"password@10\"), false);"
+  },
+  {
+   "id": "mbpp-823",
+   "name": "check_substring",
+   "text": "Write a function to check if the given string starts with a substring using regex.",
+   "signature": "function check_substring(string: string, sample: string): string",
+   "test": "assert.deepEqual(check_substring(\"dreams for dreams makes life fun\", \"makes\"), \"string doesnt start with the given substring\");\nassert.deepEqual(check_substring(\"Hi there how are you Hi alex\", \"Hi\"), \"string starts with the given substring\");\nassert.deepEqual(check_substring(\"Its been a long day\", \"been\"), \"string doesnt start with the given substring\");"
+  },
+  {
+   "id": "mbpp-824",
+   "name": "remove_even",
+   "text": "Write a TypeScript function to remove even numbers from a given array.",
+   "signature": "function remove_even(l: number[]): number[]",
+   "test": "assert.deepEqual(remove_even([1, 3, 5, 2]), [1, 3, 5]);\nassert.deepEqual(remove_even([5, 6, 7]), [5, 7]);\nassert.deepEqual(remove_even([1, 2, 3, 4]), [1, 3]);"
+  },
+  {
+   "id": "mbpp-825",
+   "name": "access_elements",
+   "text": "Write a TypeScript function to access multiple elements of specified index from a given array.",
+   "signature": "function access_elements(nums: number[], list_index: number[]): number[]",
+   "test": "assert.deepEqual(access_elements([2, 3, 8, 4, 7, 9], [0, 3, 5]), [2, 4, 9]);\nassert.deepEqual(access_elements([1, 2, 3, 4, 5], [1, 2]), [2, 3]);\nassert.deepEqual(access_elements([1, 0, 2, 3], [0, 1]), [1, 0]);"
+  },
+  {
+   "id": "mbpp-826",
+   "name": "check_Type_Of_Triangle",
+   "text": "Write a TypeScript function to find the type of triangle from the given sides.",
+   "signature": "function check_Type_Of_Triangle(a: number, b: number, c: number): string",
+   "test": "assert.deepEqual(check_Type_Of_Triangle(1, 2, 3), \"Obtuse-angled Triangle\");\nassert.deepEqual(check_Type_Of_Triangle(2, 2, 2), \"Acute-angled Triangle\");\nassert.deepEqual(check_Type_Of_Triangle(1, 0, 1), \"Right-angled Triangle\");"
+  },
+  {
+   "id": "mbpp-827",
+   "name": "sum_column",
+   "text": "Write a function to sum a specific column of a array in a given array of arrays.",
+   "signature": "function sum_column(list1: number[][], C: number): number",
+   "test": "assert.deepEqual(sum_column([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]], 0), 12);\nassert.deepEqual(sum_column([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]], 1), 15);\nassert.deepEqual(sum_column([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]], 3), 9);"
+  },
+  {
+   "id": "mbpp-828",
+   "name": "count_alpha_dig_spl",
+   "text": "Write a function to count alphabets,digits and special charactes in a given string.",
+   "signature": "function count_alpha_dig_spl(string: string): [number, number, number]",
+   "test": "assert.deepEqual(count_alpha_dig_spl(\"abc!@#123\"), [3, 3, 3]);\nassert.deepEqual(count_alpha_dig_spl(\"dgsuy@#$%&1255\"), [5, 4, 5]);\nassert.deepEqual(count_alpha_dig_spl(\"fjdsif627348#%$^&\"), [6, 6, 5]);"
+  },
+  {
+   "id": "mbpp-829",
+   "name": "second_frequent",
+   "text": "Write a function to find out the second most repeated (or frequent) string in the given sequence.",
+   "signature": "function second_frequent(input: string[]): string",
+   "test": "assert.deepEqual(second_frequent([\"aaa\", \"bbb\", \"ccc\", \"bbb\", \"aaa\", \"aaa\"]), \"bbb\");\nassert.deepEqual(second_frequent([\"abc\", \"bcd\", \"abc\", \"bcd\", \"bcd\", \"bcd\"]), \"abc\");\nassert.deepEqual(second_frequent([\"cdma\", \"gsm\", \"hspa\", \"gsm\", \"cdma\", \"cdma\"]), \"gsm\");"
+  },
+  {
+   "id": "mbpp-830",
+   "name": "round_up",
+   "text": "Write a function to round up a number to specific digits.",
+   "signature": "function round_up(a: number, digits: number): number",
+   "test": "assert.deepEqual(round_up(123.01247, 0), 124);\nassert.deepEqual(round_up(123.01247, 1), 123.1);\nassert.deepEqual(round_up(123.01247, 2), 123.02);"
+  },
+  {
+   "id": "mbpp-832",
+   "name": "extract_max",
+   "text": "Write a function to extract the maximum numeric value from a string by using regex.",
+   "signature": "function extract_max(input: string): number",
+   "test": "assert.deepEqual(extract_max(\"100klh564abc365bg\"), 564);\nassert.deepEqual(extract_max(\"hello300how546mer231\"), 546);\nassert.deepEqual(extract_max(\"its233beenalong343journey234\"), 343);"
+  },
+  {
+   "id": "mbpp-833",
+   "name": "get_key",
+   "text": "Write a function to get dictionary keys as a array.",
+   "signature": "function get_key(dict: { [key: number]: string }): number[]",
+   "test": "assert.deepEqual(get_key({\"1\": \"python\", \"2\": \"java\"}), [1, 2]);\nassert.deepEqual(get_key({\"10\": \"red\", \"20\": \"blue\", \"30\": \"black\"}), [10, 20, 30]);\nassert.deepEqual(get_key({\"27\": \"language\", \"39\": \"java\", \"44\": \"little\"}), [27, 39, 44]);"
+  },
+  {
+   "id": "mbpp-834",
+   "name": "generate_matrix",
+   "text": "Write a function to generate a square matrix filled with elements from 1 to n raised to the power of 2 in spiral order.",
+   "signature": "function generate_matrix(n: number): number[][]",
+   "test": "assert.deepEqual(generate_matrix(3), [[1, 2, 3], [8, 9, 4], [7, 6, 5]]);\nassert.deepEqual(generate_matrix(2), [[1, 2], [4, 3]]);\nassert.deepEqual(generate_matrix(7), [[1, 2, 3, 4, 5, 6, 7], [24, 25, 26, 27, 28, 29, 8], [23, 40, 41, 42, 43, 30, 9], [22, 39, 48, 49, 44, 31, 10], [21, 38, 47, 46, 45, 32, 11], [20, 37, 36, 35, 34, 33, 12], [19, 18, 17, 16, 15, 14, 13]]);"
+  },
+  {
+   "id": "mbpp-835",
+   "name": "slope",
+   "text": "Write a TypeScript function to find the slope of a line.",
+   "signature": "function slope(x1: number, y1: number, x2: number, y2: number): number",
+   "test": "assert.deepEqual(slope(4, 2, 2, 5), -1.5);\nassert.deepEqual(slope(2, 4, 4, 6), 1);\nassert.deepEqual(slope(1, 2, 4, 2), 0);"
+  },
+  {
+   "id": "mbpp-839",
+   "name": "sort_tuple",
+   "text": "Write a function to sort the arrays alphabetically by the first item of each array.",
+   "signature": "function sort_tuple(tup: ([string, number] | [string, string])[]): ([string, number] | [string, string])[]",
+   "test": "assert.deepEqual(sort_tuple([[\"Amana\", 28], [\"Zenat\", 30], [\"Abhishek\", 29], [\"Nikhil\", 21], [\"B\", \"C\"]]), [[\"Abhishek\", 29], [\"Amana\", 28], [\"B\", \"C\"], [\"Nikhil\", 21], [\"Zenat\", 30]]);\nassert.deepEqual(sort_tuple([[\"aaaa\", 28], [\"aa\", 30], [\"bab\", 29], [\"bb\", 21], [\"csa\", \"C\"]]), [[\"aa\", 30], [\"aaaa\", 28], [\"bab\", 29], [\"bb\", 21], [\"csa\", \"C\"]]);\nassert.deepEqual(sort_tuple([[\"Sarala\", 28], [\"Ayesha\", 30], [\"Suman\", 29], [\"Sai\", 21], [\"G\", \"H\"]]), [[\"Ayesha\", 30], [\"G\", \"H\"], [\"Sai\", 21], [\"Sarala\", 28], [\"Suman\", 29]]);"
+  },
+  {
+   "id": "mbpp-840",
+   "name": "Check_Solution",
+   "text": "Write a TypeScript function to check whether the roots of a quadratic equation are numerically equal but opposite in sign or not.",
+   "signature": "function Check_Solution(a: number, b: number, c: number): string",
+   "test": "assert.deepEqual(Check_Solution(2, 0, -1), \"Yes\");\nassert.deepEqual(Check_Solution(1, -5, 6), \"No\");\nassert.deepEqual(Check_Solution(2, 0, 2), \"Yes\");"
+  },
+  {
+   "id": "mbpp-841",
+   "name": "get_inv_count",
+   "text": "Write a function to count the number of inversions in the given array.",
+   "signature": "function get_inv_count(arr: number[], n: number): number",
+   "test": "assert.deepEqual(get_inv_count([1, 20, 6, 4, 5], 5), 5);\nassert.deepEqual(get_inv_count([8, 4, 2, 1], 4), 6);\nassert.deepEqual(get_inv_count([3, 1, 2], 3), 2);"
+  },
+  {
+   "id": "mbpp-842",
+   "name": "get_odd_occurence",
+   "text": "Write a function to find the number which occurs for odd number of times in the given array.",
+   "signature": "function get_odd_occurence(arr: number[], arr_size: number): number",
+   "test": "assert.deepEqual(get_odd_occurence([2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2], 13), 5);\nassert.deepEqual(get_odd_occurence([1, 2, 3, 2, 3, 1, 3], 7), 3);\nassert.deepEqual(get_odd_occurence([5, 7, 2, 7, 5, 2, 5], 7), 5);"
+  },
+  {
+   "id": "mbpp-843",
+   "name": "nth_super_ugly_number",
+   "text": "Write a function to find the nth super ugly number from a given prime array of size k using heap queue algorithm.",
+   "signature": "function nth_super_ugly_number(n: number, primes: number[]): number",
+   "test": "assert.deepEqual(nth_super_ugly_number(12, [2, 7, 13, 19]), 32);\nassert.deepEqual(nth_super_ugly_number(10, [2, 7, 13, 19]), 26);\nassert.deepEqual(nth_super_ugly_number(100, [2, 7, 13, 19]), 5408);"
+  },
+  {
+   "id": "mbpp-844",
+   "name": "get_Number",
+   "text": "Write a TypeScript function to find the kth element in an array containing odd elements first and then even elements.",
+   "signature": "function get_Number(n: number, k: number): number",
+   "test": "assert.deepEqual(get_Number(8, 5), 2);\nassert.deepEqual(get_Number(7, 2), 3);\nassert.deepEqual(get_Number(5, 2), 3);"
+  },
+  {
+   "id": "mbpp-845",
+   "name": "find_Digits",
+   "text": "Write a TypeScript function to count the number of digits in factorial of a given number.",
+   "signature": "function find_Digits(n: number): number",
+   "test": "assert.deepEqual(find_Digits(7), 4);\nassert.deepEqual(find_Digits(5), 3);\nassert.deepEqual(find_Digits(4), 2);"
+  },
+  {
+   "id": "mbpp-846",
+   "name": "find_platform",
+   "text": "Write a function to find the minimum number of platforms required for a railway/bus station.",
+   "signature": "function find_platform(arr: number[], dep: number[], n: number): number",
+   "test": "assert.deepEqual(find_platform([900, 940, 950, 1100, 1500, 1800], [910, 1200, 1120, 1130, 1900, 2000], 6), 3);\nassert.deepEqual(find_platform([100, 200, 300, 400], [700, 800, 900, 1000], 4), 4);\nassert.deepEqual(find_platform([5, 6, 7, 8], [4, 3, 2, 1], 4), 1);"
+  },
+  {
+   "id": "mbpp-847",
+   "name": "lcopy",
+   "text": "Write a TypeScript function to copy a array from a singleton array.",
+   "signature": "function lcopy(xs: number[]): number[]",
+   "test": "assert.deepEqual(lcopy([1, 2, 3]), [1, 2, 3]);\nassert.deepEqual(lcopy([4, 8, 2, 10, 15, 18]), [4, 8, 2, 10, 15, 18]);\nassert.deepEqual(lcopy([4, 5, 6]), [4, 5, 6]);"
+  },
+  {
+   "id": "mbpp-848",
+   "name": "area_trapezium",
+   "text": "Write a function to find the area of a trapezium.",
+   "signature": "function area_trapezium(base1: number, base2: number, height: number): number",
+   "test": "assert.deepEqual(area_trapezium(6, 9, 4), 30);\nassert.deepEqual(area_trapezium(10, 20, 30), 450);\nassert.deepEqual(area_trapezium(15, 25, 35), 700);"
+  },
+  {
+   "id": "mbpp-849",
+   "name": "Sum",
+   "text": "Write a TypeScript function to find sum of all prime divisors of a given number.",
+   "signature": "function Sum(N: number): number",
+   "test": "assert.deepEqual(Sum(60), 10);\nassert.deepEqual(Sum(39), 16);\nassert.deepEqual(Sum(40), 7);"
+  },
+  {
+   "id": "mbpp-850",
+   "name": "is_triangleexists",
+   "text": "Write a function to check if a triangle of positive area is possible with the given angles.",
+   "signature": "function is_triangleexists(a: number, b: number, c: number): boolean",
+   "test": "assert.deepEqual(is_triangleexists(50, 60, 70), true);\nassert.deepEqual(is_triangleexists(90, 45, 45), true);\nassert.deepEqual(is_triangleexists(150, 30, 70), false);"
+  },
+  {
+   "id": "mbpp-851",
+   "name": "Sum_of_Inverse_Divisors",
+   "text": "Write a TypeScript function to find sum of inverse of divisors.",
+   "signature": "function Sum_of_Inverse_Divisors(N: number, Sum: number): number",
+   "test": "assert.deepEqual(Sum_of_Inverse_Divisors(6, 12), 2);\nassert.deepEqual(Sum_of_Inverse_Divisors(9, 13), 1.44);\nassert.deepEqual(Sum_of_Inverse_Divisors(1, 4), 4);"
+  },
+  {
+   "id": "mbpp-852",
+   "name": "remove_negs",
+   "text": "Write a TypeScript function to remove negative numbers from a array.",
+   "signature": "function remove_negs(num_list: number[]): number[]",
+   "test": "assert.deepEqual(remove_negs([1, -2, 3, -4]), [1, 3]);\nassert.deepEqual(remove_negs([1, 2, 3, -4]), [1, 2, 3]);\nassert.deepEqual(remove_negs([4, 5, -6, 7, -8]), [4, 5, 7]);"
+  },
+  {
+   "id": "mbpp-853",
+   "name": "sum_of_odd_Factors",
+   "text": "Write a TypeScript function to find sum of odd factors of a number.",
+   "signature": "function sum_of_odd_Factors(n: number): number",
+   "test": "assert.deepEqual(sum_of_odd_Factors(30), 24);\nassert.deepEqual(sum_of_odd_Factors(18), 13);\nassert.deepEqual(sum_of_odd_Factors(2), 1);"
+  },
+  {
+   "id": "mbpp-854",
+   "name": "raw_heap",
+   "text": "Write a function which accepts an arbitrary array and converts it to a heap using heap queue algorithm.",
+   "signature": "function raw_heap(rawheap: number[]): number[]",
+   "test": "assert.deepEqual(raw_heap([25, 44, 68, 21, 39, 23, 89]), [21, 25, 23, 44, 39, 68, 89]);\nassert.deepEqual(raw_heap([25, 35, 22, 85, 14, 65, 75, 25, 58]), [14, 25, 22, 25, 35, 65, 75, 85, 58]);\nassert.deepEqual(raw_heap([4, 5, 6, 2]), [2, 4, 6, 5]);"
+  },
+  {
+   "id": "mbpp-855",
+   "name": "check_Even_Parity",
+   "text": "Write a TypeScript function to check for even parity of a given number.",
+   "signature": "function check_Even_Parity(x: number): boolean",
+   "test": "assert.deepEqual(check_Even_Parity(10), true);\nassert.deepEqual(check_Even_Parity(11), false);\nassert.deepEqual(check_Even_Parity(18), true);"
+  },
+  {
+   "id": "mbpp-856",
+   "name": "find_Min_Swaps",
+   "text": "Write a TypeScript function to find minimum adjacent swaps required to sort binary array.",
+   "signature": "function find_Min_Swaps(arr: number[], n: number): number",
+   "test": "assert.deepEqual(find_Min_Swaps([1, 0, 1, 0], 4), 3);\nassert.deepEqual(find_Min_Swaps([0, 1, 0], 3), 1);\nassert.deepEqual(find_Min_Swaps([0, 0, 1, 1, 0], 5), 2);"
+  },
+  {
+   "id": "mbpp-857",
+   "name": "listify_list",
+   "text": "Write a function to array out the array of given strings individually using map function.",
+   "signature": "function listify_list(list1: string[]): string[][]",
+   "test": "assert.deepEqual(listify_list([\"Red\", \"Blue\", \"Black\", \"White\", \"Pink\"]), [[\"R\", \"e\", \"d\"], [\"B\", \"l\", \"u\", \"e\"], [\"B\", \"l\", \"a\", \"c\", \"k\"], [\"W\", \"h\", \"i\", \"t\", \"e\"], [\"P\", \"i\", \"n\", \"k\"]]);\nassert.deepEqual(listify_list([\"python\"]), [[\"p\", \"y\", \"t\", \"h\", \"o\", \"n\"]]);\nassert.deepEqual(listify_list([\" red \", \"green\", \" black\", \"blue \", \" orange\", \"brown\"]), [[\" \", \"r\", \"e\", \"d\", \" \"], [\"g\", \"r\", \"e\", \"e\", \"n\"], [\" \", \"b\", \"l\", \"a\", \"c\", \"k\"], [\"b\", \"l\", \"u\", \"e\", \" \"], [\" \", \"o\", \"r\", \"a\", \"n\", \"g\", \"e\"], [\"b\", \"r\", \"o\", \"w\", \"n\"]]);"
+  },
+  {
+   "id": "mbpp-859",
+   "name": "sub_lists",
+   "text": "Write a function to generate all sublists of a given array.",
+   "signature": "function sub_lists(my_list: number[] | string[]): number[][] | string[][]",
+   "test": "assert.deepEqual(sub_lists([10, 20, 30, 40]), [[], [10], [20], [30], [40], [10, 20], [10, 30], [10, 40], [20, 30], [20, 40], [30, 40], [10, 20, 30], [10, 20, 40], [10, 30, 40], [20, 30, 40], [10, 20, 30, 40]]);\nassert.deepEqual(sub_lists([\"X\", \"Y\", \"Z\"]), [[], [\"X\"], [\"Y\"], [\"Z\"], [\"X\", \"Y\"], [\"X\", \"Z\"], [\"Y\", \"Z\"], [\"X\", \"Y\", \"Z\"]]);\nassert.deepEqual(sub_lists([1, 2, 3]), [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]);"
+  },
+  {
+   "id": "mbpp-860",
+   "name": "check_alphanumeric",
+   "text": "Write a function to check whether the given string is ending with only alphanumeric characters or not using regex.",
+   "signature": "function check_alphanumeric(string: string): string",
+   "test": "assert.deepEqual(check_alphanumeric(\"dawood@\"), \"Discard\");\nassert.deepEqual(check_alphanumeric(\"skdmsam326\"), \"Accept\");\nassert.deepEqual(check_alphanumeric(\"cooltricks@\"), \"Discard\");"
+  },
+  {
+   "id": "mbpp-861",
+   "name": "anagram_lambda",
+   "text": "Write a function to find all anagrams of a string in a given array of strings using lambda function.",
+   "signature": "function anagram_lambda(texts: string[], str: string): string[]",
+   "test": "assert.deepEqual(anagram_lambda([\"bcda\", \"abce\", \"cbda\", \"cbea\", \"adcb\"], \"abcd\"), [\"bcda\", \"cbda\", \"adcb\"]);\nassert.deepEqual(anagram_lambda([\"recitals\", \" python\"], \"articles\"), [\"recitals\"]);\nassert.deepEqual(anagram_lambda([\" keep\", \" abcdef\", \" xyz\"], \" peek\"), [\" keep\"]);"
+  },
+  {
+   "id": "mbpp-862",
+   "name": "n_common_words",
+   "text": "Write a function to find the occurrences of n most common words in a given text.",
+   "signature": "function n_common_words(text: string, n: number): [string, number][]",
+   "test": "assert.deepEqual(n_common_words(\"python is a programming language\", 1), [[\"python\", 1]]);\nassert.deepEqual(n_common_words(\"python is a programming language\", 1), [[\"python\", 1]]);\nassert.deepEqual(n_common_words(\"python is a programming language\", 5), [[\"python\", 1], [\"is\", 1], [\"a\", 1], [\"programming\", 1], [\"language\", 1]]);"
+  },
+  {
+   "id": "mbpp-863",
+   "name": "find_longest_conseq_subseq",
+   "text": "Write a function to find the length of the longest sub-sequence such that elements in the subsequences are consecutive integers.",
+   "signature": "function find_longest_conseq_subseq(arr: number[], n: number): number",
+   "test": "assert.deepEqual(find_longest_conseq_subseq([1, 2, 2, 3], 4), 3);\nassert.deepEqual(find_longest_conseq_subseq([1, 9, 3, 10, 4, 20, 2], 7), 4);\nassert.deepEqual(find_longest_conseq_subseq([36, 41, 56, 35, 44, 33, 34, 92, 43, 32, 42], 11), 5);"
+  },
+  {
+   "id": "mbpp-864",
+   "name": "palindrome_lambda",
+   "text": "Write a function to find palindromes in a given array of strings using lambda function.",
+   "signature": "function palindrome_lambda(texts: string[]): string[]",
+   "test": "assert.deepEqual(palindrome_lambda([\"php\", \"res\", \"Python\", \"abcd\", \"Java\", \"aaa\"]), [\"php\", \"aaa\"]);\nassert.deepEqual(palindrome_lambda([\"abcd\", \"Python\", \"abba\", \"aba\"]), [\"abba\", \"aba\"]);\nassert.deepEqual(palindrome_lambda([\"abcd\", \"abbccbba\", \"abba\", \"aba\"]), [\"abbccbba\", \"abba\", \"aba\"]);"
+  },
+  {
+   "id": "mbpp-865",
+   "name": "ntimes_list",
+   "text": "Write a function to print n-times a array using map function.",
+   "signature": "function ntimes_list(nums: number[], n: number): number[]",
+   "test": "assert.deepEqual(ntimes_list([1, 2, 3, 4, 5, 6, 7], 3), [3, 6, 9, 12, 15, 18, 21]);\nassert.deepEqual(ntimes_list([1, 2, 3, 4, 5, 6, 7], 4), [4, 8, 12, 16, 20, 24, 28]);\nassert.deepEqual(ntimes_list([1, 2, 3, 4, 5, 6, 7], 10), [10, 20, 30, 40, 50, 60, 70]);"
+  },
+  {
+   "id": "mbpp-866",
+   "name": "check_monthnumb",
+   "text": "Write a function to check whether the given month name contains 31 days or not.",
+   "signature": "function check_monthnumb(monthname2: string): boolean",
+   "test": "assert.deepEqual(check_monthnumb(\"February\"), false);\nassert.deepEqual(check_monthnumb(\"January\"), true);\nassert.deepEqual(check_monthnumb(\"March\"), true);"
+  },
+  {
+   "id": "mbpp-867",
+   "name": "min_Num",
+   "text": "Write a TypeScript function to add a minimum number such that the sum of array becomes even.",
+   "signature": "function min_Num(arr: number[], n: number): number",
+   "test": "assert.deepEqual(min_Num([1, 2, 3, 4, 5, 6, 7, 8, 9], 9), 1);\nassert.deepEqual(min_Num([1, 2, 3, 4, 5, 6, 7, 8], 8), 2);\nassert.deepEqual(min_Num([1, 2, 3], 3), 2);"
+  },
+  {
+   "id": "mbpp-868",
+   "name": "length_Of_Last_Word",
+   "text": "Write a TypeScript function to find the length of the last word in a given string.",
+   "signature": "function length_Of_Last_Word(a: string): number",
+   "test": "assert.deepEqual(length_Of_Last_Word(\"python language\"), 8);\nassert.deepEqual(length_Of_Last_Word(\"PHP\"), 3);\nassert.deepEqual(length_Of_Last_Word(\"\"), 0);"
+  },
+  {
+   "id": "mbpp-869",
+   "name": "remove_list_range",
+   "text": "Write a function to remove sublists from a given array of arrays, which are outside a given range.",
+   "signature": "function remove_list_range(list1: number[][], leftrange: number, rigthrange: number): number[][]",
+   "test": "assert.deepEqual(remove_list_range([[2], [0], [1, 2, 3], [0, 1, 2, 3, 6, 7], [9, 11], [13, 14, 15, 17]], 13, 17), [[13, 14, 15, 17]]);\nassert.deepEqual(remove_list_range([[2], [0], [1, 2, 3], [0, 1, 2, 3, 6, 7], [9, 11], [13, 14, 15, 17]], 1, 3), [[2], [1, 2, 3]]);\nassert.deepEqual(remove_list_range([[2], [0], [1, 2, 3], [0, 1, 2, 3, 6, 7], [9, 11], [13, 14, 15, 17]], 0, 7), [[2], [0], [1, 2, 3], [0, 1, 2, 3, 6, 7]]);"
+  },
+  {
+   "id": "mbpp-870",
+   "name": "sum_positivenum",
+   "text": "Write a function to calculate the sum of the positive numbers of a given array of numbers using lambda function.",
+   "signature": "function sum_positivenum(nums: number[]): number",
+   "test": "assert.deepEqual(sum_positivenum([2, 4, -6, -9, 11, -12, 14, -5, 17]), 48);\nassert.deepEqual(sum_positivenum([10, 15, -14, 13, -18, 12, -20]), 50);\nassert.deepEqual(sum_positivenum([19, -65, 57, 39, 152, -639, 121, 44, 90, -190]), 522);"
+  },
+  {
+   "id": "mbpp-871",
+   "name": "are_Rotations",
+   "text": "Write a TypeScript function to check whether the given strings are rotations of each other or not.",
+   "signature": "function are_Rotations(string1: string, string2: string): boolean",
+   "test": "assert.deepEqual(are_Rotations(\"abc\", \"cba\"), false);\nassert.deepEqual(are_Rotations(\"abcd\", \"cdba\"), false);\nassert.deepEqual(are_Rotations(\"abacd\", \"cdaba\"), true);"
+  },
+  {
+   "id": "mbpp-872",
+   "name": "check_subset",
+   "text": "Write a function to check if a nested array is a subset of another nested array.",
+   "signature": "function check_subset(list1: number[][] | number[][][], list2: number[][] | number[][][]): boolean",
+   "test": "assert.deepEqual(check_subset([[1, 3], [5, 7], [9, 11], [13, 15, 17]], [[1, 3], [13, 15, 17]]), true);\nassert.deepEqual(check_subset([[1, 2], [2, 3], [3, 4], [5, 6]], [[3, 4], [5, 6]]), true);\nassert.deepEqual(check_subset([[[1, 2], [2, 3]], [[3, 4], [5, 7]]], [[[3, 4], [5, 6]]]), false);"
+  },
+  {
+   "id": "mbpp-873",
+   "name": "fibonacci",
+   "text": "Write a function to solve the fibonacci sequence using recursion.",
+   "signature": "function fibonacci(n: number): number",
+   "test": "assert.deepEqual(fibonacci(7), 13);\nassert.deepEqual(fibonacci(8), 21);\nassert.deepEqual(fibonacci(9), 34);"
+  },
+  {
+   "id": "mbpp-874",
+   "name": "check_Concat",
+   "text": "Write a TypeScript function to check if the string is a concatenation of another string.",
+   "signature": "function check_Concat(str1: string, str2: string): boolean",
+   "test": "assert.deepEqual(check_Concat(\"abcabcabc\", \"abc\"), true);\nassert.deepEqual(check_Concat(\"abcab\", \"abc\"), false);\nassert.deepEqual(check_Concat(\"aba\", \"ab\"), false);"
+  },
+  {
+   "id": "mbpp-875",
+   "name": "min_difference",
+   "text": "Write a function to find the minimum difference in the array pairs of given arrays.",
+   "signature": "function min_difference(test_list: [number, number][]): number",
+   "test": "assert.deepEqual(min_difference([[3, 5], [1, 7], [10, 3], [1, 2]]), 1);\nassert.deepEqual(min_difference([[4, 6], [12, 8], [11, 4], [2, 13]]), 2);\nassert.deepEqual(min_difference([[5, 17], [3, 9], [12, 5], [3, 24]]), 6);"
+  },
+  {
+   "id": "mbpp-876",
+   "name": "lcm",
+   "text": "Write a TypeScript function to find lcm of two positive integers.",
+   "signature": "function lcm(x: number, y: number): number",
+   "test": "assert.deepEqual(lcm(4, 6), 12);\nassert.deepEqual(lcm(15, 17), 255);\nassert.deepEqual(lcm(2, 6), 6);"
+  },
+  {
+   "id": "mbpp-877",
+   "name": "sort_String",
+   "text": "Write a TypeScript function to sort the given string.",
+   "signature": "function sort_String(str: string): string",
+   "test": "assert.deepEqual(sort_String(\"cba\"), \"abc\");\nassert.deepEqual(sort_String(\"data\"), \"aadt\");\nassert.deepEqual(sort_String(\"zxy\"), \"xyz\");"
+  },
+  {
+   "id": "mbpp-878",
+   "name": "check_tuples",
+   "text": "Write a function to check if the given array contains only k elements.",
+   "signature": "function check_tuples(test_tuple: [number, number, number, number, number, number], K: number[]): boolean",
+   "test": "assert.deepEqual(check_tuples([3, 5, 6, 5, 3, 6], [3, 6, 5]), true);\nassert.deepEqual(check_tuples([4, 5, 6, 4, 6, 5], [4, 5, 6]), true);\nassert.deepEqual(check_tuples([9, 8, 7, 6, 8, 9], [9, 8, 1]), false);"
+  },
+  {
+   "id": "mbpp-879",
+   "name": "text_match",
+   "text": "Write a function that matches a string that has an 'a' followed by anything, ending in 'b' by using regex.",
+   "signature": "function text_match(text: string): string",
+   "test": "assert.deepEqual(text_match(\"aabbbbd\"), \"Not matched!\");\nassert.deepEqual(text_match(\"aabAbbbc\"), \"Not matched!\");\nassert.deepEqual(text_match(\"accddbbjjjb\"), \"Found a match!\");"
+  },
+  {
+   "id": "mbpp-880",
+   "name": "Check_Solution",
+   "text": "Write a TypeScript function to find number of solutions in quadratic equation.",
+   "signature": "function Check_Solution(a: number, b: number, c: number): string",
+   "test": "assert.deepEqual(Check_Solution(2, 5, 2), \"2 solutions\");\nassert.deepEqual(Check_Solution(1, 1, 1), \"No solutions\");\nassert.deepEqual(Check_Solution(1, 2, 1), \"1 solution\");"
+  },
+  {
+   "id": "mbpp-881",
+   "name": "sum_even_odd",
+   "text": "Write a function to find the sum of first even and odd number of a given array.",
+   "signature": "function sum_even_odd(list1: number[]): number",
+   "test": "assert.deepEqual(sum_even_odd([1, 3, 5, 7, 4, 1, 6, 8]), 5);\nassert.deepEqual(sum_even_odd([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), 3);\nassert.deepEqual(sum_even_odd([1, 5, 7, 9, 10]), 11);"
+  },
+  {
+   "id": "mbpp-882",
+   "name": "parallelogram_perimeter",
+   "text": "Write a function to caluclate perimeter of a parallelogram.",
+   "signature": "function parallelogram_perimeter(b: number, h: number): number",
+   "test": "assert.deepEqual(parallelogram_perimeter(10, 20), 400);\nassert.deepEqual(parallelogram_perimeter(15, 20), 600);\nassert.deepEqual(parallelogram_perimeter(8, 9), 144);"
+  },
+  {
+   "id": "mbpp-883",
+   "name": "div_of_nums",
+   "text": "Write a function to find numbers divisible by m and n from a array of numbers using lambda function.",
+   "signature": "function div_of_nums(nums: number[], m: number, n: number): number[]",
+   "test": "assert.deepEqual(div_of_nums([19, 65, 57, 39, 152, 639, 121, 44, 90, 190], 2, 4), [152, 44]);\nassert.deepEqual(div_of_nums([1, 2, 3, 5, 7, 8, 10], 2, 5), [10]);\nassert.deepEqual(div_of_nums([10, 15, 14, 13, 18, 12, 20], 10, 5), [10, 20]);"
+  },
+  {
+   "id": "mbpp-885",
+   "name": "is_Isomorphic",
+   "text": "Write a TypeScript function to check whether the two given strings are isomorphic to each other or not.",
+   "signature": "function is_Isomorphic(str1: string, str2: string): boolean",
+   "test": "assert.deepEqual(is_Isomorphic(\"paper\", \"title\"), true);\nassert.deepEqual(is_Isomorphic(\"ab\", \"ba\"), true);\nassert.deepEqual(is_Isomorphic(\"ab\", \"aa\"), false);"
+  },
+  {
+   "id": "mbpp-886",
+   "name": "sum_num",
+   "text": "Write a function to add all the numbers in a array and divide it with the length of the array.",
+   "signature": "function sum_num(numbers: [number, number, number, number, number] | [number, number, number]): number",
+   "test": "assert.deepEqual(sum_num([8, 2, 3, 0, 7]), 4.0);\nassert.deepEqual(sum_num([-10, -20, -30]), -20.0);\nassert.deepEqual(sum_num([19, 15, 18]), 17.333333333333332);"
+  },
+  {
+   "id": "mbpp-887",
+   "name": "is_odd",
+   "text": "Write a TypeScript function to check whether the given number is odd or not using bitwise operator.",
+   "signature": "function is_odd(n: number): boolean",
+   "test": "assert.deepEqual(is_odd(5), true);\nassert.deepEqual(is_odd(6), false);\nassert.deepEqual(is_odd(7), true);"
+  },
+  {
+   "id": "mbpp-889",
+   "name": "reverse_list_lists",
+   "text": "Write a function to reverse each array in a given array of arrays.",
+   "signature": "function reverse_list_lists(lists: number[][]): number[][]",
+   "test": "assert.deepEqual(reverse_list_lists([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]), [[4, 3, 2, 1], [8, 7, 6, 5], [12, 11, 10, 9], [16, 15, 14, 13]]);\nassert.deepEqual(reverse_list_lists([[1, 2], [2, 3], [3, 4]]), [[2, 1], [3, 2], [4, 3]]);\nassert.deepEqual(reverse_list_lists([[10, 20], [30, 40]]), [[20, 10], [40, 30]]);"
+  },
+  {
+   "id": "mbpp-890",
+   "name": "find_Extra",
+   "text": "Write a TypeScript function to find the index of an extra element present in one sorted array.",
+   "signature": "function find_Extra(arr1: number[], arr2: number[], n: number): number",
+   "test": "assert.deepEqual(find_Extra([1, 2, 3, 4], [1, 2, 3], 3), 3);\nassert.deepEqual(find_Extra([2, 4, 6, 8, 10], [2, 4, 6, 8], 4), 4);\nassert.deepEqual(find_Extra([1, 3, 5, 7, 9, 11], [1, 3, 5, 7, 9], 5), 5);"
+  },
+  {
+   "id": "mbpp-891",
+   "name": "same_Length",
+   "text": "Write a TypeScript function to check whether the given two numbers have same number of digits or not.",
+   "signature": "function same_Length(A: number, B: number): boolean",
+   "test": "assert.deepEqual(same_Length(12, 1), false);\nassert.deepEqual(same_Length(2, 2), true);\nassert.deepEqual(same_Length(10, 20), true);"
+  },
+  {
+   "id": "mbpp-892",
+   "name": "remove_spaces",
+   "text": "Write a function to remove multiple spaces in a string.",
+   "signature": "function remove_spaces(text: string): string",
+   "test": "assert.deepEqual(remove_spaces(\"python  program\"), \"python program\");\nassert.deepEqual(remove_spaces(\"python   programming    language\"), \"python programming language\");\nassert.deepEqual(remove_spaces(\"python                     program\"), \"python program\");"
+  },
+  {
+   "id": "mbpp-894",
+   "name": "float_to_tuple",
+   "text": "Write a function to convert the given string of float type into array.",
+   "signature": "function float_to_tuple(test_str: string): [number, number, number, number, number] | [number, number, number, number]",
+   "test": "assert.deepEqual(float_to_tuple(\"1.2, 1.3, 2.3, 2.4, 6.5\"), [1.2, 1.3, 2.3, 2.4, 6.5]);\nassert.deepEqual(float_to_tuple(\"2.3, 2.4, 5.6, 5.4, 8.9\"), [2.3, 2.4, 5.6, 5.4, 8.9]);\nassert.deepEqual(float_to_tuple(\"0.3, 0.5, 7.8, 9.4\"), [0.3, 0.5, 7.8, 9.4]);"
+  },
+  {
+   "id": "mbpp-895",
+   "name": "max_sum_subseq",
+   "text": "Write a function to find the maximum sum of subsequences of given array with no adjacent elements.",
+   "signature": "function max_sum_subseq(A: number[]): number",
+   "test": "assert.deepEqual(max_sum_subseq([1, 2, 9, 4, 5, 0, 4, 11, 6]), 26);\nassert.deepEqual(max_sum_subseq([1, 2, 9, 5, 6, 0, 5, 12, 7]), 28);\nassert.deepEqual(max_sum_subseq([1, 3, 10, 5, 6, 0, 6, 14, 21]), 44);"
+  },
+  {
+   "id": "mbpp-896",
+   "name": "sort_list_last",
+   "text": "Write a function to sort a array in increasing order by the last element in each array from a given array of non-empty arrays.",
+   "signature": "function sort_list_last(tuples: [number, number][]): [number, number][]",
+   "test": "assert.deepEqual(sort_list_last([[2, 5], [1, 2], [4, 4], [2, 3], [2, 1]]), [[2, 1], [1, 2], [2, 3], [4, 4], [2, 5]]);\nassert.deepEqual(sort_list_last([[9, 8], [4, 7], [3, 5], [7, 9], [1, 2]]), [[1, 2], [3, 5], [4, 7], [9, 8], [7, 9]]);\nassert.deepEqual(sort_list_last([[20, 50], [10, 20], [40, 40]]), [[10, 20], [40, 40], [20, 50]]);"
+  },
+  {
+   "id": "mbpp-897",
+   "name": "is_Word_Present",
+   "text": "Write a TypeScript function to check whether the word is present in a given sentence or not.",
+   "signature": "function is_Word_Present(sentence: string, word: string): boolean",
+   "test": "assert.deepEqual(is_Word_Present(\"machine learning\", \"machine\"), true);\nassert.deepEqual(is_Word_Present(\"easy\", \"fun\"), false);\nassert.deepEqual(is_Word_Present(\"python language\", \"code\"), false);"
+  },
+  {
+   "id": "mbpp-898",
+   "name": "extract_elements",
+   "text": "Write a function to extract specified number of elements from a given array, which follow each other continuously.",
+   "signature": "function extract_elements(numbers: number[], n: number): number[]",
+   "test": "assert.deepEqual(extract_elements([1, 1, 3, 4, 4, 5, 6, 7], 2), [1, 4]);\nassert.deepEqual(extract_elements([0, 1, 2, 3, 4, 4, 4, 4, 5, 7], 4), [4]);\nassert.deepEqual(extract_elements([0, 0, 0, 0, 0], 5), [0]);"
+  },
+  {
+   "id": "mbpp-899",
+   "name": "check",
+   "text": "Write a TypeScript function to check whether an array can be sorted or not by picking only the corner elements.",
+   "signature": "function check(arr: number[], n: number): boolean",
+   "test": "assert.deepEqual(check([3, 2, 1, 2, 3, 4], 6), true);\nassert.deepEqual(check([2, 1, 4, 5, 1], 5), true);\nassert.deepEqual(check([1, 2, 2, 1, 2, 3], 6), true);"
+  },
+  {
+   "id": "mbpp-900",
+   "name": "match_num",
+   "text": "Write a function where a string will start with a specific number.",
+   "signature": "function match_num(string: string): boolean",
+   "test": "assert.deepEqual(match_num(\"5-2345861\"), true);\nassert.deepEqual(match_num(\"6-2345861\"), false);\nassert.deepEqual(match_num(\"78910\"), false);"
+  },
+  {
+   "id": "mbpp-901",
+   "name": "smallest_multiple",
+   "text": "Write a function to find the smallest multiple of the first n numbers.",
+   "signature": "function smallest_multiple(n: number): number",
+   "test": "assert.deepEqual(smallest_multiple(13), 360360);\nassert.deepEqual(smallest_multiple(2), 2);\nassert.deepEqual(smallest_multiple(1), 1);"
+  },
+  {
+   "id": "mbpp-902",
+   "name": "add_dict",
+   "text": "Write a function to combine two dictionaries by adding values for common keys.",
+   "signature": "function add_dict(d1: { [key: string]: number }, d2: { [key: string]: number }): { [key: string]: number }",
+   "test": "assert.deepEqual(add_dict({\"a\": 100, \"b\": 200, \"c\": 300}, {\"a\": 300, \"b\": 200, \"d\": 400}), {\"b\": 400, \"d\": 400, \"a\": 400, \"c\": 300});\nassert.deepEqual(add_dict({\"a\": 500, \"b\": 700, \"c\": 900}, {\"a\": 500, \"b\": 600, \"d\": 900}), {\"b\": 1300, \"d\": 900, \"a\": 1000, \"c\": 900});\nassert.deepEqual(add_dict({\"a\": 900, \"b\": 900, \"d\": 900}, {\"a\": 900, \"b\": 900, \"d\": 900}), {\"b\": 1800, \"d\": 1800, \"a\": 1800});"
+  },
+  {
+   "id": "mbpp-903",
+   "name": "count_Unset_Bits",
+   "text": "Write a TypeScript function to count the total unset bits from 1 to n.",
+   "signature": "function count_Unset_Bits(n: number): number",
+   "test": "assert.deepEqual(count_Unset_Bits(2), 1);\nassert.deepEqual(count_Unset_Bits(5), 4);\nassert.deepEqual(count_Unset_Bits(14), 17);"
+  },
+  {
+   "id": "mbpp-904",
+   "name": "even_num",
+   "text": "Write a function to return true if the given number is even else return false.",
+   "signature": "function even_num(x: number): boolean",
+   "test": "assert.deepEqual(even_num(13.5), false);\nassert.deepEqual(even_num(0), true);\nassert.deepEqual(even_num(-9), false);"
+  },
+  {
+   "id": "mbpp-905",
+   "name": "sum_of_square",
+   "text": "Write a TypeScript function to find the sum of squares of binomial co-efficients.",
+   "signature": "function sum_of_square(n: number): number",
+   "test": "assert.deepEqual(sum_of_square(4), 70);\nassert.deepEqual(sum_of_square(5), 252);\nassert.deepEqual(sum_of_square(2), 6);"
+  },
+  {
+   "id": "mbpp-906",
+   "name": "extract_date",
+   "text": "Write a function to extract year, month and date from a url by using regex.",
+   "signature": "function extract_date(url: string): [string, string, string][]",
+   "test": "assert.deepEqual(extract_date(\"https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\"), [[\"2016\", \"09\", \"02\"]]);\nassert.deepEqual(extract_date(\"https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/\"), [[\"2020\", \"11\", \"03\"]]);\nassert.deepEqual(extract_date(\"https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms\"), [[\"2020\", \"12\", \"29\"]]);"
+  },
+  {
+   "id": "mbpp-907",
+   "name": "lucky_num",
+   "text": "Write a function to print the first n lucky numbers.",
+   "signature": "function lucky_num(n: number): number[]",
+   "test": "assert.deepEqual(lucky_num(10), [1, 3, 7, 9, 13, 15, 21, 25, 31, 33]);\nassert.deepEqual(lucky_num(5), [1, 3, 7, 9, 13]);\nassert.deepEqual(lucky_num(8), [1, 3, 7, 9, 13, 15, 21, 25]);"
+  },
+  {
+   "id": "mbpp-908",
+   "name": "find_fixed_point",
+   "text": "Write a function to find the fixed point in the given array.",
+   "signature": "function find_fixed_point(arr: number[], n: number): number",
+   "test": "assert.deepEqual(find_fixed_point([-10, -1, 0, 3, 10, 11, 30, 50, 100], 9), 3);\nassert.deepEqual(find_fixed_point([1, 2, 3, 4, 5, 6, 7, 8], 8), -1);\nassert.deepEqual(find_fixed_point([0, 2, 5, 8, 17], 5), 0);"
+  },
+  {
+   "id": "mbpp-909",
+   "name": "previous_palindrome",
+   "text": "Write a function to find the previous palindrome of a specified number.",
+   "signature": "function previous_palindrome(num: number): number",
+   "test": "assert.deepEqual(previous_palindrome(99), 88);\nassert.deepEqual(previous_palindrome(1221), 1111);\nassert.deepEqual(previous_palindrome(120), 111);"
+  },
+  {
+   "id": "mbpp-910",
+   "name": "check_date",
+   "text": "Write a function to validate a gregorian date.",
+   "signature": "function check_date(m: number | string, d: number | string, y: number | string): boolean",
+   "test": "assert.deepEqual(check_date(11, 11, 2002), true);\nassert.deepEqual(check_date(13, 11, 2002), false);\nassert.deepEqual(check_date(\"11\", \"11\", \"2002\"), true);"
+  },
+  {
+   "id": "mbpp-911",
+   "name": "maximum_product",
+   "text": "Write a function to compute maximum product of three numbers of a given array of integers using heap queue algorithm.",
+   "signature": "function maximum_product(nums: number[]): number",
+   "test": "assert.deepEqual(maximum_product([12, 74, 9, 50, 61, 41]), 225700);\nassert.deepEqual(maximum_product([25, 35, 22, 85, 14, 65, 75, 25, 58]), 414375);\nassert.deepEqual(maximum_product([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1]), 2520);"
+  },
+  {
+   "id": "mbpp-913",
+   "name": "end_num",
+   "text": "Write a function to check for a number at the end of a string.",
+   "signature": "function end_num(string: string): boolean",
+   "test": "assert.deepEqual(end_num(\"abcdef\"), false);\nassert.deepEqual(end_num(\"abcdef7\"), true);\nassert.deepEqual(end_num(\"abc\"), false);"
+  },
+  {
+   "id": "mbpp-914",
+   "name": "is_Two_Alter",
+   "text": "Write a TypeScript function to check whether the given string is made up of two alternating characters or not.",
+   "signature": "function is_Two_Alter(s: string): boolean",
+   "test": "assert.deepEqual(is_Two_Alter(\"abab\"), true);\nassert.deepEqual(is_Two_Alter(\"aaaa\"), false);\nassert.deepEqual(is_Two_Alter(\"xyz\"), false);"
+  },
+  {
+   "id": "mbpp-915",
+   "name": "rearrange_numbs",
+   "text": "Write a function to rearrange positive and negative numbers in a given array using lambda function.",
+   "signature": "function rearrange_numbs(array_nums: number[]): number[]",
+   "test": "assert.deepEqual(rearrange_numbs([-1, 2, -3, 5, 7, 8, 9, -10]), [2, 5, 7, 8, 9, -10, -3, -1]);\nassert.deepEqual(rearrange_numbs([10, 15, 14, 13, -18, 12, -20]), [10, 12, 13, 14, 15, -20, -18]);\nassert.deepEqual(rearrange_numbs([-20, 20, -10, 10, -30, 30]), [10, 20, 30, -30, -20, -10]);"
+  },
+  {
+   "id": "mbpp-916",
+   "name": "find_triplet_array",
+   "text": "Write a function to find if there is a triplet in the array whose sum is equal to a given value.",
+   "signature": "function find_triplet_array(A: number[], arr_size: number, sum: number): [number, number, number]",
+   "test": "assert.deepEqual(find_triplet_array([1, 4, 45, 6, 10, 8], 6, 22), [4, 10, 8]);\nassert.deepEqual(find_triplet_array([12, 3, 5, 2, 6, 9], 6, 24), [12, 3, 9]);\nassert.deepEqual(find_triplet_array([1, 2, 3, 4, 5], 5, 9), [1, 3, 5]);"
+  },
+  {
+   "id": "mbpp-917",
+   "name": "text_uppercase_lowercase",
+   "text": "Write a function to find the sequences of one upper case letter followed by lower case letters.",
+   "signature": "function text_uppercase_lowercase(text: string): string",
+   "test": "assert.deepEqual(text_uppercase_lowercase(\"AaBbGg\"), \"Found a match!\");\nassert.deepEqual(text_uppercase_lowercase(\"aA\"), \"Not matched!\");\nassert.deepEqual(text_uppercase_lowercase(\"PYTHON\"), \"Not matched!\");"
+  },
+  {
+   "id": "mbpp-918",
+   "name": "coin_change",
+   "text": "Write a function to count coin change.",
+   "signature": "function coin_change(S: number[], m: number, n: number): number",
+   "test": "assert.deepEqual(coin_change([1, 2, 3], 3, 4), 4);\nassert.deepEqual(coin_change([4, 5, 6, 7, 8, 9], 6, 9), 2);\nassert.deepEqual(coin_change([4, 5, 6, 7, 8, 9], 6, 4), 1);"
+  },
+  {
+   "id": "mbpp-919",
+   "name": "multiply_list",
+   "text": "Write a TypeScript function to multiply all items in the array.",
+   "signature": "function multiply_list(items: number[]): number",
+   "test": "assert.deepEqual(multiply_list([1, -2, 3]), -6);\nassert.deepEqual(multiply_list([1, 2, 3, 4]), 24);\nassert.deepEqual(multiply_list([3, 1, 2, 3]), 18);"
+  },
+  {
+   "id": "mbpp-921",
+   "name": "chunk_tuples",
+   "text": "Write a function to perform chunking of arrays each of size n.",
+   "signature": "function chunk_tuples(test_tup: [number, number, number, number, number, number, number, number, number] | [number, number, number, number, number, number, number, number], N: number): [number, number, number][] | ([number, number] | [number])[] | [number, number, number, number][]",
+   "test": "assert.deepEqual(chunk_tuples([10, 4, 5, 6, 7, 6, 8, 3, 4], 3), [[10, 4, 5], [6, 7, 6], [8, 3, 4]]);\nassert.deepEqual(chunk_tuples([1, 2, 3, 4, 5, 6, 7, 8, 9], 2), [[1, 2], [3, 4], [5, 6], [7, 8], [9]]);\nassert.deepEqual(chunk_tuples([11, 14, 16, 17, 19, 21, 22, 25], 4), [[11, 14, 16, 17], [19, 21, 22, 25]]);"
+  },
+  {
+   "id": "mbpp-923",
+   "name": "super_seq",
+   "text": "Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.",
+   "signature": "function super_seq(X: string, Y: string, m: number, n: number): number",
+   "test": "assert.deepEqual(super_seq(\"AGGTAB\", \"GXTXAYB\", 6, 7), 9);\nassert.deepEqual(super_seq(\"feek\", \"eke\", 4, 3), 5);\nassert.deepEqual(super_seq(\"PARRT\", \"RTA\", 5, 3), 6);"
+  },
+  {
+   "id": "mbpp-924",
+   "name": "max_of_two",
+   "text": "Write a function to find maximum of two numbers.",
+   "signature": "function max_of_two(x: number, y: number): number",
+   "test": "assert.deepEqual(max_of_two(10, 20), 20);\nassert.deepEqual(max_of_two(19, 15), 19);\nassert.deepEqual(max_of_two(-10, -20), -10);"
+  },
+  {
+   "id": "mbpp-925",
+   "name": "mutiple_tuple",
+   "text": "Write a TypeScript function to calculate the product of all the numbers of a given array.",
+   "signature": "function mutiple_tuple(nums: [number, number, number, number, number, number] | [number, number, number]): number",
+   "test": "assert.deepEqual(mutiple_tuple([4, 3, 2, 2, -1, 18]), -864);\nassert.deepEqual(mutiple_tuple([1, 2, 3]), 6);\nassert.deepEqual(mutiple_tuple([-2, -4, -6]), -48);"
+  },
+  {
+   "id": "mbpp-926",
+   "name": "rencontres_number",
+   "text": "Write a function to find n-th rencontres number.",
+   "signature": "function rencontres_number(n: number, m: number): number",
+   "test": "assert.deepEqual(rencontres_number(7, 2), 924);\nassert.deepEqual(rencontres_number(3, 0), 2);\nassert.deepEqual(rencontres_number(3, 1), 3);"
+  },
+  {
+   "id": "mbpp-929",
+   "name": "count_tuplex",
+   "text": "Write a function to count repeated items of a array.",
+   "signature": "function count_tuplex(tuplex: [number, number, number, number, number, number, number, number, number], value: number): number",
+   "test": "assert.deepEqual(count_tuplex([2, 4, 5, 6, 2, 3, 4, 4, 7], 4), 3);\nassert.deepEqual(count_tuplex([2, 4, 5, 6, 2, 3, 4, 4, 7], 2), 2);\nassert.deepEqual(count_tuplex([2, 4, 7, 7, 7, 3, 4, 4, 7], 7), 4);"
+  },
+  {
+   "id": "mbpp-930",
+   "name": "text_match",
+   "text": "Write a function that matches a string that has an a followed by zero or more b's by using regex.",
+   "signature": "function text_match(text: string): string",
+   "test": "assert.deepEqual(text_match(\"msb\"), \"Not matched!\");\nassert.deepEqual(text_match(\"a0c\"), \"Found a match!\");\nassert.deepEqual(text_match(\"abbc\"), \"Found a match!\");"
+  },
+  {
+   "id": "mbpp-932",
+   "name": "remove_duplic_list",
+   "text": "Write a function to remove duplicate words from a given array of strings.",
+   "signature": "function remove_duplic_list(l: string[]): string[]",
+   "test": "assert.deepEqual(remove_duplic_list([\"Python\", \"Exercises\", \"Practice\", \"Solution\", \"Exercises\"]), [\"Python\", \"Exercises\", \"Practice\", \"Solution\"]);\nassert.deepEqual(remove_duplic_list([\"Python\", \"Exercises\", \"Practice\", \"Solution\", \"Exercises\", \"Java\"]), [\"Python\", \"Exercises\", \"Practice\", \"Solution\", \"Java\"]);\nassert.deepEqual(remove_duplic_list([\"Python\", \"Exercises\", \"Practice\", \"Solution\", \"Exercises\", \"C++\", \"C\", \"C++\"]), [\"Python\", \"Exercises\", \"Practice\", \"Solution\", \"C++\", \"C\"]);"
+  },
+  {
+   "id": "mbpp-933",
+   "name": "camel_to_snake",
+   "text": "Write a function to convert camel case string to snake case string by using regex.",
+   "signature": "function camel_to_snake(text: string): string",
+   "test": "assert.deepEqual(camel_to_snake(\"GoogleAssistant\"), \"google_assistant\");\nassert.deepEqual(camel_to_snake(\"ChromeCast\"), \"chrome_cast\");\nassert.deepEqual(camel_to_snake(\"QuadCore\"), \"quad_core\");"
+  },
+  {
+   "id": "mbpp-934",
+   "name": "dealnnoy_num",
+   "text": "Write a function to find the nth delannoy number.",
+   "signature": "function dealnnoy_num(n: number, m: number): number",
+   "test": "assert.deepEqual(dealnnoy_num(3, 4), 129);\nassert.deepEqual(dealnnoy_num(3, 3), 63);\nassert.deepEqual(dealnnoy_num(4, 5), 681);"
+  },
+  {
+   "id": "mbpp-935",
+   "name": "series_sum",
+   "text": "Write a function to calculate the sum of series 1\u00b2+2\u00b2+3\u00b2+\u2026.+n\u00b2.",
+   "signature": "function series_sum(number: number): number",
+   "test": "assert.deepEqual(series_sum(6), 91);\nassert.deepEqual(series_sum(7), 140);\nassert.deepEqual(series_sum(12), 650);"
+  },
+  {
+   "id": "mbpp-936",
+   "name": "re_arrange_tuples",
+   "text": "Write a function to re-arrange the given arrays based on the given ordered array.",
+   "signature": "function re_arrange_tuples(test_list: [number, number][], ord_list: number[]): [number, number][]",
+   "test": "assert.deepEqual(re_arrange_tuples([[4, 3], [1, 9], [2, 10], [3, 2]], [1, 4, 2, 3]), [[1, 9], [4, 3], [2, 10], [3, 2]]);\nassert.deepEqual(re_arrange_tuples([[5, 4], [2, 10], [3, 11], [4, 3]], [3, 4, 2, 3]), [[3, 11], [4, 3], [2, 10], [3, 11]]);\nassert.deepEqual(re_arrange_tuples([[6, 3], [3, 8], [5, 7], [2, 4]], [2, 5, 3, 6]), [[2, 4], [5, 7], [3, 8], [6, 3]]);"
+  },
+  {
+   "id": "mbpp-937",
+   "name": "max_char",
+   "text": "Write a function to count the most common character in a given string.",
+   "signature": "function max_char(str1: string): string",
+   "test": "assert.deepEqual(max_char(\"hello world\"), \"l\");\nassert.deepEqual(max_char(\"hello \"), \"l\");\nassert.deepEqual(max_char(\"python pr\"), \"p\");"
+  },
+  {
+   "id": "mbpp-938",
+   "name": "find_closet",
+   "text": "Write a function to find three closest elements from three sorted arrays.",
+   "signature": "function find_closet(A: number[], B: number[], C: number[], p: number, q: number, r: number): [number, number, number]",
+   "test": "assert.deepEqual(find_closet([1, 4, 10], [2, 15, 20], [10, 12], 3, 3, 2), [10, 15, 10]);\nassert.deepEqual(find_closet([20, 24, 100], [2, 19, 22, 79, 800], [10, 12, 23, 24, 119], 3, 5, 5), [24, 22, 23]);\nassert.deepEqual(find_closet([2, 5, 11], [3, 16, 21], [11, 13], 3, 3, 2), [11, 16, 11]);"
+  },
+  {
+   "id": "mbpp-939",
+   "name": "sorted_models",
+   "text": "Write a function to sort a array of dictionaries using lambda function.",
+   "signature": "function sorted_models(models: ({ [key: string]: string | number })[]): ({ [key: string]: string | number })[]",
+   "test": "assert.deepEqual(sorted_models([{\"make\": \"Nokia\", \"model\": 216, \"color\": \"Black\"}, {\"make\": \"Mi Max\", \"model\": 2, \"color\": \"Gold\"}, {\"make\": \"Samsung\", \"model\": 7, \"color\": \"Blue\"}]), [{\"make\": \"Nokia\", \"model\": 216, \"color\": \"Black\"}, {\"make\": \"Samsung\", \"model\": 7, \"color\": \"Blue\"}, {\"make\": \"Mi Max\", \"model\": 2, \"color\": \"Gold\"}]);\nassert.deepEqual(sorted_models([{\"make\": \"Vivo\", \"model\": 20, \"color\": \"Blue\"}, {\"make\": \"oppo\", \"model\": 17, \"color\": \"Gold\"}, {\"make\": \"Apple\", \"model\": 11, \"color\": \"red\"}]), [{\"make\": \"Vivo\", \"model\": 20, \"color\": \"Blue\"}, {\"make\": \"oppo\", \"model\": 17, \"color\": \"Gold\"}, {\"make\": \"Apple\", \"model\": 11, \"color\": \"red\"}]);\nassert.deepEqual(sorted_models([{\"make\": \"micromax\", \"model\": 40, \"color\": \"grey\"}, {\"make\": \"poco\", \"model\": 60, \"color\": \"blue\"}]), [{\"make\": \"poco\", \"model\": 60, \"color\": \"blue\"}, {\"make\": \"micromax\", \"model\": 40, \"color\": \"grey\"}]);"
+  },
+  {
+   "id": "mbpp-941",
+   "name": "count_elim",
+   "text": "Write a function to count the elements in a array until an element is a array.",
+   "signature": "function count_elim(num: (number | [number, number])[] | [number, [number, number, [number, number], number]][]): number",
+   "test": "assert.deepEqual(count_elim([10, 20, 30, [10, 20], 40]), 3);\nassert.deepEqual(count_elim([10, [20, 30], [10, 20], 40]), 1);\nassert.deepEqual(count_elim([[10, [20, 30, [10, 20], 40]]]), 0);"
+  },
+  {
+   "id": "mbpp-943",
+   "name": "combine_lists",
+   "text": "Write a function to combine two given sorted arrays using heapq module.",
+   "signature": "function combine_lists(num1: number[], num2: number[]): number[]",
+   "test": "assert.deepEqual(combine_lists([1, 3, 5, 7, 9, 11], [0, 2, 4, 6, 8, 10]), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);\nassert.deepEqual(combine_lists([1, 3, 5, 6, 8, 9], [2, 5, 7, 11]), [1, 2, 3, 5, 5, 6, 7, 8, 9, 11]);\nassert.deepEqual(combine_lists([1, 3, 7], [2, 4, 6]), [1, 2, 3, 4, 6, 7]);"
+  },
+  {
+   "id": "mbpp-944",
+   "name": "num_position",
+   "text": "Write a function to separate and print the numbers and their position of a given string.",
+   "signature": "function num_position(text: string): number",
+   "test": "assert.deepEqual(num_position(\"there are 70 flats in this apartment\"), 10);\nassert.deepEqual(num_position(\"every adult have 32 teeth\"), 17);\nassert.deepEqual(num_position(\"isha has 79 chocolates in her bag\"), 9);"
+  },
+  {
+   "id": "mbpp-946",
+   "name": "most_common_elem",
+   "text": "Write a function to find the most common elements and their counts of a specified text.",
+   "signature": "function most_common_elem(s: string, a: number): [string, number][]",
+   "test": "assert.deepEqual(most_common_elem(\"lkseropewdssafsdfafkpwe\", 3), [[\"s\", 4], [\"e\", 3], [\"f\", 3]]);\nassert.deepEqual(most_common_elem(\"lkseropewdssafsdfafkpwe\", 2), [[\"s\", 4], [\"e\", 3]]);\nassert.deepEqual(most_common_elem(\"lkseropewdssafsdfafkpwe\", 7), [[\"s\", 4], [\"e\", 3], [\"f\", 3], [\"k\", 2], [\"p\", 2], [\"w\", 2], [\"d\", 2]]);"
+  },
+  {
+   "id": "mbpp-948",
+   "name": "get_item",
+   "text": "Write a function to get an item of a array.",
+   "signature": "function get_item(tup1: [string, number, string, string, string, string, string, string, string, string], index: number): string",
+   "test": "assert.deepEqual(get_item([\"w\", 3, \"r\", \"e\", \"s\", \"o\", \"u\", \"r\", \"c\", \"e\"], 3), \"e\");\nassert.deepEqual(get_item([\"w\", 3, \"r\", \"e\", \"s\", \"o\", \"u\", \"r\", \"c\", \"e\"], -4), \"u\");\nassert.deepEqual(get_item([\"w\", 3, \"r\", \"e\", \"s\", \"o\", \"u\", \"r\", \"c\", \"e\"], -3), \"r\");"
+  },
+  {
+   "id": "mbpp-950",
+   "name": "chinese_zodiac",
+   "text": "Write a function to display sign of the chinese zodiac for given year.",
+   "signature": "function chinese_zodiac(year: number): string",
+   "test": "assert.deepEqual(chinese_zodiac(1997), \"Ox\");\nassert.deepEqual(chinese_zodiac(1998), \"Tiger\");\nassert.deepEqual(chinese_zodiac(1994), \"Dog\");"
+  },
+  {
+   "id": "mbpp-951",
+   "name": "max_similar_indices",
+   "text": "Write a function to find the maximum of similar indices in two arrays of arrays.",
+   "signature": "function max_similar_indices(test_list1: [number, number][], test_list2: [number, number][]): [number, number][]",
+   "test": "assert.deepEqual(max_similar_indices([[2, 4], [6, 7], [5, 1]], [[5, 4], [8, 10], [8, 14]]), [[5, 4], [8, 10], [8, 14]]);\nassert.deepEqual(max_similar_indices([[3, 5], [7, 8], [6, 2]], [[6, 5], [9, 11], [9, 15]]), [[6, 5], [9, 11], [9, 15]]);\nassert.deepEqual(max_similar_indices([[4, 6], [8, 9], [7, 3]], [[7, 6], [10, 12], [10, 16]]), [[7, 6], [10, 12], [10, 16]]);"
+  },
+  {
+   "id": "mbpp-952",
+   "name": "nCr_mod_p",
+   "text": "Write a function to compute the value of ncr mod p.",
+   "signature": "function nCr_mod_p(n: number, r: number, p: number): number",
+   "test": "assert.deepEqual(nCr_mod_p(10, 2, 13), 6);\nassert.deepEqual(nCr_mod_p(11, 3, 14), 11);\nassert.deepEqual(nCr_mod_p(18, 14, 19), 1);"
+  },
+  {
+   "id": "mbpp-953",
+   "name": "subset",
+   "text": "Write a TypeScript function to find the minimun number of subsets with distinct elements.",
+   "signature": "function subset(ar: number[], n: number): number",
+   "test": "assert.deepEqual(subset([1, 2, 3, 4], 4), 1);\nassert.deepEqual(subset([5, 6, 9, 3, 4, 3, 4], 7), 2);\nassert.deepEqual(subset([1, 2, 3], 3), 1);"
+  },
+  {
+   "id": "mbpp-955",
+   "name": "is_abundant",
+   "text": "Write a function to find out, if the given number is abundant.",
+   "signature": "function is_abundant(n: number): boolean",
+   "test": "assert.deepEqual(is_abundant(12), true);\nassert.deepEqual(is_abundant(13), false);\nassert.deepEqual(is_abundant(9), false);"
+  },
+  {
+   "id": "mbpp-956",
+   "name": "split_list",
+   "text": "Write a function to split the given string at uppercase letters by using regex.",
+   "signature": "function split_list(text: string): string[]",
+   "test": "assert.deepEqual(split_list(\"LearnToBuildAnythingWithGoogle\"), [\"Learn\", \"To\", \"Build\", \"Anything\", \"With\", \"Google\"]);\nassert.deepEqual(split_list(\"ApmlifyingTheBlack+DeveloperCommunity\"), [\"Apmlifying\", \"The\", \"Black+\", \"Developer\", \"Community\"]);\nassert.deepEqual(split_list(\"UpdateInTheGoEcoSystem\"), [\"Update\", \"In\", \"The\", \"Go\", \"Eco\", \"System\"]);"
+  },
+  {
+   "id": "mbpp-957",
+   "name": "get_First_Set_Bit_Pos",
+   "text": "Write a TypeScript function to get the position of rightmost set bit.",
+   "signature": "function get_First_Set_Bit_Pos(n: number): number",
+   "test": "assert.deepEqual(get_First_Set_Bit_Pos(12), 3);\nassert.deepEqual(get_First_Set_Bit_Pos(18), 2);\nassert.deepEqual(get_First_Set_Bit_Pos(16), 5);"
+  },
+  {
+   "id": "mbpp-958",
+   "name": "int_to_roman",
+   "text": "Write a function to convert an integer into a roman numeral.",
+   "signature": "function int_to_roman(num: number): string",
+   "test": "assert.deepEqual(int_to_roman(1), \"I\");\nassert.deepEqual(int_to_roman(50), \"L\");\nassert.deepEqual(int_to_roman(4), \"IV\");"
+  },
+  {
+   "id": "mbpp-959",
+   "name": "Average",
+   "text": "Write a TypeScript function to find the average of a array.",
+   "signature": "function Average(lst: number[]): number",
+   "test": "assert.deepEqual(Average([15, 9, 55, 41, 35, 20, 62, 49]), 35.75);\nassert.deepEqual(Average([4, 5, 1, 2, 9, 7, 10, 8]), 5.75);\nassert.deepEqual(Average([1, 2, 3]), 2);"
+  },
+  {
+   "id": "mbpp-960",
+   "name": "get_noOfways",
+   "text": "Write a function to solve tiling problem.",
+   "signature": "function get_noOfways(n: number): number",
+   "test": "assert.deepEqual(get_noOfways(4), 3);\nassert.deepEqual(get_noOfways(3), 2);\nassert.deepEqual(get_noOfways(5), 5);"
+  },
+  {
+   "id": "mbpp-961",
+   "name": "roman_to_int",
+   "text": "Write a function to convert a roman numeral to an integer.",
+   "signature": "function roman_to_int(s: string): number",
+   "test": "assert.deepEqual(roman_to_int(\"MMMCMLXXXVI\"), 3986);\nassert.deepEqual(roman_to_int(\"MMMM\"), 4000);\nassert.deepEqual(roman_to_int(\"C\"), 100);"
+  },
+  {
+   "id": "mbpp-962",
+   "name": "sum_Even",
+   "text": "Write a TypeScript function to find the sum of all even natural numbers within the range l and r.",
+   "signature": "function sum_Even(l: number, r: number): number",
+   "test": "assert.deepEqual(sum_Even(2, 5), 6);\nassert.deepEqual(sum_Even(3, 8), 18);\nassert.deepEqual(sum_Even(4, 6), 10);"
+  },
+  {
+   "id": "mbpp-963",
+   "name": "discriminant_value",
+   "text": "Write a function to calculate the discriminant value.",
+   "signature": "function discriminant_value(x: number, y: number, z: number): [string, number]",
+   "test": "assert.deepEqual(discriminant_value(4, 8, 2), [\"Two solutions\", 32]);\nassert.deepEqual(discriminant_value(5, 7, 9), [\"no real solution\", -131]);\nassert.deepEqual(discriminant_value(0, 0, 9), [\"one solution\", 0]);"
+  },
+  {
+   "id": "mbpp-965",
+   "name": "camel_to_snake",
+   "text": "Write a function to convert camel case string to snake case string.",
+   "signature": "function camel_to_snake(text: string): string",
+   "test": "assert.deepEqual(camel_to_snake(\"PythonProgram\"), \"python_program\");\nassert.deepEqual(camel_to_snake(\"pythonLanguage\"), \"python_language\");\nassert.deepEqual(camel_to_snake(\"ProgrammingLanguage\"), \"programming_language\");"
+  },
+  {
+   "id": "mbpp-967",
+   "name": "check",
+   "text": "Write a TypeScript function to accept the strings which contains all vowels.",
+   "signature": "function check(string: string): string",
+   "test": "assert.deepEqual(check(\"SEEquoiaL\"), \"accepted\");\nassert.deepEqual(check(\"program\"), \"not accepted\");\nassert.deepEqual(check(\"fine\"), \"not accepted\");"
+  },
+  {
+   "id": "mbpp-968",
+   "name": "floor_Max",
+   "text": "Write a TypeScript function to find maximum possible value for the given periodic function.",
+   "signature": "function floor_Max(A: number, B: number, N: number): number",
+   "test": "assert.deepEqual(floor_Max(11, 10, 9), 9);\nassert.deepEqual(floor_Max(5, 7, 4), 2);\nassert.deepEqual(floor_Max(2, 2, 1), 1);"
+  },
+  {
+   "id": "mbpp-969",
+   "name": "join_tuples",
+   "text": "Write a function to join the arrays if they have similar initial elements.",
+   "signature": "function join_tuples(test_list: [number, number][]): ([number, number, number] | [number, number])[]",
+   "test": "assert.deepEqual(join_tuples([[5, 6], [5, 7], [6, 8], [6, 10], [7, 13]]), [[5, 6, 7], [6, 8, 10], [7, 13]]);\nassert.deepEqual(join_tuples([[6, 7], [6, 8], [7, 9], [7, 11], [8, 14]]), [[6, 7, 8], [7, 9, 11], [8, 14]]);\nassert.deepEqual(join_tuples([[7, 8], [7, 9], [8, 10], [8, 12], [9, 15]]), [[7, 8, 9], [8, 10, 12], [9, 15]]);"
+  },
+  {
+   "id": "mbpp-970",
+   "name": "min_of_two",
+   "text": "Write a function to find minimum of two numbers.",
+   "signature": "function min_of_two(x: number, y: number): number",
+   "test": "assert.deepEqual(min_of_two(10, 20), 10);\nassert.deepEqual(min_of_two(19, 15), 15);\nassert.deepEqual(min_of_two(-10, -20), -20);"
+  },
+  {
+   "id": "mbpp-971",
+   "name": "maximum_segments",
+   "text": "Write a function to find the maximum number of segments of lengths a, b and c that can be formed from n.",
+   "signature": "function maximum_segments(n: number, a: number, b: number, c: number): number",
+   "test": "assert.deepEqual(maximum_segments(7, 5, 2, 5), 2);\nassert.deepEqual(maximum_segments(17, 2, 1, 3), 17);\nassert.deepEqual(maximum_segments(18, 16, 3, 6), 6);"
+  },
+  {
+   "id": "mbpp-972",
+   "name": "concatenate_nested",
+   "text": "Write a function to concatenate the given two arrays to a nested array.",
+   "signature": "function concatenate_nested(test_tup1: [number, number], test_tup2: [number, number]): [number, number, number, number]",
+   "test": "assert.deepEqual(concatenate_nested([3, 4], [5, 6]), [3, 4, 5, 6]);\nassert.deepEqual(concatenate_nested([1, 2], [3, 4]), [1, 2, 3, 4]);\nassert.deepEqual(concatenate_nested([4, 5], [6, 8]), [4, 5, 6, 8]);"
+  },
+  {
+   "id": "mbpp-974",
+   "name": "min_sum_path",
+   "text": "Write a function to find the minimum total path sum in the given triangle.",
+   "signature": "function min_sum_path(A: number[][]): number",
+   "test": "assert.deepEqual(min_sum_path([[2], [3, 9], [1, 6, 7]]), 6);\nassert.deepEqual(min_sum_path([[2], [3, 7], [8, 5, 6]]), 10);\nassert.deepEqual(min_sum_path([[3], [6, 4], [5, 2, 7]]), 9);"
+  },
+  {
+   "id": "mbpp-511",
+   "name": "find_Min_Sum",
+   "text": "Write a TypeScript function to find minimum sum of factors of a given number.",
+   "signature": "function find_Min_Sum(num: number): number",
+   "test": "assert.deepEqual(find_Min_Sum(12), 7);\nassert.deepEqual(find_Min_Sum(105), 15);\nassert.deepEqual(find_Min_Sum(2), 2);"
+  },
+  {
+   "id": "mbpp-512",
+   "name": "count_element_freq",
+   "text": "Write a function to count the element frequency in the mixed nested array.",
+   "signature": "function count_element_freq(test_tuple: [number, number, [number, number], number, [number, number], number]): { [key: number]: number }",
+   "test": "assert.deepEqual(count_element_freq([5, 6, [5, 6], 7, [8, 9], 9]), {\"5\": 2, \"6\": 2, \"7\": 1, \"8\": 1, \"9\": 2});\nassert.deepEqual(count_element_freq([6, 7, [6, 7], 8, [9, 10], 10]), {\"6\": 2, \"7\": 2, \"8\": 1, \"9\": 1, \"10\": 2});\nassert.deepEqual(count_element_freq([7, 8, [7, 8], 9, [10, 11], 11]), {\"7\": 2, \"8\": 2, \"9\": 1, \"10\": 1, \"11\": 2});"
+  },
+  {
+   "id": "mbpp-513",
+   "name": "add_str",
+   "text": "Write a function to convert array into array by adding the given string after every element.",
+   "signature": "function add_str(test_tup: [number, number, number, number, number] | [number, number, number, number], K: string): (number | string)[]",
+   "test": "assert.deepEqual(add_str([5, 6, 7, 4, 9], \"FDF\"), [5, \"FDF\", 6, \"FDF\", 7, \"FDF\", 4, \"FDF\", 9, \"FDF\"]);\nassert.deepEqual(add_str([7, 8, 9, 10], \"PF\"), [7, \"PF\", 8, \"PF\", 9, \"PF\", 10, \"PF\"]);\nassert.deepEqual(add_str([11, 14, 12, 1, 4], \"JH\"), [11, \"JH\", 14, \"JH\", 12, \"JH\", 1, \"JH\", 4, \"JH\"]);"
+  },
+  {
+   "id": "mbpp-514",
+   "name": "sum_elements",
+   "text": "Write a function to find the summation of array elements in the given array array.",
+   "signature": "function sum_elements(test_tup: [number, number, number, number, number, number] | [number, number, number, number, number]): number",
+   "test": "assert.deepEqual(sum_elements([7, 8, 9, 1, 10, 7]), 42);\nassert.deepEqual(sum_elements([1, 2, 3, 4, 5, 6]), 21);\nassert.deepEqual(sum_elements([11, 12, 13, 45, 14]), 95);"
+  },
+  {
+   "id": "mbpp-515",
+   "name": "modular_sum",
+   "text": "Write a function to check if there is a subset with sum divisible by m.",
+   "signature": "function modular_sum(arr: number[], n: number, m: number): boolean",
+   "test": "assert.deepEqual(modular_sum([3, 1, 7, 5], 4, 6), true);\nassert.deepEqual(modular_sum([1, 7], 2, 5), false);\nassert.deepEqual(modular_sum([1, 6], 2, 5), false);"
+  },
+  {
+   "id": "mbpp-516",
+   "name": "radix_sort",
+   "text": "Write a function to sort a array of elements using radix sort.",
+   "signature": "function radix_sort(nums: number[]): number[]",
+   "test": "assert.deepEqual(radix_sort([15, 79, 25, 68, 37]), [15, 25, 37, 68, 79]);\nassert.deepEqual(radix_sort([9, 11, 8, 7, 3, 2]), [2, 3, 7, 8, 9, 11]);\nassert.deepEqual(radix_sort([36, 12, 24, 26, 29]), [12, 24, 26, 29, 36]);"
+  },
+  {
+   "id": "mbpp-517",
+   "name": "largest_pos",
+   "text": "Write a TypeScript function to find the largest postive number from the given array.",
+   "signature": "function largest_pos(list1: number[]): number",
+   "test": "assert.deepEqual(largest_pos([1, 2, 3, 4, -1]), 4);\nassert.deepEqual(largest_pos([0, 1, 2, -5, -1, 6]), 6);\nassert.deepEqual(largest_pos([0, 0, 1, 0]), 1);"
+  },
+  {
+   "id": "mbpp-518",
+   "name": "sqrt_root",
+   "text": "Write a function to find the square root of a perfect number.",
+   "signature": "function sqrt_root(num: number): number",
+   "test": "assert.deepEqual(sqrt_root(4), 2);\nassert.deepEqual(sqrt_root(16), 4);\nassert.deepEqual(sqrt_root(400), 20);"
+  },
+  {
+   "id": "mbpp-519",
+   "name": "volume_tetrahedron",
+   "text": "Write a function to calculate volume of a tetrahedron.",
+   "signature": "function volume_tetrahedron(num: number): number",
+   "test": "assert.deepEqual(volume_tetrahedron(10), 117.85);\nassert.deepEqual(volume_tetrahedron(15), 397.75);\nassert.deepEqual(volume_tetrahedron(20), 942.81);"
+  },
+  {
+   "id": "mbpp-520",
+   "name": "get_lcm",
+   "text": "Write a function to find the lcm of the given array elements.",
+   "signature": "function get_lcm(l: number[]): number",
+   "test": "assert.deepEqual(get_lcm([2, 7, 3, 9, 4]), 252);\nassert.deepEqual(get_lcm([1, 2, 8, 3]), 24);\nassert.deepEqual(get_lcm([3, 8, 4, 10, 5]), 120);"
+  },
+  {
+   "id": "mbpp-521",
+   "name": "check_isosceles",
+   "text": "Write a function to print check if the triangle is scalene or not.",
+   "signature": "function check_isosceles(x: number, y: number, z: number): boolean",
+   "test": "assert.deepEqual(check_isosceles(6, 8, 12), true);\nassert.deepEqual(check_isosceles(6, 6, 12), false);\nassert.deepEqual(check_isosceles(6, 15, 20), true);"
+  },
+  {
+   "id": "mbpp-522",
+   "name": "lbs",
+   "text": "Write a function to find the longest bitonic subsequence for the given array.",
+   "signature": "function lbs(arr: number[]): number",
+   "test": "assert.deepEqual(lbs([0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15]), 7);\nassert.deepEqual(lbs([1, 11, 2, 10, 4, 5, 2, 1]), 6);\nassert.deepEqual(lbs([80, 60, 30, 40, 20, 10]), 5);"
+  },
+  {
+   "id": "mbpp-523",
+   "name": "check_string",
+   "text": "Write a function to check whether a given string has a capital letter, a lower case letter, a number and specified length using lambda function.",
+   "signature": "function check_string(str1: string): string[]",
+   "test": "assert.deepEqual(check_string(\"python\"), [\"String must have 1 upper case character.\", \"String must have 1 number.\", \"String length should be atleast 8.\"]);\nassert.deepEqual(check_string(\"123python\"), [\"String must have 1 upper case character.\"]);\nassert.deepEqual(check_string(\"123Python\"), [\"Valid string.\"]);"
+  },
+  {
+   "id": "mbpp-524",
+   "name": "max_sum_increasing_subsequence",
+   "text": "Write a function to find the sum of maximum increasing subsequence of the given array.",
+   "signature": "function max_sum_increasing_subsequence(arr: number[], n: number): number",
+   "test": "assert.deepEqual(max_sum_increasing_subsequence([1, 101, 2, 3, 100, 4, 5], 7), 106);\nassert.deepEqual(max_sum_increasing_subsequence([3, 4, 5, 10], 4), 22);\nassert.deepEqual(max_sum_increasing_subsequence([10, 5, 4, 3], 4), 10);"
+  },
+  {
+   "id": "mbpp-525",
+   "name": "parallel_lines",
+   "text": "Write a TypeScript function to check whether two given lines are parallel or not.",
+   "signature": "function parallel_lines(line1: number[], line2: number[]): boolean",
+   "test": "assert.deepEqual(parallel_lines([2, 3, 4], [2, 3, 8]), true);\nassert.deepEqual(parallel_lines([2, 3, 4], [4, -3, 8]), false);\nassert.deepEqual(parallel_lines([3, 3], [5, 5]), true);"
+  },
+  {
+   "id": "mbpp-526",
+   "name": "capitalize_first_last_letters",
+   "text": "Write a TypeScript function to capitalize first and last letters of each word of a given string.",
+   "signature": "function capitalize_first_last_letters(str1: string): string",
+   "test": "assert.deepEqual(capitalize_first_last_letters(\"python\"), \"PythoN\");\nassert.deepEqual(capitalize_first_last_letters(\"bigdata\"), \"BigdatA\");\nassert.deepEqual(capitalize_first_last_letters(\"Hadoop\"), \"HadooP\");"
+  },
+  {
+   "id": "mbpp-528",
+   "name": "min_length",
+   "text": "Write a function to find the array of arrays with minimum length.",
+   "signature": "function min_length(list1: number[][]): [number, number[]]",
+   "test": "assert.deepEqual(min_length([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]]), [1, [0]]);\nassert.deepEqual(min_length([[1], [5, 7], [10, 12, 14, 15]]), [1, [1]]);\nassert.deepEqual(min_length([[5], [15, 20, 25]]), [1, [5]]);"
+  },
+  {
+   "id": "mbpp-529",
+   "name": "jacobsthal_lucas",
+   "text": "Write a function to find the nth jacobsthal-lucas number.",
+   "signature": "function jacobsthal_lucas(n: number): number",
+   "test": "assert.deepEqual(jacobsthal_lucas(5), 31);\nassert.deepEqual(jacobsthal_lucas(2), 5);\nassert.deepEqual(jacobsthal_lucas(4), 17);"
+  },
+  {
+   "id": "mbpp-530",
+   "name": "negative_count",
+   "text": "Write a function to find the ration of negative numbers in an array of integers.",
+   "signature": "function negative_count(nums: number[]): number",
+   "test": "assert.deepEqual(negative_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]), 0.31);\nassert.deepEqual(negative_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8]), 0.31);\nassert.deepEqual(negative_count([2, 4, -6, -9, 11, -12, 14, -5, 17]), 0.44);"
+  },
+  {
+   "id": "mbpp-531",
+   "name": "min_coins",
+   "text": "Write a function to find minimum number of coins that make a given value.",
+   "signature": "function min_coins(coins: number[], m: number, V: number): number",
+   "test": "assert.deepEqual(min_coins([9, 6, 5, 1], 4, 11), 2);\nassert.deepEqual(min_coins([4, 5, 6, 7, 8, 9], 6, 9), 1);\nassert.deepEqual(min_coins([1, 2, 3], 3, 4), 2);"
+  },
+  {
+   "id": "mbpp-532",
+   "name": "check_permutation",
+   "text": "Write a function to check if the two given strings are permutations of each other.",
+   "signature": "function check_permutation(str1: string, str2: string): boolean",
+   "test": "assert.deepEqual(check_permutation(\"abc\", \"cba\"), true);\nassert.deepEqual(check_permutation(\"test\", \"ttew\"), false);\nassert.deepEqual(check_permutation(\"xxyz\", \"yxzx\"), true);"
+  },
+  {
+   "id": "mbpp-534",
+   "name": "search_literal",
+   "text": "Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs.",
+   "signature": "function search_literal(pattern: string, text: string): [number, number]",
+   "test": "assert.deepEqual(search_literal(\"python\", \"python programming language\"), [0, 6]);\nassert.deepEqual(search_literal(\"programming\", \"python programming language\"), [7, 18]);\nassert.deepEqual(search_literal(\"language\", \"python programming language\"), [19, 27]);"
+  },
+  {
+   "id": "mbpp-535",
+   "name": "topbottom_surfacearea",
+   "text": "Write a function to find the top or bottom surface area of a cylinder.",
+   "signature": "function topbottom_surfacearea(r: number): number",
+   "test": "assert.deepEqual(topbottom_surfacearea(10), 314.15000000000003);\nassert.deepEqual(topbottom_surfacearea(5), 78.53750000000001);\nassert.deepEqual(topbottom_surfacearea(4), 50.264);"
+  },
+  {
+   "id": "mbpp-536",
+   "name": "nth_items",
+   "text": "Write a function to select the nth items of a array.",
+   "signature": "function nth_items(list: number[], n: number): number[]",
+   "test": "assert.deepEqual(nth_items([1, 2, 3, 4, 5, 6, 7, 8, 9], 2), [1, 3, 5, 7, 9]);\nassert.deepEqual(nth_items([10, 15, 19, 17, 16, 18], 3), [10, 17]);\nassert.deepEqual(nth_items([14, 16, 19, 15, 17], 4), [14, 17]);"
+  },
+  {
+   "id": "mbpp-537",
+   "name": "first_repeated_word",
+   "text": "Write a TypeScript function to find the first repeated word in a given string.",
+   "signature": "function first_repeated_word(str1: string): string",
+   "test": "assert.deepEqual(first_repeated_word(\"ab ca bc ab\"), \"ab\");\nassert.deepEqual(first_repeated_word(\"ab ca bc\"), \"None\");\nassert.deepEqual(first_repeated_word(\"ab ca bc ca ab bc\"), \"ca\");"
+  },
+  {
+   "id": "mbpp-538",
+   "name": "string_list_to_tuple",
+   "text": "Write a TypeScript function to convert a given string array to a array.",
+   "signature": "function string_list_to_tuple(str1: string): [string, string, string, string, string, string, string, string, string] | [string, string, string, string, string, string, string] | [string, string, string, string, string, string, string, string]",
+   "test": "assert.deepEqual(string_list_to_tuple(\"python 3.0\"), [\"p\", \"y\", \"t\", \"h\", \"o\", \"n\", \"3\", \".\", \"0\"]);\nassert.deepEqual(string_list_to_tuple(\"bigdata\"), [\"b\", \"i\", \"g\", \"d\", \"a\", \"t\", \"a\"]);\nassert.deepEqual(string_list_to_tuple(\"language\"), [\"l\", \"a\", \"n\", \"g\", \"u\", \"a\", \"g\", \"e\"]);"
+  },
+  {
+   "id": "mbpp-540",
+   "name": "find_Diff",
+   "text": "Write a TypeScript function to find the difference between highest and least frequencies in a given array.",
+   "signature": "function find_Diff(arr: number[], n: number): number",
+   "test": "assert.deepEqual(find_Diff([1, 1, 2, 2, 7, 8, 4, 5, 1, 4], 10), 2);\nassert.deepEqual(find_Diff([1, 7, 9, 2, 3, 3, 1, 3, 3], 9), 3);\nassert.deepEqual(find_Diff([1, 2, 1, 2], 4), 0);"
+  },
+  {
+   "id": "mbpp-541",
+   "name": "check_abundant",
+   "text": "Write a function to find if the given number is abundant or not.",
+   "signature": "function check_abundant(n: number): boolean",
+   "test": "assert.deepEqual(check_abundant(12), true);\nassert.deepEqual(check_abundant(15), false);\nassert.deepEqual(check_abundant(18), true);"
+  },
+  {
+   "id": "mbpp-542",
+   "name": "fill_spaces",
+   "text": "Write a function to replace all occurrences of spaces, commas, or dots with a colon in the given string by using regex.",
+   "signature": "function fill_spaces(text: string): string",
+   "test": "assert.deepEqual(fill_spaces(\"Boult Curve Wireless Neckband\"), \"Boult:Curve:Wireless:Neckband\");\nassert.deepEqual(fill_spaces(\"Stereo Sound Sweatproof\"), \"Stereo:Sound:Sweatproof\");\nassert.deepEqual(fill_spaces(\"Probass Curve Audio\"), \"Probass:Curve:Audio\");"
+  },
+  {
+   "id": "mbpp-543",
+   "name": "count_digits",
+   "text": "Write a function to add two numbers and print number of digits of sum.",
+   "signature": "function count_digits(num1: number, num2: number): number",
+   "test": "assert.deepEqual(count_digits(9875, 10), 4);\nassert.deepEqual(count_digits(98759853034, 100), 11);\nassert.deepEqual(count_digits(1234567, 500), 7);"
+  },
+  {
+   "id": "mbpp-544",
+   "name": "flatten_tuple",
+   "text": "Write a function to flatten the array array to a string.",
+   "signature": "function flatten_tuple(test_list: ([string, string, string] | [string, string])[]): string",
+   "test": "assert.deepEqual(flatten_tuple([[\"1\", \"4\", \"6\"], [\"5\", \"8\"], [\"2\", \"9\"], [\"1\", \"10\"]]), \"1 4 6 5 8 2 9 1 10\");\nassert.deepEqual(flatten_tuple([[\"2\", \"3\", \"4\"], [\"6\", \"9\"], [\"3\", \"2\"], [\"2\", \"11\"]]), \"2 3 4 6 9 3 2 2 11\");\nassert.deepEqual(flatten_tuple([[\"14\", \"21\", \"9\"], [\"24\", \"19\"], [\"12\", \"29\"], [\"23\", \"17\"]]), \"14 21 9 24 19 12 29 23 17\");"
+  },
+  {
+   "id": "mbpp-545",
+   "name": "toggle_F_and_L_bits",
+   "text": "Write a TypeScript function to toggle only first and last bits of a given number.",
+   "signature": "function toggle_F_and_L_bits(n: number): number",
+   "test": "assert.deepEqual(toggle_F_and_L_bits(10), 3);\nassert.deepEqual(toggle_F_and_L_bits(15), 6);\nassert.deepEqual(toggle_F_and_L_bits(20), 5);"
+  },
+  {
+   "id": "mbpp-547",
+   "name": "Total_Hamming_Distance",
+   "text": "Write a TypeScript function to find the sum of hamming distances of all consecutive numbers from o to n.",
+   "signature": "function Total_Hamming_Distance(n: number): number",
+   "test": "assert.deepEqual(Total_Hamming_Distance(4), 7);\nassert.deepEqual(Total_Hamming_Distance(2), 3);\nassert.deepEqual(Total_Hamming_Distance(5), 8);"
+  },
+  {
+   "id": "mbpp-548",
+   "name": "longest_increasing_subsequence",
+   "text": "Write a function to find the length of the longest increasing subsequence of the given sequence.",
+   "signature": "function longest_increasing_subsequence(arr: number[]): number",
+   "test": "assert.deepEqual(longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]), 5);\nassert.deepEqual(longest_increasing_subsequence([3, 10, 2, 1, 20]), 3);\nassert.deepEqual(longest_increasing_subsequence([50, 3, 10, 7, 40, 80]), 4);"
+  },
+  {
+   "id": "mbpp-549",
+   "name": "odd_Num_Sum",
+   "text": "Write a TypeScript function to find the sum of fifth power of first n odd natural numbers.",
+   "signature": "function odd_Num_Sum(n: number): number",
+   "test": "assert.deepEqual(odd_Num_Sum(1), 1);\nassert.deepEqual(odd_Num_Sum(2), 244);\nassert.deepEqual(odd_Num_Sum(3), 3369);"
+  },
+  {
+   "id": "mbpp-550",
+   "name": "find_Max",
+   "text": "Write a TypeScript function to find the maximum element in a sorted and rotated array.",
+   "signature": "function find_Max(arr: number[], low: number, high: number): number",
+   "test": "assert.deepEqual(find_Max([2, 3, 5, 6, 9], 0, 4), 9);\nassert.deepEqual(find_Max([3, 4, 5, 2, 1], 0, 4), 5);\nassert.deepEqual(find_Max([1, 2, 3], 0, 2), 3);"
+  },
+  {
+   "id": "mbpp-551",
+   "name": "extract_column",
+   "text": "Write a function to extract a specified column from a given nested array.",
+   "signature": "function extract_column(list1: number[][], n: number): number[]",
+   "test": "assert.deepEqual(extract_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]], 0), [1, 2, 1]);\nassert.deepEqual(extract_column([[1, 2, 3], [-2, 4, -5], [1, -1, 1]], 2), [3, -5, 1]);\nassert.deepEqual(extract_column([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]], 0), [1, 5, 1, 13, 5, 9]);"
+  },
+  {
+   "id": "mbpp-552",
+   "name": "Seq_Linear",
+   "text": "Write a TypeScript function to check whether a given sequence is linear or not.",
+   "signature": "function Seq_Linear(seq_nums: number[]): string",
+   "test": "assert.deepEqual(Seq_Linear([0, 2, 4, 6, 8, 10]), \"Linear Sequence\");\nassert.deepEqual(Seq_Linear([1, 2, 3]), \"Linear Sequence\");\nassert.deepEqual(Seq_Linear([1, 5, 2]), \"Non Linear Sequence\");"
+  },
+  {
+   "id": "mbpp-553",
+   "name": "tuple_to_float",
+   "text": "Write a function to convert the given array to a floating-point number.",
+   "signature": "function tuple_to_float(test_tup: [number, number]): number",
+   "test": "assert.deepEqual(tuple_to_float([4, 56]), 4.56);\nassert.deepEqual(tuple_to_float([7, 256]), 7.256);\nassert.deepEqual(tuple_to_float([8, 123]), 8.123);"
+  },
+  {
+   "id": "mbpp-561",
+   "name": "assign_elements",
+   "text": "Write a function to assign with each element, its pair elements from other similar pairs in the given array.",
+   "signature": "function assign_elements(test_list: [number, number][]): { [key: number]: number[] }",
+   "test": "assert.deepEqual(assign_elements([[5, 3], [7, 5], [2, 7], [3, 8], [8, 4]]), {\"3\": [8], \"5\": [3], \"7\": [5], \"2\": [7], \"8\": [4], \"4\": []});\nassert.deepEqual(assign_elements([[6, 4], [9, 4], [3, 8], [4, 9], [9, 5]]), {\"4\": [9], \"6\": [4], \"9\": [4, 5], \"8\": [], \"3\": [8], \"5\": []});\nassert.deepEqual(assign_elements([[6, 2], [6, 8], [4, 9], [4, 9], [3, 7]]), {\"2\": [], \"6\": [2, 8], \"8\": [], \"9\": [], \"4\": [9, 9], \"7\": [], \"3\": [7]});"
+  },
+  {
+   "id": "mbpp-570",
+   "name": "remove_words",
+   "text": "Write a function to remove words from a given array of strings containing a character or string.",
+   "signature": "function remove_words(list1: string[], charlist: string[]): string[]",
+   "test": "assert.deepEqual(remove_words([\"Red color\", \"Orange#\", \"Green\", \"Orange @\", \"White\"], [\"#\", \"color\", \"@\"]), [\"Red\", \"\", \"Green\", \"Orange\", \"White\"]);\nassert.deepEqual(remove_words([\"Red &\", \"Orange+\", \"Green\", \"Orange @\", \"White\"], [\"&\", \"+\", \"@\"]), [\"Red\", \"\", \"Green\", \"Orange\", \"White\"]);\nassert.deepEqual(remove_words([\"Red &\", \"Orange+\", \"Green\", \"Orange @\", \"White\"], [\"@\"]), [\"Red &\", \"Orange+\", \"Green\", \"Orange\", \"White\"]);"
+  },
+  {
+   "id": "mbpp-571",
+   "name": "max_sum_pair_diff_lessthan_K",
+   "text": "Write a function to find maximum possible sum of disjoint pairs for the given array of integers and a number k.",
+   "signature": "function max_sum_pair_diff_lessthan_K(arr: number[], N: number, K: number): number",
+   "test": "assert.deepEqual(max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4), 62);\nassert.deepEqual(max_sum_pair_diff_lessthan_K([5, 15, 10, 300], 4, 12), 25);\nassert.deepEqual(max_sum_pair_diff_lessthan_K([1, 2, 3, 4, 5, 6], 6, 6), 21);"
+  },
+  {
+   "id": "mbpp-575",
+   "name": "count_no",
+   "text": "Write a TypeScript function to find nth number in a sequence which is not a multiple of a given number.",
+   "signature": "function count_no(A: number, N: number, L: number, R: number): number",
+   "test": "assert.deepEqual(count_no(2, 3, 1, 10), 5);\nassert.deepEqual(count_no(3, 6, 4, 20), 11);\nassert.deepEqual(count_no(5, 10, 4, 20), 16);"
+  },
+  {
+   "id": "mbpp-585",
+   "name": "expensive_items",
+   "text": "Write a function to find the n - expensive price items from a given dataset using heap queue algorithm.",
+   "signature": "function expensive_items(items: ({ [key: string]: string | number })[], n: number): ({ [key: string]: string | number })[]",
+   "test": "assert.deepEqual(expensive_items([{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}], 1), [{\"name\": \"Item-2\", \"price\": 555.22}]);\nassert.deepEqual(expensive_items([{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}, {\"name\": \"Item-3\", \"price\": 45.09}], 2), [{\"name\": \"Item-2\", \"price\": 555.22}, {\"name\": \"Item-1\", \"price\": 101.1}]);\nassert.deepEqual(expensive_items([{\"name\": \"Item-1\", \"price\": 101.1}, {\"name\": \"Item-2\", \"price\": 555.22}, {\"name\": \"Item-3\", \"price\": 45.09}, {\"name\": \"Item-4\", \"price\": 22.75}], 1), [{\"name\": \"Item-2\", \"price\": 555.22}]);"
+  }
+ ]
+}

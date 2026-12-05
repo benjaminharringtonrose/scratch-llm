@@ -72,7 +72,11 @@ SOURCES: dict[str, Source] = {
     # SFT only: TypeScript questions with answers checked by Node and tsc (ts_chats.py, typescript/*.md),
     # and Magicoder's TypeScript problems (4,700, written by another model from GitHub snippets)
     "ts_chat": Source("", "", 1, "ts_tasks", 0.0),
+    # SFT only: the model's own answers to MBPP problems in TypeScript that passed their tests (ts_practice.py)
+    "ts_practice": Source("", "", 1, "ts_practice", 0.0),
     "magicoder_ts": Source("ise-uiuc/Magicoder-OSS-Instruct-75K", "data-oss_instruct-decontaminated.jsonl", 1, "magicoder", 0.0),
+    # SFT only: requests for a short story, answered with a whole one (story_chats.py)
+    "story_chat": Source("roneneldan/TinyStoriesInstruct", "TinyStories-Instruct-valid.txt", 1, "story", 0.0),
     # Pretraining code: stack-edu lists GitHub files scored for teaching value; the text is fetched from
     # Software Heritage by blob id. TypeScript is 4.3M files (10 GB); JavaScript is 13.3M in 3 files.
     "typescript": Source("HuggingFaceTB/stack-edu", "TypeScript/", 1, "stack", 0.20),
@@ -103,7 +107,7 @@ def list_files(source: Source) -> list[str]:
     so many workers can fetch one file's code at once."""
     from huggingface_hub import HfApi
 
-    if source.kind == "magicoder":
+    if source.kind in ("magicoder", "story"):
         return [source.prefix]
     files = HfApi().list_repo_files(source.repo, repo_type="dataset")
     paths = sorted(f for f in files if f.startswith(source.prefix) and f.endswith(".parquet"))[: source.files]
@@ -257,8 +261,18 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
 
         yield from itertools.islice(conversations(), limit)
         return
+    if source.kind == "ts_practice":
+        from ts_practice import practice_conversations
+
+        yield from practice_conversations()[:limit]
+        return
     if source.kind == "magicoder":
         yield from itertools.islice(magicoder_documents(source, "typescript"), limit)
+        return
+    if source.kind == "story":
+        from story_chats import download, story_conversations
+
+        yield from story_conversations(download(DATA / "downloads" / name), limit)
         return
     import pyarrow.parquet as pq
 
