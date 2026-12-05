@@ -25,7 +25,7 @@ const PYTHON_KEYWORDS = [
   "nonlocal", "not", "or", "pass", "raise", "return", "self", "try", "while", "with", "yield",
 ];
 /** Objects and globals the language provides, such as `console` and `Math`. */
-const JS_BUILTINS = [
+export const JS_BUILTINS = [
   "Array", "BigInt", "Boolean", "Date", "Error", "Intl", "JSON", "Map", "Math", "Number", "Object", "Promise",
   "Proxy", "Reflect", "RegExp", "Set", "String", "Symbol", "WeakMap", "WeakSet", "console", "document",
   "exports", "fetch", "globalThis", "localStorage", "module", "navigator", "process", "require", "window",

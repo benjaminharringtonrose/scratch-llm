@@ -2,11 +2,13 @@ import type { DrawerScreenProps } from "@react-navigation/drawer";
 import { useHeaderHeight } from "@react-navigation/elements";
 import * as Clipboard from "expo-clipboard";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
-import { Alert, Platform, Pressable, Share, StyleSheet, Switch, Text, TextInput, View } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type RefObject } from "react";
+import { Alert, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, useWindowDimensions, View, type ScrollViewInstance } from "react-native";
+import { KeyboardStickyView, useKeyboardState } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CopyButton, mono } from "@/components/CodeBlock";
+import { CodeEditor, type CodeEditorHandle } from "@/playground/CodeEditor";
+import type { EditorCommand, EditorDiagnostic } from "@/playground/editorProtocol";
 import type { RootDrawerParamList } from "@/navigation/RootNavigator";
 import { failureWords } from "@/playground/chatCode";
 import { passed, problem, runCode, summary, type RunLanguage, type RunResult } from "@/playground/sandbox";
@@ -44,7 +46,6 @@ const FIX: SymbolName = { ios: "wand.and.stars", android: "auto_fix_high", web: 
 const PLUS: SymbolName = { ios: "plus", android: "add", web: "add" };
 
 /** iOS turns quotes into curly ones as you type, which isn't valid code. */
-const straightQuotes = (text: string) => text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
 
 const languageName = (language: RunLanguage) => (language === "typescript" ? "TypeScript" : "JavaScript");
 
@@ -106,10 +107,15 @@ function Output({ result }: { result: RunResult }) {
 type EditorProps = {
   snippet: Snippet;
   onAskToFix: (draft: string, chatId: string | undefined) => void;
+  /** The key row above the keyboard types into the editor through this. */
+  editorRef: RefObject<CodeEditorHandle | null>;
+  onEditorFocus: (focused: boolean) => void;
+  /** The cursor moved: its top and bottom in the scroll view's content, to keep it in sight. */
+  onCaret: (top: number, bottom: number) => void;
 };
 
 /** One snippet's editor and output. Keyed by the snippet's id, so it starts fresh for each one. */
-function Editor({ snippet, onAskToFix }: EditorProps) {
+function Editor({ snippet, onAskToFix, editorRef, onEditorFocus, onCaret }: EditorProps) {
   const [code, setCode] = useState(snippet.code);
   const [language, setLanguage] = useState<RunLanguage>(snippet.language);
   const [autoRun] = useState(() => takeRunRequest(snippet.id));
@@ -118,6 +124,9 @@ function Editor({ snippet, onAskToFix }: EditorProps) {
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingSave = useRef<string | null>(null);
   const recordedFix = useRef<string | null>(null);
+  // Where the editor sits in the scroll view's content: the card's offset plus the editor's within it.
+  const cardTop = useRef(0);
+  const editorTop = useRef(0);
 
   /** Writes an edit still waiting for its save delay. */
   const flushSave = useCallback(() => {
@@ -158,8 +167,7 @@ function Editor({ snippet, onAskToFix }: EditorProps) {
     runCode(snippet.code, snippet.language, RUN_TIMEOUT_MS).then((next) => finish(snippet.code, snippet.language, next));
   }, [autoRun, snippet.code, snippet.language, finish]);
 
-  const edit = (text: string) => {
-    const next = straightQuotes(text);
+  const edit = (next: string) => {
     setCode(next);
     if (saveTimer.current) clearTimeout(saveTimer.current);
     pendingSave.current = next;
@@ -167,6 +175,7 @@ function Editor({ snippet, onAskToFix }: EditorProps) {
   };
 
   const run = () => {
+    editorRef.current?.blur();
     flushSave();
     setRunning(true);
     const ran = code;
@@ -186,9 +195,15 @@ function Editor({ snippet, onAskToFix }: EditorProps) {
 
   const failed = result !== null && !passed(result) && !result.unavailable;
 
+  // Type errors from the last run, underlined in the editor until the code changes.
+  const diagnostics = useMemo<EditorDiagnostic[]>(
+    () => (result?.typeErrors ?? []).flatMap((error) => (error.line === undefined ? [] : [{ line: error.line, message: error.message }])),
+    [result],
+  );
+
   return (
     <>
-      <View style={styles.editorCard}>
+      <View style={styles.editorCard} onLayout={(event) => (cardTop.current = event.nativeEvent.layout.y)}>
         <View style={styles.editorBar}>
           {(["typescript", "javascript"] as const).map((option) => (
             <Pressable
@@ -203,26 +218,29 @@ function Editor({ snippet, onAskToFix }: EditorProps) {
           ))}
           <View style={styles.spacer} />
           <CopyButton text={code} />
-          <Pressable onPress={() => shareText(code, snippet.title)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Share code" style={styles.iconButton}>
+          <Pressable
+            onPress={() => shareText(code, snippet.title)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Share code"
+            style={styles.iconButton}
+          >
             <SymbolView name={SHARE} tintColor={colors.muted} size={15} />
           </Pressable>
         </View>
-        <TextInput
-          value={code}
-          onChangeText={edit}
-          multiline
-          scrollEnabled={false}
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
-          autoComplete="off"
-          keyboardType={Platform.OS === "ios" ? "ascii-capable" : "default"}
-          placeholder="// Write or paste code here"
-          placeholderTextColor={colors.placeholder}
-          style={styles.editor}
-          textAlignVertical="top"
-          accessibilityLabel="Code"
-        />
+        <View onLayout={(event) => (editorTop.current = event.nativeEvent.layout.y)}>
+          <CodeEditor
+            ref={editorRef}
+            initialCode={snippet.code}
+            language={language}
+            diagnostics={diagnostics}
+            onChange={edit}
+            onFocusChange={onEditorFocus}
+            onCaret={(top, bottom) => onCaret(cardTop.current + editorTop.current + top, cardTop.current + editorTop.current + bottom)}
+            onRun={run}
+            autoFocus={snippet.code === ""}
+          />
+        </View>
       </View>
 
       <View style={styles.actions}>
@@ -261,8 +279,8 @@ function Settings() {
         <View style={styles.settingText}>
           <Text style={styles.settingTitle}>Retry chat code that fails</Text>
           <Text style={styles.settingBody}>
-            When a reply&apos;s code doesn&apos;t run, Scratch quietly writes another version, up to three tries, and shows the first one that runs. Each
-            try takes a few seconds.
+            When a reply&apos;s code doesn&apos;t run, Scratch quietly writes another version, up to three tries, and shows the first one that runs. Each try
+            takes a few seconds.
           </Text>
         </View>
         <Switch value={settings.autoRetry} onValueChange={(autoRetry) => updateSettings({ autoRetry })} trackColor={{ true: colors.accent }} />
@@ -271,14 +289,19 @@ function Settings() {
         <View style={styles.settingText}>
           <Text style={styles.settingTitle}>Save failed code for training</Text>
           <Text style={styles.settingBody}>
-            Keeps code from Scratch that didn&apos;t run, and the version that did when there is one, on this device only. Export it to improve the
-            next model.
+            Keeps code from Scratch that didn&apos;t run, and the version that did when there is one, on this device only. Export it to improve the next model.
           </Text>
         </View>
-        <Switch value={settings.collectFailures} onValueChange={(collectFailures) => updateSettings({ collectFailures })} trackColor={{ true: colors.accent }} />
+        <Switch
+          value={settings.collectFailures}
+          onValueChange={(collectFailures) => updateSettings({ collectFailures })}
+          trackColor={{ true: colors.accent }}
+        />
       </View>
       <View style={styles.exportRow}>
-        <Text style={styles.settingBody}>{recordCount === 0 ? "Nothing saved yet." : `${recordCount} saved ${recordCount === 1 ? "example" : "examples"}.`}</Text>
+        <Text style={styles.settingBody}>
+          {recordCount === 0 ? "Nothing saved yet." : `${recordCount} saved ${recordCount === 1 ? "example" : "examples"}.`}
+        </Text>
         <View style={styles.spacer} />
         <Pressable
           disabled={recordCount === 0}
@@ -302,12 +325,45 @@ function Settings() {
 }
 
 export function PlaygroundScreen({ navigation, route }: DrawerScreenProps<RootDrawerParamList, "Playground">) {
-  const headerHeight = useHeaderHeight();
   const insets = useSafeAreaInsets();
+  // The drawer's screens sit under the root stack's transparent header. From inside the drawer,
+  // useHeaderHeight() can report the bar without the status bar above it, so take the larger.
+  const headerHeight = Math.max(useHeaderHeight(), insets.top + 44);
   const snippets = useSnippets();
   const activeId = useActiveSnippetId();
   const runCount = useRunCount();
   const active = snippets.find((s) => s.id === activeId) ?? snippets[0];
+  const { height: windowHeight } = useWindowDimensions();
+  const keyboardHeight = useKeyboardState((state) => (state.isVisible ? state.height : 0));
+  const editorRef = useRef<CodeEditorHandle>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const scrollY = useRef(0);
+  const caret = useRef<{ top: number; bottom: number } | null>(null);
+  const [editorFocused, setEditorFocused] = useState(false);
+  const showKeys = editorFocused && keyboardHeight > 0 && Platform.OS !== "web";
+
+  /** Scrolls the least distance that puts the cursor between the header and the keyboard's key row. */
+  const revealCaret = useCallback(() => {
+    const at = caret.current;
+    if (!at) return;
+    const visibleTop = scrollY.current + headerHeight + 8;
+    const visibleBottom = scrollY.current + windowHeight - keyboardHeight - (keyboardHeight > 0 ? KEY_ROW_HEIGHT : insets.bottom) - 16;
+    if (at.bottom > visibleBottom) scrollRef.current?.scrollTo({ y: scrollY.current + at.bottom - visibleBottom, animated: true });
+    else if (at.top < visibleTop) scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current - (visibleTop - at.top)), animated: true });
+  }, [headerHeight, windowHeight, keyboardHeight, insets.bottom]);
+
+  // The keyboard came up (or changed size): the cursor may be under it now.
+  useEffect(() => {
+    if (editorFocused) revealCaret();
+  }, [editorFocused, revealCaret]);
+
+  const onCaret = useCallback(
+    (top: number, bottom: number) => {
+      caret.current = { top, bottom };
+      revealCaret();
+    },
+    [revealCaret],
+  );
 
   // Opened from a chat reply: make (or reopen) its snippet and run it.
   const opened = route.params?.open;
@@ -323,59 +379,111 @@ export function PlaygroundScreen({ navigation, route }: DrawerScreenProps<RootDr
     if (!opened && listSnippets().length === 0) setActiveSnippet(newSnippet(STARTER, "typescript").id, { run: true });
   }, [opened, snippets.length]);
 
-  const askToFix = useCallback(
-    (draft: string, chatId: string | undefined) => navigation.navigate("Chat", { chatId, draft }),
-    [navigation],
-  );
+  const askToFix = useCallback((draft: string, chatId: string | undefined) => navigation.navigate("Chat", { chatId, draft }), [navigation]);
 
-  const remove = (snippet: Snippet) =>
-    confirm(`Delete "${snippet.title}"?`, "This can't be undone.", "Delete", () => deleteSnippet(snippet.id));
+  const remove = (snippet: Snippet) => confirm(`Delete "${snippet.title}"?`, "This can't be undone.", "Delete", () => deleteSnippet(snippet.id));
 
   return (
-    <KeyboardAwareScrollView
-      style={styles.root}
-      contentInsetAdjustmentBehavior="never"
-      contentContainerStyle={StyleSheet.flatten([styles.content, { paddingTop: headerHeight + 20, paddingBottom: insets.bottom + 32 }])}
-      scrollIndicatorInsets={{ top: headerHeight }}
-      keyboardShouldPersistTaps="handled"
-      bottomOffset={24}
-    >
-      <Text style={styles.title} accessibilityRole="header">
-        Playground
-      </Text>
-      <Text style={styles.subtitle}>Run TypeScript and JavaScript on this device. Tap Run on code in a chat to open it here.</Text>
+    <View style={styles.root}>
+      <ScrollView
+        ref={scrollRef}
+        style={styles.root}
+        contentInsetAdjustmentBehavior="never"
+        contentContainerStyle={StyleSheet.flatten([
+          styles.content,
+          {
+            paddingTop: headerHeight + 20,
+            paddingBottom: insets.bottom + 32 + (keyboardHeight > 0 ? keyboardHeight + KEY_ROW_HEIGHT : 0),
+          },
+        ])}
+        scrollIndicatorInsets={{ top: headerHeight, bottom: keyboardHeight }}
+        keyboardShouldPersistTaps="handled"
+        onScroll={(event) => (scrollY.current = event.nativeEvent.contentOffset.y)}
+        scrollEventThrottle={16}
+      >
+        <Text style={styles.title} accessibilityRole="header">
+          Playground
+        </Text>
+        <Text style={styles.subtitle}>Run TypeScript and JavaScript on this device. Tap Run on code in a chat to open it here.</Text>
 
-      <View style={styles.chips}>
-        {snippets.map((snippet) => (
+        <View style={styles.chips}>
+          {snippets.map((snippet) => (
+            <Pressable
+              key={snippet.id}
+              onPress={() => setActiveSnippet(snippet.id)}
+              onLongPress={() => remove(snippet)}
+              style={[styles.chip, snippet.id === active?.id && styles.chipActive]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: snippet.id === active?.id }}
+              accessibilityHint="Long press to delete"
+            >
+              <Text style={[styles.chipLabel, snippet.id === active?.id && styles.chipLabelActive]} numberOfLines={1}>
+                {snippet.title}
+              </Text>
+            </Pressable>
+          ))}
           <Pressable
-            key={snippet.id}
-            onPress={() => setActiveSnippet(snippet.id)}
-            onLongPress={() => remove(snippet)}
-            style={[styles.chip, snippet.id === active?.id && styles.chipActive]}
+            onPress={() => setActiveSnippet(newSnippet("", active?.language ?? "typescript").id)}
+            style={[styles.chip, styles.chipNew]}
             accessibilityRole="button"
-            accessibilityState={{ selected: snippet.id === active?.id }}
-            accessibilityHint="Long press to delete"
+            accessibilityLabel="New snippet"
           >
-            <Text style={[styles.chipLabel, snippet.id === active?.id && styles.chipLabelActive]} numberOfLines={1}>
-              {snippet.title}
-            </Text>
+            <SymbolView name={PLUS} tintColor={colors.accent} size={13} />
+            <Text style={[styles.chipLabel, styles.chipLabelNew]}>New</Text>
+          </Pressable>
+        </View>
+
+        {active ? (
+          <Editor
+            key={`${active.id}:${runCount}`}
+            snippet={active}
+            onAskToFix={askToFix}
+            editorRef={editorRef}
+            onEditorFocus={setEditorFocused}
+            onCaret={onCaret}
+          />
+        ) : null}
+
+        <Settings />
+      </ScrollView>
+      {showKeys ? <KeyRow editor={editorRef} /> : null}
+    </View>
+  );
+}
+
+/** Keys a phone keyboard hides behind its symbol pages, in a row that sits on top of the keyboard. */
+const KEYS: ({ label: string; text: string } | { label: string; command: EditorCommand; accessibilityLabel: string })[] = [
+  { label: "⇥", command: "indent", accessibilityLabel: "Indent" },
+  { label: "⇤", command: "dedent", accessibilityLabel: "Outdent" },
+  ...["{", "}", "(", ")", "[", "]", ";", "=", "=>", '"', "'", "`", "<", ">", ":", ".", ",", "!", "&", "|", "+", "-", "*", "/"].map((text) => ({
+    label: text,
+    text,
+  })),
+  { label: "↶", command: "undo", accessibilityLabel: "Undo" },
+  { label: "↷", command: "redo", accessibilityLabel: "Redo" },
+];
+const KEY_ROW_HEIGHT = 44;
+
+function KeyRow({ editor }: { editor: RefObject<CodeEditorHandle | null> }) {
+  return (
+    <KeyboardStickyView style={styles.keyRow}>
+      <ScrollView horizontal keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false} contentContainerStyle={styles.keys}>
+        {KEYS.map((key) => (
+          <Pressable
+            key={key.label}
+            onPress={() => ("text" in key ? editor.current?.insert(key.text) : editor.current?.command(key.command))}
+            style={({ pressed }) => [styles.key, pressed && styles.keyPressed]}
+            accessibilityRole="button"
+            accessibilityLabel={"text" in key ? key.text : key.accessibilityLabel}
+          >
+            <Text style={styles.keyLabel}>{key.label}</Text>
           </Pressable>
         ))}
-        <Pressable
-          onPress={() => setActiveSnippet(newSnippet("", active?.language ?? "typescript").id)}
-          style={[styles.chip, styles.chipNew]}
-          accessibilityRole="button"
-          accessibilityLabel="New snippet"
-        >
-          <SymbolView name={PLUS} tintColor={colors.accent} size={13} />
-          <Text style={[styles.chipLabel, styles.chipLabelNew]}>New</Text>
-        </Pressable>
-      </View>
-
-      {active ? <Editor key={`${active.id}:${runCount}`} snippet={active} onAskToFix={askToFix} /> : null}
-
-      <Settings />
-    </KeyboardAwareScrollView>
+      </ScrollView>
+      <Pressable onPress={() => editor.current?.blur()} style={styles.keyDone} accessibilityRole="button" accessibilityLabel="Hide keyboard">
+        <Text style={styles.keyDoneLabel}>Done</Text>
+      </Pressable>
+    </KeyboardStickyView>
   );
 }
 
@@ -479,15 +587,51 @@ const styles = StyleSheet.create({
   iconButton: {
     padding: 4,
   },
-  editor: {
-    minHeight: 220,
+  keyRow: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: KEY_ROW_HEIGHT,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.surface,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.hairline,
+  },
+  keys: {
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 8,
+  },
+  key: {
+    minWidth: 34,
+    height: 32,
+    paddingHorizontal: 8,
+    borderRadius: 7,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.chip,
+  },
+  keyPressed: {
+    backgroundColor: colors.outline,
+  },
+  keyLabel: {
     color: colors.ink,
     fontFamily: mono,
-    fontSize: 14,
-    lineHeight: 20,
-    paddingHorizontal: 12,
-    paddingTop: 10,
-    paddingBottom: 12,
+    fontSize: 16,
+  },
+  keyDone: {
+    height: KEY_ROW_HEIGHT,
+    paddingHorizontal: 14,
+    justifyContent: "center",
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderLeftColor: colors.hairline,
+  },
+  keyDoneLabel: {
+    color: colors.accent,
+    fontSize: 16,
+    fontWeight: "600",
   },
   actions: {
     flexDirection: "row",
