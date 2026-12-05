@@ -244,7 +244,9 @@ self.onmessage = async (event) => {
   let hasValue = false;
   try {
     // An indirect eval runs the program as a script; its result is the value of the last expression.
-    value = (0, eval)(js);
+    // The compiler's "use strict" directive would be that value for code that only declares
+    // things, so `void 0` follows it: the mode stays strict and the value starts out undefined.
+    value = (0, eval)(js.replace(/^(\s*(["'])use strict\2;?)/, "$1 void 0;"));
     if (value && typeof value.then === "function") value = await value;
     hasValue = value !== undefined;
   } catch (error) {
