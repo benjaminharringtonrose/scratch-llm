@@ -3,6 +3,7 @@ import { useHeaderHeight } from "@react-navigation/elements";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  Alert,
   FlatList,
   StyleSheet,
   useWindowDimensions,
@@ -14,7 +15,8 @@ import {
   KeyboardStickyView,
 } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { loadChat, newChatId, saveChat, type Message } from "@/chats/store";
+import { shareChat } from "@/chats/share";
+import { listChats, loadChat, newChatId, saveChat, type Message } from "@/chats/store";
 import { Bubble } from "@/components/Bubble";
 import { ChatEmptyState } from "@/components/ChatEmptyState";
 import {
@@ -23,6 +25,7 @@ import {
 } from "@/components/ChatScrollView";
 import { Composer, COMPOSER_INPUT_ID } from "@/components/Composer";
 import { NewChatButton } from "@/components/NewChatButton";
+import { ShareChatButton } from "@/components/ShareChatButton";
 import { Suggestions } from "@/components/Suggestions";
 import { generateReply, type GenerateOptions } from "@/llm/generate";
 import { MAX_ATTEMPTS, checkReply, failureWords, type CodeCheck } from "@/playground/chatCode";
@@ -139,12 +142,30 @@ export function ChatScreen({
 
   // iOS draws the glass behind a header item, so fading the button leaves the glass; remove it instead.
   const drawerOpen = useDrawerStatus() === "open";
+  const shareable = messages.length > 0 && !busy;
+  const share = useCallback(() => {
+    const id = chatId.current;
+    const title = listChats().find((chat) => chat.id === id)?.title ?? "Scratch chat";
+    shareChat(title, messagesRef.current).catch((error: unknown) => {
+      console.error(error);
+      Alert.alert("Couldn't share this chat", String(error));
+    });
+  }, []);
   useFocusEffect(
     useCallback(() => {
       navigation.getParent()?.setOptions({
-        headerRight: drawerOpen ? () => null : () => <NewChatButton onPress={clear} />,
+        headerRight: drawerOpen
+          ? () => null
+          : () => (
+              <View style={styles.headerButtons}>
+                {messages.length > 0 ? (
+                  <ShareChatButton onPress={share} disabled={!shareable} />
+                ) : null}
+                <NewChatButton onPress={clear} />
+              </View>
+            ),
       });
-    }, [navigation, clear, drawerOpen]),
+    }, [navigation, clear, drawerOpen, share, shareable, messages.length]),
   );
 
   const send = async (raw: string) => {
@@ -366,5 +387,10 @@ const styles = StyleSheet.create({
   },
   transcriptEmpty: {
     flexGrow: 1,
+  },
+  headerButtons: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 20,
   },
 });
