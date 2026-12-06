@@ -20,6 +20,7 @@ question, and the first code block in the reply is run with the tests.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -83,10 +84,10 @@ def matches(answer: str, keywords: list[str]) -> bool:
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
 TS_BLOCK = re.compile(r"```(?:typescript|ts|javascript|js)?[ \t]*\n(.*?)(?:```|$)", re.DOTALL)
-SECTIONS = ("knowledge", "conversation", "math", "code", "typescript", "ts_complete")
-DEFAULT_SECTIONS = ("knowledge", "conversation", "math", "code", "typescript")
+SECTIONS = ("knowledge", "conversation", "dialogue", "math", "code", "typescript", "ts_complete")
+DEFAULT_SECTIONS = ("knowledge", "conversation", "dialogue", "math", "code", "typescript")
 # section -> (results key, label)
-RESULT_KEYS = {"knowledge": "answers", "conversation": "conversations", "math": "math_answers",
+RESULT_KEYS = {"knowledge": "answers", "conversation": "conversations", "dialogue": "dialogues", "math": "math_answers",
                "code": "code_answers", "typescript": "ts_answers", "ts_complete": "ts_completions"}
 LONG_ANSWER = 320  # math working and code need more room than a short answer
 
@@ -232,7 +233,47 @@ def run(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int, show: b
             if show:
                 print(f"{'✓' if passed else '✗'} {case['name']}: {transcript}", flush=True)
         scores["conversations"] = conversations
+    if "dialogue" in sections:
+        scores["dialogues"] = run_dialogue(model, tokenizer, device, show)
     return finish(scores)
+
+
+def dialogue_passes(case: dict, last: str, previous: str | None) -> bool:
+    """The checks evalset/dialogue.json describes, on the last reply."""
+    if "expect" in case and not matches(last, case["expect"]):
+        return False
+    if any(not matches(last, group) for group in case.get("all", [])):
+        return False
+    if matches(last, case.get("avoid", [])):
+        return False
+    if "max_words" in case and len(re.findall(r"[\w'$.%-]+", last)) > case["max_words"]:
+        return False
+    if case.get("no_repeat") and previous is not None:
+        similar = difflib.SequenceMatcher(None, previous.strip().lower(), last.strip().lower()).ratio()
+        if similar > 0.8:
+            return False
+    return True
+
+
+def run_dialogue(model: Scratch, tokenizer: Tokenizer, device: str, show: bool) -> list[dict]:
+    """evalset/dialogue.json: corrections, holding ground, two-part questions, repetition, memory, format
+    requests, and questions it can't know. A turn given as {"user", "bot"} has its bot reply fixed."""
+    results = []
+    for case in json.loads((EVALSET / "dialogue.json").read_text())["cases"]:
+        ids = [BOS]
+        transcript = []
+        for turn in case["turns"]:
+            user, fixed = (turn["user"], turn["bot"]) if isinstance(turn, dict) else (turn, None)
+            ids += [USER, *tokenizer.encode(user), BOT]
+            out = tokenizer.encode(fixed) if fixed is not None else reply(model, tokenizer, ids, device, LONG_ANSWER // 2)
+            ids += [*out, EOS]
+            transcript.append([user, tokenizer.decode(out)])
+        previous = transcript[-2][1] if len(transcript) > 1 else None
+        passed = dialogue_passes(case, transcript[-1][1], previous)
+        results.append({"name": case["name"], "group": case["group"], "transcript": transcript, "pass": passed})
+        if show:
+            print(f"{'✓' if passed else '✗'} {case['name']}: {transcript[-1][1]!r}", flush=True)
+    return results
 
 
 def finish(scores: dict) -> dict:

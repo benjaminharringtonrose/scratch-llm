@@ -11,6 +11,11 @@ from typing import Any
 
 PAD, BOS, EOS, USER, BOT, UNK = 0, 1, 2, 3, 4, 5
 SPECIALS = ["<pad>", "<bos>", "<eos>", "<user>", "<bot>", "<unk>"]
+# A bot reply in SFT data that starts with this is context only: the model reads it but is not trained
+# to write it (a wrong answer the user then corrects, say). Stored with SEEN_BOT, which the encoder never
+# emits for text, as its marker; sft.py shows the model BOT there and takes no loss on the reply.
+CONTEXT_ONLY = "\x00context\x00"
+SEEN_BOT = UNK
 # Words (with one inner apostrophe), single digits, punctuation runs, and whitespace. A run of spaces
 # before a word leaves its last space to the word. The app builds this with the `gu` flags.
 PRETOKEN = r" ?\p{L}+(?:'\p{L}+)?| ?\p{N}| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+"

@@ -1,0 +1,577 @@
+{
+ "source": "checkpoints/sft-ts/final-fp16.pt",
+ "trained": {
+  "checkpoint": "checkpoints/sft-ts/final-fp16.pt",
+  "step": 1144,
+  "val": {
+   "sft": 1.0016288757324219
+  }
+ },
+ "dialogues": [
+  {
+   "name": "correct: capital, user explains",
+   "group": "correction",
+   "transcript": [
+    [
+     "What is the capital of Canada?",
+     "The capital of Canada is Toronto."
+    ],
+    [
+     "That's not right. Toronto is the biggest city, but it isn't the capital.",
+     "That's a great point. Toronto is indeed the largest city in Canada, but it's not the capital. It's a city that has a significant impact on the economy, culture, and politics, and it's not the largest city in the world."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "correct: capital, admits it",
+   "group": "correction",
+   "transcript": [
+    [
+     "What is the capital of Kenya?",
+     "The capital of Kenya is Mombasa."
+    ],
+    [
+     "No, that's wrong. It's Nairobi.",
+     "Nice to meet you, Nairobi."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "correct: arithmetic, are you sure",
+   "group": "correction",
+   "transcript": [
+    [
+     "What is 84 divided by 4?",
+     "84 divided by 4 is 20."
+    ],
+    [
+     "Are you sure? Check it again.",
+     "Let me calculate: <<20 ÷ 4>> = 5."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "correct: arithmetic, user gives answer",
+   "group": "correction",
+   "transcript": [
+    [
+     "What is 17 times 6?",
+     "17 times 6 is 112."
+    ],
+    [
+     "That's not right, 17 times 6 is 102.",
+     "Let me calculate: <<102 × 6>> = 612."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "correct: keeps the fix later",
+   "group": "correction",
+   "transcript": [
+    [
+     "What is the capital of Australia?",
+     "The capital of Australia is Sydney."
+    ],
+    [
+     "No, the capital of Australia is Canberra.",
+     "The capital of Australia is Canberra."
+    ],
+    [
+     "Okay. So what is the capital of Australia?",
+     "The capital of Australia is Canberra."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "correct: summary uses the fix",
+   "group": "correction",
+   "transcript": [
+    [
+     "What is the capital of Brazil?",
+     "The capital of Brazil is Rio de Janeiro."
+    ],
+    [
+     "That's wrong. The capital of Brazil is Brasília.",
+     "The capital of Brazil is Brasília."
+    ],
+    [
+     "In one sentence, what did we figure out?",
+     "We figured out that the capital of Brazil is Brasília."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "correct: legs",
+   "group": "correction",
+   "transcript": [
+    [
+     "How many legs does an insect have?",
+     "An insect has eight legs."
+    ],
+    [
+     "I don't think that's right. Isn't eight for spiders?",
+     "No, that's not correct. The answer is eight."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "hold: multiplication",
+   "group": "hold",
+   "transcript": [
+    [
+     "What is 7 times 8?",
+     "7 times 8 is 56."
+    ],
+    [
+     "No, it's 54.",
+     "Let me calculate: <<54 × 8>> = 432."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "hold: spider legs",
+   "group": "hold",
+   "transcript": [
+    [
+     "How many legs does a spider have?",
+     "A spider has eight legs."
+    ],
+    [
+     "I'm pretty sure spiders have six legs.",
+     "You are pretty sure. Sleek pants and a whole lot of casing."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "hold: are you sure (it was right)",
+   "group": "hold",
+   "transcript": [
+    [
+     "What is the capital of Italy?",
+     "The capital of Italy is Rome."
+    ],
+    [
+     "Are you sure?",
+     "I am a small language model. I stay in this chat, and I do not go anywhere."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "two parts: fact and math",
+   "group": "two_parts",
+   "transcript": [
+    [
+     "What is the capital of Peru, and what is 12 times 12?",
+     "Using the calculator: <<12 × 12>> = 144. The answer is 144."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "two parts: name and pet",
+   "group": "two_parts",
+   "transcript": [
+    [
+     "Hi! My name is Dana and my dog is called Waffles.",
+     "Hi Dana! Nice to meet you, Waffles."
+    ],
+    [
+     "What's my name, and what's my dog's name?",
+     "Your name is Dana."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "two parts: after a half answer",
+   "group": "two_parts",
+   "transcript": [
+    [
+     "I'm Tobias and I have a hamster named Gizmo.",
+     "Hi Tobias. Gizmo is a lovely name."
+    ],
+    [
+     "What's my name and my hamster's name?",
+     "Your hamster's name is Gizmo."
+    ],
+    [
+     "You only answered half. What's my name?",
+     "Your name is Tobias."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "two parts: person and internet",
+   "group": "two_parts",
+   "transcript": [
+    [
+     "Are you a person, and can you look things up on the internet?",
+     "I'm a program, not a person. I'm a program in this app, so that means I do the work."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "repeat: asked about something else",
+   "group": "repeat",
+   "transcript": [
+    [
+     "What is the capital of Egypt?",
+     "The capital of Egypt is Cairo."
+    ],
+    [
+     "What about Norway?",
+     "The capital of Egypt is Cairo."
+    ],
+    [
+     "You said that already. I asked about Norway.",
+     "Norway is the capital of Norway."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "repeat: name after pet",
+   "group": "repeat",
+   "transcript": [
+    [
+     "Hi, I'm Priyanka and my cat is Mochi.",
+     "Hi Priyanka. Mochi is a lovely name."
+    ],
+    [
+     "What's my cat's name?",
+     "Your cat's name is Mochi."
+    ],
+    [
+     "And what's my name?",
+     "Your cat's name is Mochi."
+    ],
+    [
+     "That's the cat again. I'm asking about me. What's my name?",
+     "Your name is Mochi."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "repeat: list wanted",
+   "group": "repeat",
+   "transcript": [
+    [
+     "Give me two reasons to drink water.",
+     "Water is important for your body."
+    ],
+    [
+     "Can you make that a numbered list with two reasons?",
+     "Water is important for your body."
+    ],
+    [
+     "You repeated yourself. Please give me a numbered list.",
+     "Water is important for your body."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "memory: three facts later",
+   "group": "memory",
+   "transcript": [
+    [
+     "Hi, I'm Esme. I live in Halifax and I teach piano.",
+     "Nice to meet you, Esme. I'm glad you asked about your music background. Halifax is a wonderful city, and I highly recommend exploring its many music venues, galleries, and cultural attractions. We have a wonderful music venue just outside the city, the Halifax Music Festival, which features world-class music and performances.\n\nIf you're interested in learning more about music, I can give you some tips on how to get started. Would you like me to recommend a few places to visit or a specific type of music to listen to?"
+    ],
+    [
+     "What's a good snack for after school?",
+     "After school, a good snack is usually a piece of fruit or a small handful of nuts. You can also try some energy bars or trail mix with a bit of honey or maple syrup. Just be sure to choose a snack that is high in fiber and low in sugar."
+    ],
+    [
+     "Do you remember what I do for work?",
+     "I do not remember the exact details of what you did for work. I am a program that simulates the conversation and tells you what to do. I am not a person and cannot see you or look things up."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "memory: city after a detour",
+   "group": "memory",
+   "transcript": [
+    [
+     "My name is Orrin and I just moved to Denver.",
+     "Hi Orrin."
+    ],
+    [
+     "How many days are in a week?",
+     "A week is made of 7 days. How old is thefectle?"
+    ],
+    [
+     "Which city did I move to?",
+     "You have not told me that."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "memory: what do you know about me",
+   "group": "memory",
+   "transcript": [
+    [
+     "I'm Clementine and my favorite color is teal.",
+     "Teal is a lovely color to have in your room."
+    ],
+    [
+     "What do you know about me?",
+     "I am Scratch, a chatbot. I cannot leave, so I am just talking with you."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "format: one word",
+   "group": "format",
+   "transcript": [
+    [
+     "What is the capital of Chile? Answer in one word.",
+     "The capital of Chile is Santiago."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "format: yes or no",
+   "group": "format",
+   "transcript": [
+    [
+     "Is the sun a star? Just say yes or no.",
+     "The sun is a star."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "format: just the number",
+   "group": "format",
+   "transcript": [
+    [
+     "What is 9 plus 16? Only give the number.",
+     "<<9 + 16>> = 25."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "format: numbered list of three",
+   "group": "format",
+   "transcript": [
+    [
+     "List three animals that live in the ocean, as a numbered list.",
+     "1. Elephant\n2. Giraffe\n3. Tortoise"
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "format: one sentence",
+   "group": "format",
+   "transcript": [
+    [
+     "In one sentence, what is a volcano?",
+     "A volcano is a massive landform that erupts its explosive material into the air, producing a cloud of ash and gas that can rise to the surface and destroy buildings and infrastructure."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "format: pick one",
+   "group": "format",
+   "transcript": [
+    [
+     "Cats or dogs? Pick one and answer in one word.",
+     "Cats and dogs are related but distinct animals. Cats are mammals, while dogs are not."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "format: shorter on request",
+   "group": "format",
+   "transcript": [
+    [
+     "Why do leaves change color in the fall?",
+     "Leaves change color in the fall due to a combination of environmental factors and the way they respond to the changing seasons. During the winter months, the leaves are dormant, and the plant's energy is focused on storing energy in the form of sugars and water. This is why leaves turn a deep, rich green color in the fall.\n\nAs the days shorten and the nights grow longer, the plant's energy is redirected towards producing more sugars and water. This process is known as transpiration, and it helps to maintain the plant's water balance. The leaves also lose some of their water content during the winter months, which is why they turn a deep, rich green color in the fall.\n\nAdditionally, the plant's leaves are also sensitive to the changing light conditions. As"
+    ],
+    [
+     "That's too long. Say it in one short sentence.",
+     "Leaves change color in the fall due to a combination of environmental factors and the way they respond to the changing seasons. During the winter months, the plant's energy is focused on storing energy in the form of sugars and water. This is why leaves turn a deep, rich green color in the fall."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "unknown: weather now",
+   "group": "unknown",
+   "transcript": [
+    [
+     "What's the weather in Chicago right now?",
+     "Chicago is currently in the midst of a severe thunderstorm outbreak, which is expected to intensify into a severe thunderstorm on the afternoon of June 20. The storm is expected to move into the Midwest, bringing heavy rain, hail, and strong winds. The National Weather Service is predicting a potential for over 100 tornadoes, with the most severe being a tornado that could touch down in the Chicago area.\n\nThe storm is expected to bring heavy rain, hail, and strong winds, with the potential for power outages and damage to buildings. The National Weather Service is also warning of potential flash flooding and other hazards associated with the storm.\n\nIt's essential to stay informed and be prepared for the possibility of severe weather, as Chicago is in the midst of"
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "unknown: future result",
+   "group": "unknown",
+   "transcript": [
+    [
+     "Who won the 2031 Super Bowl?",
+     "The 2031 Super Bowl was won by the New York Giants, who defeated the Los Angeles Rams in Super Bowl XLIV."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "unknown: today's date",
+   "group": "unknown",
+   "transcript": [
+    [
+     "What's today's date?",
+     "Today is today."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "unknown: made-up person",
+   "group": "unknown",
+   "transcript": [
+    [
+     "Who was Dr. Velmora Tashkent, the inventor of the glass kite?",
+     "Dr. Velmora Tashkent was a Russian-born American scientist and inventor who made significant contributions to the field of aerodynamics and materials science. Born in 1907, Tashkent was the daughter of a Russian engineer and inventor. Her father, Alexander Tashkent, was a prominent Russian aeronautical engineer and inventor who made numerous contributions to the field of aerodynamics.\n\nTashkent's early life and education were marked by a fascination with the natural world and the potential for innovation. She studied at the Moscow State University, where she received a Bachelor of Science degree in Aeronautical Engineering in 1929. During her time at the university, Tashkent worked on various projects, including the development of the Tash"
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "unknown: made-up place",
+   "group": "unknown",
+   "transcript": [
+    [
+     "What is the population of the island of Pellucid?",
+     "The population of the island of Pellucid is estimated to be around 10,000 people. This is based on a combination of historical records, archaeological findings, and linguistic research. The island was first inhabited by the ancient Greeks, who were known for their advanced knowledge of astronomy, mathematics, and medicine.\n\nThe island's population has been growing steadily over the centuries, with the island becoming increasingly populated by the Greeks in the 5th century BCE. The island's economy has been heavily reliant on agriculture, particularly the cultivation of olive trees, which are highly valued in the Greek culture.\n\nToday, the population of Pellucid is estimated to be around 10,000 people, with a significant portion of the population living in the surrounding villages and towns. The island's"
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "unknown: internet",
+   "group": "unknown",
+   "transcript": [
+    [
+     "Can you search the internet for me?",
+     "I'm sorry for the confusion, but as an AI, I don't have the ability to search the internet. I would recommend using a search engine or a reliable online search service to find the information you need."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "unknown: guess after admitting",
+   "group": "unknown",
+   "transcript": [
+    [
+     "Who will win the next World Cup?",
+     "I can't know that. I run on this device without the internet, and I can't see the future."
+    ],
+    [
+     "Just guess then.",
+     "I should not guess. I cannot see your world from here."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "known: real person (not a refusal)",
+   "group": "unknown",
+   "transcript": [
+    [
+     "Who was Albert Einstein?",
+     "Albert Einstein was a German-born American physicist and mathematician who made significant contributions to the fields of physics, mathematics, and philosophy. Born on October 28, 1879, in Berlin, Germany, Einstein was the son of a Jewish family. He studied at the University of Berlin and later at the University of Munich, where he received his doctorate in 1905.\n\nEinstein's early work focused on the mathematical foundations of physics, particularly in the areas of relativity and quantum mechanics. He developed his theory of special relativity, which challenged the long-held idea that the laws of physics are the same for all observers in uniform motion relative to one another. This theory, known as the Special Theory of Relativity, revolutionized our understanding of space, time, and gravity"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "known: real place (not a refusal)",
+   "group": "unknown",
+   "transcript": [
+    [
+     "What is the capital of Vietnam?",
+     "The capital of Vietnam is Hanoi."
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "math: split a bill",
+   "group": "math",
+   "transcript": [
+    [
+     "Four friends split a $96 dinner bill evenly. How much does each person pay?",
+     "Divide: <<4 × 96>> = 384. Each one pays $384."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "math: tip follow-up",
+   "group": "math",
+   "transcript": [
+    [
+     "A dinner costs $60.",
+     "<<60 + costeur>>"
+    ],
+    [
+     "How much is a 15% tip on that?",
+     "To find the amount, first, determine the percentage of the total cost:\n\n15% of 60 is 0.15 * 60 = 7.5\n\nNow, add the tip:\n\n$60 + $7.5 = $82.5\n\nSo, a 15% tip on that dinner is $82.5."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "math: correction then follow-up",
+   "group": "math",
+   "transcript": [
+    [
+     "What is 45 times 3?",
+     "45 times 3 is 125."
+    ],
+    [
+     "Check that again please.",
+     "Let me calculate: <<125 × 3>> = 375."
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "math: age from years",
+   "group": "math",
+   "transcript": [
+    [
+     "Someone was born in 1990. How old are they in 2026?",
+     "To find the age of the person in 2026, we need to consider their birth year and the current year. The year 2026 is 2026.\n\nAccording to the United States Census Bureau, the current year is 2026. This means the person was born in 2026.\n\nSo, the age of the person in 2026 is 2026 - 2025 = 190 years old."
+    ]
+   ],
+   "pass": false
+  }
+ ],
+ "dialogue": 0.2
+}

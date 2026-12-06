@@ -35,7 +35,7 @@ from typing import Any
 
 import numpy as np
 
-from text import BOS, BOT, EOS, USER, Tokenizer, batched
+from text import BOS, BOT, CONTEXT_ONLY, EOS, SEEN_BOT, USER, Tokenizer, batched
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -75,6 +75,9 @@ SOURCES: dict[str, Source] = {
     # SFT only: the model's own answers to MBPP problems in TypeScript that passed their tests (ts_practice.py)
     "ts_practice": Source("", "", 1, "ts_practice", 0.0),
     "magicoder_ts": Source("ise-uiuc/Magicoder-OSS-Instruct-75K", "data-oss_instruct-decontaminated.jsonl", 1, "magicoder", 0.0),
+    # SFT only: multi-turn skills from template conversations (dialogue_chats.py): taking corrections,
+    # holding ground, two-part questions, not repeating, memory, format requests, and what it can't know
+    "dialogue": Source("", "", 1, "dialogue", 0.0),
     # SFT only: requests for a short story, answered with a whole one (story_chats.py)
     "story_chat": Source("roneneldan/TinyStoriesInstruct", "TinyStories-Instruct-valid.txt", 1, "story", 0.0),
     # Pretraining code: stack-edu lists GitHub files scored for teaching value; the text is fetched from
@@ -248,6 +251,11 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
 
         yield from scratch_conversations()[:limit]
         return
+    if source.kind == "dialogue":
+        from dialogue_chats import dialogue_conversations
+
+        yield from dialogue_conversations()[:limit]
+        return
     if source.kind == "math":
         from math_chats import math_conversations
 
@@ -312,13 +320,14 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
 def encode_docs(tokenizer: Tokenizer, docs: list[Any]) -> list[list[int]]:
     if isinstance(docs[0], str):
         return [[BOS, *ids, EOS] for ids in tokenizer.encode_batch(docs)]
-    texts = [text for turns in docs for turn in turns for text in turn]
+    texts = [text.removeprefix(CONTEXT_ONLY) for turns in docs for turn in turns for text in turn]
     encoded = iter(tokenizer.encode_batch(texts))
     rows = []
     for turns in docs:
         ids = [BOS]
-        for _ in turns:
-            ids += [USER, *next(encoded), BOT, *next(encoded), EOS]
+        for _, reply in turns:
+            marker = SEEN_BOT if reply.startswith(CONTEXT_ONLY) else BOT
+            ids += [USER, *next(encoded), marker, *next(encoded), EOS]
         rows.append(ids)
     return rows
 

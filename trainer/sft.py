@@ -27,7 +27,7 @@ from torch.nn.parallel import DistributedDataParallel
 
 import calculator
 from model import load_checkpoint
-from text import BOS, BOT, EOS, PAD, USER, Tokenizer
+from text import BOS, BOT, EOS, PAD, SEEN_BOT, USER, Tokenizer
 from train import CHECKPOINTS, DATA, Mixture, autocast, env_int, probe, save
 
 
@@ -60,10 +60,11 @@ def bot_targets(row: np.ndarray) -> np.ndarray:
     """Targets for row[:-1]: the next token where it belongs to a bot reply, else -1. A calculator's
     inserted result is not a target either: the runtime writes it, not the model."""
     inputs, targets = row[:-1], row[1:].copy()
-    marker = np.where(np.isin(inputs, (BOS, USER, BOT)), inputs, -1)
+    marker = np.where(np.isin(inputs, (BOS, USER, BOT, SEEN_BOT)), inputs, -1)
     index = np.where(marker >= 0, np.arange(len(inputs)), 0)
     last = marker[np.maximum.accumulate(index)]
-    keep = (last == BOT) & ~np.isin(targets, (BOS, USER, BOT, PAD))
+    # A reply after SEEN_BOT is context only (text.CONTEXT_ONLY): read, not trained on.
+    keep = (last == BOT) & ~np.isin(targets, (BOS, USER, BOT, SEEN_BOT, PAD))
     targets[~keep] = -1
     if RESULT_MASK is not None:
         RESULT_MASK.apply(inputs, targets)
@@ -91,8 +92,8 @@ def pack(pool: list[np.ndarray], width: int) -> tuple[np.ndarray, np.ndarray]:
     targets = np.full((len(rows), width - 1), -1, dtype=np.int64)
     for i, row in enumerate(rows):
         row = np.pad(row, (0, width - len(row)), constant_values=PAD)
-        inputs[i] = row[:-1]
         targets[i] = bot_targets(row)
+        inputs[i] = np.where(row[:-1] == SEEN_BOT, BOT, row[:-1])  # the model sees an ordinary reply
     return inputs, targets
 
 

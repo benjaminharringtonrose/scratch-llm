@@ -21,7 +21,7 @@ export type GenerateOptions = {
 };
 
 const DEFAULTS = {
-  maxNew: 256,
+  maxNew: 512,
   temperature: 0.7,
   topK: 40,
   topP: 0.9,
@@ -69,6 +69,28 @@ function penalized(id: number): boolean {
   return !exempt;
 }
 
+/**
+ * Live conversations showed the model answering a new question, or a correction, with its last reply
+ * word for word. Once a reply has copied the start of the previous one for COPY_LIMIT pieces, the piece
+ * that would continue the copy is ruled out. Short replies may repeat ("Canberra." asked twice).
+ */
+const COPY_LIMIT = 8;
+const SHORT_REPLY = 12;
+
+function previousReply(history: ChatTurn[]): number[] {
+  for (let i = history.length - 1; i >= 0; i--) {
+    if (history[i].role === 'bot') return encodeText(history[i].text.trim());
+  }
+  return [];
+}
+
+/** The piece that would make `generated` a longer copy of the start of `previous`, if it is one. */
+export function copyContinuation(previous: number[], generated: number[]): number | null {
+  if (previous.length < SHORT_REPLY || generated.length < COPY_LIMIT || generated.length >= previous.length) return null;
+  for (let i = 0; i < generated.length; i++) if (generated[i] !== previous[i]) return null;
+  return previous[generated.length];
+}
+
 /** Cuts an unfinished last sentence, unless that would leave nothing. */
 function lastFullSentence(text: string): string {
   const end = Math.max(text.lastIndexOf('.'), text.lastIndexOf('!'), text.lastIndexOf('?'), text.lastIndexOf('\n'));
@@ -88,6 +110,7 @@ export async function generateReply(
   const random = options.random ?? Math.random;
 
   let ids = fitContext(encodePrompt(history), model.config.maxSeq).ids;
+  const previous = previousReply(history);
   const generated: number[] = [];
   let finished = false;
   for (let step = 0; step < maxNew; step++) {
@@ -106,6 +129,9 @@ export async function generateReply(
         if (penalized(id)) logits[id] = logits[id] > 0 ? logits[id] / penalty : logits[id] * penalty;
       }
     }
+
+    const copying = copyContinuation(previous, generated);
+    if (copying !== null) logits[copying] = -Infinity;
 
     const next = pick(logits, temperature, topK, topP, random);
     if (next === Eos) {
