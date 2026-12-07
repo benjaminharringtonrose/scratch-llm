@@ -5,9 +5,10 @@ at positions input_pos .. input_pos + T - 1. The cache is a mutable buffer of th
 caller feeds a prompt once and then one token per step. This is the signature react-native-executorch
 uses for its own LLMs.
 
-Weights are stored as float16 (half the file) and cast to float32 right where they are used, so every
-computation is float32 and identical to the float32 program. export.py rounds the weights to float16
-values first, which makes the cast exact.
+With half_weights, weights are stored as float16 (half the file) and cast to float32 right where they
+are used, so every computation is float32 and the outputs are bit-identical to the float32 program
+(export.py rounds the weights to float16 values first). The cast runs on every call, though: on the
+Mac's portable kernels a decode step went from 82 ms to 660 ms for the 304M model.
 """
 
 from __future__ import annotations
@@ -22,13 +23,15 @@ from model import Scratch, apply_rope
 
 
 class KVProgram(nn.Module):
-    def __init__(self, model: Scratch) -> None:
+    def __init__(self, model: Scratch, half_weights: bool = False) -> None:
         super().__init__()
         from executorch.extension.llm.custom_ops import custom_ops  # noqa: F401  registers torch.ops.llama
 
-        # A float16 copy; the caller's model stays float32 for verification.
-        self.model = copy.deepcopy(model).half()
-        self.model.rope_cos, self.model.rope_sin = model.rope_cos, model.rope_sin
+        self.model = model
+        if half_weights:
+            # A float16 copy; the caller's model stays float32 for verification.
+            self.model = copy.deepcopy(model).half()
+            self.model.rope_cos, self.model.rope_sin = model.rope_cos, model.rope_sin
         c = model.config
         self.max_seq = c["maxSeq"]
         self.head_dim = c["dModel"] // c["nHeads"]

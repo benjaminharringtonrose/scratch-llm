@@ -64,13 +64,13 @@ def model_schema(c: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def lower(model: Scratch, xnnpack: bool) -> bytes:
+def lower(model: Scratch, xnnpack: bool, half_weights: bool = False) -> bytes:
     from executorch.exir import EdgeCompileConfig, ExecutorchBackendConfig, to_edge_transform_and_lower
     from executorch.exir.passes import MemoryPlanningPass
     from executorch.exir.passes.sym_shape_eval_pass import ConstraintBasedSymShapeEvalPass
 
     c = model.config
-    program = KVProgram(model).eval()
+    program = KVProgram(model, half_weights).eval()
     example = (torch.tensor([[BOS, USER, 10, BOT]]), torch.tensor([0]))
     # torch.export cannot bound a dimension at its full size here, so one call takes maxSeq - 1 tokens.
     tokens = Dim("tokens", min=1, max=c["maxSeq"] - 1)
@@ -151,6 +151,8 @@ def main() -> None:
     parser.add_argument("source", nargs="?", help="checkpoint .pt, or assets/weights.bin")
     parser.add_argument("--random", help="export an untrained model of this preset")
     parser.add_argument("--xnnpack", action="store_true", help="delegate to XNNPACK (crashed on iOS before)")
+    parser.add_argument("--half-weights", action="store_true",
+                        help="store float16 weights in the .pte (half the size, same outputs, much slower on portable kernels)")
     args = parser.parse_args()
     if not args.source and not args.random:
         parser.error("pass a checkpoint, assets/weights.bin, or --random PRESET")
@@ -159,7 +161,7 @@ def main() -> None:
     model.eval()
     round_to_half(model)
     started = time.time()
-    payload = lower(model, args.xnnpack)
+    payload = lower(model, args.xnnpack, args.half_weights)
     if not args.xnnpack and b"Xnnpack" in payload:
         raise SystemExit("export contains an XNNPACK delegate")
     staged = PTE.with_suffix(".staged.pte")
