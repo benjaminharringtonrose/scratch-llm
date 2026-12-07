@@ -31,6 +31,8 @@ export const colors = {
   danger: '#ef8a7a',
   dangerBackground: '#2e1c18',
   overlay: 'rgba(0, 0, 0, 0.45)',
+  /** Tint for Liquid Glass over the canvas; chosen to sit near the header buttons' glass. */
+  glassTint: '#2c2a28',
 } as const;
 
 export type ColorName = keyof typeof colors;

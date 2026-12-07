@@ -2,6 +2,7 @@ import { forwardRef, useCallback, type RefCallback } from "react";
 import type { ScrollViewProps } from "react-native";
 import {
   KeyboardChatScrollView,
+  type KeyboardChatScrollViewProps,
   type KeyboardChatScrollViewRef,
 } from "react-native-keyboard-controller";
 
@@ -11,6 +12,7 @@ type Props = ScrollViewProps & {
   chatScrollViewRef: { current: KeyboardChatScrollViewRef | null };
   /** Distance between the bottom of the screen and the list; the keyboard lifts content by the rest. */
   offset: number;
+  keyboardLiftBehavior?: KeyboardChatScrollViewProps["keyboardLiftBehavior"];
 };
 
 /**

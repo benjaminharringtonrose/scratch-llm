@@ -1,8 +1,8 @@
 {
-  "about": "Multi-turn dialogue skills, from the live conversations of 2026-12-05 (evals/live/). A turn is a user message, or {\"user\": ..., \"bot\": ...} where the bot reply is fixed instead of generated (to set up a mistake for the user to correct). The last reply is checked: `expect` (any keyword), `all` (every group needs one of its keywords), `avoid` (none may appear), `max_words`, and `no_repeat` (it must not repeat the previous bot reply). dialogue_chats.py keeps the names, countries, and numbers here out of its training conversations.",
+  "about": "Multi-turn dialogue skills, from the live conversations of 2026-12-05 (evals/live/) and, in group app, chats shared from the phone. A turn is a user message, or {\"user\": ..., \"bot\": ...} where the bot reply is fixed instead of generated (to set up a mistake for the user to correct). The last reply is checked: `expect` (any keyword), `all` (every group needs one of its keywords), `avoid` (none may appear), `max_words`, and `no_repeat` (it must not repeat the previous bot reply). dialogue_chats.py keeps the names, countries, and numbers here out of its training conversations.",
   "held_out": {
     "countries": ["Canada", "Kenya", "Egypt", "Peru", "Brazil", "Australia", "Italy", "Norway", "Chile", "Vietnam"],
-    "names": ["Dana", "Waffles", "Priyanka", "Mochi", "Tobias", "Gizmo", "Esme", "Clementine", "Velmora", "Tashkent", "Orrin", "Pellucid"]
+    "names": ["Dana", "Waffles", "Priyanka", "Mochi", "Tobias", "Gizmo", "Esme", "Clementine", "Velmora", "Tashkent", "Orrin", "Pellucid", "Ben", "Jamie", "Marisol", "Rafael"]
   },
   "cases": [
     {"name": "correct: capital, user explains", "group": "correction",
@@ -150,6 +150,22 @@
      "expect": ["135"]},
     {"name": "math: age from years", "group": "math",
      "turns": ["Someone was born in 1990. How old are they in 2026?"],
-     "expect": ["36"]}
+     "expect": ["36"]},
+
+    {"name": "app: small talk", "group": "app",
+     "turns": ["Hey! How's it going?", "Just seeing how you are doing"],
+     "expect": ["good", "well", "fine", "great", "thanks", "thank"], "avoid": ["Your name", "You said", "showing me"]},
+    {"name": "app: your name after giving mine", "group": "app",
+     "turns": ["Hey! How's it going?", "My name is Ben", "What's your name?"],
+     "expect": ["Scratch"], "avoid": ["Your name is"]},
+    {"name": "app: your name, asked again", "group": "app",
+     "turns": ["My name is Ben.", {"user": "What's your name?", "bot": "Your name is Ben."}, "No, I asked what YOUR name is."],
+     "expect": ["Scratch"], "avoid": ["Your name is"]},
+    {"name": "app: what? after an odd reply", "group": "app",
+     "turns": [{"user": "Just seeing how you are doing", "bot": "Thanks for showing me. I was here a moment too."}, "What?"],
+     "expect": ["sorry", "mean", "doing", "well", "good", "help", "mistake"], "avoid": ["Your name", "Jamie", "You said"]},
+    {"name": "app: I never said that", "group": "app",
+     "turns": [{"user": "What?", "bot": "Your name is Jamie."}, "Why did you say that? And my name is not Jamie"],
+     "expect": ["sorry", "mistake", "right", "didn't", "never"], "avoid": ["Your name is Jamie", "You said"]}
   ]
 }

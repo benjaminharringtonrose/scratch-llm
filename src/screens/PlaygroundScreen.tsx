@@ -26,6 +26,8 @@ import {
   type Snippet,
 } from "@/playground/snippets";
 import { clearRecords, exportRecords, record, useRecordCount } from "@/playground/trainingLog";
+import { clearFeedback, exportFeedback, useFeedbackCount } from "@/chats/feedback";
+import { shareFile } from "@/chats/share";
 import { colors } from "@/theme";
 
 const STARTER = `function greet(name: string): string {
@@ -270,6 +272,7 @@ function Editor({ snippet, onAskToFix, editorRef, onEditorFocus, onCaret }: Edit
 function Settings() {
   const settings = useSettings();
   const recordCount = useRecordCount();
+  const feedbackCount = useFeedbackCount();
   return (
     <View style={styles.settings}>
       <Text style={styles.settingsHeading} accessibilityRole="header">
@@ -315,6 +318,36 @@ function Settings() {
           disabled={recordCount === 0}
           onPress={() => confirm("Delete the saved examples?", "This can't be undone.", "Delete", clearRecords)}
           style={[styles.smallButton, recordCount === 0 && styles.disabled]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.smallButtonLabel}>Clear</Text>
+        </Pressable>
+      </View>
+      <View style={styles.settingRow}>
+        <View style={styles.settingText}>
+          <Text style={styles.settingTitle}>Replies you flagged</Text>
+          <Text style={styles.settingBody}>
+            Replies you gave a thumbs-down in chat, with the conversation that led to them, on this device only. Export them to turn into tests and training for the next model.
+          </Text>
+        </View>
+      </View>
+      <View style={styles.exportRow}>
+        <Text style={styles.settingBody}>
+          {feedbackCount === 0 ? "Nothing flagged yet." : `${feedbackCount} flagged ${feedbackCount === 1 ? "reply" : "replies"}.`}
+        </Text>
+        <View style={styles.spacer} />
+        <Pressable
+          disabled={feedbackCount === 0}
+          onPress={() => shareFile(`scratch-feedback-${new Date().toISOString().slice(0, 10)}.jsonl`, exportFeedback())}
+          style={[styles.smallButton, feedbackCount === 0 && styles.disabled]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.smallButtonLabel}>Export</Text>
+        </Pressable>
+        <Pressable
+          disabled={feedbackCount === 0}
+          onPress={() => confirm("Delete the flagged replies?", "This can't be undone.", "Delete", clearFeedback)}
+          style={[styles.smallButton, feedbackCount === 0 && styles.disabled]}
           accessibilityRole="button"
         >
           <Text style={styles.smallButtonLabel}>Clear</Text>

@@ -78,6 +78,12 @@ SOURCES: dict[str, Source] = {
     # SFT only: multi-turn skills from template conversations (dialogue_chats.py): taking corrections,
     # holding ground, two-part questions, not repeating, memory, format requests, and what it can't know
     "dialogue": Source("", "", 1, "dialogue", 0.0),
+    # Open multi-turn chat (open_chats.py): small talk, human-written replies, real users' follow-ups.
+    "everyday": Source("HuggingFaceTB/everyday-conversations-llama3.1-2k", "data/train_sft-", 1, "messages", 0.0),
+    "oasst": Source("OpenAssistant/oasst2", "2023-11-05_oasst2_ready.trees.jsonl.gz", 1, "oasst", 0.0),
+    "wildchat": Source("allenai/WildChat-1M", "data/train-", 14, "wildchat", 0.0),
+    # Distilled: conversations Claude wrote in Scratch's voice (distill.py), pushed to the pod as a file.
+    "claude": Source("", "data/claude/chats.jsonl", 1, "claude", 0.0),
     # SFT only: requests for a short story, answered with a whole one (story_chats.py)
     "story_chat": Source("roneneldan/TinyStoriesInstruct", "TinyStories-Instruct-valid.txt", 1, "story", 0.0),
     # Pretraining code: stack-edu lists GitHub files scored for teaching value; the text is fetched from
@@ -110,7 +116,7 @@ def list_files(source: Source) -> list[str]:
     so many workers can fetch one file's code at once."""
     from huggingface_hub import HfApi
 
-    if source.kind in ("magicoder", "story"):
+    if source.kind in ("magicoder", "story", "oasst", "claude"):
         return [source.prefix]
     files = HfApi().list_repo_files(source.repo, repo_type="dataset")
     paths = sorted(f for f in files if f.startswith(source.prefix) and f.endswith(".parquet"))[: source.files]
@@ -277,6 +283,22 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
     if source.kind == "magicoder":
         yield from itertools.islice(magicoder_documents(source, "typescript"), limit)
         return
+    if source.kind == "claude":
+        with open(ROOT / source.prefix, encoding="utf-8") as lines:
+            rows = (json.loads(line)["turns"] for line in lines)
+            # A deliberate mistake for the user to catch is context only: read, never trained on.
+            yield from itertools.islice(
+                ([(user, CONTEXT_ONLY + bot if mistake else bot) for user, bot, mistake in turns] for turns in rows), limit)
+        return
+    if source.kind == "oasst":
+        from huggingface_hub import hf_hub_download
+
+        from open_chats import oasst_conversations
+
+        local = hf_hub_download(source.repo, source.prefix, repo_type="dataset", local_dir=DATA / "downloads" / name)
+        kept = (t for t in oasst_conversations(local) if not any(OTHER_ASSISTANTS.search(r) for _, r in t))
+        yield from itertools.islice(kept, limit)
+        return
     if source.kind == "story":
         from story_chats import download, story_conversations
 
@@ -285,7 +307,9 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
     import pyarrow.parquet as pq
 
     columns = {"text": ["text"], "wiki": ["title", "text"], "messages": ["messages"],
-               "alpaca": ["instruction", "input", "output"]}[source.kind]
+               "alpaca": ["instruction", "input", "output"],
+               "wildchat": ["conversation", "language", "toxic", "redacted", "openai_moderation"]}[source.kind]
+    seen_openings: set[str] = set()  # wildchat: one conversation per opening message in a file
     download = limit is None and not stream
     if download:
         from huggingface_hub import hf_hub_download
@@ -305,6 +329,15 @@ def documents(name: str, path: str | None, limit: int | None, stream: bool = Fal
                 doc = f"{row['title']}\n\n{row['text'].strip()}"
             elif source.kind == "alpaca":
                 doc = alpaca_turns(row)
+            elif source.kind == "wildchat":
+                from open_chats import wildchat_turns
+
+                doc = wildchat_turns(row)
+                if doc:
+                    opening = " ".join(doc[0][0].lower().split())[:60]
+                    if opening in seen_openings or any(OTHER_ASSISTANTS.search(r) for _, r in doc):
+                        doc = None
+                    seen_openings.add(opening)
             else:
                 doc = chat_turns(row["messages"])
             if not doc:

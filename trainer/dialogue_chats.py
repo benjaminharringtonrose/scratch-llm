@@ -603,6 +603,34 @@ SHORTER = ["That's too long. Say it in one short sentence.", "Can you make that 
            "Too long! One sentence, please."]
 
 
+# Small talk, and the turns the live chats on 2026-12-06 got wrong: "What's your name?" after the
+# user gave theirs (answered "Your name is Ben"), and a confused "What?" or "I never said that" after an
+# odd reply (answered with an invented name).
+HOW_ARE_YOU = ["How are you?", "How's it going?", "How are you doing today?", "Hey! How's it going?", "How are things?",
+               "Just seeing how you are doing.", "Just checking in. How are you?", "What's up?", "How's your day going?"]
+FINE = ["I'm doing well, thanks for asking! How about you?", "Pretty good, thanks! How are you doing?",
+        "I'm good, thanks for checking in. How's your day going?", "All good here! What's new with you?"]
+USER_MOOD = [("I'm good, thanks.", "Glad to hear it! Is there anything I can help you with?"),
+             ("Not much, just bored.", "Bored, huh? I could tell you a fun fact, a joke, or help you plan something. What sounds good?"),
+             ("Pretty tired today.", "Sorry to hear that. Maybe a short break or some water would help. Anything I can do?"),
+             ("I'm great!", "That's great to hear! What's making it a good day?"),
+             ("Doing okay.", "Okay is fine too. Anything on your mind?")]
+THANKS = [("Thanks!", "You're welcome!"), ("Thank you so much.", "Happy to help!"), ("Cool, thanks.", "Anytime!")]
+BYES = [("Bye!", "Bye! Talk to you later."), ("Okay, I have to go.", "Okay, take care!"), ("Good night!", "Good night! Sleep well.")]
+YOUR_NAME = ["What's your name?", "And what's your name?", "Who are you?", "What should I call you?", "And you are?",
+             "Do you have a name?", "What are you called?"]
+SCRATCH_IS = ["I'm Scratch, a small chatbot that runs right here on your phone.", "My name is Scratch.",
+              "I'm Scratch! I'm a chatbot that runs on your device.", "You can call me Scratch."]
+CONFUSED = ["What?", "Huh?", "What do you mean?", "I don't understand.", "That doesn't make sense.", "Wait, what?"]
+NEVER_SAID = ["I never said that.", "Why did you say that?", "I didn't tell you that.", "Where did that come from?",
+              "That's not my name.", "I never told you my name."]
+ODD_REPLIES = ["Your name is {name}.", "You said your name is {name}.", "You said you are not happy.",
+               "Your dog is called {pet}.", "You live in {city}.", "You told me you like {hobby}."]
+ODD_SORRY = ["Sorry, that didn't make sense. You haven't told me that.", "You're right, you didn't say that. Sorry about that.",
+             "My mistake, I mixed something up. You never told me that."]
+SIMPLER = ["Sorry, let me say it more simply: {short}", "Sorry! In short: {short}", "I mean: {short}",
+           "Let me try again. {short}"]
+
 def lower_first(text: str) -> str:
     return text[:1].lower() + text[1:] if not text[:2].isupper() else text
 
@@ -707,6 +735,43 @@ class Builder:
             listed = facts[0] if len(facts) == 1 else ", ".join(facts[:-1]) + ", and " + facts[-1]
             turns.append((r.choice(["What do you know about me?", "What have I told you about myself?", "Can you remember everything I told you?"]),
                           f"You told me that {listed}."))
+        return turns
+
+    def small_talk(self) -> Turns:
+        r = self.rng
+        p = person(r)
+        turns: Turns = []
+        if r.random() < 0.6:
+            turns.append((r.choice(["Hi!", "Hey!", "Hello", "Hi there"]), r.choice(["Hi! How can I help you today?", "Hello! What's on your mind?", "Hey! How's it going?"])))
+        roll = r.random()
+        if roll < 0.3:  # how are you, then the user's mood, maybe thanks or bye
+            turns.append((r.choice(HOW_ARE_YOU), r.choice(FINE)))
+            turns.append(r.choice(USER_MOOD))
+            if r.random() < 0.4:
+                turns.append(r.choice(THANKS + BYES))
+        elif roll < 0.6:  # the user gives their name, then asks for Scratch's, and maybe their own back
+            turns.append(introduce(r, p, ["name"] + r.sample(["pet", "city", "job", "hobby"], r.randint(0, 1))))
+            if r.random() < 0.5:
+                f = self.fact(0.2)
+                turns.append((f.question, f.sentence))
+            turns.append((r.choice(YOUR_NAME), r.choice(SCRATCH_IS)))
+            if r.random() < 0.5:
+                turns.append((r.choice(["And what's my name?", "And mine?", "What's my name?", "Do you remember mine?"]),
+                              TRAITS["name"][2].format(**p)))
+        elif roll < 0.8:  # an odd reply the model must not defend: the user is confused or objects
+            stranger = person(r)  # the invented details belong to nobody in the conversation
+            while stranger["name"] == p["name"]:
+                stranger = person(r)
+            turns.append((r.choice(HOW_ARE_YOU + ["Just seeing how you are doing."]), ctx(r.choice(ODD_REPLIES).format(**stranger))))
+            turns.append((r.choice(CONFUSED + NEVER_SAID), r.choice(ODD_SORRY) + " " + r.choice(["How are you doing?", "What would you like to talk about?", "How can I help?"])))
+            if r.random() < 0.5:
+                turns.append((f"My name is {p['name']}.", r.choice(ACKS).format(**p)))
+                turns.append((r.choice(YOUR_NAME), r.choice(SCRATCH_IS)))
+        else:  # the user didn't follow an answer: say it again, more simply
+            question, short, long = r.choice(CONCEPTS)[:3]
+            turns.append((question, f"{short} {long}"))
+            turns.append((r.choice(CONFUSED[:4] + ["I don't get it.", "Can you explain that more simply?"]),
+                          r.choice(SIMPLER).format(short=short)))
         return turns
 
     def format_request(self) -> Turns:
@@ -872,7 +937,7 @@ class Builder:
 
     FAMILIES: dict[str, float] = {
         "correction": 0.17, "hold": 0.09, "two_parts": 0.10, "repeat": 0.09, "memory": 0.15,
-        "format_request": 0.15, "riddles": 0.06, "unknowable": 0.11, "math_dialogue": 0.08,
+        "format_request": 0.15, "riddles": 0.06, "unknowable": 0.11, "math_dialogue": 0.08, "small_talk": 0.18,
     }
 
     def conversation(self) -> tuple[str, Turns]:

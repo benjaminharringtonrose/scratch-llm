@@ -4,7 +4,8 @@
 #
 #   export POD="root@HOST -p PORT"        the "SSH over exposed TCP" address from the pod, without "ssh"
 #   scripts/pod.sh sync                    upload trainer/ code and install Python packages
-#   scripts/pod.sh start NAME COMMAND...   run a command in a tmux session (from trainer/), logged to logs/NAME.log
+#   scripts/pod.sh start NAME COMMAND...   run a command in a tmux session (from trainer/), logged to logs/NAME.log,
+#                                          and follow the log in a new Terminal tab (scripts/watch-log.sh; WATCH=0 skips)
 #   scripts/pod.sh logs NAME [LINES]       the end of a session's log, and whether it is still running
 #   scripts/pod.sh pull RUN                copy checkpoints/RUN (not latest.pt) to trainer/checkpoints/RUN
 #   scripts/pod.sh push PATH...            upload files under trainer/ (a checkpoint, data/tokenizer.json) to the pod
@@ -44,6 +45,8 @@ case "$command" in
     # NCCL peer-to-peer hangs on multi-A40 pods (GPUs at 100% with nothing allocated); shared memory works.
     pod "cd $REMOTE && tmux new -d -s $name \"export PYTHONUNBUFFERED=1 NCCL_P2P_DISABLE=1; $* 2>&1 | tee -a logs/$name.log\""
     echo "started $name; scripts/pod.sh logs $name"
+    # Every job's log opens in a new Terminal tab so it can be watched live (WATCH=0 to skip).
+    [ "${WATCH:-1}" = 0 ] || scripts/watch-log.sh "$name" || echo "couldn't open a Terminal tab; scripts/watch-log.sh $name"
     ;;
   logs)
     pod "cd $REMOTE && tail -n ${2:-30} logs/$1.log; tmux has-session -t $1 2>/dev/null && echo '[running]' || echo '[stopped]'"

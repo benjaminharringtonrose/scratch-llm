@@ -130,13 +130,26 @@ def evaluate(model: torch.nn.Module, mixture: Mixture, run: dict[str, Any], devi
     return losses
 
 
+Probe = str | list[str]
+"""A question, or a conversation: user, bot, user, ... ending on the user turn to answer."""
+
+
 @torch.no_grad()
-def probe(model: Scratch, tokenizer: Tokenizer, device: str, max_new: int = 40) -> list[list[str]]:
-    """[question, greedy answer] for a few fixed questions, to watch knowledge appear during training."""
+def probe(
+    model: Scratch, tokenizer: Tokenizer, device: str, max_new: int = 40, prompts: list[Probe] | None = None
+) -> list[list[str]]:
+    """[question, greedy answer] for a few fixed prompts, to watch knowledge appear during training."""
     model.eval()
     answers = []
-    for question in PROBES:
-        ids = [BOS, USER, *tokenizer.encode(question), BOT]
+    for prompt in prompts or PROBES:
+        turns = [prompt] if isinstance(prompt, str) else prompt
+        ids = [BOS]
+        for index, text in enumerate(turns):
+            if index % 2 == 0:
+                ids += [USER, *tokenizer.encode(text), BOT]
+            else:
+                ids += [*tokenizer.encode(text), EOS]
+        question = " / ".join(turns)
         cache = model.new_cache(device)
         logits = model.step(torch.tensor([ids], device=device), cache, 0)
         out: list[int] = []

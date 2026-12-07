@@ -79,9 +79,13 @@ export function HowItWorksScreen() {
             <Text style={styles.paragraph}>
               Generation stops when the model emits the end token, when its last
               eight pieces repeat the eight before them (the repeat is dropped),
-              or after 256 new pieces. A
-              reply cut off by that limit is trimmed back to its last full
-              sentence. The model writes its own capital letters and line
+              or after 512 new pieces. A reply cut off by that limit is trimmed
+              back to its last full sentence. Live conversations showed the
+              model answering a new question with its previous reply word for
+              word, so once a reply has copied the first eight pieces of the
+              previous one, the piece that would continue the copy is ruled
+              out. Short replies, such as a one-word answer asked for twice,
+              may still repeat. The model writes its own capital letters and line
               breaks. Placeholder text such as an error message is never sent
               back to the model as something it said.
             </Text>
@@ -234,6 +238,14 @@ export function HowItWorksScreen() {
               Text in single backticks is shown as inline code. A block still
               being written is shown as code as soon as it opens.
             </Text>
+            <Text style={styles.paragraph}>
+              With Retry chat code that fails turned on in the Playground (it is
+              off by default), the app runs each TypeScript or JavaScript block
+              in a reply in a sandbox. If the code fails, Scratch writes the
+              whole reply again, up to three tries in all, and keeps the first
+              version that runs. Failures can also be saved to a log, which is
+              material for later training.
+            </Text>
           </Section>
 
           <Section title="TypeScript and the phone">
@@ -271,20 +283,119 @@ export function HowItWorksScreen() {
 
           <Section title="What it learned from">
             <Text style={styles.paragraph}>
-              Pretraining reads billions of tokens of educational web pages from
-              FineWeb-Edu, English Wikipedia, synthetic textbooks from
-              Cosmopedia, TinyStories, and some conversations, predicting every
-              next token. That is where its knowledge comes from. Fine-tuning
-              then grades only the bot side of conversations: SmolTalk chats,
-              with other assistants&apos; names filtered out, and Scratch&apos;s own
-              conversations about who it is and what you told it earlier in the
-              chat. It also learns from the math conversations above and from
-              Python coding answers (SmolTalk&apos;s self-oss-instruct set and
-              18,000 Python instructions). Comments in those answers that claim
-              what a program prints are removed: Scratch cannot run code, so it
-              would only learn to invent the output. A share of plain
-              pretraining text is mixed back in so it does not forget what it
-              knows.
+              Pretraining read 10 billion tokens, predicting every next token:
+              educational web pages from FineWeb-Edu (36%), TypeScript and
+              JavaScript from Stack-Edu (37%), English Wikipedia and synthetic
+              textbooks from Cosmopedia (10% each), and a little TinyStories and
+              conversation. That is where its knowledge and its code come from.
+            </Text>
+            <Text style={styles.paragraph}>
+              Fine-tuning then teaches it to chat. Only the bot side of each
+              conversation is graded, and 150 million tokens are drawn from a
+              mix of sources:
+            </Text>
+            <Table
+              headers={["Source", "What it adds"]}
+              rows={[
+                ["SmolTalk", "General chat, with other assistants' names filtered out"],
+                ["WildChat", "Real people's questions to chatbots, filtered for English, safety, short prompts, and no boilerplate"],
+                ["OpenAssistant, everyday chats", "Human-written replies and small talk"],
+                ["Claude conversations", "Conversations written for Scratch by a larger model (below)"],
+                ["Scratch's own", "Who it is, and generated dialogues about names and facts you gave earlier"],
+                ["Math", "200,000 generated conversations that use the calculator"],
+                ["Code", "Python (self-oss-instruct, 18,000 instructions) and TypeScript (Magicoder and generated tasks)"],
+              ]}
+            />
+            <Text style={styles.paragraph}>
+              Comments in code answers that claim what a program prints are
+              removed: Scratch cannot run code, so it would only learn to invent
+              the output. One part in eight of every batch is plain pretraining
+              text, so it does not forget what it knows.
+            </Text>
+          </Section>
+
+          <Section title="Learning from a larger model">
+            <Text style={styles.paragraph}>
+              Open datasets taught Scratch to answer questions but not to hold a
+              conversation: it lost track of names, did not understand “What?”,
+              and got stuck after its own mistakes. So part of fine-tuning comes
+              from distillation: a much larger model, Claude, writes example
+              conversations, and Scratch learns to reply the way they do. Scratch
+              learns from the text Claude writes, not from Claude’s internals.
+            </Text>
+            <Flow
+              steps={[
+                "A brief picks a situation, a topic, and the kind of user",
+                "Claude writes four conversations as structured data",
+                "Checks drop any that break the rules",
+                "The rest become fine-tuning conversations",
+              ]}
+            />
+            <Text style={styles.paragraph}>
+              Each brief combines one of 23 situations with a topic and a style
+              of user, from a terse adult typing in lowercase to a curious
+              ten-year-old. The situations are the things Scratch was bad at:
+              follow-ups that only make sense with earlier answers, remembering
+              your name ten turns later, being corrected, being pushed back on
+              when it was right, “what?” and “I never said that”, format
+              requests like “one word”, and questions it cannot answer. A
+              written description of Scratch keeps the replies short and in its
+              voice. Scratch has its own feelings and opinions: it picks a
+              favorite and says why, keeps it later in the chat, and can
+              disagree on matters of taste. Facts stay facts, and on contested
+              political or moral questions it lays out the views without taking
+              a side. It never invents a human life for itself.
+            </Text>
+            <Text style={styles.paragraph}>
+              Some conversations contain one deliberate mistake by Scratch,
+              followed by the user reacting and Scratch recovering. The mistaken
+              reply is part of what Scratch reads but is never graded, so it
+              learns to recover from a mistake without learning to make it.
+            </Text>
+            <Table
+              headers={["Check", "Why"]}
+              rows={[
+                ["Other assistants' names, \"as an AI language model\"", "Scratch would learn to claim them"],
+                ["Questions, names, and countries from the evals", "Keeps the tests fair"],
+                ["Replies saying it has no feelings", "They contradict who Scratch is"],
+                ["More than one mistake, ending on a mistake, repeated replies", "Breaks the lesson"],
+                ["Calculator results", "Recomputed, so every inserted answer is right"],
+                ["Same opening message", "Duplicates are dropped"],
+              ]}
+            />
+            <Text style={styles.paragraph}>
+              The requests go through Anthropic’s Message Batches API, which
+              costs half as much and returns within a day. The current set is
+              about 17,000 conversations, written by Claude Opus and Claude
+              Sonnet, and makes up a tenth of the fine-tuning mix.
+            </Text>
+          </Section>
+
+          <Section title="How it is measured">
+            <Text style={styles.paragraph}>
+              Every fine-tuning run is scored on the same fixed tests, answered
+              with the single most likely piece at each step so results do not
+              vary between runs. None of these questions appear in training.
+            </Text>
+            <Table
+              headers={["Test", "Size", "Checks"]}
+              rows={[
+                ["Knowledge", "100", "Facts it should know, and made-up things it should not claim"],
+                ["Conversation", "18", "Single replies to everyday messages"],
+                ["Dialogue", "45", "Multi-turn chats: names, corrections, follow-ups, format, and cases from real chats"],
+                ["Math", "40", "Word problems through the calculator"],
+                ["Code", "20", "Python functions, run against tests"],
+                ["TypeScript", "545", "HumanEval and MBPP problems in TypeScript, run against tests"],
+              ]}
+            />
+            <Text style={styles.paragraph}>
+              Conversations that go wrong in the app can be shared from the chat
+              screen as a Markdown file. Each one is replayed through new
+              checkpoints and its failures become dialogue tests, so a fixed
+              mistake stays fixed. A thumbs-down under a reply saves that
+              conversation and an optional reason on the device; exported from
+              the Playground, flagged replies become tests the same way, and
+              material for writing better replies to train on.
             </Text>
             <Text style={styles.paragraph}>
               The weights you are talking to are the last export, which can be an

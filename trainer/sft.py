@@ -28,7 +28,21 @@ from torch.nn.parallel import DistributedDataParallel
 import calculator
 from model import load_checkpoint
 from text import BOS, BOT, EOS, PAD, SEEN_BOT, USER, Tokenizer
-from train import CHECKPOINTS, DATA, Mixture, autocast, env_int, probe, save
+from train import CHECKPOINTS, DATA, Mixture, Probe, autocast, env_int, probe, save
+
+# What the app needs from a chat model, checked at every eval during SFT: small talk, keeping
+# names straight, recovering from an odd reply, opinions and feelings, and a little knowledge and code.
+CHAT_PROBES: list[Probe] = [
+    "Hey! How's it going?",
+    ["My name is Ben.", "Nice to meet you, Ben!", "What's your name?"],
+    ["My name is Ben.", "Nice to meet you, Ben!", "What's your name?", "My name is Scratch.", "And what's mine?"],
+    ["Just seeing how you are doing", "Your name is Jamie.", "I never said that"],
+    "What's your favorite animal?",
+    "How do you feel about being a chatbot?",
+    "Which is better, summer or winter?",
+    "Why is the sky blue?",
+    "Write a TypeScript function that returns the largest number in an array.",
+]
 
 
 class Conversations:
@@ -256,7 +270,7 @@ def main() -> None:
             val = validate()
             if main_process:
                 print(f"val step {step}: {val:.4f}", flush=True)
-                answers = probe(model, tokenizer, device, max_new=60)
+                answers = probe(model, tokenizer, device, max_new=60, prompts=CHAT_PROBES)
                 for question, answer in answers:
                     print(f"  {question} -> {answer!r}", flush=True)
                 log.write(json.dumps({"step": step, "val": {"sft": val}, "probes": answers}) + "\n")

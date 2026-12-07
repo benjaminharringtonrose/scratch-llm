@@ -1,4 +1,7 @@
-import { useDrawerStatus, type DrawerScreenProps } from "@react-navigation/drawer";
+import {
+  useDrawerStatus,
+  type DrawerScreenProps,
+} from "@react-navigation/drawer";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -16,19 +19,35 @@ import {
 } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shareChat } from "@/chats/share";
-import { listChats, loadChat, newChatId, saveChat, type Message } from "@/chats/store";
+import {
+  listChats,
+  loadChat,
+  newChatId,
+  saveChat,
+  type Message,
+} from "@/chats/store";
 import { Bubble } from "@/components/Bubble";
+import { ReplyFeedbackBar } from "@/components/ReplyFeedbackBar";
 import { ChatEmptyState } from "@/components/ChatEmptyState";
 import {
   ChatScrollView,
   type KeyboardChatScrollViewRef,
 } from "@/components/ChatScrollView";
-import { Composer, COMPOSER_INPUT_ID } from "@/components/Composer";
+import {
+  Composer,
+  COMPOSER_INPUT_ID,
+  COMPOSER_PADDING_TOP,
+  COMPOSER_SIZE,
+} from "@/components/Composer";
 import { NewChatButton } from "@/components/NewChatButton";
 import { ShareChatButton } from "@/components/ShareChatButton";
-import { Suggestions } from "@/components/Suggestions";
 import { generateReply, type GenerateOptions } from "@/llm/generate";
-import { MAX_ATTEMPTS, checkReply, failureWords, type CodeCheck } from "@/playground/chatCode";
+import {
+  MAX_ATTEMPTS,
+  checkReply,
+  failureWords,
+  type CodeCheck,
+} from "@/playground/chatCode";
 import { passed, problem } from "@/playground/sandbox";
 import { getSettings } from "@/playground/settings";
 import { record } from "@/playground/trainingLog";
@@ -36,13 +55,6 @@ import { useEngine } from "@/llm/engine";
 import type { ChatTurn } from "@/llm/tokenizer";
 import type { RootDrawerParamList } from "@/navigation/RootNavigator";
 import { colors } from "@/theme";
-
-const SUGGESTIONS = [
-  "Why is the sky blue?",
-  "What is a volcano?",
-  "What is your name?",
-  "Tell me a story about a cat",
-];
 
 /** Gap between the composer and the bottom safe area while the keyboard is open. */
 const COMPOSER_GAP = 12;
@@ -86,11 +98,19 @@ export function ChatScreen({
   // list and the composer both move by the keyboard height minus the part the inset already covers.
   const lift = Math.max(insets.bottom - COMPOSER_GAP, 0);
   const stickyOffset = useMemo(() => ({ closed: 0, opened: lift }), [lift]);
+  // An empty chat has nothing to keep above the keyboard; lifting it would push the intro under
+  // the header. ChatEmptyState moves itself instead, only as far as it must.
+  const empty = messages.length === 0;
   const renderScrollComponent = useCallback(
     (props: ScrollViewProps) => (
-      <ChatScrollView {...props} chatScrollViewRef={scrollRef} offset={lift} />
+      <ChatScrollView
+        {...props}
+        chatScrollViewRef={scrollRef}
+        offset={lift}
+        keyboardLiftBehavior={empty ? "never" : "always"}
+      />
     ),
-    [lift],
+    [lift, empty],
   );
 
   useEffect(() => {
@@ -121,7 +141,10 @@ export function ChatScreen({
     const loaded = routeChatId ? loadChat(routeChatId) : [];
     chatId.current = routeChatId;
     nextId.current =
-      loaded.reduce((max, message) => Math.max(max, Number(message.id) || 0), 0) + 1;
+      loaded.reduce(
+        (max, message) => Math.max(max, Number(message.id) || 0),
+        0,
+      ) + 1;
     setMessages(loaded);
   }, [routeChatId, stop]);
 
@@ -145,7 +168,8 @@ export function ChatScreen({
   const shareable = messages.length > 0 && !busy;
   const share = useCallback(() => {
     const id = chatId.current;
-    const title = listChats().find((chat) => chat.id === id)?.title ?? "Scratch chat";
+    const title =
+      listChats().find((chat) => chat.id === id)?.title ?? "Scratch chat";
     shareChat(title, messagesRef.current).catch((error: unknown) => {
       console.error(error);
       Alert.alert("Couldn't share this chat", String(error));
@@ -157,7 +181,12 @@ export function ChatScreen({
         headerRight: drawerOpen
           ? () => null
           : () => (
-              <View style={styles.headerButtons}>
+              <View
+                style={[
+                  styles.headerButtons,
+                  messages.length > 0 && styles.headerButtonsPair,
+                ]}
+              >
                 {messages.length > 0 ? (
                   <ShareChatButton onPress={share} disabled={!shareable} />
                 ) : null}
@@ -210,7 +239,9 @@ export function ChatScreen({
     const setStatus = (status: string | undefined) => {
       if (generation.current !== token) return;
       setMessages((current) =>
-        current.map((message) => (message.id === botId ? { ...message, status } : message)),
+        current.map((message) =>
+          message.id === botId ? { ...message, status } : message,
+        ),
       );
     };
     const logFailure = (reply: string, check: CodeCheck) => {
@@ -235,10 +266,17 @@ export function ChatScreen({
         const first = { reply, check: await checkReply(reply) };
         let check = first.check;
         let attempt = 1;
-        while (check && !passed(check.result) && !check.result.unavailable && attempt < MAX_ATTEMPTS) {
+        while (
+          check &&
+          !passed(check.result) &&
+          !check.result.unavailable &&
+          attempt < MAX_ATTEMPTS
+        ) {
           if (generation.current !== token) return;
           attempt += 1;
-          setStatus(`The code ${failureWords(check.result)}. Writing another version (${attempt} of ${MAX_ATTEMPTS})…`);
+          setStatus(
+            `The code ${failureWords(check.result)}. Writing another version (${attempt} of ${MAX_ATTEMPTS})…`,
+          );
           const again = await generateReply(engine, history, options);
           if (generation.current !== token) return;
           const againCheck = await checkReply(again);
@@ -260,8 +298,14 @@ export function ChatScreen({
             fixedReply: reply,
             fixedCode: check.code,
           });
-          setStatus(`Rewritten: the first version ${failureWords(first.check.result).replace("has", "had")}.`);
-        } else if (check && !passed(check.result) && !check.result.unavailable) {
+          setStatus(
+            `Rewritten: the first version ${failureWords(first.check.result).replace("has", "had")}.`,
+          );
+        } else if (
+          check &&
+          !passed(check.result) &&
+          !check.result.unavailable
+        ) {
           // None ran: show the first reply, whose badge says what went wrong.
           reply = first.reply;
           setStatus(undefined);
@@ -329,32 +373,47 @@ export function ChatScreen({
           ]}
           onContentSizeChange={() => scrollToLatest(false)}
           onLayout={() => scrollToLatest(false)}
-          ListEmptyComponent={<ChatEmptyState {...engineState} />}
-          renderItem={({ item, index }) => (
-            <Bubble
-              message={item}
-              pending={item.role === "bot" && item.text === "" && busy}
-              context={
-                item.role === "bot"
-                  ? {
-                      streaming: busy && index === messages.length - 1,
-                      chatId: chatId.current,
-                      prompt: messages[index - 1]?.role === "user" ? messages[index - 1].text : undefined,
-                    }
-                  : undefined
+          ListEmptyComponent={
+            <ChatEmptyState
+              {...engineState}
+              composerSpace={
+                COMPOSER_PADDING_TOP + COMPOSER_SIZE + COMPOSER_GAP
               }
             />
+          }
+          renderItem={({ item, index }) => (
+            <View>
+              <Bubble
+                message={item}
+                pending={item.role === "bot" && item.text === "" && busy}
+                context={
+                  item.role === "bot"
+                    ? {
+                        streaming: busy && index === messages.length - 1,
+                        chatId: chatId.current,
+                        prompt:
+                          messages[index - 1]?.role === "user"
+                            ? messages[index - 1].text
+                            : undefined,
+                      }
+                    : undefined
+                }
+              />
+              {item.role === "bot" &&
+              !item.synthetic &&
+              item.text !== "" &&
+              !(busy && index === messages.length - 1) ? (
+                <ReplyFeedbackBar
+                  messageId={item.id}
+                  chatId={chatId.current}
+                  thread={() => messagesRef.current.slice(0, index + 1)}
+                />
+              ) : null}
+            </View>
           )}
         />
 
         <KeyboardStickyView offset={stickyOffset}>
-          {messages.length === 0 ? (
-            <Suggestions
-              items={SUGGESTIONS}
-              disabled={busy || !engine}
-              onPick={send}
-            />
-          ) : null}
           <Composer
             value={draft}
             onChangeText={setDraft}
@@ -392,5 +451,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 20,
+  },
+  // iOS draws the glass capsule tight around the buttons; give the pair room at both ends.
+  headerButtonsPair: {
+    paddingHorizontal: 8,
   },
 });
