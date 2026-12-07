@@ -1,0 +1,1 @@
+checkpoints/sft-ts2/final.pt: knowledge 70% (70/100), conversation 83% (15/18), math 90% (36/40), code 95% (19/20) in 127s

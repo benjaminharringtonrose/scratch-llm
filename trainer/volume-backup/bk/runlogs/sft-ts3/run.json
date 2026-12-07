@@ -1,0 +1,32 @@
+{
+ "init": "large-ts/final.pt",
+ "seqLen": 2048,
+ "tokens": 150000000.0,
+ "batchRows": 64,
+ "microBatch": 8,
+ "lr": 0.00015,
+ "warmupSteps": 30,
+ "evalEvery": 200,
+ "evalBatches": 16,
+ "mix": {
+  "chat": 0.545,
+  "dialogue": 0.07,
+  "math": 0.12,
+  "code": 0.08,
+  "code_alpaca": 0.04,
+  "scratch": 0.08,
+  "magicoder_ts": 0.05,
+  "ts_chat": 0.015
+ },
+ "stitch": 0.15,
+ "replay": {
+  "typescript": 0.3,
+  "fineweb_edu": 0.3,
+  "wikipedia": 0.3,
+  "cosmopedia": 0.1
+ },
+ "replayFraction": 0.125,
+ "world": 4,
+ "tokensPerStep": 131072,
+ "steps": 1144
+}

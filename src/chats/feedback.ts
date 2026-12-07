@@ -53,10 +53,15 @@ function write(next: ReplyFeedback[]) {
   listeners.forEach((listener) => listener());
 }
 
+/** Message ids restart at 1 in every chat, so a reply is its chat and its id together. */
+function isReply(entry: ReplyFeedback, messageId: string, chatId: string | undefined) {
+  return entry.messageId === messageId && entry.chatId === chatId;
+}
+
 /** Flags a reply, or unflags it if it is already flagged. */
 export function toggleFeedback(messageId: string, chatId: string | undefined, thread: Message[]) {
-  if (listFeedback().some((entry) => entry.messageId === messageId)) {
-    write(listFeedback().filter((entry) => entry.messageId !== messageId));
+  if (listFeedback().some((entry) => isReply(entry, messageId, chatId))) {
+    write(listFeedback().filter((entry) => !isReply(entry, messageId, chatId)));
     return;
   }
   write([
@@ -71,8 +76,8 @@ export function toggleFeedback(messageId: string, chatId: string | undefined, th
   ]);
 }
 
-export function setReason(messageId: string, reason: FeedbackReason) {
-  write(listFeedback().map((entry) => (entry.messageId === messageId ? { ...entry, reason } : entry)));
+export function setReason(messageId: string, chatId: string | undefined, reason: FeedbackReason) {
+  write(listFeedback().map((entry) => (isReply(entry, messageId, chatId) ? { ...entry, reason } : entry)));
 }
 
 export function clearFeedback() {
@@ -93,10 +98,10 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function useFeedback(messageId: string): ReplyFeedback | undefined {
+export function useFeedback(messageId: string, chatId: string | undefined): ReplyFeedback | undefined {
   return useSyncExternalStore(
     subscribe,
-    () => listFeedback().find((entry) => entry.messageId === messageId),
+    () => listFeedback().find((entry) => isReply(entry, messageId, chatId)),
     () => undefined,
   );
 }

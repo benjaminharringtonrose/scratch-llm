@@ -1,0 +1,2212 @@
+chat 0.39B train tokens
+cosmopedia 1.10B train tokens
+fineweb_edu 4.63B train tokens
+javascript 3.14B train tokens
+scratch 0.00B train tokens
+stories 0.12B train tokens
+typescript 2.56B train tokens
+wikipedia 1.51B train tokens
+starting large-ts Fri Dec  4 03:01:41 UTC 2026
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+large-ts: 304.1M parameters, 4 x cuda, 524,288 tokens per step (8 micro-steps), 19,073 steps, 10.00B tokens
+  chat: 394M train tokens
+  cosmopedia: 1,105M train tokens
+  fineweb_edu: 4,631M train tokens
+  javascript: 3,136M train tokens
+  scratch: 0M train tokens
+  stories: 117M train tokens
+  typescript: 2,557M train tokens
+  wikipedia: 1,508M train tokens
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+step 10/19073 loss 10.3251 lr 3.00e-05 grad 10.32 79,863 tok/s eta 34.76h
+step 20/19073 loss 9.4779 lr 6.00e-05 grad 9.66 119,616 tok/s eta 23.20h
+step 30/19073 loss 8.3655 lr 9.00e-05 grad 4.78 119,149 tok/s eta 23.28h
+step 40/19073 loss 7.3723 lr 1.20e-04 grad 3.93 118,763 tok/s eta 23.34h
+step 50/19073 loss 6.7321 lr 1.50e-04 grad 3.23 118,665 tok/s eta 23.35h
+step 60/19073 loss 6.4888 lr 1.80e-04 grad 4.10 118,520 tok/s eta 23.36h
+step 70/19073 loss 6.1012 lr 2.10e-04 grad 3.42 118,528 tok/s eta 23.35h
+step 80/19073 loss 5.9442 lr 2.40e-04 grad 3.48 118,530 tok/s eta 23.34h
+step 90/19073 loss 5.6974 lr 2.70e-04 grad 2.52 118,734 tok/s eta 23.28h
+step 100/19073 loss 5.5418 lr 3.00e-04 grad 2.65 118,705 tok/s eta 23.28h
+step 110/19073 loss 5.4547 lr 3.30e-04 grad 1.84 118,770 tok/s eta 23.25h
+step 120/19073 loss 5.4996 lr 3.60e-04 grad 1.76 118,644 tok/s eta 23.26h
+step 130/19073 loss 5.2463 lr 3.90e-04 grad 1.75 118,655 tok/s eta 23.25h
+step 140/19073 loss 5.2158 lr 4.20e-04 grad 2.18 118,641 tok/s eta 23.24h
+step 150/19073 loss 5.0402 lr 4.50e-04 grad 2.14 118,594 tok/s eta 23.24h
+step 160/19073 loss 5.0636 lr 4.80e-04 grad 1.89 118,615 tok/s eta 23.22h
+step 170/19073 loss 4.9665 lr 5.10e-04 grad 1.98 118,550 tok/s eta 23.22h
+step 180/19073 loss 4.8544 lr 5.40e-04 grad 1.77 118,566 tok/s eta 23.21h
+step 190/19073 loss 4.7300 lr 5.70e-04 grad 1.44 118,653 tok/s eta 23.18h
+step 200/19073 loss 4.6037 lr 6.00e-04 grad 1.80 118,611 tok/s eta 23.17h
+step 210/19073 loss 4.5985 lr 6.30e-04 grad 1.81 118,568 tok/s eta 23.17h
+step 220/19073 loss 4.5096 lr 6.60e-04 grad 1.84 118,579 tok/s eta 23.15h
+step 230/19073 loss 4.3836 lr 6.90e-04 grad 1.75 118,621 tok/s eta 23.13h
+step 240/19073 loss 4.1919 lr 7.20e-04 grad 1.51 118,595 tok/s eta 23.13h
+step 250/19073 loss 4.2845 lr 7.50e-04 grad 1.40 118,562 tok/s eta 23.12h
+step 260/19073 loss 4.0907 lr 7.80e-04 grad 1.26 118,594 tok/s eta 23.10h
+step 270/19073 loss 4.0362 lr 8.10e-04 grad 1.18 118,608 tok/s eta 23.09h
+step 280/19073 loss 3.9529 lr 8.40e-04 grad 1.20 118,590 tok/s eta 23.08h
+step 290/19073 loss 3.9224 lr 8.70e-04 grad 1.08 118,560 tok/s eta 23.07h
+step 300/19073 loss 3.7736 lr 9.00e-04 grad 1.14 118,602 tok/s eta 23.05h
+step 310/19073 loss 3.7099 lr 9.30e-04 grad 1.28 118,541 tok/s eta 23.05h
+step 320/19073 loss 3.5326 lr 9.60e-04 grad 1.09 118,588 tok/s eta 23.03h
+step 330/19073 loss 3.6071 lr 9.90e-04 grad 1.05 118,599 tok/s eta 23.02h
+step 340/19073 loss 3.4186 lr 1.02e-03 grad 0.97 118,599 tok/s eta 23.00h
+step 350/19073 loss 3.4036 lr 1.05e-03 grad 1.01 118,611 tok/s eta 22.99h
+step 360/19073 loss 3.1592 lr 1.08e-03 grad 0.85 118,651 tok/s eta 22.97h
+step 370/19073 loss 3.1772 lr 1.11e-03 grad 0.79 118,621 tok/s eta 22.96h
+step 380/19073 loss 3.2939 lr 1.14e-03 grad 0.86 118,576 tok/s eta 22.96h
+step 390/19073 loss 3.1424 lr 1.17e-03 grad 0.82 118,601 tok/s eta 22.94h
+step 400/19073 loss 3.0629 lr 1.20e-03 grad 0.71 118,640 tok/s eta 22.92h
+step 410/19073 loss 3.0701 lr 1.20e-03 grad 0.64 118,669 tok/s eta 22.90h
+step 420/19073 loss 2.9965 lr 1.20e-03 grad 0.55 118,561 tok/s eta 22.91h
+step 430/19073 loss 3.1422 lr 1.20e-03 grad 0.59 118,541 tok/s eta 22.90h
+step 440/19073 loss 2.9767 lr 1.20e-03 grad 0.72 118,637 tok/s eta 22.87h
+step 450/19073 loss 2.9943 lr 1.20e-03 grad 0.63 118,622 tok/s eta 22.86h
+step 460/19073 loss 2.8939 lr 1.20e-03 grad 0.52 118,633 tok/s eta 22.85h
+step 470/19073 loss 2.8201 lr 1.20e-03 grad 0.48 118,615 tok/s eta 22.84h
+step 480/19073 loss 2.8762 lr 1.20e-03 grad 0.50 118,641 tok/s eta 22.82h
+step 490/19073 loss 2.8476 lr 1.20e-03 grad 0.40 118,558 tok/s eta 22.83h
+step 500/19073 loss 2.8430 lr 1.20e-03 grad 0.51 118,606 tok/s eta 22.81h
+val step 500: mean 2.4142 chat 2.6430 cosmopedia 3.1539 fineweb_edu 3.8146 javascript 1.8151 scratch 0.5635 stories 2.3097 typescript 1.6540 wikipedia 3.3595
+  What is the capital of France? -> 'The capital of France is a country of countries.'
+  Why is the sky blue? -> 'You are playing with a ball.'
+  Who wrote Romeo and Juliet? -> 'I am right here in the world. I am a small, blacksmith, and I am a little scared. I am a little scared, but I am a little scared. I am a little'
+  What is photosynthesis? -> 'A) What is a plant?\n\nA) A plant is a plant that is not a plant.\n\nB) A plant is a plant that is not a plant.\n\nC'
+  Tell me a short story about a fox. -> 'A fox is a small, brown dog.'
+  Write a TypeScript function that returns the largest number in an array. -> 'You can use the `Array` class to find the largest number in an array.\n\n```python\ndef largest_number(arr):\n    return arr[0]\n\narr = ['
+step 510/19073 loss 2.8094 lr 1.20e-03 grad 0.54 72,448 tok/s eta 37.32h
+step 520/19073 loss 2.9003 lr 1.20e-03 grad 0.41 118,703 tok/s eta 22.76h
+step 530/19073 loss 2.9061 lr 1.20e-03 grad 0.50 118,589 tok/s eta 22.77h
+step 540/19073 loss 2.7414 lr 1.20e-03 grad 0.52 118,594 tok/s eta 22.76h
+step 550/19073 loss 2.7124 lr 1.20e-03 grad 0.49 118,556 tok/s eta 22.75h
+step 560/19073 loss 2.8263 lr 1.20e-03 grad 0.44 118,559 tok/s eta 22.74h
+step 570/19073 loss 2.6416 lr 1.20e-03 grad 0.41 118,585 tok/s eta 22.72h
+step 580/19073 loss 2.6912 lr 1.20e-03 grad 0.48 118,548 tok/s eta 22.72h
+step 590/19073 loss 2.7202 lr 1.20e-03 grad 0.42 118,604 tok/s eta 22.70h
+step 600/19073 loss 2.7571 lr 1.20e-03 grad 0.47 118,570 tok/s eta 22.69h
+step 610/19073 loss 2.7928 lr 1.20e-03 grad 0.47 118,607 tok/s eta 22.67h
+step 620/19073 loss 2.6429 lr 1.20e-03 grad 0.34 118,609 tok/s eta 22.66h
+step 630/19073 loss 2.5551 lr 1.20e-03 grad 0.44 118,544 tok/s eta 22.66h
+step 640/19073 loss 2.6487 lr 1.20e-03 grad 0.33 118,605 tok/s eta 22.63h
+step 650/19073 loss 2.7730 lr 1.20e-03 grad 0.43 118,602 tok/s eta 22.62h
+step 660/19073 loss 2.6150 lr 1.20e-03 grad 0.40 118,599 tok/s eta 22.61h
+step 670/19073 loss 2.6101 lr 1.20e-03 grad 0.41 118,597 tok/s eta 22.60h
+step 680/19073 loss 2.6607 lr 1.20e-03 grad 0.39 118,605 tok/s eta 22.58h
+step 690/19073 loss 2.7015 lr 1.20e-03 grad 0.39 118,598 tok/s eta 22.57h
+step 700/19073 loss 2.5797 lr 1.20e-03 grad 0.42 118,579 tok/s eta 22.57h
+step 710/19073 loss 2.6411 lr 1.20e-03 grad 0.38 118,667 tok/s eta 22.54h
+step 720/19073 loss 2.6328 lr 1.20e-03 grad 0.43 118,689 tok/s eta 22.52h
+step 730/19073 loss 2.4774 lr 1.20e-03 grad 0.38 118,648 tok/s eta 22.52h
+step 740/19073 loss 2.7664 lr 1.20e-03 grad 0.42 118,656 tok/s eta 22.50h
+step 750/19073 loss 2.6605 lr 1.20e-03 grad 0.39 118,666 tok/s eta 22.49h
+step 760/19073 loss 2.6834 lr 1.20e-03 grad 0.40 118,661 tok/s eta 22.48h
+step 770/19073 loss 2.5719 lr 1.20e-03 grad 0.38 118,669 tok/s eta 22.46h
+step 780/19073 loss 2.6275 lr 1.20e-03 grad 0.32 118,646 tok/s eta 22.45h
+step 790/19073 loss 2.6428 lr 1.20e-03 grad 0.39 118,689 tok/s eta 22.43h
+step 800/19073 loss 2.5735 lr 1.20e-03 grad 0.41 118,698 tok/s eta 22.42h
+step 810/19073 loss 2.6368 lr 1.20e-03 grad 0.39 118,729 tok/s eta 22.40h
+step 820/19073 loss 2.4955 lr 1.20e-03 grad 0.35 118,452 tok/s eta 22.44h
+step 830/19073 loss 2.5715 lr 1.20e-03 grad 0.34 118,696 tok/s eta 22.38h
+step 840/19073 loss 2.4528 lr 1.20e-03 grad 0.39 118,709 tok/s eta 22.37h
+step 850/19073 loss 2.5561 lr 1.20e-03 grad 0.38 118,757 tok/s eta 22.35h
+step 860/19073 loss 2.5203 lr 1.20e-03 grad 0.37 118,764 tok/s eta 22.33h
+step 870/19073 loss 2.5387 lr 1.20e-03 grad 0.38 118,718 tok/s eta 22.33h
+step 880/19073 loss 2.4888 lr 1.20e-03 grad 0.35 118,758 tok/s eta 22.31h
+step 890/19073 loss 2.4829 lr 1.20e-03 grad 0.33 118,795 tok/s eta 22.29h
+step 900/19073 loss 2.6122 lr 1.20e-03 grad 0.36 118,784 tok/s eta 22.28h
+step 910/19073 loss 2.4894 lr 1.20e-03 grad 0.39 118,761 tok/s eta 22.27h
+step 920/19073 loss 2.4848 lr 1.20e-03 grad 0.37 118,790 tok/s eta 22.26h
+step 930/19073 loss 2.5442 lr 1.20e-03 grad 0.36 118,842 tok/s eta 22.23h
+step 940/19073 loss 2.6136 lr 1.20e-03 grad 0.37 118,817 tok/s eta 22.23h
+step 950/19073 loss 2.3920 lr 1.20e-03 grad 0.36 118,833 tok/s eta 22.21h
+step 960/19073 loss 2.5064 lr 1.20e-03 grad 0.35 118,787 tok/s eta 22.21h
+step 970/19073 loss 2.5890 lr 1.20e-03 grad 0.35 118,854 tok/s eta 22.18h
+step 980/19073 loss 2.4678 lr 1.20e-03 grad 0.35 118,812 tok/s eta 22.18h
+step 990/19073 loss 2.4313 lr 1.20e-03 grad 0.29 118,827 tok/s eta 22.16h
+step 1000/19073 loss 2.3288 lr 1.20e-03 grad 0.34 118,871 tok/s eta 22.14h
+val step 1000: mean 2.0479 chat 2.1666 cosmopedia 2.6508 fineweb_edu 3.4154 javascript 1.5223 scratch 0.3457 stories 1.9568 typescript 1.3779 wikipedia 2.9481
+  What is the capital of France? -> 'The capital of France is Paris, a city in the French Alps, located in the southern part of the country.'
+  Why is the sky blue? -> 'The sky blue is a blue color that appears in the sky, with a bright orange hue.'
+  Who wrote Romeo and Juliet? -> 'I am Scratch, a chatbot. I cannot leave, so I am just talking with you.'
+  What is photosynthesis? -> 'Photosynthesis is the process of photosynthesis by plants.'
+  Tell me a short story about a fox. -> 'A fox is a fascinating creature that lives in the woods.'
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple JavaScript function that accomplishes that:\n\n```javascript\nfunction findMaximum(arr) {\n    let max = arr[0];\n    let min = arr[1];'
+step 1010/19073 loss 2.5012 lr 1.20e-03 grad 0.35 85,545 tok/s eta 30.75h
+step 1020/19073 loss 2.5114 lr 1.20e-03 grad 0.29 118,741 tok/s eta 22.14h
+step 1030/19073 loss 2.5370 lr 1.20e-03 grad 0.27 118,587 tok/s eta 22.16h
+step 1040/19073 loss 2.4549 lr 1.20e-03 grad 0.42 118,585 tok/s eta 22.15h
+step 1050/19073 loss 2.4576 lr 1.20e-03 grad 0.36 118,547 tok/s eta 22.14h
+step 1060/19073 loss 2.4211 lr 1.20e-03 grad 0.35 118,623 tok/s eta 22.11h
+step 1070/19073 loss 2.4769 lr 1.20e-03 grad 0.33 118,697 tok/s eta 22.09h
+step 1080/19073 loss 2.5229 lr 1.20e-03 grad 0.39 118,741 tok/s eta 22.07h
+step 1090/19073 loss 2.3517 lr 1.20e-03 grad 0.33 118,782 tok/s eta 22.05h
+step 1100/19073 loss 2.4315 lr 1.20e-03 grad 0.35 118,763 tok/s eta 22.04h
+step 1110/19073 loss 2.3888 lr 1.20e-03 grad 0.33 118,802 tok/s eta 22.02h
+step 1120/19073 loss 2.5521 lr 1.20e-03 grad 0.39 118,775 tok/s eta 22.01h
+step 1130/19073 loss 2.4801 lr 1.20e-03 grad 0.33 118,563 tok/s eta 22.04h
+step 1140/19073 loss 2.3873 lr 1.20e-03 grad 0.29 118,761 tok/s eta 21.99h
+step 1150/19073 loss 2.4926 lr 1.20e-03 grad 0.33 118,754 tok/s eta 21.98h
+step 1160/19073 loss 2.5012 lr 1.20e-03 grad 0.35 118,758 tok/s eta 21.97h
+step 1170/19073 loss 2.4077 lr 1.20e-03 grad 0.31 118,772 tok/s eta 21.95h
+step 1180/19073 loss 2.4555 lr 1.20e-03 grad 0.33 118,777 tok/s eta 21.94h
+step 1190/19073 loss 2.3864 lr 1.20e-03 grad 0.31 118,730 tok/s eta 21.94h
+step 1200/19073 loss 2.3685 lr 1.20e-03 grad 0.31 118,741 tok/s eta 21.92h
+step 1210/19073 loss 2.4225 lr 1.20e-03 grad 0.34 118,736 tok/s eta 21.91h
+step 1220/19073 loss 2.3756 lr 1.20e-03 grad 0.32 118,791 tok/s eta 21.89h
+step 1230/19073 loss 2.3975 lr 1.20e-03 grad 0.28 118,801 tok/s eta 21.87h
+step 1240/19073 loss 2.4610 lr 1.20e-03 grad 0.33 118,806 tok/s eta 21.86h
+step 1250/19073 loss 2.3779 lr 1.20e-03 grad 0.30 118,788 tok/s eta 21.85h
+step 1260/19073 loss 2.3751 lr 1.20e-03 grad 0.32 118,770 tok/s eta 21.84h
+step 1270/19073 loss 2.3874 lr 1.20e-03 grad 0.31 118,742 tok/s eta 21.84h
+step 1280/19073 loss 2.4029 lr 1.20e-03 grad 0.35 118,738 tok/s eta 21.82h
+step 1290/19073 loss 2.3047 lr 1.20e-03 grad 0.32 118,768 tok/s eta 21.81h
+step 1300/19073 loss 2.3412 lr 1.20e-03 grad 0.31 118,756 tok/s eta 21.80h
+step 1310/19073 loss 2.5140 lr 1.20e-03 grad 0.33 118,761 tok/s eta 21.78h
+step 1320/19073 loss 2.3446 lr 1.20e-03 grad 0.33 118,735 tok/s eta 21.78h
+step 1330/19073 loss 2.2975 lr 1.20e-03 grad 0.31 118,772 tok/s eta 21.76h
+step 1340/19073 loss 2.4460 lr 1.20e-03 grad 0.29 118,782 tok/s eta 21.74h
+step 1350/19073 loss 2.4163 lr 1.20e-03 grad 0.29 118,768 tok/s eta 21.73h
+step 1360/19073 loss 2.3706 lr 1.20e-03 grad 0.27 118,761 tok/s eta 21.72h
+step 1370/19073 loss 2.3058 lr 1.20e-03 grad 0.28 118,779 tok/s eta 21.71h
+step 1380/19073 loss 2.4146 lr 1.20e-03 grad 0.31 118,725 tok/s eta 21.70h
+step 1390/19073 loss 2.3939 lr 1.20e-03 grad 0.29 118,724 tok/s eta 21.69h
+step 1400/19073 loss 2.3172 lr 1.20e-03 grad 0.34 118,713 tok/s eta 21.68h
+step 1410/19073 loss 2.3628 lr 1.20e-03 grad 0.31 118,772 tok/s eta 21.66h
+step 1420/19073 loss 2.3590 lr 1.20e-03 grad 0.35 118,755 tok/s eta 21.65h
+step 1430/19073 loss 2.3302 lr 1.20e-03 grad 0.28 118,201 tok/s eta 21.74h
+step 1440/19073 loss 2.3284 lr 1.20e-03 grad 0.30 118,742 tok/s eta 21.63h
+step 1450/19073 loss 2.3709 lr 1.20e-03 grad 0.34 118,779 tok/s eta 21.61h
+step 1460/19073 loss 2.3406 lr 1.20e-03 grad 0.30 118,745 tok/s eta 21.60h
+step 1470/19073 loss 2.2734 lr 1.20e-03 grad 0.27 118,760 tok/s eta 21.59h
+step 1480/19073 loss 2.3577 lr 1.20e-03 grad 0.28 118,779 tok/s eta 21.57h
+step 1490/19073 loss 2.3890 lr 1.20e-03 grad 0.32 118,752 tok/s eta 21.56h
+step 1500/19073 loss 2.3778 lr 1.20e-03 grad 0.33 118,798 tok/s eta 21.54h
+val step 1500: mean 1.9346 chat 2.0113 cosmopedia 2.4790 fineweb_edu 3.2799 javascript 1.4326 scratch 0.3324 stories 1.8428 typescript 1.2854 wikipedia 2.8136
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is a beautiful color that reflects the sun's energy."
+  Who wrote Romeo and Juliet? -> 'I am glad to hear your story.'
+  What is photosynthesis? -> "Carot is a small group of plants that live in the Earth's atmosphere."
+  Tell me a short story about a fox. -> 'A fox is a small, furry animal that lives in a cozy burrow.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function that accomplishes this task:\n\n```python\ndef largest_number(arr):\n    return arr[0]\n```\n\nThis function works by iterating over each number"
+step 1510/19073 loss 2.3529 lr 1.20e-03 grad 0.28 86,091 tok/s eta 29.71h
+step 1520/19073 loss 2.2757 lr 1.20e-03 grad 0.31 118,798 tok/s eta 21.52h
+step 1530/19073 loss 2.3250 lr 1.20e-03 grad 0.33 118,750 tok/s eta 21.51h
+step 1540/19073 loss 2.2353 lr 1.20e-03 grad 0.29 118,727 tok/s eta 21.51h
+step 1550/19073 loss 2.4051 lr 1.20e-03 grad 0.31 118,744 tok/s eta 21.49h
+step 1560/19073 loss 2.3777 lr 1.20e-03 grad 0.30 118,736 tok/s eta 21.48h
+step 1570/19073 loss 2.3712 lr 1.20e-03 grad 0.32 118,733 tok/s eta 21.47h
+step 1580/19073 loss 2.4131 lr 1.20e-03 grad 0.30 118,737 tok/s eta 21.46h
+step 1590/19073 loss 2.2945 lr 1.20e-03 grad 0.31 118,735 tok/s eta 21.44h
+step 1600/19073 loss 2.2851 lr 1.20e-03 grad 0.25 118,802 tok/s eta 21.42h
+step 1610/19073 loss 2.3939 lr 1.20e-03 grad 0.30 118,793 tok/s eta 21.41h
+step 1620/19073 loss 2.3739 lr 1.20e-03 grad 0.34 118,761 tok/s eta 21.40h
+step 1630/19073 loss 2.2268 lr 1.20e-03 grad 0.32 118,747 tok/s eta 21.39h
+step 1640/19073 loss 2.3169 lr 1.20e-03 grad 0.28 118,760 tok/s eta 21.38h
+step 1650/19073 loss 2.2932 lr 1.20e-03 grad 0.29 118,799 tok/s eta 21.36h
+step 1660/19073 loss 2.3374 lr 1.20e-03 grad 0.29 118,808 tok/s eta 21.34h
+step 1670/19073 loss 2.3879 lr 1.20e-03 grad 0.33 118,792 tok/s eta 21.34h
+step 1680/19073 loss 2.3378 lr 1.20e-03 grad 0.30 118,685 tok/s eta 21.34h
+step 1690/19073 loss 2.4218 lr 1.20e-03 grad 0.31 118,790 tok/s eta 21.31h
+step 1700/19073 loss 2.2634 lr 1.20e-03 grad 0.26 118,809 tok/s eta 21.30h
+step 1710/19073 loss 2.3430 lr 1.20e-03 grad 0.31 118,810 tok/s eta 21.28h
+step 1720/19073 loss 2.3161 lr 1.20e-03 grad 0.31 118,796 tok/s eta 21.27h
+step 1730/19073 loss 2.2689 lr 1.20e-03 grad 0.27 118,793 tok/s eta 21.26h
+step 1740/19073 loss 2.3869 lr 1.20e-03 grad 0.29 118,665 tok/s eta 21.27h
+step 1750/19073 loss 2.2927 lr 1.20e-03 grad 0.29 118,815 tok/s eta 21.23h
+step 1760/19073 loss 2.4584 lr 1.20e-03 grad 0.29 118,754 tok/s eta 21.23h
+step 1770/19073 loss 2.2559 lr 1.20e-03 grad 0.25 118,774 tok/s eta 21.22h
+step 1780/19073 loss 2.2998 lr 1.20e-03 grad 0.31 118,792 tok/s eta 21.20h
+step 1790/19073 loss 2.3554 lr 1.20e-03 grad 0.29 118,792 tok/s eta 21.19h
+step 1800/19073 loss 2.1716 lr 1.20e-03 grad 0.28 118,741 tok/s eta 21.19h
+step 1810/19073 loss 2.2983 lr 1.20e-03 grad 0.29 118,748 tok/s eta 21.17h
+step 1820/19073 loss 2.3707 lr 1.20e-03 grad 0.26 118,753 tok/s eta 21.16h
+step 1830/19073 loss 2.2667 lr 1.20e-03 grad 0.28 118,740 tok/s eta 21.15h
+step 1840/19073 loss 2.2952 lr 1.20e-03 grad 0.28 118,728 tok/s eta 21.14h
+step 1850/19073 loss 2.3367 lr 1.20e-03 grad 0.31 118,733 tok/s eta 21.13h
+step 1860/19073 loss 2.2918 lr 1.20e-03 grad 0.27 118,743 tok/s eta 21.11h
+step 1870/19073 loss 2.3574 lr 1.20e-03 grad 0.31 118,733 tok/s eta 21.10h
+step 1880/19073 loss 2.3405 lr 1.20e-03 grad 0.28 118,714 tok/s eta 21.09h
+step 1890/19073 loss 2.2735 lr 1.20e-03 grad 0.27 118,732 tok/s eta 21.08h
+step 1900/19073 loss 2.2097 lr 1.20e-03 grad 0.27 118,724 tok/s eta 21.07h
+step 1910/19073 loss 2.2571 lr 1.20e-03 grad 0.28 118,726 tok/s eta 21.05h
+step 1920/19073 loss 2.4267 lr 1.20e-03 grad 0.31 118,743 tok/s eta 21.04h
+step 1930/19073 loss 2.2346 lr 1.20e-03 grad 0.28 118,728 tok/s eta 21.03h
+step 1940/19073 loss 2.2876 lr 1.20e-03 grad 0.28 118,745 tok/s eta 21.01h
+step 1950/19073 loss 2.3308 lr 1.20e-03 grad 0.26 118,713 tok/s eta 21.01h
+step 1960/19073 loss 2.3038 lr 1.20e-03 grad 0.29 118,713 tok/s eta 20.99h
+step 1970/19073 loss 2.3000 lr 1.20e-03 grad 0.31 118,696 tok/s eta 20.98h
+step 1980/19073 loss 2.2434 lr 1.20e-03 grad 0.29 118,700 tok/s eta 20.97h
+step 1990/19073 loss 2.2520 lr 1.20e-03 grad 0.30 118,716 tok/s eta 20.96h
+step 2000/19073 loss 2.2865 lr 1.20e-03 grad 0.29 118,629 tok/s eta 20.96h
+val step 2000: mean 1.8578 chat 1.9172 cosmopedia 2.3736 fineweb_edu 3.1952 javascript 1.3791 scratch 0.2660 stories 1.7675 typescript 1.2334 wikipedia 2.7302
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a blue color.'
+  Who wrote Romeo and Juliet? -> 'I was written by myself. I was written in a language I never knew. I was a bit of a character, but I still loved to write. I think I was the best writer I ever'
+  What is photosynthesis? -> 'Chemical respiration is the process by which plants convert carbon dioxide (CO2) into glucose (H2O) or other organic compounds (like hydrogen peroxide or hydrogen peroxide dioxide). This'
+  Tell me a short story about a fox. -> 'A fox, a small, furry animal that lives in the woods, has been watching the fox for a long time. The fox is a bit of a loner, but it seems to be a'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function that accomplishes this:\n\n```python\ndef largest_number(nums):\n    return len(nums)\n```\n\nThis function uses a list comprehension to create a"
+step 2010/19073 loss 2.2386 lr 1.20e-03 grad 0.26 84,375 tok/s eta 29.45h
+step 2020/19073 loss 2.3216 lr 1.20e-03 grad 0.29 118,802 tok/s eta 20.90h
+step 2030/19073 loss 2.2084 lr 1.20e-03 grad 0.27 118,767 tok/s eta 20.90h
+step 2040/19073 loss 2.3151 lr 1.20e-03 grad 0.26 118,267 tok/s eta 20.97h
+step 2050/19073 loss 2.3364 lr 1.20e-03 grad 0.29 118,770 tok/s eta 20.87h
+step 2060/19073 loss 2.2770 lr 1.20e-03 grad 0.27 118,760 tok/s eta 20.86h
+step 2070/19073 loss 2.2523 lr 1.20e-03 grad 0.26 118,776 tok/s eta 20.85h
+step 2080/19073 loss 2.1549 lr 1.20e-03 grad 0.29 118,761 tok/s eta 20.84h
+step 2090/19073 loss 2.2919 lr 1.20e-03 grad 0.27 118,787 tok/s eta 20.82h
+step 2100/19073 loss 2.2888 lr 1.20e-03 grad 0.27 118,745 tok/s eta 20.82h
+step 2110/19073 loss 2.3420 lr 1.20e-03 grad 0.27 118,777 tok/s eta 20.80h
+step 2120/19073 loss 2.2876 lr 1.20e-03 grad 0.27 118,794 tok/s eta 20.78h
+step 2130/19073 loss 2.2357 lr 1.20e-03 grad 0.28 118,774 tok/s eta 20.77h
+step 2140/19073 loss 2.2801 lr 1.20e-03 grad 0.26 118,775 tok/s eta 20.76h
+step 2150/19073 loss 2.2528 lr 1.20e-03 grad 0.26 118,803 tok/s eta 20.75h
+step 2160/19073 loss 2.3128 lr 1.20e-03 grad 0.32 118,783 tok/s eta 20.74h
+step 2170/19073 loss 2.2094 lr 1.20e-03 grad 0.25 118,808 tok/s eta 20.72h
+step 2180/19073 loss 2.3235 lr 1.20e-03 grad 0.27 118,819 tok/s eta 20.71h
+step 2190/19073 loss 2.3048 lr 1.20e-03 grad 0.25 118,817 tok/s eta 20.69h
+step 2200/19073 loss 2.2129 lr 1.20e-03 grad 0.27 118,804 tok/s eta 20.68h
+step 2210/19073 loss 2.3256 lr 1.20e-03 grad 0.28 118,820 tok/s eta 20.67h
+step 2220/19073 loss 2.4211 lr 1.20e-03 grad 0.28 118,821 tok/s eta 20.66h
+step 2230/19073 loss 2.1989 lr 1.20e-03 grad 0.26 118,820 tok/s eta 20.64h
+step 2240/19073 loss 2.2474 lr 1.20e-03 grad 0.24 118,802 tok/s eta 20.64h
+step 2250/19073 loss 2.3011 lr 1.20e-03 grad 0.27 118,795 tok/s eta 20.62h
+step 2260/19073 loss 2.2711 lr 1.20e-03 grad 0.29 118,825 tok/s eta 20.61h
+step 2270/19073 loss 2.1752 lr 1.20e-03 grad 0.27 118,835 tok/s eta 20.59h
+step 2280/19073 loss 2.2564 lr 1.20e-03 grad 0.26 118,825 tok/s eta 20.58h
+step 2290/19073 loss 2.2422 lr 1.20e-03 grad 0.24 118,824 tok/s eta 20.57h
+step 2300/19073 loss 2.3109 lr 1.20e-03 grad 0.25 118,820 tok/s eta 20.56h
+step 2310/19073 loss 2.2785 lr 1.20e-03 grad 0.27 118,815 tok/s eta 20.55h
+step 2320/19073 loss 2.3352 lr 1.20e-03 grad 0.27 118,804 tok/s eta 20.54h
+step 2330/19073 loss 2.1382 lr 1.20e-03 grad 0.26 118,726 tok/s eta 20.54h
+step 2340/19073 loss 2.2310 lr 1.20e-03 grad 0.24 118,767 tok/s eta 20.52h
+step 2350/19073 loss 2.2061 lr 1.20e-03 grad 0.25 118,638 tok/s eta 20.53h
+step 2360/19073 loss 2.2790 lr 1.20e-03 grad 0.24 118,798 tok/s eta 20.49h
+step 2370/19073 loss 2.2406 lr 1.20e-03 grad 0.27 118,798 tok/s eta 20.48h
+step 2380/19073 loss 2.2315 lr 1.20e-03 grad 0.29 118,818 tok/s eta 20.46h
+step 2390/19073 loss 2.2893 lr 1.20e-03 grad 0.28 118,777 tok/s eta 20.46h
+step 2400/19073 loss 2.1518 lr 1.20e-03 grad 0.26 118,778 tok/s eta 20.44h
+step 2410/19073 loss 2.2985 lr 1.20e-03 grad 0.27 118,823 tok/s eta 20.42h
+step 2420/19073 loss 2.2188 lr 1.20e-03 grad 0.25 118,784 tok/s eta 20.42h
+step 2430/19073 loss 2.3179 lr 1.20e-03 grad 0.27 118,794 tok/s eta 20.40h
+step 2440/19073 loss 2.2542 lr 1.20e-03 grad 0.26 118,814 tok/s eta 20.39h
+step 2450/19073 loss 2.2310 lr 1.20e-03 grad 0.26 118,772 tok/s eta 20.38h
+step 2460/19073 loss 2.2467 lr 1.20e-03 grad 0.27 118,795 tok/s eta 20.37h
+step 2470/19073 loss 2.2210 lr 1.20e-03 grad 0.25 118,798 tok/s eta 20.35h
+step 2480/19073 loss 2.2281 lr 1.20e-03 grad 0.25 118,805 tok/s eta 20.34h
+step 2490/19073 loss 2.1309 lr 1.20e-03 grad 0.26 118,815 tok/s eta 20.33h
+step 2500/19073 loss 2.2612 lr 1.20e-03 grad 0.23 118,799 tok/s eta 20.32h
+val step 2500: mean 1.8154 chat 1.8517 cosmopedia 2.3043 fineweb_edu 3.1432 javascript 1.3439 scratch 0.2809 stories 1.7195 typescript 1.2030 wikipedia 2.6770
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is blue because it is a clear blue.'
+  Who wrote Romeo and Juliet? -> 'I should write a response.'
+  What is photosynthesis? -> 'Photosynthesis is a type of plant that requires sunlight to grow.'
+  Tell me a short story about a fox. -> 'A fox walked into a room and saw a big box. The box had a lock on it. The fox wanted to open the box, but it was locked. The box was locked, but the'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function that returns the largest number in an array:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n```\n\nThis function works by recursively"
+step 2510/19073 loss 2.1056 lr 1.20e-03 grad 0.27 85,515 tok/s eta 28.21h
+step 2520/19073 loss 2.2178 lr 1.20e-03 grad 0.25 118,867 tok/s eta 20.28h
+step 2530/19073 loss 2.1359 lr 1.20e-03 grad 0.23 118,789 tok/s eta 20.28h
+step 2540/19073 loss 2.2142 lr 1.20e-03 grad 0.26 118,785 tok/s eta 20.27h
+step 2550/19073 loss 2.2433 lr 1.20e-03 grad 0.26 118,777 tok/s eta 20.26h
+step 2560/19073 loss 2.3245 lr 1.20e-03 grad 0.25 118,785 tok/s eta 20.25h
+step 2570/19073 loss 2.2087 lr 1.20e-03 grad 0.25 118,805 tok/s eta 20.23h
+step 2580/19073 loss 2.1679 lr 1.20e-03 grad 0.27 118,791 tok/s eta 20.22h
+step 2590/19073 loss 2.2549 lr 1.20e-03 grad 0.24 118,825 tok/s eta 20.20h
+step 2600/19073 loss 2.2877 lr 1.20e-03 grad 0.28 118,782 tok/s eta 20.20h
+step 2610/19073 loss 2.1636 lr 1.20e-03 grad 0.26 118,828 tok/s eta 20.18h
+step 2620/19073 loss 2.2802 lr 1.20e-03 grad 0.24 118,801 tok/s eta 20.17h
+step 2630/19073 loss 2.2353 lr 1.20e-03 grad 0.25 118,805 tok/s eta 20.16h
+step 2640/19073 loss 2.1685 lr 1.20e-03 grad 0.23 118,774 tok/s eta 20.15h
+step 2650/19073 loss 2.1488 lr 1.20e-03 grad 0.23 118,110 tok/s eta 20.25h
+step 2660/19073 loss 2.2359 lr 1.20e-03 grad 0.24 118,724 tok/s eta 20.13h
+step 2670/19073 loss 2.2544 lr 1.20e-03 grad 0.26 118,796 tok/s eta 20.11h
+step 2680/19073 loss 2.1644 lr 1.20e-03 grad 0.24 118,800 tok/s eta 20.10h
+step 2690/19073 loss 2.2390 lr 1.20e-03 grad 0.26 118,780 tok/s eta 20.09h
+step 2700/19073 loss 2.2672 lr 1.20e-03 grad 0.24 118,789 tok/s eta 20.07h
+step 2710/19073 loss 2.1728 lr 1.20e-03 grad 0.24 118,782 tok/s eta 20.06h
+step 2720/19073 loss 2.3084 lr 1.20e-03 grad 0.27 118,783 tok/s eta 20.05h
+step 2730/19073 loss 2.1924 lr 1.20e-03 grad 0.25 118,814 tok/s eta 20.03h
+step 2740/19073 loss 2.2111 lr 1.20e-03 grad 0.24 118,776 tok/s eta 20.03h
+step 2750/19073 loss 2.2618 lr 1.20e-03 grad 0.26 118,814 tok/s eta 20.01h
+step 2760/19073 loss 2.1934 lr 1.20e-03 grad 0.23 118,804 tok/s eta 20.00h
+step 2770/19073 loss 2.1959 lr 1.20e-03 grad 0.23 118,792 tok/s eta 19.99h
+step 2780/19073 loss 2.2577 lr 1.20e-03 grad 0.24 118,778 tok/s eta 19.98h
+step 2790/19073 loss 2.2320 lr 1.20e-03 grad 0.24 118,765 tok/s eta 19.97h
+step 2800/19073 loss 2.2233 lr 1.20e-03 grad 0.24 118,795 tok/s eta 19.95h
+step 2810/19073 loss 2.2385 lr 1.20e-03 grad 0.24 118,793 tok/s eta 19.94h
+step 2820/19073 loss 2.2621 lr 1.20e-03 grad 0.26 118,837 tok/s eta 19.92h
+step 2830/19073 loss 2.2252 lr 1.20e-03 grad 0.26 118,842 tok/s eta 19.91h
+step 2840/19073 loss 2.2024 lr 1.20e-03 grad 0.24 118,825 tok/s eta 19.90h
+step 2850/19073 loss 2.2335 lr 1.20e-03 grad 0.25 118,843 tok/s eta 19.88h
+step 2860/19073 loss 2.0980 lr 1.20e-03 grad 0.25 118,803 tok/s eta 19.87h
+step 2870/19073 loss 2.2166 lr 1.20e-03 grad 0.23 118,848 tok/s eta 19.86h
+step 2880/19073 loss 2.2828 lr 1.20e-03 grad 0.26 118,843 tok/s eta 19.84h
+step 2890/19073 loss 2.2151 lr 1.20e-03 grad 0.22 118,799 tok/s eta 19.84h
+step 2900/19073 loss 2.1513 lr 1.20e-03 grad 0.24 118,703 tok/s eta 19.84h
+step 2910/19073 loss 2.2707 lr 1.20e-03 grad 0.23 118,860 tok/s eta 19.80h
+step 2920/19073 loss 2.1221 lr 1.20e-03 grad 0.24 118,876 tok/s eta 19.79h
+step 2930/19073 loss 2.1861 lr 1.20e-03 grad 0.22 118,886 tok/s eta 19.78h
+step 2940/19073 loss 2.1847 lr 1.20e-03 grad 0.24 118,925 tok/s eta 19.76h
+step 2950/19073 loss 2.2023 lr 1.20e-03 grad 0.26 118,930 tok/s eta 19.74h
+step 2960/19073 loss 2.1358 lr 1.20e-03 grad 0.23 118,834 tok/s eta 19.75h
+step 2970/19073 loss 2.0667 lr 1.20e-03 grad 0.23 118,935 tok/s eta 19.72h
+step 2980/19073 loss 2.0694 lr 1.20e-03 grad 0.25 118,923 tok/s eta 19.71h
+step 2990/19073 loss 2.1281 lr 1.20e-03 grad 0.23 118,912 tok/s eta 19.70h
+step 3000/19073 loss 2.1154 lr 1.20e-03 grad 0.22 118,897 tok/s eta 19.69h
+val step 3000: mean 1.7821 chat 1.8079 cosmopedia 2.2558 fineweb_edu 3.1006 javascript 1.3221 scratch 0.2643 stories 1.6914 typescript 1.1792 wikipedia 2.6356
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a brilliant blue.'
+  Who wrote Romeo and Juliet? -> 'Illustrated by the mist of the midnight sun on the cobblestone streets of Rome, "Romeo and Juliet" is a classic tale of love, loss, and redemption.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants convert carbon dioxide (CO2) into glucose ( glucose) and water (H2O). This process is essential for plants to convert carbon dioxide into glucose'
+  Tell me a short story about a fox. -> "A fox's eyes dart across the air, its fur a warm golden shade of gray."
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple JavaScript function that uses a list comprehension to find the largest number in an array:\n\n```javascript\nfunction largest(arr) {\n    let largest = arr[0];\n   '
+step 3010/19073 loss 2.1274 lr 1.20e-03 grad 0.24 84,635 tok/s eta 27.64h
+step 3020/19073 loss 2.2324 lr 1.20e-03 grad 0.26 119,066 tok/s eta 19.64h
+step 3030/19073 loss 2.1853 lr 1.20e-03 grad 0.23 118,999 tok/s eta 19.63h
+step 3040/19073 loss 2.1809 lr 1.20e-03 grad 0.27 118,943 tok/s eta 19.63h
+step 3050/19073 loss 2.2157 lr 1.20e-03 grad 0.23 118,923 tok/s eta 19.62h
+step 3060/19073 loss 2.0966 lr 1.20e-03 grad 0.22 118,909 tok/s eta 19.61h
+step 3070/19073 loss 2.2054 lr 1.20e-03 grad 0.25 118,895 tok/s eta 19.60h
+step 3080/19073 loss 2.1377 lr 1.20e-03 grad 0.23 118,899 tok/s eta 19.59h
+step 3090/19073 loss 2.1523 lr 1.20e-03 grad 0.22 118,919 tok/s eta 19.57h
+step 3100/19073 loss 2.0724 lr 1.20e-03 grad 0.25 118,876 tok/s eta 19.57h
+step 3110/19073 loss 2.1514 lr 1.20e-03 grad 0.24 118,892 tok/s eta 19.55h
+step 3120/19073 loss 2.1571 lr 1.20e-03 grad 0.23 118,880 tok/s eta 19.54h
+step 3130/19073 loss 2.0908 lr 1.20e-03 grad 0.22 118,867 tok/s eta 19.53h
+step 3140/19073 loss 2.1740 lr 1.20e-03 grad 0.23 118,860 tok/s eta 19.52h
+step 3150/19073 loss 2.1774 lr 1.20e-03 grad 0.23 118,840 tok/s eta 19.51h
+step 3160/19073 loss 2.1237 lr 1.20e-03 grad 0.23 118,876 tok/s eta 19.50h
+step 3170/19073 loss 2.2796 lr 1.20e-03 grad 0.25 118,898 tok/s eta 19.48h
+step 3180/19073 loss 2.2441 lr 1.20e-03 grad 0.26 118,889 tok/s eta 19.47h
+step 3190/19073 loss 2.2386 lr 1.20e-03 grad 0.24 118,901 tok/s eta 19.45h
+step 3200/19073 loss 2.2384 lr 1.20e-03 grad 0.26 118,889 tok/s eta 19.44h
+step 3210/19073 loss 2.0101 lr 1.20e-03 grad 0.23 118,892 tok/s eta 19.43h
+step 3220/19073 loss 2.0917 lr 1.20e-03 grad 0.20 118,917 tok/s eta 19.41h
+step 3230/19073 loss 2.1982 lr 1.20e-03 grad 0.23 118,949 tok/s eta 19.40h
+step 3240/19073 loss 2.1892 lr 1.20e-03 grad 0.25 118,919 tok/s eta 19.39h
+step 3250/19073 loss 2.1236 lr 1.20e-03 grad 0.23 118,943 tok/s eta 19.37h
+step 3260/19073 loss 2.1017 lr 1.20e-03 grad 0.23 118,751 tok/s eta 19.39h
+step 3270/19073 loss 2.2335 lr 1.20e-03 grad 0.25 118,960 tok/s eta 19.35h
+step 3280/19073 loss 2.2595 lr 1.20e-03 grad 0.24 118,964 tok/s eta 19.33h
+step 3290/19073 loss 2.3211 lr 1.20e-03 grad 0.25 118,965 tok/s eta 19.32h
+step 3300/19073 loss 2.0469 lr 1.20e-03 grad 0.23 118,970 tok/s eta 19.31h
+step 3310/19073 loss 2.1818 lr 1.20e-03 grad 0.22 118,963 tok/s eta 19.30h
+step 3320/19073 loss 2.2064 lr 1.20e-03 grad 0.24 118,985 tok/s eta 19.28h
+step 3330/19073 loss 2.1516 lr 1.20e-03 grad 0.26 119,002 tok/s eta 19.27h
+step 3340/19073 loss 2.1231 lr 1.20e-03 grad 0.22 118,987 tok/s eta 19.26h
+step 3350/19073 loss 2.2706 lr 1.20e-03 grad 0.22 119,005 tok/s eta 19.24h
+step 3360/19073 loss 2.1910 lr 1.20e-03 grad 0.25 119,010 tok/s eta 19.23h
+step 3370/19073 loss 2.0602 lr 1.20e-03 grad 0.21 119,029 tok/s eta 19.21h
+step 3380/19073 loss 2.2115 lr 1.20e-03 grad 0.24 119,027 tok/s eta 19.20h
+step 3390/19073 loss 2.1715 lr 1.20e-03 grad 0.24 119,031 tok/s eta 19.19h
+step 3400/19073 loss 2.1435 lr 1.20e-03 grad 0.23 119,040 tok/s eta 19.17h
+step 3410/19073 loss 2.1265 lr 1.20e-03 grad 0.23 118,985 tok/s eta 19.17h
+step 3420/19073 loss 2.1489 lr 1.20e-03 grad 0.22 119,004 tok/s eta 19.16h
+step 3430/19073 loss 2.1096 lr 1.20e-03 grad 0.22 119,036 tok/s eta 19.14h
+step 3440/19073 loss 2.1203 lr 1.20e-03 grad 0.21 119,008 tok/s eta 19.13h
+step 3450/19073 loss 2.2279 lr 1.20e-03 grad 0.23 119,024 tok/s eta 19.12h
+step 3460/19073 loss 2.0997 lr 1.20e-03 grad 0.23 119,066 tok/s eta 19.10h
+step 3470/19073 loss 2.1046 lr 1.20e-03 grad 0.23 119,050 tok/s eta 19.09h
+step 3480/19073 loss 2.1793 lr 1.20e-03 grad 0.22 119,067 tok/s eta 19.07h
+step 3490/19073 loss 2.2106 lr 1.20e-03 grad 0.24 119,061 tok/s eta 19.06h
+step 3500/19073 loss 2.2262 lr 1.20e-03 grad 0.22 119,075 tok/s eta 19.05h
+val step 3500: mean 1.7532 chat 1.7706 cosmopedia 2.2151 fineweb_edu 3.0714 javascript 1.3004 scratch 0.2475 stories 1.6562 typescript 1.1585 wikipedia 2.6059
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a beautiful color to behold.'
+  Who wrote Romeo and Juliet? -> 'The Romano and Juliet movement was a significant and influential literary movement that emerged in Italy during the late 16th to early 17th centuries. The movement was a literary movement that emphasized the'
+  What is photosynthesis? -> 'Photosynthesis is the process of plants converting light energy from the sun into chemical energy stored in glucose. This energy is then used to produce glucose, a type of carbohydrate that plants use to grow and'
+  Tell me a short story about a fox. -> 'A fox is a small, brown animal that lives in the forest.'
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largest(arr: number[]): number {\n    return arr[0]\n}\n\n'
+step 3510/19073 loss 2.1095 lr 1.20e-03 grad 0.23 84,767 tok/s eta 26.74h
+step 3520/19073 loss 2.0954 lr 1.20e-03 grad 0.22 119,222 tok/s eta 19.00h
+step 3530/19073 loss 2.1380 lr 1.20e-03 grad 0.21 119,178 tok/s eta 18.99h
+step 3540/19073 loss 2.2582 lr 1.20e-03 grad 0.22 119,143 tok/s eta 18.99h
+step 3550/19073 loss 2.2166 lr 1.20e-03 grad 0.24 119,146 tok/s eta 18.97h
+step 3560/19073 loss 2.1322 lr 1.20e-03 grad 0.22 118,766 tok/s eta 19.02h
+step 3570/19073 loss 2.1608 lr 1.20e-03 grad 0.23 118,671 tok/s eta 19.03h
+step 3580/19073 loss 2.2461 lr 1.20e-03 grad 0.24 119,046 tok/s eta 18.95h
+step 3590/19073 loss 2.2246 lr 1.20e-03 grad 0.22 119,048 tok/s eta 18.94h
+step 3600/19073 loss 2.1242 lr 1.20e-03 grad 0.22 119,043 tok/s eta 18.93h
+step 3610/19073 loss 2.1387 lr 1.20e-03 grad 0.23 119,019 tok/s eta 18.92h
+step 3620/19073 loss 2.1417 lr 1.20e-03 grad 0.21 119,002 tok/s eta 18.91h
+step 3630/19073 loss 2.1255 lr 1.20e-03 grad 0.22 119,032 tok/s eta 18.89h
+step 3640/19073 loss 2.1970 lr 1.20e-03 grad 0.22 119,034 tok/s eta 18.88h
+step 3650/19073 loss 2.2138 lr 1.20e-03 grad 0.22 119,024 tok/s eta 18.87h
+step 3660/19073 loss 2.0470 lr 1.20e-03 grad 0.21 119,014 tok/s eta 18.86h
+step 3670/19073 loss 2.1440 lr 1.20e-03 grad 0.23 119,035 tok/s eta 18.85h
+step 3680/19073 loss 2.2201 lr 1.20e-03 grad 0.20 119,044 tok/s eta 18.83h
+step 3690/19073 loss 2.1060 lr 1.20e-03 grad 0.23 119,032 tok/s eta 18.82h
+step 3700/19073 loss 2.1898 lr 1.20e-03 grad 0.22 119,034 tok/s eta 18.81h
+step 3710/19073 loss 2.2423 lr 1.20e-03 grad 0.23 119,004 tok/s eta 18.80h
+step 3720/19073 loss 2.1533 lr 1.20e-03 grad 0.20 119,018 tok/s eta 18.79h
+step 3730/19073 loss 2.1190 lr 1.20e-03 grad 0.21 118,992 tok/s eta 18.78h
+step 3740/19073 loss 2.2052 lr 1.20e-03 grad 0.23 119,008 tok/s eta 18.76h
+step 3750/19073 loss 2.2231 lr 1.20e-03 grad 0.22 119,008 tok/s eta 18.75h
+step 3760/19073 loss 2.2731 lr 1.20e-03 grad 0.23 118,993 tok/s eta 18.74h
+step 3770/19073 loss 2.0576 lr 1.20e-03 grad 0.24 118,984 tok/s eta 18.73h
+step 3780/19073 loss 2.0106 lr 1.20e-03 grad 0.23 118,991 tok/s eta 18.72h
+step 3790/19073 loss 2.1454 lr 1.20e-03 grad 0.22 118,988 tok/s eta 18.71h
+step 3800/19073 loss 2.0523 lr 1.20e-03 grad 0.21 118,977 tok/s eta 18.70h
+step 3810/19073 loss 2.0947 lr 1.20e-03 grad 0.21 118,998 tok/s eta 18.68h
+step 3820/19073 loss 2.1864 lr 1.20e-03 grad 0.23 118,933 tok/s eta 18.68h
+step 3830/19073 loss 2.0738 lr 1.20e-03 grad 0.22 119,004 tok/s eta 18.65h
+step 3840/19073 loss 2.1075 lr 1.20e-03 grad 0.25 119,003 tok/s eta 18.64h
+step 3850/19073 loss 2.1774 lr 1.20e-03 grad 0.22 118,989 tok/s eta 18.63h
+step 3860/19073 loss 2.0977 lr 1.20e-03 grad 0.20 118,944 tok/s eta 18.63h
+step 3870/19073 loss 2.2456 lr 1.20e-03 grad 0.22 118,872 tok/s eta 18.63h
+step 3880/19073 loss 2.1021 lr 1.20e-03 grad 0.22 118,976 tok/s eta 18.60h
+step 3890/19073 loss 2.1884 lr 1.20e-03 grad 0.22 119,000 tok/s eta 18.58h
+step 3900/19073 loss 2.1459 lr 1.20e-03 grad 0.22 118,981 tok/s eta 18.57h
+step 3910/19073 loss 2.1275 lr 1.20e-03 grad 0.23 118,992 tok/s eta 18.56h
+step 3920/19073 loss 2.1238 lr 1.20e-03 grad 0.24 118,974 tok/s eta 18.55h
+step 3930/19073 loss 2.1517 lr 1.20e-03 grad 0.21 119,012 tok/s eta 18.53h
+step 3940/19073 loss 2.1292 lr 1.20e-03 grad 0.20 119,005 tok/s eta 18.52h
+step 3950/19073 loss 2.1800 lr 1.20e-03 grad 0.22 118,995 tok/s eta 18.51h
+step 3960/19073 loss 2.1577 lr 1.20e-03 grad 0.20 119,024 tok/s eta 18.49h
+step 3970/19073 loss 2.1723 lr 1.20e-03 grad 0.21 119,032 tok/s eta 18.48h
+step 3980/19073 loss 2.1523 lr 1.20e-03 grad 0.20 119,037 tok/s eta 18.47h
+step 3990/19073 loss 2.0847 lr 1.20e-03 grad 0.21 119,020 tok/s eta 18.46h
+step 4000/19073 loss 2.2055 lr 1.20e-03 grad 0.23 119,004 tok/s eta 18.45h
+val step 4000: mean 1.7363 chat 1.7464 cosmopedia 2.1795 fineweb_edu 3.0467 javascript 1.2852 scratch 0.2678 stories 1.6402 typescript 1.1458 wikipedia 2.5788
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is because it reflects the sun's rays and reflects the colors of the sky. It is a clear, blue color that is visible to the naked eye."
+  Who wrote Romeo and Juliet? -> 'The story of Romeo and Juliet is a classic tale of love, romance, and tragedy. It was written by the famous Italian writer, Vincenzo Bellini, and is set in the'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants convert sunlight into energy. It is a crucial process that helps plants grow and produce food. Plants use sunlight to convert carbon dioxide from the air into glucose,'
+  Tell me a short story about a fox. -> 'A fox sat in a cozy hole in the grass. He was a bit of a troublemaker, but he was also a curious and adventurous fox. He had heard tales of his own adventures, and'
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple JavaScript function that accomplishes this:\n\n```javascript\nfunction largestNumber(arr) {\n  let max = arr[0];\n  for (let i = 1; i'
+step 4010/19073 loss 2.1837 lr 1.20e-03 grad 0.22 83,984 tok/s eta 26.12h
+step 4020/19073 loss 2.0904 lr 1.20e-03 grad 0.20 119,143 tok/s eta 18.40h
+step 4030/19073 loss 2.1462 lr 1.20e-03 grad 0.21 119,028 tok/s eta 18.41h
+step 4040/19073 loss 2.1681 lr 1.20e-03 grad 0.22 119,013 tok/s eta 18.40h
+step 4050/19073 loss 2.1100 lr 1.20e-03 grad 0.22 119,004 tok/s eta 18.38h
+step 4060/19073 loss 2.1361 lr 1.20e-03 grad 0.20 118,993 tok/s eta 18.37h
+step 4070/19073 loss 2.1394 lr 1.20e-03 grad 0.22 118,992 tok/s eta 18.36h
+step 4080/19073 loss 2.2537 lr 1.20e-03 grad 0.21 119,014 tok/s eta 18.35h
+step 4090/19073 loss 2.1650 lr 1.20e-03 grad 0.19 119,016 tok/s eta 18.33h
+step 4100/19073 loss 2.2038 lr 1.20e-03 grad 0.23 119,009 tok/s eta 18.32h
+step 4110/19073 loss 2.1989 lr 1.20e-03 grad 0.22 119,020 tok/s eta 18.31h
+step 4120/19073 loss 2.1752 lr 1.20e-03 grad 0.22 119,020 tok/s eta 18.30h
+step 4130/19073 loss 2.2036 lr 1.20e-03 grad 0.23 119,003 tok/s eta 18.29h
+step 4140/19073 loss 2.0427 lr 1.20e-03 grad 0.22 118,967 tok/s eta 18.28h
+step 4150/19073 loss 2.0876 lr 1.20e-03 grad 0.20 118,948 tok/s eta 18.27h
+step 4160/19073 loss 2.1571 lr 1.20e-03 grad 0.20 118,964 tok/s eta 18.26h
+step 4170/19073 loss 2.1977 lr 1.20e-03 grad 0.25 118,976 tok/s eta 18.24h
+step 4180/19073 loss 2.1307 lr 1.20e-03 grad 0.21 118,918 tok/s eta 18.24h
+step 4190/19073 loss 2.1561 lr 1.20e-03 grad 0.22 118,970 tok/s eta 18.22h
+step 4200/19073 loss 2.0535 lr 1.20e-03 grad 0.22 118,960 tok/s eta 18.21h
+step 4210/19073 loss 2.0353 lr 1.20e-03 grad 0.19 118,946 tok/s eta 18.20h
+step 4220/19073 loss 2.0921 lr 1.20e-03 grad 0.24 118,880 tok/s eta 18.20h
+step 4230/19073 loss 2.0804 lr 1.20e-03 grad 0.20 118,928 tok/s eta 18.18h
+step 4240/19073 loss 2.1460 lr 1.20e-03 grad 0.22 118,929 tok/s eta 18.16h
+step 4250/19073 loss 2.1113 lr 1.20e-03 grad 0.22 118,944 tok/s eta 18.15h
+step 4260/19073 loss 2.1128 lr 1.20e-03 grad 0.19 118,965 tok/s eta 18.13h
+step 4270/19073 loss 2.1874 lr 1.20e-03 grad 0.22 118,946 tok/s eta 18.12h
+step 4280/19073 loss 2.1707 lr 1.20e-03 grad 0.20 118,945 tok/s eta 18.11h
+step 4290/19073 loss 2.0729 lr 1.20e-03 grad 0.21 118,950 tok/s eta 18.10h
+step 4300/19073 loss 2.1636 lr 1.20e-03 grad 0.21 118,962 tok/s eta 18.09h
+step 4310/19073 loss 2.1426 lr 1.20e-03 grad 0.22 118,960 tok/s eta 18.07h
+step 4320/19073 loss 2.1164 lr 1.20e-03 grad 0.21 118,957 tok/s eta 18.06h
+step 4330/19073 loss 2.1413 lr 1.20e-03 grad 0.22 118,974 tok/s eta 18.05h
+step 4340/19073 loss 2.1352 lr 1.20e-03 grad 0.22 118,950 tok/s eta 18.04h
+step 4350/19073 loss 2.0649 lr 1.20e-03 grad 0.20 118,990 tok/s eta 18.02h
+step 4360/19073 loss 2.2217 lr 1.20e-03 grad 0.21 118,968 tok/s eta 18.01h
+step 4370/19073 loss 2.1773 lr 1.20e-03 grad 0.19 118,975 tok/s eta 18.00h
+step 4380/19073 loss 2.1179 lr 1.20e-03 grad 0.20 118,971 tok/s eta 17.99h
+step 4390/19073 loss 2.1189 lr 1.20e-03 grad 0.20 118,979 tok/s eta 17.97h
+step 4400/19073 loss 2.1605 lr 1.20e-03 grad 0.20 118,993 tok/s eta 17.96h
+step 4410/19073 loss 2.1684 lr 1.20e-03 grad 0.19 118,991 tok/s eta 17.95h
+step 4420/19073 loss 2.1204 lr 1.20e-03 grad 0.22 119,000 tok/s eta 17.93h
+step 4430/19073 loss 2.0636 lr 1.20e-03 grad 0.20 118,976 tok/s eta 17.92h
+step 4440/19073 loss 2.1169 lr 1.20e-03 grad 0.20 119,013 tok/s eta 17.91h
+step 4450/19073 loss 2.1201 lr 1.20e-03 grad 0.23 119,038 tok/s eta 17.89h
+step 4460/19073 loss 2.1358 lr 1.20e-03 grad 0.20 119,032 tok/s eta 17.88h
+step 4470/19073 loss 2.0519 lr 1.20e-03 grad 0.21 119,044 tok/s eta 17.86h
+step 4480/19073 loss 2.1306 lr 1.20e-03 grad 0.20 118,852 tok/s eta 17.88h
+step 4490/19073 loss 2.1405 lr 1.20e-03 grad 0.20 119,060 tok/s eta 17.84h
+step 4500/19073 loss 2.0904 lr 1.20e-03 grad 0.20 119,070 tok/s eta 17.82h
+val step 4500: mean 1.7177 chat 1.7235 cosmopedia 2.1527 fineweb_edu 3.0225 javascript 1.2703 scratch 0.2711 stories 1.6133 typescript 1.1329 wikipedia 2.5550
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is due to a phenomenon called Rayleigh scattering. When sunlight reaches the Earth's atmosphere, it meets the tiny particles of water vapor in the atmosphere. These particles scatter the light back into"
+  Who wrote Romeo and Juliet? -> 'The Roman Republic was a period of great political, cultural, and intellectual development in ancient Rome. It was a period of great political, cultural, and intellectual development, known for its rich literary, artistic'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants convert light energy into chemical energy. This process occurs in the chloroplasts of plants, where chlorophyll is the green pigment found in chlorophyll. The'
+  Tell me a short story about a fox. -> 'A fox is a small, brown animal with a long tail.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function that finds the largest number in an array:\n\n```typescript\nfunction findMax(arr: number[]): number {\n  let max = arr[0];\n  for (let"
+step 4510/19073 loss 2.2211 lr 1.20e-03 grad 0.21 83,517 tok/s eta 25.39h
+step 4520/19073 loss 2.1659 lr 1.20e-03 grad 0.21 119,180 tok/s eta 17.78h
+step 4530/19073 loss 2.1520 lr 1.20e-03 grad 0.21 119,166 tok/s eta 17.77h
+step 4540/19073 loss 2.1293 lr 1.20e-03 grad 0.21 119,135 tok/s eta 17.77h
+step 4550/19073 loss 2.0799 lr 1.20e-03 grad 0.21 119,147 tok/s eta 17.75h
+step 4560/19073 loss 2.1089 lr 1.20e-03 grad 0.21 119,158 tok/s eta 17.74h
+step 4570/19073 loss 2.1483 lr 1.20e-03 grad 0.19 119,151 tok/s eta 17.73h
+step 4580/19073 loss 2.1930 lr 1.20e-03 grad 0.22 119,149 tok/s eta 17.71h
+step 4590/19073 loss 2.2284 lr 1.20e-03 grad 0.20 119,141 tok/s eta 17.70h
+step 4600/19073 loss 2.0880 lr 1.20e-03 grad 0.20 119,142 tok/s eta 17.69h
+step 4610/19073 loss 2.1222 lr 1.20e-03 grad 0.21 119,166 tok/s eta 17.68h
+step 4620/19073 loss 2.1013 lr 1.20e-03 grad 0.21 119,171 tok/s eta 17.66h
+step 4630/19073 loss 2.2016 lr 1.20e-03 grad 0.20 119,148 tok/s eta 17.65h
+step 4640/19073 loss 2.1778 lr 1.20e-03 grad 0.21 119,203 tok/s eta 17.63h
+step 4650/19073 loss 2.0696 lr 1.20e-03 grad 0.19 119,195 tok/s eta 17.62h
+step 4660/19073 loss 2.1059 lr 1.20e-03 grad 0.19 119,189 tok/s eta 17.61h
+step 4670/19073 loss 2.1432 lr 1.20e-03 grad 0.19 119,193 tok/s eta 17.60h
+step 4680/19073 loss 2.0767 lr 1.20e-03 grad 0.21 119,212 tok/s eta 17.58h
+step 4690/19073 loss 2.2346 lr 1.20e-03 grad 0.21 119,221 tok/s eta 17.57h
+step 4700/19073 loss 2.1027 lr 1.20e-03 grad 0.21 119,220 tok/s eta 17.56h
+step 4710/19073 loss 2.1115 lr 1.20e-03 grad 0.20 119,224 tok/s eta 17.54h
+step 4720/19073 loss 2.2039 lr 1.20e-03 grad 0.21 119,202 tok/s eta 17.54h
+step 4730/19073 loss 2.0408 lr 1.20e-03 grad 0.20 119,219 tok/s eta 17.52h
+step 4740/19073 loss 2.1519 lr 1.20e-03 grad 0.19 119,227 tok/s eta 17.51h
+step 4750/19073 loss 2.0830 lr 1.20e-03 grad 0.23 119,255 tok/s eta 17.49h
+step 4760/19073 loss 2.0900 lr 1.20e-03 grad 0.20 119,273 tok/s eta 17.48h
+step 4770/19073 loss 2.0989 lr 1.20e-03 grad 0.23 119,274 tok/s eta 17.46h
+step 4780/19073 loss 2.0756 lr 1.20e-03 grad 0.19 119,093 tok/s eta 17.48h
+step 4790/19073 loss 2.1181 lr 1.20e-03 grad 0.20 119,298 tok/s eta 17.44h
+step 4800/19073 loss 2.1502 lr 1.20e-03 grad 0.22 119,146 tok/s eta 17.45h
+step 4810/19073 loss 2.1424 lr 1.20e-03 grad 0.21 119,054 tok/s eta 17.45h
+step 4820/19073 loss 2.1623 lr 1.20e-03 grad 0.20 119,225 tok/s eta 17.41h
+step 4830/19073 loss 2.1489 lr 1.20e-03 grad 0.20 119,254 tok/s eta 17.39h
+step 4840/19073 loss 2.1115 lr 1.20e-03 grad 0.19 119,304 tok/s eta 17.37h
+step 4850/19073 loss 1.9768 lr 1.20e-03 grad 0.18 119,296 tok/s eta 17.36h
+step 4860/19073 loss 2.0308 lr 1.20e-03 grad 0.20 119,306 tok/s eta 17.35h
+step 4870/19073 loss 2.1787 lr 1.20e-03 grad 0.21 119,286 tok/s eta 17.34h
+step 4880/19073 loss 2.0670 lr 1.20e-03 grad 0.19 119,310 tok/s eta 17.32h
+step 4890/19073 loss 2.2356 lr 1.20e-03 grad 0.19 119,319 tok/s eta 17.31h
+step 4900/19073 loss 2.0399 lr 1.20e-03 grad 0.20 119,271 tok/s eta 17.31h
+step 4910/19073 loss 2.1731 lr 1.20e-03 grad 0.20 119,305 tok/s eta 17.29h
+step 4920/19073 loss 2.0476 lr 1.20e-03 grad 0.20 119,305 tok/s eta 17.28h
+step 4930/19073 loss 2.1570 lr 1.20e-03 grad 0.21 119,317 tok/s eta 17.26h
+step 4940/19073 loss 2.0656 lr 1.20e-03 grad 0.20 119,317 tok/s eta 17.25h
+step 4950/19073 loss 2.0632 lr 1.20e-03 grad 0.20 119,304 tok/s eta 17.24h
+step 4960/19073 loss 2.1668 lr 1.20e-03 grad 0.19 119,316 tok/s eta 17.23h
+step 4970/19073 loss 2.0961 lr 1.20e-03 grad 0.20 119,233 tok/s eta 17.23h
+step 4980/19073 loss 2.1326 lr 1.20e-03 grad 0.20 119,201 tok/s eta 17.22h
+step 4990/19073 loss 2.1088 lr 1.20e-03 grad 0.20 119,310 tok/s eta 17.19h
+step 5000/19073 loss 2.1485 lr 1.20e-03 grad 0.20 119,327 tok/s eta 17.18h
+val step 5000: mean 1.7020 chat 1.7014 cosmopedia 2.1276 fineweb_edu 3.0039 javascript 1.2609 scratch 0.2449 stories 1.6146 typescript 1.1224 wikipedia 2.5402
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is a result of the sun's ultraviolet radiation, which heats up the air and makes it cooler. This is because the sun's ultraviolet radiation is absorbed by water molecules, causing water molecules to"
+  Who wrote Romeo and Juliet? -> 'I was written by a man named Marcus in the year 148 BCE. He was a brilliant writer who had a passion for poetry and a talent for writing. He was a talented and talented man'
+  What is photosynthesis? -> 'Plants use sunlight, water, and carbon dioxide to create their own food through photosynthesis. They use sunlight, water, and carbon dioxide to make their own food, which they then use to make their'
+  Tell me a short story about a fox. -> 'A fox is a small, furry animal with a black and white fur. He is the one who lives in the shadows and the shadows are his favorite haunt.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that calculates the largest number in an array:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n\n# Test the function\n"
+step 5010/19073 loss 2.1271 lr 1.20e-03 grad 0.19 84,068 tok/s eta 24.36h
+step 5020/19073 loss 2.0570 lr 1.20e-03 grad 0.19 119,161 tok/s eta 17.18h
+step 5030/19073 loss 2.1919 lr 1.20e-03 grad 0.21 119,069 tok/s eta 17.18h
+step 5040/19073 loss 2.0342 lr 1.20e-03 grad 0.20 119,254 tok/s eta 17.14h
+step 5050/19073 loss 2.1449 lr 1.20e-03 grad 0.18 119,230 tok/s eta 17.13h
+step 5060/19073 loss 2.1470 lr 1.20e-03 grad 0.22 119,195 tok/s eta 17.12h
+step 5070/19073 loss 2.1532 lr 1.20e-03 grad 0.21 119,189 tok/s eta 17.11h
+step 5080/19073 loss 2.0508 lr 1.20e-03 grad 0.20 119,203 tok/s eta 17.10h
+step 5090/19073 loss 2.0675 lr 1.20e-03 grad 0.19 118,765 tok/s eta 17.15h
+step 5100/19073 loss 2.0820 lr 1.20e-03 grad 0.19 119,273 tok/s eta 17.06h
+step 5110/19073 loss 2.1521 lr 1.20e-03 grad 0.22 119,272 tok/s eta 17.05h
+step 5120/19073 loss 2.0944 lr 1.20e-03 grad 0.19 119,276 tok/s eta 17.04h
+step 5130/19073 loss 2.1597 lr 1.20e-03 grad 0.21 119,294 tok/s eta 17.02h
+step 5140/19073 loss 2.0716 lr 1.20e-03 grad 0.20 119,284 tok/s eta 17.01h
+step 5150/19073 loss 2.0628 lr 1.20e-03 grad 0.19 119,277 tok/s eta 17.00h
+step 5160/19073 loss 2.2286 lr 1.20e-03 grad 0.22 119,263 tok/s eta 16.99h
+step 5170/19073 loss 2.1013 lr 1.20e-03 grad 0.21 119,244 tok/s eta 16.98h
+step 5180/19073 loss 2.0614 lr 1.20e-03 grad 0.20 119,223 tok/s eta 16.97h
+step 5190/19073 loss 2.0822 lr 1.20e-03 grad 0.21 119,201 tok/s eta 16.96h
+step 5200/19073 loss 2.0607 lr 1.20e-03 grad 0.19 119,181 tok/s eta 16.95h
+step 5210/19073 loss 2.0091 lr 1.20e-03 grad 0.19 119,192 tok/s eta 16.94h
+step 5220/19073 loss 2.1521 lr 1.20e-03 grad 0.21 119,177 tok/s eta 16.93h
+step 5230/19073 loss 2.1209 lr 1.20e-03 grad 0.21 119,177 tok/s eta 16.92h
+step 5240/19073 loss 2.1659 lr 1.20e-03 grad 0.20 119,126 tok/s eta 16.91h
+step 5250/19073 loss 2.1702 lr 1.20e-03 grad 0.20 119,137 tok/s eta 16.90h
+step 5260/19073 loss 2.1220 lr 1.20e-03 grad 0.21 119,152 tok/s eta 16.88h
+step 5270/19073 loss 2.0967 lr 1.20e-03 grad 0.19 119,152 tok/s eta 16.87h
+step 5280/19073 loss 2.0625 lr 1.20e-03 grad 0.20 119,180 tok/s eta 16.85h
+step 5290/19073 loss 2.1319 lr 1.20e-03 grad 0.21 119,153 tok/s eta 16.85h
+step 5300/19073 loss 2.1283 lr 1.20e-03 grad 0.20 119,156 tok/s eta 16.83h
+step 5310/19073 loss 2.1331 lr 1.20e-03 grad 0.20 119,171 tok/s eta 16.82h
+step 5320/19073 loss 2.1771 lr 1.20e-03 grad 0.19 119,180 tok/s eta 16.81h
+step 5330/19073 loss 2.2324 lr 1.20e-03 grad 0.22 119,155 tok/s eta 16.80h
+step 5340/19073 loss 2.0439 lr 1.20e-03 grad 0.20 119,143 tok/s eta 16.79h
+step 5350/19073 loss 2.0659 lr 1.20e-03 grad 0.18 119,063 tok/s eta 16.79h
+step 5360/19073 loss 2.1354 lr 1.20e-03 grad 0.19 119,064 tok/s eta 16.77h
+step 5370/19073 loss 2.1544 lr 1.20e-03 grad 0.20 119,057 tok/s eta 16.76h
+step 5380/19073 loss 2.1261 lr 1.20e-03 grad 0.19 119,076 tok/s eta 16.75h
+step 5390/19073 loss 2.0619 lr 1.20e-03 grad 0.18 118,958 tok/s eta 16.75h
+step 5400/19073 loss 2.0935 lr 1.20e-03 grad 0.19 119,049 tok/s eta 16.73h
+step 5410/19073 loss 2.0554 lr 1.20e-03 grad 0.20 119,053 tok/s eta 16.71h
+step 5420/19073 loss 2.1147 lr 1.20e-03 grad 0.19 119,072 tok/s eta 16.70h
+step 5430/19073 loss 2.0983 lr 1.20e-03 grad 0.18 119,075 tok/s eta 16.69h
+step 5440/19073 loss 2.1521 lr 1.20e-03 grad 0.20 119,015 tok/s eta 16.68h
+step 5450/19073 loss 2.1484 lr 1.20e-03 grad 0.19 119,056 tok/s eta 16.66h
+step 5460/19073 loss 2.1374 lr 1.20e-03 grad 0.20 119,056 tok/s eta 16.65h
+step 5470/19073 loss 2.1213 lr 1.20e-03 grad 0.19 119,079 tok/s eta 16.64h
+step 5480/19073 loss 2.0219 lr 1.20e-03 grad 0.19 119,058 tok/s eta 16.63h
+step 5490/19073 loss 2.0541 lr 1.20e-03 grad 0.19 119,080 tok/s eta 16.61h
+step 5500/19073 loss 2.0390 lr 1.20e-03 grad 0.18 119,044 tok/s eta 16.60h
+val step 5500: mean 1.6941 chat 1.6870 cosmopedia 2.1072 fineweb_edu 2.9898 javascript 1.2498 scratch 0.2829 stories 1.5964 typescript 1.1139 wikipedia 2.5255
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because of a special thing called the sun. It is a big ball of light that makes everything blue.'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a popular Italian novel.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants convert sunlight into energy through the use of chlorophyll, a green pigment found in the leaves of plants. This process is essential for the survival of plants,'
+  Tell me a short story about a fox. -> 'A fox is a small animal that lives in a tree.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {\n  if (arr.length === 0) {"
+step 5510/19073 loss 2.0905 lr 1.20e-03 grad 0.20 85,378 tok/s eta 23.14h
+step 5520/19073 loss 2.0349 lr 1.20e-03 grad 0.18 119,255 tok/s eta 16.55h
+step 5530/19073 loss 2.2410 lr 1.20e-03 grad 0.19 119,180 tok/s eta 16.55h
+step 5540/19073 loss 2.1323 lr 1.20e-03 grad 0.20 119,140 tok/s eta 16.54h
+step 5550/19073 loss 2.0044 lr 1.20e-03 grad 0.18 119,068 tok/s eta 16.54h
+step 5560/19073 loss 2.1601 lr 1.20e-03 grad 0.20 119,069 tok/s eta 16.53h
+step 5570/19073 loss 2.1764 lr 1.20e-03 grad 0.19 119,074 tok/s eta 16.52h
+step 5580/19073 loss 2.1741 lr 1.20e-03 grad 0.17 119,071 tok/s eta 16.50h
+step 5590/19073 loss 2.0698 lr 1.20e-03 grad 0.19 119,088 tok/s eta 16.49h
+step 5600/19073 loss 2.1490 lr 1.20e-03 grad 0.19 119,074 tok/s eta 16.48h
+step 5610/19073 loss 2.2460 lr 1.20e-03 grad 0.19 119,106 tok/s eta 16.46h
+step 5620/19073 loss 2.0796 lr 1.20e-03 grad 0.19 119,129 tok/s eta 16.45h
+step 5630/19073 loss 2.1453 lr 1.20e-03 grad 0.20 119,120 tok/s eta 16.44h
+step 5640/19073 loss 2.0984 lr 1.20e-03 grad 0.19 119,069 tok/s eta 16.43h
+step 5650/19073 loss 2.0904 lr 1.20e-03 grad 0.19 119,124 tok/s eta 16.41h
+step 5660/19073 loss 2.0660 lr 1.20e-03 grad 0.18 119,053 tok/s eta 16.41h
+step 5670/19073 loss 2.0684 lr 1.20e-03 grad 0.20 119,114 tok/s eta 16.39h
+step 5680/19073 loss 2.0587 lr 1.20e-03 grad 0.20 119,096 tok/s eta 16.38h
+step 5690/19073 loss 2.1333 lr 1.20e-03 grad 0.19 119,104 tok/s eta 16.36h
+step 5700/19073 loss 2.1343 lr 1.20e-03 grad 0.19 119,011 tok/s eta 16.36h
+step 5710/19073 loss 2.1535 lr 1.20e-03 grad 0.22 119,123 tok/s eta 16.34h
+step 5720/19073 loss 2.0587 lr 1.20e-03 grad 0.19 119,124 tok/s eta 16.32h
+step 5730/19073 loss 2.1349 lr 1.20e-03 grad 0.19 119,149 tok/s eta 16.31h
+step 5740/19073 loss 2.0850 lr 1.20e-03 grad 0.21 119,101 tok/s eta 16.30h
+step 5750/19073 loss 2.1195 lr 1.20e-03 grad 0.19 119,088 tok/s eta 16.29h
+step 5760/19073 loss 2.1789 lr 1.20e-03 grad 0.22 119,074 tok/s eta 16.28h
+step 5770/19073 loss 2.1352 lr 1.20e-03 grad 0.18 119,061 tok/s eta 16.27h
+step 5780/19073 loss 2.0987 lr 1.20e-03 grad 0.21 119,088 tok/s eta 16.26h
+step 5790/19073 loss 2.1268 lr 1.20e-03 grad 0.19 119,061 tok/s eta 16.25h
+step 5800/19073 loss 2.0060 lr 1.20e-03 grad 0.18 119,074 tok/s eta 16.23h
+step 5810/19073 loss 2.1236 lr 1.20e-03 grad 0.19 119,104 tok/s eta 16.22h
+step 5820/19073 loss 2.0166 lr 1.20e-03 grad 0.19 119,099 tok/s eta 16.21h
+step 5830/19073 loss 2.0162 lr 1.20e-03 grad 0.17 119,114 tok/s eta 16.19h
+step 5840/19073 loss 2.0439 lr 1.20e-03 grad 0.20 119,122 tok/s eta 16.18h
+step 5850/19073 loss 2.1070 lr 1.20e-03 grad 0.19 119,079 tok/s eta 16.17h
+step 5860/19073 loss 2.0596 lr 1.20e-03 grad 0.19 119,146 tok/s eta 16.15h
+step 5870/19073 loss 2.0847 lr 1.20e-03 grad 0.19 119,136 tok/s eta 16.14h
+step 5880/19073 loss 2.0567 lr 1.20e-03 grad 0.17 119,093 tok/s eta 16.13h
+step 5890/19073 loss 2.1257 lr 1.20e-03 grad 0.18 119,099 tok/s eta 16.12h
+step 5900/19073 loss 2.1519 lr 1.20e-03 grad 0.19 119,101 tok/s eta 16.11h
+step 5910/19073 loss 2.1103 lr 1.20e-03 grad 0.20 119,091 tok/s eta 16.10h
+step 5920/19073 loss 1.9594 lr 1.20e-03 grad 0.17 119,100 tok/s eta 16.08h
+step 5930/19073 loss 1.9898 lr 1.20e-03 grad 0.19 119,093 tok/s eta 16.07h
+step 5940/19073 loss 2.1967 lr 1.20e-03 grad 0.20 119,078 tok/s eta 16.06h
+step 5950/19073 loss 2.1296 lr 1.20e-03 grad 0.19 119,079 tok/s eta 16.05h
+step 5960/19073 loss 2.1358 lr 1.20e-03 grad 0.19 119,093 tok/s eta 16.04h
+step 5970/19073 loss 2.0846 lr 1.20e-03 grad 0.18 119,101 tok/s eta 16.02h
+step 5980/19073 loss 2.0448 lr 1.20e-03 grad 0.19 119,116 tok/s eta 16.01h
+step 5990/19073 loss 2.0988 lr 1.20e-03 grad 0.18 119,108 tok/s eta 16.00h
+step 6000/19073 loss 2.0589 lr 1.20e-03 grad 0.18 119,024 tok/s eta 16.00h
+val step 6000: mean 1.6809 chat 1.6676 cosmopedia 2.0919 fineweb_edu 2.9767 javascript 1.2443 scratch 0.2582 stories 1.5883 typescript 1.1063 wikipedia 2.5141
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is because of a phenomenon called the Sun-Earth-Sun-Earth-Moon-Sun-Earth-Moon-Sun-Earth-Moon-Sun-Earth-M'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet was a popular fairy tale from the 16th century. The story was told in a fairy tale, and it was written by a man named Luigi. Lu'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy. It is a complex and intricate process that occurs in all living organisms, from the simplest organisms'
+  Tell me a short story about a fox. -> "A fox is a character in many ways, but I'll give you a good starting point. What kind of story are you envisioning? Is it a dark and foreboding tale, a quiet and"
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function that does that:\n\n```typescript\nfunction largestNumber(nums: number[]): number {\n    let max = Number.MIN_SAFE_INTEGER;\n    for (let"
+step 6010/19073 loss 2.1775 lr 1.20e-03 grad 0.17 83,596 tok/s eta 22.76h
+step 6020/19073 loss 2.0916 lr 1.20e-03 grad 0.19 119,325 tok/s eta 15.93h
+step 6030/19073 loss 2.1380 lr 1.20e-03 grad 0.21 119,265 tok/s eta 15.93h
+step 6040/19073 loss 2.1627 lr 1.20e-03 grad 0.19 119,191 tok/s eta 15.92h
+step 6050/19073 loss 2.1454 lr 1.20e-03 grad 0.19 119,151 tok/s eta 15.92h
+step 6060/19073 loss 2.1365 lr 1.20e-03 grad 0.18 119,005 tok/s eta 15.93h
+step 6070/19073 loss 2.0847 lr 1.20e-03 grad 0.18 119,275 tok/s eta 15.88h
+step 6080/19073 loss 2.0518 lr 1.20e-03 grad 0.20 119,220 tok/s eta 15.87h
+step 6090/19073 loss 2.0973 lr 1.20e-03 grad 0.18 119,222 tok/s eta 15.86h
+step 6100/19073 loss 2.0747 lr 1.20e-03 grad 0.18 119,244 tok/s eta 15.84h
+step 6110/19073 loss 2.0583 lr 1.20e-03 grad 0.18 119,259 tok/s eta 15.83h
+step 6120/19073 loss 2.0961 lr 1.20e-03 grad 0.19 119,221 tok/s eta 15.82h
+step 6130/19073 loss 2.0636 lr 1.20e-03 grad 0.19 119,175 tok/s eta 15.82h
+step 6140/19073 loss 2.0768 lr 1.20e-03 grad 0.20 119,172 tok/s eta 15.80h
+step 6150/19073 loss 2.1101 lr 1.20e-03 grad 0.18 119,207 tok/s eta 15.79h
+step 6160/19073 loss 2.0019 lr 1.20e-03 grad 0.20 119,228 tok/s eta 15.77h
+step 6170/19073 loss 2.0530 lr 1.20e-03 grad 0.18 119,217 tok/s eta 15.76h
+step 6180/19073 loss 2.0605 lr 1.20e-03 grad 0.18 119,207 tok/s eta 15.75h
+step 6190/19073 loss 2.1122 lr 1.20e-03 grad 0.18 119,197 tok/s eta 15.74h
+step 6200/19073 loss 2.1055 lr 1.20e-03 grad 0.20 119,183 tok/s eta 15.73h
+step 6210/19073 loss 2.0093 lr 1.20e-03 grad 0.18 119,179 tok/s eta 15.72h
+step 6220/19073 loss 2.0600 lr 1.20e-03 grad 0.18 119,198 tok/s eta 15.70h
+step 6230/19073 loss 2.0380 lr 1.20e-03 grad 0.17 119,188 tok/s eta 15.69h
+step 6240/19073 loss 2.1790 lr 1.20e-03 grad 0.19 119,193 tok/s eta 15.68h
+step 6250/19073 loss 2.0625 lr 1.20e-03 grad 0.18 119,175 tok/s eta 15.67h
+step 6260/19073 loss 2.0890 lr 1.20e-03 grad 0.19 119,167 tok/s eta 15.66h
+step 6270/19073 loss 2.1431 lr 1.20e-03 grad 0.18 119,176 tok/s eta 15.65h
+step 6280/19073 loss 2.0791 lr 1.20e-03 grad 0.17 119,161 tok/s eta 15.64h
+step 6290/19073 loss 2.0015 lr 1.20e-03 grad 0.18 119,047 tok/s eta 15.64h
+step 6300/19073 loss 2.0730 lr 1.20e-03 grad 0.19 119,119 tok/s eta 15.62h
+step 6310/19073 loss 2.0994 lr 1.20e-03 grad 0.18 119,033 tok/s eta 15.62h
+step 6320/19073 loss 2.1159 lr 1.20e-03 grad 0.20 119,210 tok/s eta 15.58h
+step 6330/19073 loss 2.1303 lr 1.20e-03 grad 0.19 119,216 tok/s eta 15.57h
+step 6340/19073 loss 2.1423 lr 1.20e-03 grad 0.18 119,201 tok/s eta 15.56h
+step 6350/19073 loss 2.1991 lr 1.20e-03 grad 0.20 119,157 tok/s eta 15.55h
+step 6360/19073 loss 2.1198 lr 1.20e-03 grad 0.18 119,150 tok/s eta 15.54h
+step 6370/19073 loss 2.0246 lr 1.20e-03 grad 0.17 119,118 tok/s eta 15.53h
+step 6380/19073 loss 2.0897 lr 1.20e-03 grad 0.18 119,117 tok/s eta 15.52h
+step 6390/19073 loss 2.1120 lr 1.20e-03 grad 0.19 119,063 tok/s eta 15.51h
+step 6400/19073 loss 1.9782 lr 1.20e-03 grad 0.18 119,014 tok/s eta 15.51h
+step 6410/19073 loss 2.0888 lr 1.20e-03 grad 0.18 119,028 tok/s eta 15.49h
+step 6420/19073 loss 2.0351 lr 1.20e-03 grad 0.18 119,050 tok/s eta 15.48h
+step 6430/19073 loss 1.9764 lr 1.20e-03 grad 0.18 119,036 tok/s eta 15.47h
+step 6440/19073 loss 2.0575 lr 1.20e-03 grad 0.17 119,015 tok/s eta 15.46h
+step 6450/19073 loss 2.0105 lr 1.20e-03 grad 0.18 119,038 tok/s eta 15.44h
+step 6460/19073 loss 2.2034 lr 1.20e-03 grad 0.19 118,981 tok/s eta 15.44h
+step 6470/19073 loss 2.1335 lr 1.20e-03 grad 0.17 119,022 tok/s eta 15.42h
+step 6480/19073 loss 2.0526 lr 1.20e-03 grad 0.19 119,032 tok/s eta 15.41h
+step 6490/19073 loss 2.1336 lr 1.20e-03 grad 0.19 119,036 tok/s eta 15.39h
+step 6500/19073 loss 2.0869 lr 1.20e-03 grad 0.20 119,038 tok/s eta 15.38h
+val step 6500: mean 1.6697 chat 1.6571 cosmopedia 2.0764 fineweb_edu 2.9631 javascript 1.2363 scratch 0.2548 stories 1.5716 typescript 1.0999 wikipedia 2.4982
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it is a clear, sunny day.'
+  Who wrote Romeo and Juliet? -> 'The author of Romeo and Juliet is unknown, but it is known that he wrote it in the 14th century. It is believed that he wrote it in the 14th century,'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants, algae, and some bacteria convert light energy into chemical energy in the form of glucose, a byproduct of cellular respiration. This process is essential for'
+  Tell me a short story about a fox. -> 'A fox is a small animal that lives in a cozy den in the woods. It is a good friend to humans, and it helps them feel safe and happy.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n```\n\nThis function uses"
+step 6510/19073 loss 2.1222 lr 1.20e-03 grad 0.20 84,306 tok/s eta 21.70h
+step 6520/19073 loss 2.0489 lr 1.20e-03 grad 0.17 119,253 tok/s eta 15.33h
+step 6530/19073 loss 2.0485 lr 1.20e-03 grad 0.17 119,151 tok/s eta 15.33h
+step 6540/19073 loss 2.0779 lr 1.20e-03 grad 0.20 119,089 tok/s eta 15.33h
+step 6550/19073 loss 2.0462 lr 1.20e-03 grad 0.19 119,096 tok/s eta 15.31h
+step 6560/19073 loss 2.0328 lr 1.20e-03 grad 0.17 119,067 tok/s eta 15.31h
+step 6570/19073 loss 2.1335 lr 1.20e-03 grad 0.20 119,073 tok/s eta 15.29h
+step 6580/19073 loss 2.0779 lr 1.20e-03 grad 0.19 119,062 tok/s eta 15.28h
+step 6590/19073 loss 2.0851 lr 1.20e-03 grad 0.18 119,054 tok/s eta 15.27h
+step 6600/19073 loss 2.1332 lr 1.20e-03 grad 0.18 119,069 tok/s eta 15.26h
+step 6610/19073 loss 2.1132 lr 1.20e-03 grad 0.19 118,987 tok/s eta 15.25h
+step 6620/19073 loss 1.9673 lr 1.20e-03 grad 0.16 118,967 tok/s eta 15.24h
+step 6630/19073 loss 2.1026 lr 1.20e-03 grad 0.17 118,995 tok/s eta 15.23h
+step 6640/19073 loss 2.1712 lr 1.20e-03 grad 0.20 118,990 tok/s eta 15.22h
+step 6650/19073 loss 2.0822 lr 1.20e-03 grad 0.18 119,019 tok/s eta 15.20h
+step 6660/19073 loss 2.1609 lr 1.20e-03 grad 0.19 119,022 tok/s eta 15.19h
+step 6670/19073 loss 2.0258 lr 1.20e-03 grad 0.18 119,086 tok/s eta 15.17h
+step 6680/19073 loss 2.1635 lr 1.20e-03 grad 0.18 119,092 tok/s eta 15.16h
+step 6690/19073 loss 2.0197 lr 1.20e-03 grad 0.18 119,106 tok/s eta 15.14h
+step 6700/19073 loss 2.0038 lr 1.20e-03 grad 0.19 119,110 tok/s eta 15.13h
+step 6710/19073 loss 2.1329 lr 1.20e-03 grad 0.20 119,095 tok/s eta 15.12h
+step 6720/19073 loss 2.0749 lr 1.20e-03 grad 0.19 119,119 tok/s eta 15.10h
+step 6730/19073 loss 2.0411 lr 1.20e-03 grad 0.17 119,144 tok/s eta 15.09h
+step 6740/19073 loss 2.0300 lr 1.20e-03 grad 0.17 119,122 tok/s eta 15.08h
+step 6750/19073 loss 2.1282 lr 1.20e-03 grad 0.20 119,117 tok/s eta 15.07h
+step 6760/19073 loss 2.0409 lr 1.20e-03 grad 0.17 119,091 tok/s eta 15.06h
+step 6770/19073 loss 2.1007 lr 1.20e-03 grad 0.19 119,065 tok/s eta 15.05h
+step 6780/19073 loss 2.0364 lr 1.20e-03 grad 0.18 119,068 tok/s eta 15.04h
+step 6790/19073 loss 2.0161 lr 1.20e-03 grad 0.16 119,086 tok/s eta 15.02h
+step 6800/19073 loss 2.0676 lr 1.20e-03 grad 0.18 119,084 tok/s eta 15.01h
+step 6810/19073 loss 2.0232 lr 1.20e-03 grad 0.18 119,090 tok/s eta 15.00h
+step 6820/19073 loss 2.0695 lr 1.20e-03 grad 0.17 119,104 tok/s eta 14.98h
+step 6830/19073 loss 2.0974 lr 1.20e-03 grad 0.19 119,064 tok/s eta 14.98h
+step 6840/19073 loss 2.0990 lr 1.20e-03 grad 0.17 119,079 tok/s eta 14.96h
+step 6850/19073 loss 1.9885 lr 1.20e-03 grad 0.19 119,079 tok/s eta 14.95h
+step 6860/19073 loss 2.0353 lr 1.20e-03 grad 0.19 119,087 tok/s eta 14.94h
+step 6870/19073 loss 2.0854 lr 1.20e-03 grad 0.18 119,093 tok/s eta 14.92h
+step 6880/19073 loss 2.0880 lr 1.20e-03 grad 0.20 119,043 tok/s eta 14.92h
+step 6890/19073 loss 2.1189 lr 1.20e-03 grad 0.18 119,064 tok/s eta 14.90h
+step 6900/19073 loss 1.9554 lr 1.20e-03 grad 0.18 119,066 tok/s eta 14.89h
+step 6910/19073 loss 2.0526 lr 1.20e-03 grad 0.18 119,032 tok/s eta 14.88h
+step 6920/19073 loss 2.1273 lr 1.20e-03 grad 0.17 118,684 tok/s eta 14.91h
+step 6930/19073 loss 2.1404 lr 1.20e-03 grad 0.18 119,095 tok/s eta 14.85h
+step 6940/19073 loss 1.9726 lr 1.20e-03 grad 0.17 119,078 tok/s eta 14.84h
+step 6950/19073 loss 2.1145 lr 1.20e-03 grad 0.17 119,101 tok/s eta 14.82h
+step 6960/19073 loss 2.0473 lr 1.20e-03 grad 0.17 119,085 tok/s eta 14.81h
+step 6970/19073 loss 2.0420 lr 1.20e-03 grad 0.18 119,046 tok/s eta 14.81h
+step 6980/19073 loss 2.0909 lr 1.20e-03 grad 0.17 119,010 tok/s eta 14.80h
+step 6990/19073 loss 2.0307 lr 1.20e-03 grad 0.18 119,055 tok/s eta 14.78h
+step 7000/19073 loss 2.0393 lr 1.20e-03 grad 0.18 119,095 tok/s eta 14.76h
+val step 7000: mean 1.6601 chat 1.6436 cosmopedia 2.0655 fineweb_edu 2.9513 javascript 1.2300 scratch 0.2463 stories 1.5627 typescript 1.0937 wikipedia 2.4878
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is a beautiful blue color that can be seen from a great distance. It is because of something called the Rayleigh Effect, which is a type of Rayleigh Effect that occurs when'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a timeless classic, beloved by millions worldwide. It is a timeless tale of love, passion, and self-discovery, set against the backdrop of ancient Rome. The'
+  What is photosynthesis? -> "Photosynthesis is a process by which plants convert sunlight into food using chlorophyll, a green pigment that is produced by the plant's chloroplasts. This process is essential for the survival of most"
+  Tell me a short story about a fox. -> 'A fox sat in a hole in a tree. It was very quiet.'
+  Write a TypeScript function that returns the largest number in an array. -> '```typescript\nfunction largestOfThree(nums: number[]): number {\n    return nums.reduce((acc, num) => acc + num, 0);\n}\n```\n\nThis function uses'
+step 7010/19073 loss 2.0325 lr 1.20e-03 grad 0.20 81,804 tok/s eta 21.48h
+step 7020/19073 loss 1.9425 lr 1.20e-03 grad 0.18 119,076 tok/s eta 14.74h
+step 7030/19073 loss 2.0474 lr 1.20e-03 grad 0.20 119,188 tok/s eta 14.72h
+step 7040/19073 loss 2.1422 lr 1.20e-03 grad 0.18 119,193 tok/s eta 14.70h
+step 7050/19073 loss 2.0492 lr 1.20e-03 grad 0.19 119,172 tok/s eta 14.69h
+step 7060/19073 loss 1.9970 lr 1.20e-03 grad 0.19 119,090 tok/s eta 14.69h
+step 7070/19073 loss 2.0193 lr 1.20e-03 grad 0.18 119,135 tok/s eta 14.67h
+step 7080/19073 loss 2.0595 lr 1.20e-03 grad 0.18 119,154 tok/s eta 14.66h
+step 7090/19073 loss 1.9921 lr 1.20e-03 grad 0.17 119,189 tok/s eta 14.64h
+step 7100/19073 loss 2.0422 lr 1.20e-03 grad 0.17 119,169 tok/s eta 14.63h
+step 7110/19073 loss 2.0667 lr 1.20e-03 grad 0.19 119,134 tok/s eta 14.62h
+step 7120/19073 loss 2.0533 lr 1.20e-03 grad 0.19 119,113 tok/s eta 14.61h
+step 7130/19073 loss 2.0700 lr 1.20e-03 grad 0.19 119,107 tok/s eta 14.60h
+step 7140/19073 loss 2.0886 lr 1.20e-03 grad 0.19 119,099 tok/s eta 14.59h
+step 7150/19073 loss 2.0214 lr 1.20e-03 grad 0.17 119,105 tok/s eta 14.58h
+step 7160/19073 loss 2.0226 lr 1.20e-03 grad 0.18 119,086 tok/s eta 14.57h
+step 7170/19073 loss 2.0514 lr 1.20e-03 grad 0.17 119,101 tok/s eta 14.55h
+step 7180/19073 loss 2.0764 lr 1.20e-03 grad 0.17 119,139 tok/s eta 14.54h
+step 7190/19073 loss 2.0381 lr 1.20e-03 grad 0.17 119,135 tok/s eta 14.53h
+step 7200/19073 loss 2.1974 lr 1.20e-03 grad 0.21 119,100 tok/s eta 14.52h
+step 7210/19073 loss 2.0224 lr 1.20e-03 grad 0.18 118,644 tok/s eta 14.56h
+step 7220/19073 loss 2.0612 lr 1.20e-03 grad 0.18 118,972 tok/s eta 14.51h
+step 7230/19073 loss 2.0676 lr 1.20e-03 grad 0.18 119,120 tok/s eta 14.48h
+step 7240/19073 loss 2.0439 lr 1.20e-03 grad 0.17 119,145 tok/s eta 14.46h
+step 7250/19073 loss 1.9279 lr 1.20e-03 grad 0.17 119,154 tok/s eta 14.45h
+step 7260/19073 loss 2.0690 lr 1.20e-03 grad 0.18 119,141 tok/s eta 14.44h
+step 7270/19073 loss 2.0683 lr 1.20e-03 grad 0.18 119,096 tok/s eta 14.43h
+step 7280/19073 loss 2.0229 lr 1.20e-03 grad 0.16 119,155 tok/s eta 14.41h
+step 7290/19073 loss 2.0921 lr 1.20e-03 grad 0.20 119,137 tok/s eta 14.40h
+step 7300/19073 loss 1.9504 lr 1.20e-03 grad 0.17 119,118 tok/s eta 14.39h
+step 7310/19073 loss 2.0140 lr 1.20e-03 grad 0.18 119,125 tok/s eta 14.38h
+step 7320/19073 loss 1.9990 lr 1.20e-03 grad 0.18 119,117 tok/s eta 14.37h
+step 7330/19073 loss 2.0898 lr 1.20e-03 grad 0.18 119,122 tok/s eta 14.36h
+step 7340/19073 loss 2.0547 lr 1.20e-03 grad 0.18 119,131 tok/s eta 14.34h
+step 7350/19073 loss 2.0427 lr 1.20e-03 grad 0.17 119,086 tok/s eta 14.34h
+step 7360/19073 loss 1.9194 lr 1.20e-03 grad 0.17 119,106 tok/s eta 14.32h
+step 7370/19073 loss 2.0726 lr 1.20e-03 grad 0.17 119,108 tok/s eta 14.31h
+step 7380/19073 loss 2.0059 lr 1.20e-03 grad 0.17 119,102 tok/s eta 14.30h
+step 7390/19073 loss 2.0692 lr 1.20e-03 grad 0.20 119,138 tok/s eta 14.28h
+step 7400/19073 loss 2.0559 lr 1.20e-03 grad 0.18 119,136 tok/s eta 14.27h
+step 7410/19073 loss 1.9259 lr 1.20e-03 grad 0.16 119,127 tok/s eta 14.26h
+step 7420/19073 loss 2.0722 lr 1.20e-03 grad 0.18 119,103 tok/s eta 14.25h
+step 7430/19073 loss 2.1196 lr 1.20e-03 grad 0.17 119,152 tok/s eta 14.23h
+step 7440/19073 loss 2.0309 lr 1.20e-03 grad 0.18 119,155 tok/s eta 14.22h
+step 7450/19073 loss 2.0650 lr 1.20e-03 grad 0.20 119,132 tok/s eta 14.21h
+step 7460/19073 loss 1.9493 lr 1.20e-03 grad 0.17 119,098 tok/s eta 14.20h
+step 7470/19073 loss 2.0768 lr 1.20e-03 grad 0.17 119,066 tok/s eta 14.19h
+step 7480/19073 loss 2.0534 lr 1.20e-03 grad 0.18 119,089 tok/s eta 14.18h
+step 7490/19073 loss 2.0817 lr 1.20e-03 grad 0.19 119,117 tok/s eta 14.16h
+step 7500/19073 loss 2.0722 lr 1.20e-03 grad 0.19 119,091 tok/s eta 14.15h
+val step 7500: mean 1.6526 chat 1.6356 cosmopedia 2.0495 fineweb_edu 2.9418 javascript 1.2262 scratch 0.2410 stories 1.5559 typescript 1.0883 wikipedia 2.4827
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is made of tiny water droplets that reflect and scatter light in all directions. When sunlight passes through the water droplets, it bounces back and forth, creating a blue color. This is because'
+  Who wrote Romeo and Juliet? -> 'The author of Romeo and Juliet is a well-known and timeless tale from the world of literature. The story is set in the 19th century, and it is a timeless tale that'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants, algae, and some bacteria convert light energy into chemical energy. This energy is then used by the plant to grow, produce food, and convert carbon dioxide'
+  Tell me a short story about a fox. -> 'A fox is a small, brown animal. It lives in a forest and eats leaves.'
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple TypeScript function that returns the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {\n    return arr.reduce((max, num)'
+step 7510/19073 loss 2.0718 lr 1.20e-03 grad 0.18 84,062 tok/s eta 20.03h
+step 7520/19073 loss 2.0763 lr 1.20e-03 grad 0.16 118,926 tok/s eta 14.15h
+step 7530/19073 loss 2.1436 lr 1.20e-03 grad 0.18 118,586 tok/s eta 14.18h
+step 7540/19073 loss 2.1134 lr 1.20e-03 grad 0.17 119,093 tok/s eta 14.10h
+step 7550/19073 loss 2.0834 lr 1.20e-03 grad 0.18 119,108 tok/s eta 14.09h
+step 7560/19073 loss 2.0417 lr 1.20e-03 grad 0.17 119,096 tok/s eta 14.08h
+step 7570/19073 loss 2.1189 lr 1.20e-03 grad 0.17 119,074 tok/s eta 14.07h
+step 7580/19073 loss 2.0220 lr 1.20e-03 grad 0.17 119,080 tok/s eta 14.06h
+step 7590/19073 loss 2.0244 lr 1.20e-03 grad 0.18 119,074 tok/s eta 14.04h
+step 7600/19073 loss 1.9927 lr 1.20e-03 grad 0.17 119,089 tok/s eta 14.03h
+step 7610/19073 loss 2.0603 lr 1.20e-03 grad 0.16 119,127 tok/s eta 14.01h
+step 7620/19073 loss 2.0659 lr 1.20e-03 grad 0.17 119,125 tok/s eta 14.00h
+step 7630/19073 loss 2.0006 lr 1.20e-03 grad 0.18 119,108 tok/s eta 13.99h
+step 7640/19073 loss 2.0220 lr 1.20e-03 grad 0.17 119,113 tok/s eta 13.98h
+step 7650/19073 loss 1.9385 lr 1.20e-03 grad 0.16 119,095 tok/s eta 13.97h
+step 7660/19073 loss 2.0789 lr 1.20e-03 grad 0.18 119,083 tok/s eta 13.96h
+step 7670/19073 loss 2.0568 lr 1.20e-03 grad 0.19 119,062 tok/s eta 13.95h
+step 7680/19073 loss 2.0395 lr 1.20e-03 grad 0.18 119,054 tok/s eta 13.94h
+step 7690/19073 loss 1.9097 lr 1.20e-03 grad 0.17 119,064 tok/s eta 13.92h
+step 7700/19073 loss 1.9978 lr 1.20e-03 grad 0.18 119,052 tok/s eta 13.91h
+step 7710/19073 loss 2.0232 lr 1.20e-03 grad 0.18 119,098 tok/s eta 13.89h
+step 7720/19073 loss 2.0615 lr 1.20e-03 grad 0.18 119,115 tok/s eta 13.88h
+step 7730/19073 loss 1.9633 lr 1.20e-03 grad 0.18 119,138 tok/s eta 13.87h
+step 7740/19073 loss 2.1131 lr 1.20e-03 grad 0.19 119,152 tok/s eta 13.85h
+step 7750/19073 loss 2.0596 lr 1.20e-03 grad 0.19 119,167 tok/s eta 13.84h
+step 7760/19073 loss 1.9604 lr 1.20e-03 grad 0.15 119,176 tok/s eta 13.82h
+step 7770/19073 loss 2.0355 lr 1.20e-03 grad 0.17 119,187 tok/s eta 13.81h
+step 7780/19073 loss 2.0950 lr 1.20e-03 grad 0.17 119,152 tok/s eta 13.80h
+step 7790/19073 loss 2.0129 lr 1.20e-03 grad 0.17 119,158 tok/s eta 13.79h
+step 7800/19073 loss 2.0499 lr 1.20e-03 grad 0.17 119,200 tok/s eta 13.77h
+step 7810/19073 loss 2.0313 lr 1.20e-03 grad 0.16 119,193 tok/s eta 13.76h
+step 7820/19073 loss 2.0450 lr 1.20e-03 grad 0.17 118,691 tok/s eta 13.81h
+step 7830/19073 loss 2.0359 lr 1.20e-03 grad 0.18 118,635 tok/s eta 13.80h
+step 7840/19073 loss 1.9468 lr 1.20e-03 grad 0.17 119,113 tok/s eta 13.73h
+step 7850/19073 loss 2.1069 lr 1.20e-03 grad 0.18 119,110 tok/s eta 13.72h
+step 7860/19073 loss 2.0290 lr 1.20e-03 grad 0.17 119,097 tok/s eta 13.71h
+step 7870/19073 loss 1.9716 lr 1.20e-03 grad 0.17 119,081 tok/s eta 13.70h
+step 7880/19073 loss 2.0840 lr 1.20e-03 grad 0.18 119,078 tok/s eta 13.69h
+step 7890/19073 loss 2.2014 lr 1.20e-03 grad 0.18 119,078 tok/s eta 13.68h
+step 7900/19073 loss 2.0319 lr 1.20e-03 grad 0.17 119,046 tok/s eta 13.67h
+step 7910/19073 loss 2.1122 lr 1.20e-03 grad 0.16 119,063 tok/s eta 13.65h
+step 7920/19073 loss 2.0250 lr 1.20e-03 grad 0.17 119,055 tok/s eta 13.64h
+step 7930/19073 loss 2.0711 lr 1.20e-03 grad 0.18 119,094 tok/s eta 13.63h
+step 7940/19073 loss 1.9888 lr 1.20e-03 grad 0.18 119,058 tok/s eta 13.62h
+step 7950/19073 loss 2.0767 lr 1.20e-03 grad 0.17 119,055 tok/s eta 13.61h
+step 7960/19073 loss 2.1387 lr 1.20e-03 grad 0.20 119,058 tok/s eta 13.59h
+step 7970/19073 loss 2.1012 lr 1.20e-03 grad 0.17 119,095 tok/s eta 13.58h
+step 7980/19073 loss 2.0107 lr 1.20e-03 grad 0.16 119,108 tok/s eta 13.56h
+step 7990/19073 loss 2.0311 lr 1.20e-03 grad 0.18 119,135 tok/s eta 13.55h
+step 8000/19073 loss 2.0308 lr 1.20e-03 grad 0.16 119,163 tok/s eta 13.53h
+val step 8000: mean 1.6466 chat 1.6250 cosmopedia 2.0380 fineweb_edu 2.9328 javascript 1.2213 scratch 0.2502 stories 1.5499 typescript 1.0846 wikipedia 2.4712
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky appears blue because of a process called photopigmentation. During the day, the sun's energy interacts with the water molecules in the atmosphere, causing them to absorb and reflect the blue light."
+  Who wrote Romeo and Juliet? -> 'The Romano-Juliet controversy is a complex and contentious issue in the 19th century, with various theories and interpretations. Some of the key arguments and debates surrounding the issue include:\n'
+  What is photosynthesis? -> 'Photosynthesis is a process in which plants, algae, and some bacteria convert sunlight, carbon dioxide, and water into chemical energy. This energy is used to produce glucose, a type of sugar,'
+  Tell me a short story about a fox. -> 'A fox sat in a tree, its fur a soft light as the morning sun. It was a quiet and curious creature, but one that had a secret to it. The fox was a bit of'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that returns the largest number in an array:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n```\n\nThis function works"
+step 8010/19073 loss 2.1279 lr 1.20e-03 grad 0.18 82,729 tok/s eta 19.48h
+step 8020/19073 loss 2.0947 lr 1.20e-03 grad 0.18 119,187 tok/s eta 13.51h
+step 8030/19073 loss 2.0661 lr 1.20e-03 grad 0.17 119,236 tok/s eta 13.49h
+step 8040/19073 loss 2.0331 lr 1.20e-03 grad 0.17 119,125 tok/s eta 13.49h
+step 8050/19073 loss 2.0685 lr 1.20e-03 grad 0.17 119,147 tok/s eta 13.47h
+step 8060/19073 loss 2.1622 lr 1.20e-03 grad 0.19 119,312 tok/s eta 13.44h
+step 8070/19073 loss 2.0171 lr 1.20e-03 grad 0.16 119,330 tok/s eta 13.43h
+step 8080/19073 loss 2.0372 lr 1.20e-03 grad 0.17 119,299 tok/s eta 13.42h
+step 8090/19073 loss 2.0811 lr 1.20e-03 grad 0.18 119,112 tok/s eta 13.43h
+step 8100/19073 loss 1.9544 lr 1.20e-03 grad 0.18 119,104 tok/s eta 13.42h
+step 8110/19073 loss 2.0109 lr 1.20e-03 grad 0.17 119,221 tok/s eta 13.39h
+step 8120/19073 loss 2.0997 lr 1.20e-03 grad 0.18 118,937 tok/s eta 13.41h
+step 8130/19073 loss 2.0959 lr 1.20e-03 grad 0.18 119,310 tok/s eta 13.36h
+step 8140/19073 loss 1.9468 lr 1.20e-03 grad 0.17 118,639 tok/s eta 13.42h
+step 8150/19073 loss 2.0108 lr 1.20e-03 grad 0.16 119,088 tok/s eta 13.36h
+step 8160/19073 loss 2.0200 lr 1.20e-03 grad 0.17 119,090 tok/s eta 13.35h
+step 8170/19073 loss 1.9126 lr 1.20e-03 grad 0.17 119,174 tok/s eta 13.32h
+step 8180/19073 loss 2.0133 lr 1.20e-03 grad 0.18 119,147 tok/s eta 13.31h
+step 8190/19073 loss 2.0381 lr 1.20e-03 grad 0.17 119,113 tok/s eta 13.31h
+step 8200/19073 loss 2.0534 lr 1.20e-03 grad 0.16 119,049 tok/s eta 13.30h
+step 8210/19073 loss 2.0151 lr 1.20e-03 grad 0.18 119,076 tok/s eta 13.29h
+step 8220/19073 loss 2.0962 lr 1.20e-03 grad 0.18 119,036 tok/s eta 13.28h
+step 8230/19073 loss 2.1689 lr 1.20e-03 grad 0.19 119,035 tok/s eta 13.27h
+step 8240/19073 loss 2.1481 lr 1.20e-03 grad 0.17 119,011 tok/s eta 13.26h
+step 8250/19073 loss 2.1121 lr 1.20e-03 grad 0.19 119,033 tok/s eta 13.24h
+step 8260/19073 loss 2.0657 lr 1.20e-03 grad 0.17 119,019 tok/s eta 13.23h
+step 8270/19073 loss 1.9774 lr 1.20e-03 grad 0.16 119,012 tok/s eta 13.22h
+step 8280/19073 loss 1.9725 lr 1.20e-03 grad 0.16 119,005 tok/s eta 13.21h
+step 8290/19073 loss 2.0430 lr 1.20e-03 grad 0.17 119,029 tok/s eta 13.19h
+step 8300/19073 loss 2.0016 lr 1.20e-03 grad 0.17 119,098 tok/s eta 13.17h
+step 8310/19073 loss 1.9815 lr 1.20e-03 grad 0.17 119,169 tok/s eta 13.15h
+step 8320/19073 loss 2.0109 lr 1.20e-03 grad 0.17 119,232 tok/s eta 13.13h
+step 8330/19073 loss 2.1371 lr 1.20e-03 grad 0.17 119,249 tok/s eta 13.12h
+step 8340/19073 loss 2.0960 lr 1.20e-03 grad 0.17 119,301 tok/s eta 13.10h
+step 8350/19073 loss 2.0907 lr 1.20e-03 grad 0.18 119,316 tok/s eta 13.09h
+step 8360/19073 loss 2.0480 lr 1.20e-03 grad 0.17 119,299 tok/s eta 13.08h
+step 8370/19073 loss 1.9544 lr 1.20e-03 grad 0.16 119,339 tok/s eta 13.06h
+step 8380/19073 loss 2.0113 lr 1.20e-03 grad 0.15 119,327 tok/s eta 13.05h
+step 8390/19073 loss 2.0634 lr 1.20e-03 grad 0.17 119,374 tok/s eta 13.03h
+step 8400/19073 loss 2.0484 lr 1.20e-03 grad 0.17 119,386 tok/s eta 13.02h
+step 8410/19073 loss 1.9999 lr 1.20e-03 grad 0.17 119,402 tok/s eta 13.01h
+step 8420/19073 loss 1.9354 lr 1.20e-03 grad 0.17 119,409 tok/s eta 12.99h
+step 8430/19073 loss 2.0799 lr 1.20e-03 grad 0.17 119,226 tok/s eta 13.00h
+step 8440/19073 loss 2.0111 lr 1.20e-03 grad 0.17 119,065 tok/s eta 13.01h
+step 8450/19073 loss 2.0061 lr 1.20e-03 grad 0.17 119,330 tok/s eta 12.96h
+step 8460/19073 loss 2.0261 lr 1.20e-03 grad 0.18 119,310 tok/s eta 12.95h
+step 8470/19073 loss 2.0783 lr 1.20e-03 grad 0.18 119,337 tok/s eta 12.94h
+step 8480/19073 loss 2.1039 lr 1.20e-03 grad 0.18 119,297 tok/s eta 12.93h
+step 8490/19073 loss 2.0011 lr 1.20e-03 grad 0.17 119,464 tok/s eta 12.90h
+step 8500/19073 loss 2.0118 lr 1.20e-03 grad 0.16 119,370 tok/s eta 12.90h
+val step 8500: mean 1.6376 chat 1.6145 cosmopedia 2.0277 fineweb_edu 2.9228 javascript 1.2153 scratch 0.2347 stories 1.5411 typescript 1.0807 wikipedia 2.4637
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky is blue because of a combination of sunlight, rain, and the Earth's atmosphere."
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a 1960 American novel by American author Edgar Rice Burroughs. It is a romantic comedy about two lovers, Romeo and Juliet, who'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants and other organisms convert light energy into chemical energy. It occurs in the chloroplasts of plants, where light energy is captured by chlorophyll, a green'
+  Tell me a short story about a fox. -> 'A fox sat by the fire, watching the sun rise. It was a beautiful day, and the air was crisp and cool. The fox meowed and scampered, its tail twitch'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in JavaScript that returns the largest number in an array:\n\n```javascript\nfunction getLargestNumber(arr) {\n    return arr.reduce((acc, num)"
+step 8510/19073 loss 2.0414 lr 1.20e-03 grad 0.19 84,357 tok/s eta 18.24h
+step 8520/19073 loss 2.0158 lr 1.20e-03 grad 0.17 119,296 tok/s eta 12.88h
+step 8530/19073 loss 2.0087 lr 1.20e-03 grad 0.16 119,179 tok/s eta 12.88h
+step 8540/19073 loss 2.0320 lr 1.20e-03 grad 0.18 119,118 tok/s eta 12.88h
+step 8550/19073 loss 1.9880 lr 1.20e-03 grad 0.17 119,101 tok/s eta 12.87h
+step 8560/19073 loss 2.0074 lr 1.20e-03 grad 0.18 119,133 tok/s eta 12.85h
+step 8570/19073 loss 2.0353 lr 1.20e-03 grad 0.17 119,316 tok/s eta 12.82h
+step 8580/19073 loss 2.1021 lr 1.20e-03 grad 0.18 119,264 tok/s eta 12.81h
+step 8590/19073 loss 2.1225 lr 1.20e-03 grad 0.18 119,255 tok/s eta 12.80h
+step 8600/19073 loss 2.0327 lr 1.20e-03 grad 0.16 119,261 tok/s eta 12.79h
+step 8610/19073 loss 1.9671 lr 1.20e-03 grad 0.18 119,276 tok/s eta 12.78h
+step 8620/19073 loss 2.0779 lr 1.20e-03 grad 0.17 119,254 tok/s eta 12.77h
+step 8630/19073 loss 1.9177 lr 1.20e-03 grad 0.19 119,267 tok/s eta 12.75h
+step 8640/19073 loss 1.9499 lr 1.20e-03 grad 0.16 119,215 tok/s eta 12.75h
+step 8650/19073 loss 1.9919 lr 1.20e-03 grad 0.16 119,242 tok/s eta 12.73h
+step 8660/19073 loss 2.1075 lr 1.20e-03 grad 0.19 119,237 tok/s eta 12.72h
+step 8670/19073 loss 2.0548 lr 1.20e-03 grad 0.18 119,245 tok/s eta 12.71h
+step 8680/19073 loss 1.9783 lr 1.20e-03 grad 0.17 119,216 tok/s eta 12.70h
+step 8690/19073 loss 2.0342 lr 1.20e-03 grad 0.16 119,259 tok/s eta 12.68h
+step 8700/19073 loss 2.0405 lr 1.20e-03 grad 0.18 119,257 tok/s eta 12.67h
+step 8710/19073 loss 1.9839 lr 1.20e-03 grad 0.18 119,248 tok/s eta 12.66h
+step 8720/19073 loss 1.9808 lr 1.20e-03 grad 0.16 119,205 tok/s eta 12.65h
+step 8730/19073 loss 1.9703 lr 1.20e-03 grad 0.17 119,236 tok/s eta 12.63h
+step 8740/19073 loss 1.9159 lr 1.20e-03 grad 0.18 119,088 tok/s eta 12.64h
+step 8750/19073 loss 2.1067 lr 1.20e-03 grad 0.17 119,226 tok/s eta 12.61h
+step 8760/19073 loss 1.9767 lr 1.20e-03 grad 0.16 119,216 tok/s eta 12.60h
+step 8770/19073 loss 2.0980 lr 1.20e-03 grad 0.17 119,242 tok/s eta 12.58h
+step 8780/19073 loss 1.8920 lr 1.20e-03 grad 0.17 119,235 tok/s eta 12.57h
+step 8790/19073 loss 2.0055 lr 1.20e-03 grad 0.16 119,124 tok/s eta 12.57h
+step 8800/19073 loss 2.1140 lr 1.20e-03 grad 0.18 119,221 tok/s eta 12.55h
+step 8810/19073 loss 2.0276 lr 1.20e-03 grad 0.17 119,222 tok/s eta 12.54h
+step 8820/19073 loss 2.0386 lr 1.20e-03 grad 0.16 119,201 tok/s eta 12.53h
+step 8830/19073 loss 2.0436 lr 1.20e-03 grad 0.17 119,209 tok/s eta 12.51h
+step 8840/19073 loss 1.9604 lr 1.20e-03 grad 0.16 119,244 tok/s eta 12.50h
+step 8850/19073 loss 1.9997 lr 1.20e-03 grad 0.17 119,273 tok/s eta 12.48h
+step 8860/19073 loss 1.9524 lr 1.20e-03 grad 0.15 119,128 tok/s eta 12.49h
+step 8870/19073 loss 2.0862 lr 1.20e-03 grad 0.17 119,034 tok/s eta 12.48h
+step 8880/19073 loss 2.0362 lr 1.20e-03 grad 0.16 119,120 tok/s eta 12.46h
+step 8890/19073 loss 2.0344 lr 1.20e-03 grad 0.16 119,251 tok/s eta 12.44h
+step 8900/19073 loss 2.1037 lr 1.20e-03 grad 0.17 119,296 tok/s eta 12.42h
+step 8910/19073 loss 2.0596 lr 1.20e-03 grad 0.17 119,321 tok/s eta 12.40h
+step 8920/19073 loss 2.1126 lr 1.20e-03 grad 0.18 119,314 tok/s eta 12.39h
+step 8930/19073 loss 2.0290 lr 1.20e-03 grad 0.16 119,319 tok/s eta 12.38h
+step 8940/19073 loss 1.9534 lr 1.20e-03 grad 0.15 119,310 tok/s eta 12.37h
+step 8950/19073 loss 2.0808 lr 1.20e-03 grad 0.16 119,299 tok/s eta 12.36h
+step 8960/19073 loss 1.9073 lr 1.20e-03 grad 0.16 119,307 tok/s eta 12.34h
+step 8970/19073 loss 2.0695 lr 1.20e-03 grad 0.16 119,273 tok/s eta 12.34h
+step 8980/19073 loss 2.0462 lr 1.20e-03 grad 0.19 119,264 tok/s eta 12.32h
+step 8990/19073 loss 2.0795 lr 1.20e-03 grad 0.16 119,229 tok/s eta 12.32h
+step 9000/19073 loss 2.0461 lr 1.20e-03 grad 0.18 119,175 tok/s eta 12.31h
+val step 9000: mean 1.6323 chat 1.6048 cosmopedia 2.0176 fineweb_edu 2.9189 javascript 1.2124 scratch 0.2336 stories 1.5374 typescript 1.0767 wikipedia 2.4568
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky is blue because of a combination of sunlight and water vapor in the Earth's atmosphere. When sunlight hits the Earth's surface, it excites the molecules in the air, which scatter short wavelength light,"
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a classic poem by William Shakespeare. It is a poem about two lovers, Romeo and Juliet, who fall in love despite their differences. The poem was first'
+  What is photosynthesis? -> "Photosynthesis is the process by which plants and other organisms convert light energy into chemical energy. This energy is used to power the Earth's atmosphere, which is the blanket of gases and particles that surrounds"
+  Tell me a short story about a fox. -> 'A fox is a small, furry animal that lives in trees.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that uses the built-in `max()` function:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n\n# Example usage"
+step 9010/19073 loss 2.0755 lr 1.20e-03 grad 0.17 83,737 tok/s eta 17.50h
+step 9020/19073 loss 2.0493 lr 1.20e-03 grad 0.18 119,200 tok/s eta 12.28h
+step 9030/19073 loss 2.0379 lr 1.20e-03 grad 0.17 119,147 tok/s eta 12.28h
+step 9040/19073 loss 2.1009 lr 1.20e-03 grad 0.18 119,064 tok/s eta 12.27h
+step 9050/19073 loss 2.0807 lr 1.20e-03 grad 0.17 119,016 tok/s eta 12.26h
+step 9060/19073 loss 2.0116 lr 1.20e-03 grad 0.17 119,097 tok/s eta 12.24h
+step 9070/19073 loss 2.0856 lr 1.20e-03 grad 0.16 119,079 tok/s eta 12.23h
+step 9080/19073 loss 1.9786 lr 1.20e-03 grad 0.17 119,064 tok/s eta 12.22h
+step 9090/19073 loss 2.0163 lr 1.20e-03 grad 0.19 118,958 tok/s eta 12.22h
+step 9100/19073 loss 2.0529 lr 1.20e-03 grad 0.17 119,017 tok/s eta 12.20h
+step 9110/19073 loss 2.0496 lr 1.20e-03 grad 0.16 119,134 tok/s eta 12.18h
+step 9120/19073 loss 2.0363 lr 1.20e-03 grad 0.16 119,245 tok/s eta 12.16h
+step 9130/19073 loss 2.0283 lr 1.20e-03 grad 0.17 119,312 tok/s eta 12.14h
+step 9140/19073 loss 2.1097 lr 1.20e-03 grad 0.18 119,325 tok/s eta 12.12h
+step 9150/19073 loss 2.0620 lr 1.20e-03 grad 0.16 119,373 tok/s eta 12.11h
+step 9160/19073 loss 2.0950 lr 1.20e-03 grad 0.20 119,393 tok/s eta 12.09h
+step 9170/19073 loss 1.8504 lr 1.20e-03 grad 0.17 119,406 tok/s eta 12.08h
+step 9180/19073 loss 2.1609 lr 1.20e-03 grad 0.17 119,426 tok/s eta 12.06h
+step 9190/19073 loss 2.0695 lr 1.20e-03 grad 0.17 119,450 tok/s eta 12.05h
+step 9200/19073 loss 2.0451 lr 1.20e-03 grad 0.16 119,444 tok/s eta 12.04h
+step 9210/19073 loss 2.0206 lr 1.20e-03 grad 0.16 119,452 tok/s eta 12.02h
+step 9220/19073 loss 1.9981 lr 1.20e-03 grad 0.15 119,499 tok/s eta 12.01h
+step 9230/19073 loss 2.0311 lr 1.20e-03 grad 0.16 119,509 tok/s eta 11.99h
+step 9240/19073 loss 2.1156 lr 1.20e-03 grad 0.17 119,532 tok/s eta 11.98h
+step 9250/19073 loss 2.0588 lr 1.20e-03 grad 0.16 119,537 tok/s eta 11.97h
+step 9260/19073 loss 2.0217 lr 1.20e-03 grad 0.18 119,417 tok/s eta 11.97h
+step 9270/19073 loss 1.9278 lr 1.20e-03 grad 0.16 119,343 tok/s eta 11.96h
+step 9280/19073 loss 2.0561 lr 1.20e-03 grad 0.63 119,344 tok/s eta 11.95h
+step 9290/19073 loss 2.0379 lr 1.20e-03 grad 0.17 119,347 tok/s eta 11.94h
+step 9300/19073 loss 2.0423 lr 1.20e-03 grad 0.17 119,559 tok/s eta 11.90h
+step 9310/19073 loss 2.0791 lr 1.20e-03 grad 0.16 119,542 tok/s eta 11.89h
+step 9320/19073 loss 2.1107 lr 1.20e-03 grad 0.17 119,439 tok/s eta 11.89h
+step 9330/19073 loss 1.9987 lr 1.20e-03 grad 0.17 119,384 tok/s eta 11.89h
+step 9340/19073 loss 2.0526 lr 1.20e-03 grad 0.16 118,979 tok/s eta 11.91h
+step 9350/19073 loss 2.0617 lr 1.20e-03 grad 0.17 119,214 tok/s eta 11.88h
+step 9360/19073 loss 2.0013 lr 1.20e-03 grad 0.17 119,344 tok/s eta 11.85h
+step 9370/19073 loss 1.9475 lr 1.20e-03 grad 0.16 119,328 tok/s eta 11.84h
+step 9380/19073 loss 1.9536 lr 1.20e-03 grad 0.17 119,312 tok/s eta 11.83h
+step 9390/19073 loss 2.0330 lr 1.20e-03 grad 0.18 119,258 tok/s eta 11.82h
+step 9400/19073 loss 2.1329 lr 1.20e-03 grad 0.18 119,261 tok/s eta 11.81h
+step 9410/19073 loss 2.0943 lr 1.20e-03 grad 0.16 119,269 tok/s eta 11.80h
+step 9420/19073 loss 2.1249 lr 1.20e-03 grad 0.16 119,258 tok/s eta 11.79h
+step 9430/19073 loss 2.1103 lr 1.20e-03 grad 0.16 119,271 tok/s eta 11.77h
+step 9440/19073 loss 2.0433 lr 1.20e-03 grad 0.16 119,310 tok/s eta 11.76h
+step 9450/19073 loss 1.9913 lr 1.20e-03 grad 0.17 119,299 tok/s eta 11.75h
+step 9460/19073 loss 2.0958 lr 1.20e-03 grad 0.17 119,259 tok/s eta 11.74h
+step 9470/19073 loss 2.1281 lr 1.20e-03 grad 0.16 119,286 tok/s eta 11.72h
+step 9480/19073 loss 1.9833 lr 1.20e-03 grad 0.15 119,287 tok/s eta 11.71h
+step 9490/19073 loss 1.9840 lr 1.20e-03 grad 0.17 119,276 tok/s eta 11.70h
+step 9500/19073 loss 2.1150 lr 1.20e-03 grad 0.17 119,286 tok/s eta 11.69h
+val step 9500: mean 1.6270 chat 1.6009 cosmopedia 2.0084 fineweb_edu 2.9095 javascript 1.2084 scratch 0.2382 stories 1.5264 typescript 1.0732 wikipedia 2.4506
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it reflects the light in the canton.'
+  Who wrote Romeo and Juliet? -> 'I did not write any words for Romeo and Juliet.'
+  What is photosynthesis? -> 'Photosynthesis is a chemical process that plants use to convert carbon dioxide and water into glucose and oxygen. It occurs when plants absorb water from the air and release oxygen as a byproduct. The process'
+  Tell me a short story about a fox. -> 'A fox is a small animal, but I will tell you a story about it.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that calculates the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {\n    return Math.max(...arr);\n}"
+step 9510/19073 loss 2.0823 lr 1.20e-03 grad 0.15 85,261 tok/s eta 16.33h
+step 9520/19073 loss 2.0836 lr 1.20e-03 grad 0.16 119,471 tok/s eta 11.65h
+step 9530/19073 loss 2.0440 lr 1.20e-03 grad 0.16 119,441 tok/s eta 11.64h
+step 9540/19073 loss 1.9168 lr 1.20e-03 grad 0.15 119,455 tok/s eta 11.62h
+step 9550/19073 loss 1.9803 lr 1.20e-03 grad 0.16 119,459 tok/s eta 11.61h
+step 9560/19073 loss 2.0368 lr 1.20e-03 grad 0.16 119,481 tok/s eta 11.60h
+step 9570/19073 loss 1.9918 lr 1.20e-03 grad 0.16 119,463 tok/s eta 11.58h
+step 9580/19073 loss 2.1106 lr 1.20e-03 grad 0.16 119,507 tok/s eta 11.57h
+step 9590/19073 loss 2.1120 lr 1.20e-03 grad 0.17 119,525 tok/s eta 11.55h
+step 9600/19073 loss 2.0693 lr 1.20e-03 grad 0.15 119,533 tok/s eta 11.54h
+step 9610/19073 loss 2.0707 lr 1.20e-03 grad 0.18 119,467 tok/s eta 11.54h
+step 9620/19073 loss 2.0402 lr 1.20e-03 grad 0.16 119,313 tok/s eta 11.54h
+step 9630/19073 loss 2.0036 lr 1.20e-03 grad 0.16 119,325 tok/s eta 11.53h
+step 9640/19073 loss 2.1004 lr 1.20e-03 grad 0.16 119,317 tok/s eta 11.51h
+step 9650/19073 loss 1.9554 lr 1.20e-03 grad 0.16 119,079 tok/s eta 11.52h
+step 9660/19073 loss 1.9846 lr 1.20e-03 grad 0.16 119,186 tok/s eta 11.50h
+step 9670/19073 loss 2.0359 lr 1.20e-03 grad 0.17 119,280 tok/s eta 11.48h
+step 9680/19073 loss 2.0394 lr 1.20e-03 grad 0.15 119,302 tok/s eta 11.47h
+step 9690/19073 loss 2.0166 lr 1.20e-03 grad 0.16 119,298 tok/s eta 11.45h
+step 9700/19073 loss 2.0733 lr 1.20e-03 grad 0.16 119,237 tok/s eta 11.45h
+step 9710/19073 loss 2.0380 lr 1.20e-03 grad 0.17 119,296 tok/s eta 11.43h
+step 9720/19073 loss 2.0628 lr 1.20e-03 grad 0.16 119,317 tok/s eta 11.42h
+step 9730/19073 loss 1.9839 lr 1.20e-03 grad 0.17 119,413 tok/s eta 11.39h
+step 9740/19073 loss 2.0084 lr 1.20e-03 grad 0.16 119,361 tok/s eta 11.39h
+step 9750/19073 loss 1.9588 lr 1.20e-03 grad 0.15 119,336 tok/s eta 11.38h
+step 9760/19073 loss 2.0782 lr 1.20e-03 grad 0.16 119,311 tok/s eta 11.37h
+step 9770/19073 loss 2.0232 lr 1.20e-03 grad 0.16 119,333 tok/s eta 11.35h
+step 9780/19073 loss 1.9879 lr 1.20e-03 grad 0.16 119,320 tok/s eta 11.34h
+step 9790/19073 loss 2.0072 lr 1.20e-03 grad 0.17 119,256 tok/s eta 11.34h
+step 9800/19073 loss 2.0064 lr 1.20e-03 grad 0.15 119,199 tok/s eta 11.33h
+step 9810/19073 loss 2.1331 lr 1.20e-03 grad 0.16 119,145 tok/s eta 11.32h
+step 9820/19073 loss 2.0828 lr 1.20e-03 grad 0.17 119,032 tok/s eta 11.32h
+step 9830/19073 loss 1.9942 lr 1.20e-03 grad 0.15 119,007 tok/s eta 11.31h
+step 9840/19073 loss 1.9972 lr 1.20e-03 grad 0.18 118,970 tok/s eta 11.30h
+step 9850/19073 loss 1.9544 lr 1.20e-03 grad 0.17 118,978 tok/s eta 11.29h
+step 9860/19073 loss 2.0813 lr 1.20e-03 grad 0.17 118,962 tok/s eta 11.28h
+step 9870/19073 loss 1.9689 lr 1.20e-03 grad 0.16 118,946 tok/s eta 11.27h
+step 9880/19073 loss 1.9601 lr 1.20e-03 grad 0.18 118,922 tok/s eta 11.26h
+step 9890/19073 loss 1.8913 lr 1.20e-03 grad 0.16 118,928 tok/s eta 11.25h
+step 9900/19073 loss 2.0387 lr 1.20e-03 grad 0.16 118,896 tok/s eta 11.24h
+step 9910/19073 loss 2.0237 lr 1.20e-03 grad 0.17 118,888 tok/s eta 11.22h
+step 9920/19073 loss 1.9955 lr 1.20e-03 grad 0.16 118,900 tok/s eta 11.21h
+step 9930/19073 loss 1.9914 lr 1.20e-03 grad 0.16 119,015 tok/s eta 11.19h
+step 9940/19073 loss 1.9101 lr 1.20e-03 grad 0.17 119,092 tok/s eta 11.17h
+step 9950/19073 loss 2.0389 lr 1.20e-03 grad 0.18 118,871 tok/s eta 11.18h
+step 9960/19073 loss 2.0408 lr 1.20e-03 grad 0.15 118,613 tok/s eta 11.19h
+step 9970/19073 loss 1.9714 lr 1.20e-03 grad 0.16 119,306 tok/s eta 11.11h
+step 9980/19073 loss 1.9141 lr 1.20e-03 grad 0.16 119,308 tok/s eta 11.10h
+step 9990/19073 loss 2.0969 lr 1.20e-03 grad 0.18 119,323 tok/s eta 11.09h
+step 10000/19073 loss 1.9956 lr 1.20e-03 grad 0.14 119,344 tok/s eta 11.07h
+val step 10000: mean 1.6223 chat 1.5932 cosmopedia 1.9990 fineweb_edu 2.9032 javascript 1.2049 scratch 0.2404 stories 1.5228 typescript 1.0696 wikipedia 2.4452
+  What is the capital of France? -> 'The capital of France is Paris. It is a city in the Nord region of France, located in the heart of the country. Paris is famous for its historical landmarks, cultural institutions, and famous museums'
+  Why is the sky blue? -> "The sky blue is a color made when sunlight reaches Earth's atmosphere, primarily in the visible part of the spectrum. It occurs when the colors of the visible spectrum are scattered, or scattered in all directions,"
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a classic play that explores the complexities of love and relationships. It was written in 1609, and it is considered one of the most famous plays in the'
+  What is photosynthesis? -> 'Photosynthesis is a process in which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of oxygen. This process is essential for life on Earth as it'
+  Tell me a short story about a fox. -> 'A fox is a small, furry animal that lives in the forest. It has a long, bushy tail that shakes when it feels threatened. The fox is a clever animal, but it is'
+  Write a TypeScript function that returns the largest number in an array. -> '```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdlib.h>\n#include <stdlib.h>\n#'
+step 10010/19073 loss 1.8934 lr 1.20e-03 grad 0.16 82,847 tok/s eta 15.93h
+step 10020/19073 loss 2.0363 lr 1.20e-03 grad 0.16 119,371 tok/s eta 11.04h
+step 10030/19073 loss 1.9988 lr 1.20e-03 grad 0.15 119,390 tok/s eta 11.03h
+step 10040/19073 loss 2.0256 lr 1.20e-03 grad 0.18 119,327 tok/s eta 11.02h
+step 10050/19073 loss 1.9300 lr 1.20e-03 grad 0.15 119,399 tok/s eta 11.01h
+step 10060/19073 loss 2.0674 lr 1.20e-03 grad 0.17 119,324 tok/s eta 11.00h
+step 10070/19073 loss 2.0191 lr 1.20e-03 grad 0.15 119,323 tok/s eta 10.99h
+step 10080/19073 loss 2.0078 lr 1.20e-03 grad 0.17 119,331 tok/s eta 10.98h
+step 10090/19073 loss 2.0865 lr 1.20e-03 grad 0.15 119,332 tok/s eta 10.96h
+step 10100/19073 loss 2.0856 lr 1.20e-03 grad 0.17 119,474 tok/s eta 10.94h
+step 10110/19073 loss 2.0810 lr 1.20e-03 grad 0.16 119,528 tok/s eta 10.92h
+step 10120/19073 loss 2.0347 lr 1.20e-03 grad 0.17 119,346 tok/s eta 10.93h
+step 10130/19073 loss 2.0778 lr 1.20e-03 grad 0.15 119,274 tok/s eta 10.92h
+step 10140/19073 loss 2.0238 lr 1.20e-03 grad 0.16 119,363 tok/s eta 10.90h
+step 10150/19073 loss 2.0775 lr 1.20e-03 grad 0.16 119,372 tok/s eta 10.89h
+step 10160/19073 loss 2.0207 lr 1.20e-03 grad 0.16 119,346 tok/s eta 10.88h
+step 10170/19073 loss 1.9696 lr 1.20e-03 grad 0.17 119,326 tok/s eta 10.87h
+step 10180/19073 loss 1.9942 lr 1.20e-03 grad 0.15 119,334 tok/s eta 10.85h
+step 10190/19073 loss 2.0505 lr 1.20e-03 grad 0.16 119,315 tok/s eta 10.84h
+step 10200/19073 loss 1.9650 lr 1.20e-03 grad 0.16 119,282 tok/s eta 10.83h
+step 10210/19073 loss 2.0722 lr 1.20e-03 grad 0.18 119,259 tok/s eta 10.82h
+step 10220/19073 loss 1.9700 lr 1.20e-03 grad 0.15 119,213 tok/s eta 10.82h
+step 10230/19073 loss 2.0904 lr 1.20e-03 grad 0.16 119,192 tok/s eta 10.80h
+step 10240/19073 loss 2.1068 lr 1.20e-03 grad 0.16 119,182 tok/s eta 10.79h
+step 10250/19073 loss 2.0435 lr 1.20e-03 grad 0.17 119,178 tok/s eta 10.78h
+step 10260/19073 loss 2.0054 lr 1.20e-03 grad 0.15 119,177 tok/s eta 10.77h
+step 10270/19073 loss 2.0380 lr 1.20e-03 grad 0.16 118,981 tok/s eta 10.78h
+step 10280/19073 loss 1.9395 lr 1.20e-03 grad 0.16 119,108 tok/s eta 10.75h
+step 10290/19073 loss 1.9726 lr 1.20e-03 grad 0.15 119,091 tok/s eta 10.74h
+step 10300/19073 loss 1.9763 lr 1.20e-03 grad 0.15 119,089 tok/s eta 10.73h
+step 10310/19073 loss 2.0554 lr 1.20e-03 grad 0.16 119,088 tok/s eta 10.72h
+step 10320/19073 loss 2.0302 lr 1.20e-03 grad 0.15 119,088 tok/s eta 10.70h
+step 10330/19073 loss 2.0969 lr 1.20e-03 grad 0.16 119,126 tok/s eta 10.69h
+step 10340/19073 loss 2.0733 lr 1.20e-03 grad 0.16 119,155 tok/s eta 10.67h
+step 10350/19073 loss 2.0303 lr 1.20e-03 grad 0.16 119,216 tok/s eta 10.66h
+step 10360/19073 loss 2.0308 lr 1.20e-03 grad 0.18 119,231 tok/s eta 10.64h
+step 10370/19073 loss 2.0202 lr 1.20e-03 grad 0.17 119,257 tok/s eta 10.63h
+step 10380/19073 loss 2.0045 lr 1.20e-03 grad 0.16 119,272 tok/s eta 10.61h
+step 10390/19073 loss 2.0384 lr 1.20e-03 grad 0.15 119,299 tok/s eta 10.60h
+step 10400/19073 loss 1.9325 lr 1.20e-03 grad 0.15 119,335 tok/s eta 10.58h
+step 10410/19073 loss 1.9667 lr 1.20e-03 grad 0.16 119,347 tok/s eta 10.57h
+step 10420/19073 loss 2.0838 lr 1.20e-03 grad 0.15 119,333 tok/s eta 10.56h
+step 10430/19073 loss 2.0823 lr 1.20e-03 grad 0.15 119,344 tok/s eta 10.55h
+step 10440/19073 loss 2.0534 lr 1.20e-03 grad 0.15 119,362 tok/s eta 10.53h
+step 10450/19073 loss 2.0329 lr 1.20e-03 grad 0.16 119,366 tok/s eta 10.52h
+step 10460/19073 loss 2.0540 lr 1.20e-03 grad 0.16 119,358 tok/s eta 10.51h
+step 10470/19073 loss 2.1138 lr 1.20e-03 grad 0.16 119,368 tok/s eta 10.50h
+step 10480/19073 loss 2.0593 lr 1.20e-03 grad 0.16 119,382 tok/s eta 10.48h
+step 10490/19073 loss 2.0163 lr 1.20e-03 grad 0.17 119,380 tok/s eta 10.47h
+step 10500/19073 loss 1.9599 lr 1.20e-03 grad 0.16 119,376 tok/s eta 10.46h
+val step 10500: mean 1.6184 chat 1.5895 cosmopedia 1.9939 fineweb_edu 2.9002 javascript 1.2003 scratch 0.2371 stories 1.5208 typescript 1.0666 wikipedia 2.4385
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a color that appears blue because of a collision between the Earth and Sun.'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a timeless play written by William Shakespeare.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy through a series of chemical reactions. This process occurs in the chloroplasts of plants, algae'
+  Tell me a short story about a fox. -> "A fox jumps into a cozy den, its fur glistening in the sunlight. The story is a simple yet haunting tale, a tale of the fox's nocturnal habits and the secrets it"
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestNumber(numbers: number[]): number {\n    return numbers.reduce((largest, current'
+step 10510/19073 loss 2.0509 lr 1.20e-03 grad 0.17 85,146 tok/s eta 14.65h
+step 10520/19073 loss 1.9939 lr 1.20e-03 grad 0.16 119,357 tok/s eta 10.44h
+step 10530/19073 loss 1.9904 lr 1.20e-03 grad 0.16 119,455 tok/s eta 10.42h
+step 10540/19073 loss 2.0880 lr 1.20e-03 grad 0.16 119,480 tok/s eta 10.40h
+step 10550/19073 loss 2.0130 lr 1.20e-03 grad 0.14 119,443 tok/s eta 10.39h
+step 10560/19073 loss 1.9753 lr 1.20e-03 grad 0.16 119,340 tok/s eta 10.39h
+step 10570/19073 loss 2.0185 lr 1.20e-03 grad 0.15 119,230 tok/s eta 10.39h
+step 10580/19073 loss 2.0103 lr 1.20e-03 grad 0.15 119,343 tok/s eta 10.36h
+step 10590/19073 loss 1.9753 lr 1.20e-03 grad 0.14 119,370 tok/s eta 10.35h
+step 10600/19073 loss 2.0568 lr 1.20e-03 grad 0.14 119,355 tok/s eta 10.34h
+step 10610/19073 loss 2.0397 lr 1.20e-03 grad 0.16 119,368 tok/s eta 10.33h
+step 10620/19073 loss 2.0180 lr 1.20e-03 grad 0.16 119,347 tok/s eta 10.31h
+step 10630/19073 loss 2.0028 lr 1.20e-03 grad 0.16 119,353 tok/s eta 10.30h
+step 10640/19073 loss 2.1107 lr 1.20e-03 grad 0.17 119,324 tok/s eta 10.29h
+step 10650/19073 loss 2.0450 lr 1.20e-03 grad 0.16 119,301 tok/s eta 10.28h
+step 10660/19073 loss 1.9499 lr 1.20e-03 grad 0.15 119,264 tok/s eta 10.27h
+step 10670/19073 loss 2.0045 lr 1.20e-03 grad 0.14 119,259 tok/s eta 10.26h
+step 10680/19073 loss 2.1173 lr 1.20e-03 grad 0.16 119,239 tok/s eta 10.25h
+step 10690/19073 loss 2.0533 lr 1.20e-03 grad 0.16 119,217 tok/s eta 10.24h
+step 10700/19073 loss 1.9615 lr 1.20e-03 grad 0.15 119,133 tok/s eta 10.24h
+step 10710/19073 loss 2.0653 lr 1.20e-03 grad 0.15 119,112 tok/s eta 10.23h
+step 10720/19073 loss 1.9956 lr 1.20e-03 grad 0.16 119,055 tok/s eta 10.22h
+step 10730/19073 loss 2.0268 lr 1.20e-03 grad 0.15 119,073 tok/s eta 10.20h
+step 10740/19073 loss 2.0202 lr 1.20e-03 grad 0.15 119,071 tok/s eta 10.19h
+step 10750/19073 loss 2.0462 lr 1.20e-03 grad 0.15 119,101 tok/s eta 10.18h
+step 10760/19073 loss 1.9538 lr 1.20e-03 grad 0.15 119,090 tok/s eta 10.17h
+step 10770/19073 loss 2.0247 lr 1.20e-03 grad 0.15 119,084 tok/s eta 10.15h
+step 10780/19073 loss 2.0301 lr 1.20e-03 grad 0.15 119,091 tok/s eta 10.14h
+step 10790/19073 loss 2.0678 lr 1.20e-03 grad 0.14 119,119 tok/s eta 10.13h
+step 10800/19073 loss 1.9719 lr 1.20e-03 grad 0.17 119,118 tok/s eta 10.11h
+step 10810/19073 loss 2.0027 lr 1.20e-03 grad 0.15 119,149 tok/s eta 10.10h
+step 10820/19073 loss 2.0134 lr 1.20e-03 grad 0.16 119,154 tok/s eta 10.09h
+step 10830/19073 loss 1.8960 lr 1.20e-03 grad 0.16 119,159 tok/s eta 10.07h
+step 10840/19073 loss 1.9648 lr 1.20e-03 grad 0.15 119,129 tok/s eta 10.06h
+step 10850/19073 loss 1.9627 lr 1.20e-03 grad 0.16 119,124 tok/s eta 10.05h
+step 10860/19073 loss 1.9704 lr 1.20e-03 grad 0.17 118,743 tok/s eta 10.07h
+step 10870/19073 loss 2.0155 lr 1.20e-03 grad 0.15 119,092 tok/s eta 10.03h
+step 10880/19073 loss 2.0744 lr 1.20e-03 grad 0.14 118,947 tok/s eta 10.03h
+step 10890/19073 loss 2.0002 lr 1.20e-03 grad 0.14 119,094 tok/s eta 10.01h
+step 10900/19073 loss 2.1002 lr 1.20e-03 grad 0.15 119,083 tok/s eta 10.00h
+step 10910/19073 loss 1.8890 lr 1.20e-03 grad 0.15 119,074 tok/s eta 9.98h
+step 10920/19073 loss 1.9912 lr 1.20e-03 grad 0.15 119,088 tok/s eta 9.97h
+step 10930/19073 loss 2.0467 lr 1.20e-03 grad 0.15 119,085 tok/s eta 9.96h
+step 10940/19073 loss 2.0632 lr 1.20e-03 grad 0.15 119,063 tok/s eta 9.95h
+step 10950/19073 loss 1.9906 lr 1.20e-03 grad 0.16 119,054 tok/s eta 9.94h
+step 10960/19073 loss 1.9474 lr 1.20e-03 grad 0.13 119,096 tok/s eta 9.92h
+step 10970/19073 loss 2.0043 lr 1.20e-03 grad 0.16 119,098 tok/s eta 9.91h
+step 10980/19073 loss 2.0604 lr 1.20e-03 grad 0.16 119,072 tok/s eta 9.90h
+step 10990/19073 loss 2.0717 lr 1.20e-03 grad 0.17 119,055 tok/s eta 9.89h
+step 11000/19073 loss 2.0080 lr 1.20e-03 grad 0.15 119,033 tok/s eta 9.88h
+val step 11000: mean 1.6130 chat 1.5809 cosmopedia 1.9879 fineweb_edu 2.8929 javascript 1.1978 scratch 0.2280 stories 1.5204 typescript 1.0627 wikipedia 2.4333
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky is a clear blue color because of the way light interacts with water droplets in the Earth's atmosphere. Blue light is scattered by the water molecules and is bent in the direction of the light. This"
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a classic play written by William Shakespeare. It is a play that has been performed for over 200 times, and its themes and characters are timeless. The play'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria use light energy to convert carbon dioxide (CO2) into glucose (CO3) and oxygen (O2). This process'
+  Tell me a short story about a fox. -> 'A fox sat on a log, its eyes gleaming with a sense of curiosity. The fox was a curious and adventurous fox, always on the move, always looking for new adventures. One day'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestOfArray(nums: number[]): number {\n  return nums.reduce((max, num"
+step 11010/19073 loss 1.9940 lr 1.20e-03 grad 0.16 83,564 tok/s eta 14.05h
+step 11020/19073 loss 1.9847 lr 1.20e-03 grad 0.16 119,120 tok/s eta 9.85h
+step 11030/19073 loss 2.1100 lr 1.20e-03 grad 0.15 118,914 tok/s eta 9.85h
+step 11040/19073 loss 2.0617 lr 1.20e-03 grad 0.14 118,939 tok/s eta 9.84h
+step 11050/19073 loss 2.0243 lr 1.20e-03 grad 0.15 118,963 tok/s eta 9.82h
+step 11060/19073 loss 2.1048 lr 1.20e-03 grad 0.15 119,041 tok/s eta 9.80h
+step 11070/19073 loss 1.9767 lr 1.20e-03 grad 0.15 118,986 tok/s eta 9.80h
+step 11080/19073 loss 1.9472 lr 1.20e-03 grad 0.15 118,990 tok/s eta 9.78h
+step 11090/19073 loss 2.0305 lr 1.20e-03 grad 0.16 119,008 tok/s eta 9.77h
+step 11100/19073 loss 1.9943 lr 1.20e-03 grad 0.15 118,983 tok/s eta 9.76h
+step 11110/19073 loss 2.0373 lr 1.20e-03 grad 0.16 119,000 tok/s eta 9.75h
+step 11120/19073 loss 2.0002 lr 1.20e-03 grad 0.15 118,959 tok/s eta 9.74h
+step 11130/19073 loss 2.0708 lr 1.20e-03 grad 0.15 118,981 tok/s eta 9.72h
+step 11140/19073 loss 1.9399 lr 1.20e-03 grad 0.14 118,980 tok/s eta 9.71h
+step 11150/19073 loss 2.0329 lr 1.20e-03 grad 0.16 119,016 tok/s eta 9.70h
+step 11160/19073 loss 1.9578 lr 1.20e-03 grad 0.14 119,018 tok/s eta 9.68h
+step 11170/19073 loss 1.9829 lr 1.20e-03 grad 0.14 119,060 tok/s eta 9.67h
+step 11180/19073 loss 1.9820 lr 1.20e-03 grad 0.14 118,960 tok/s eta 9.66h
+step 11190/19073 loss 2.1089 lr 1.20e-03 grad 0.15 119,073 tok/s eta 9.64h
+step 11200/19073 loss 2.1527 lr 1.20e-03 grad 0.15 119,103 tok/s eta 9.63h
+step 11210/19073 loss 2.0271 lr 1.20e-03 grad 0.15 119,081 tok/s eta 9.62h
+step 11220/19073 loss 2.0378 lr 1.20e-03 grad 0.15 119,110 tok/s eta 9.60h
+step 11230/19073 loss 1.9833 lr 1.20e-03 grad 0.15 119,132 tok/s eta 9.59h
+step 11240/19073 loss 2.0048 lr 1.20e-03 grad 0.16 119,100 tok/s eta 9.58h
+step 11250/19073 loss 2.0491 lr 1.20e-03 grad 0.15 119,102 tok/s eta 9.57h
+step 11260/19073 loss 1.9287 lr 1.20e-03 grad 0.14 119,115 tok/s eta 9.55h
+step 11270/19073 loss 2.0727 lr 1.20e-03 grad 0.15 119,129 tok/s eta 9.54h
+step 11280/19073 loss 2.0472 lr 1.20e-03 grad 0.16 119,156 tok/s eta 9.52h
+step 11290/19073 loss 2.0375 lr 1.20e-03 grad 0.16 119,182 tok/s eta 9.51h
+step 11300/19073 loss 1.9883 lr 1.20e-03 grad 0.14 119,136 tok/s eta 9.50h
+step 11310/19073 loss 2.0652 lr 1.20e-03 grad 0.16 119,152 tok/s eta 9.49h
+step 11320/19073 loss 1.9773 lr 1.20e-03 grad 0.15 119,115 tok/s eta 9.48h
+step 11330/19073 loss 1.9990 lr 1.20e-03 grad 0.15 119,165 tok/s eta 9.46h
+step 11340/19073 loss 1.9182 lr 1.20e-03 grad 0.15 119,172 tok/s eta 9.45h
+step 11350/19073 loss 1.9935 lr 1.20e-03 grad 0.16 119,167 tok/s eta 9.44h
+step 11360/19073 loss 2.0548 lr 1.20e-03 grad 0.15 119,099 tok/s eta 9.43h
+step 11370/19073 loss 1.9755 lr 1.20e-03 grad 0.15 119,066 tok/s eta 9.42h
+step 11380/19073 loss 2.0096 lr 1.20e-03 grad 0.15 119,081 tok/s eta 9.41h
+step 11390/19073 loss 1.9826 lr 1.20e-03 grad 0.15 119,103 tok/s eta 9.39h
+step 11400/19073 loss 2.0089 lr 1.20e-03 grad 0.15 119,084 tok/s eta 9.38h
+step 11410/19073 loss 2.0650 lr 1.20e-03 grad 0.16 119,075 tok/s eta 9.37h
+step 11420/19073 loss 1.9813 lr 1.20e-03 grad 0.15 119,044 tok/s eta 9.36h
+step 11430/19073 loss 1.9884 lr 1.20e-03 grad 0.14 119,019 tok/s eta 9.35h
+step 11440/19073 loss 1.9801 lr 1.20e-03 grad 0.14 118,992 tok/s eta 9.34h
+step 11450/19073 loss 2.0366 lr 1.20e-03 grad 0.14 119,029 tok/s eta 9.33h
+step 11460/19073 loss 1.9468 lr 1.20e-03 grad 0.14 119,028 tok/s eta 9.31h
+step 11470/19073 loss 2.0182 lr 1.20e-03 grad 0.14 118,817 tok/s eta 9.32h
+step 11480/19073 loss 1.9487 lr 1.20e-03 grad 0.14 119,029 tok/s eta 9.29h
+step 11490/19073 loss 2.1128 lr 1.20e-03 grad 0.15 118,969 tok/s eta 9.28h
+step 11500/19073 loss 2.0778 lr 1.20e-03 grad 0.16 119,014 tok/s eta 9.27h
+val step 11500: mean 1.6080 chat 1.5772 cosmopedia 1.9793 fineweb_edu 2.8896 javascript 1.1949 scratch 0.2293 stories 1.5051 typescript 1.0604 wikipedia 2.4284
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a color that is visible to the human eye. It is a color that is caused by the sunlight interacting with molecules in the air. The blue light is a blue color, and'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet was written by William Shakespeare in 1609.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which green plants use sunlight to produce glucose, a simple sugar that serves as the primary energy source for the plant. It is a vital process that sustains life on'
+  Tell me a short story about a fox. -> 'A fox walked through the forest, its eyes scanning the trees and the sky. The fox felt the cool breeze on its fur, and the fox heard the creaking of the old wooden door. It'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that finds the largest number in an array:\n\n```python\ndef largest_number(numbers):\n    return max(numbers, key=lambda x: x["
+step 11510/19073 loss 1.9266 lr 1.20e-03 grad 0.14 83,936 tok/s eta 13.12h
+step 11520/19073 loss 2.0066 lr 1.20e-03 grad 0.16 119,202 tok/s eta 9.23h
+step 11530/19073 loss 2.0583 lr 1.20e-03 grad 0.15 119,136 tok/s eta 9.22h
+step 11540/19073 loss 2.0434 lr 1.20e-03 grad 0.15 119,056 tok/s eta 9.21h
+step 11550/19073 loss 2.0586 lr 1.20e-03 grad 0.14 119,064 tok/s eta 9.20h
+step 11560/19073 loss 2.0191 lr 1.20e-03 grad 0.14 119,054 tok/s eta 9.19h
+step 11570/19073 loss 2.0680 lr 1.20e-03 grad 0.15 119,102 tok/s eta 9.17h
+step 11580/19073 loss 1.9133 lr 1.20e-03 grad 0.15 119,099 tok/s eta 9.16h
+step 11590/19073 loss 2.0700 lr 1.20e-03 grad 0.14 119,077 tok/s eta 9.15h
+step 11600/19073 loss 2.0148 lr 1.20e-03 grad 0.15 119,065 tok/s eta 9.14h
+step 11610/19073 loss 2.1365 lr 1.20e-03 grad 0.16 119,031 tok/s eta 9.13h
+step 11620/19073 loss 1.9507 lr 1.20e-03 grad 0.15 119,073 tok/s eta 9.12h
+step 11630/19073 loss 2.0100 lr 1.20e-03 grad 0.16 119,037 tok/s eta 9.11h
+step 11640/19073 loss 1.9934 lr 1.20e-03 grad 0.15 119,058 tok/s eta 9.09h
+step 11650/19073 loss 1.9504 lr 1.20e-03 grad 0.16 119,101 tok/s eta 9.08h
+step 11660/19073 loss 2.0641 lr 1.20e-03 grad 0.14 119,123 tok/s eta 9.06h
+step 11670/19073 loss 2.0665 lr 1.20e-03 grad 0.14 119,123 tok/s eta 9.05h
+step 11680/19073 loss 2.0250 lr 1.20e-03 grad 0.15 119,062 tok/s eta 9.04h
+step 11690/19073 loss 2.0504 lr 1.20e-03 grad 0.15 119,093 tok/s eta 9.03h
+step 11700/19073 loss 1.9719 lr 1.20e-03 grad 0.14 119,091 tok/s eta 9.02h
+step 11710/19073 loss 2.0149 lr 1.20e-03 grad 0.14 119,098 tok/s eta 9.00h
+step 11720/19073 loss 1.9830 lr 1.20e-03 grad 0.14 119,049 tok/s eta 9.00h
+step 11730/19073 loss 1.9844 lr 1.20e-03 grad 0.15 119,045 tok/s eta 8.98h
+step 11740/19073 loss 1.9971 lr 1.20e-03 grad 0.15 119,114 tok/s eta 8.97h
+step 11750/19073 loss 2.0161 lr 1.20e-03 grad 0.14 119,099 tok/s eta 8.95h
+step 11760/19073 loss 1.9564 lr 1.20e-03 grad 0.16 119,107 tok/s eta 8.94h
+step 11770/19073 loss 1.9991 lr 1.20e-03 grad 0.15 119,068 tok/s eta 8.93h
+step 11780/19073 loss 2.0278 lr 1.20e-03 grad 0.15 118,410 tok/s eta 8.97h
+step 11790/19073 loss 1.9624 lr 1.20e-03 grad 0.15 118,792 tok/s eta 8.93h
+step 11800/19073 loss 1.9576 lr 1.20e-03 grad 0.14 119,022 tok/s eta 8.90h
+step 11810/19073 loss 2.0415 lr 1.20e-03 grad 0.15 118,981 tok/s eta 8.89h
+step 11820/19073 loss 1.9709 lr 1.20e-03 grad 0.14 119,010 tok/s eta 8.88h
+step 11830/19073 loss 1.8518 lr 1.20e-03 grad 0.14 119,048 tok/s eta 8.86h
+step 11840/19073 loss 1.9910 lr 1.20e-03 grad 0.15 119,051 tok/s eta 8.85h
+step 11850/19073 loss 2.0742 lr 1.20e-03 grad 0.16 119,053 tok/s eta 8.84h
+step 11860/19073 loss 1.9747 lr 1.20e-03 grad 0.15 119,047 tok/s eta 8.82h
+step 11870/19073 loss 1.9295 lr 1.20e-03 grad 0.14 119,040 tok/s eta 8.81h
+step 11880/19073 loss 1.9980 lr 1.20e-03 grad 0.15 119,070 tok/s eta 8.80h
+step 11890/19073 loss 2.0745 lr 1.20e-03 grad 0.14 119,050 tok/s eta 8.79h
+step 11900/19073 loss 2.0607 lr 1.20e-03 grad 0.15 119,072 tok/s eta 8.77h
+step 11910/19073 loss 1.9747 lr 1.20e-03 grad 0.14 119,031 tok/s eta 8.76h
+step 11920/19073 loss 1.9780 lr 1.20e-03 grad 0.14 119,011 tok/s eta 8.75h
+step 11930/19073 loss 1.9928 lr 1.20e-03 grad 0.15 118,970 tok/s eta 8.74h
+step 11940/19073 loss 1.9499 lr 1.20e-03 grad 0.14 119,024 tok/s eta 8.73h
+step 11950/19073 loss 1.9668 lr 1.20e-03 grad 0.15 119,043 tok/s eta 8.71h
+step 11960/19073 loss 2.0803 lr 1.20e-03 grad 0.14 119,044 tok/s eta 8.70h
+step 11970/19073 loss 1.9860 lr 1.20e-03 grad 0.15 119,079 tok/s eta 8.69h
+step 11980/19073 loss 1.9913 lr 1.20e-03 grad 0.14 119,052 tok/s eta 8.68h
+step 11990/19073 loss 2.0319 lr 1.20e-03 grad 0.14 119,043 tok/s eta 8.67h
+step 12000/19073 loss 2.0536 lr 1.20e-03 grad 0.14 119,034 tok/s eta 8.65h
+val step 12000: mean 1.6042 chat 1.5699 cosmopedia 1.9739 fineweb_edu 2.8826 javascript 1.1904 scratch 0.2302 stories 1.5043 typescript 1.0562 wikipedia 2.4260
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it reflects sunlight in the form of blue light. Blue light is scattered in various directions, including the sun, and when it reaches our eyes, it is absorbed by the molecules'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet were two of the most popular and beloved plays by Shakespeare. The play is often referred to as "Romeo and Juliet" because of its themes of love,'
+  What is photosynthesis? -> 'Photosynthesis is a vital process in which plants, algae, and some bacteria convert light energy into chemical energy, ultimately leading to the production of glucose, a type of sugar. This process is essential'
+  Tell me a short story about a fox. -> "(chuckles) Ah, a fox is a creature of the forest. It has long ears and a snarl, and its tail is a bit longer than a human's. The fox"
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that returns the largest number in an array:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n\n# Example usage:\n"
+step 12010/19073 loss 1.9902 lr 1.20e-03 grad 0.14 83,731 tok/s eta 12.28h
+step 12020/19073 loss 2.0022 lr 1.20e-03 grad 0.14 119,246 tok/s eta 8.61h
+step 12030/19073 loss 2.0555 lr 1.20e-03 grad 0.14 119,156 tok/s eta 8.61h
+step 12040/19073 loss 2.0307 lr 1.20e-03 grad 0.14 119,110 tok/s eta 8.60h
+step 12050/19073 loss 2.0654 lr 1.20e-03 grad 0.14 119,146 tok/s eta 8.58h
+step 12060/19073 loss 2.0665 lr 1.20e-03 grad 0.14 119,160 tok/s eta 8.57h
+step 12070/19073 loss 2.0494 lr 1.20e-03 grad 0.14 119,157 tok/s eta 8.56h
+step 12080/19073 loss 1.9686 lr 1.20e-03 grad 0.15 119,134 tok/s eta 8.55h
+step 12090/19073 loss 2.0067 lr 1.20e-03 grad 0.15 119,107 tok/s eta 8.54h
+step 12100/19073 loss 1.9791 lr 1.20e-03 grad 0.14 119,009 tok/s eta 8.53h
+step 12110/19073 loss 2.0242 lr 1.20e-03 grad 0.15 119,123 tok/s eta 8.51h
+step 12120/19073 loss 2.0797 lr 1.20e-03 grad 0.15 119,110 tok/s eta 8.50h
+step 12130/19073 loss 1.9527 lr 1.20e-03 grad 0.14 119,088 tok/s eta 8.49h
+step 12140/19073 loss 2.0550 lr 1.20e-03 grad 0.14 119,125 tok/s eta 8.48h
+step 12150/19073 loss 2.0227 lr 1.20e-03 grad 0.15 119,118 tok/s eta 8.46h
+step 12160/19073 loss 2.0321 lr 1.20e-03 grad 0.15 119,151 tok/s eta 8.45h
+step 12170/19073 loss 2.0405 lr 1.20e-03 grad 0.14 119,161 tok/s eta 8.44h
+step 12180/19073 loss 1.9306 lr 1.20e-03 grad 0.14 119,117 tok/s eta 8.43h
+step 12190/19073 loss 1.9821 lr 1.20e-03 grad 0.14 119,082 tok/s eta 8.42h
+step 12200/19073 loss 2.0961 lr 1.20e-03 grad 0.15 119,098 tok/s eta 8.40h
+step 12210/19073 loss 2.0205 lr 1.20e-03 grad 0.15 119,064 tok/s eta 8.39h
+step 12220/19073 loss 2.0509 lr 1.20e-03 grad 0.13 119,034 tok/s eta 8.38h
+step 12230/19073 loss 1.9508 lr 1.20e-03 grad 0.13 119,073 tok/s eta 8.37h
+step 12240/19073 loss 1.9769 lr 1.20e-03 grad 0.14 119,076 tok/s eta 8.36h
+step 12250/19073 loss 1.9438 lr 1.20e-03 grad 0.15 119,090 tok/s eta 8.34h
+step 12260/19073 loss 2.0238 lr 1.20e-03 grad 0.14 119,073 tok/s eta 8.33h
+step 12270/19073 loss 1.9948 lr 1.20e-03 grad 0.14 119,084 tok/s eta 8.32h
+step 12280/19073 loss 2.0349 lr 1.20e-03 grad 0.14 119,045 tok/s eta 8.31h
+step 12290/19073 loss 1.9756 lr 1.20e-03 grad 0.15 119,078 tok/s eta 8.30h
+step 12300/19073 loss 2.0099 lr 1.20e-03 grad 0.14 119,063 tok/s eta 8.28h
+step 12310/19073 loss 2.0712 lr 1.20e-03 grad 0.14 119,065 tok/s eta 8.27h
+step 12320/19073 loss 1.9782 lr 1.20e-03 grad 0.13 119,024 tok/s eta 8.26h
+step 12330/19073 loss 1.9349 lr 1.20e-03 grad 0.15 119,018 tok/s eta 8.25h
+step 12340/19073 loss 1.9800 lr 1.20e-03 grad 0.16 118,988 tok/s eta 8.24h
+step 12350/19073 loss 2.0009 lr 1.20e-03 grad 0.15 119,038 tok/s eta 8.23h
+step 12360/19073 loss 1.9947 lr 1.20e-03 grad 0.15 119,017 tok/s eta 8.21h
+step 12370/19073 loss 2.1298 lr 1.20e-03 grad 0.14 119,007 tok/s eta 8.20h
+step 12380/19073 loss 2.0954 lr 1.20e-03 grad 0.14 119,014 tok/s eta 8.19h
+step 12390/19073 loss 1.9897 lr 1.20e-03 grad 0.14 119,024 tok/s eta 8.18h
+step 12400/19073 loss 2.0418 lr 1.20e-03 grad 0.13 118,519 tok/s eta 8.20h
+step 12410/19073 loss 2.0114 lr 1.20e-03 grad 0.15 119,015 tok/s eta 8.15h
+step 12420/19073 loss 2.0180 lr 1.20e-03 grad 0.15 119,045 tok/s eta 8.14h
+step 12430/19073 loss 1.9951 lr 1.20e-03 grad 0.15 119,033 tok/s eta 8.13h
+step 12440/19073 loss 2.0617 lr 1.20e-03 grad 0.13 119,079 tok/s eta 8.11h
+step 12450/19073 loss 1.9194 lr 1.20e-03 grad 0.14 119,074 tok/s eta 8.10h
+step 12460/19073 loss 2.0019 lr 1.20e-03 grad 0.13 119,080 tok/s eta 8.09h
+step 12470/19073 loss 2.0953 lr 1.20e-03 grad 0.13 119,085 tok/s eta 8.08h
+step 12480/19073 loss 1.9666 lr 1.20e-03 grad 0.13 119,085 tok/s eta 8.06h
+step 12490/19073 loss 2.0751 lr 1.20e-03 grad 0.15 119,094 tok/s eta 8.05h
+step 12500/19073 loss 2.0649 lr 1.20e-03 grad 0.14 119,062 tok/s eta 8.04h
+val step 12500: mean 1.6008 chat 1.5655 cosmopedia 1.9680 fineweb_edu 2.8789 javascript 1.1881 scratch 0.2347 stories 1.4987 typescript 1.0533 wikipedia 2.4196
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a color to be recognized by most humans. It is a color of blue that covers most of the Earth, including the oceans, and is a symbol of peace, stability, and'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet was a well-known play written by William Shakespeare. The play was first performed in 1606 and was a huge success, earning a huge following and becoming one'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants, algae, and some bacteria use light energy from the sun to convert carbon dioxide and water into glucose and oxygen. This process is essential for life on Earth'
+  Tell me a short story about a fox. -> 'A fox sat in a patch of grass, its eyes fixed on the world below. It was a cold winter evening, and the air was thick with the scent of damp earth and the distant tang of'
+  Write a TypeScript function that returns the largest number in an array. -> '```typescript\nfunction largestNumber(arr: number[]): number {\n    let largest = arr[0];\n    for (let i = 1; i < arr.length; i++) {\n        if'
+step 12510/19073 loss 1.9587 lr 1.20e-03 grad 0.14 83,601 tok/s eta 11.43h
+step 12520/19073 loss 2.0509 lr 1.20e-03 grad 0.15 119,225 tok/s eta 8.00h
+step 12530/19073 loss 1.9150 lr 1.20e-03 grad 0.14 119,096 tok/s eta 8.00h
+step 12540/19073 loss 2.0197 lr 1.20e-03 grad 0.14 118,978 tok/s eta 8.00h
+step 12550/19073 loss 2.0955 lr 1.20e-03 grad 0.13 119,020 tok/s eta 7.98h
+step 12560/19073 loss 1.9258 lr 1.20e-03 grad 0.14 119,018 tok/s eta 7.97h
+step 12570/19073 loss 1.9762 lr 1.20e-03 grad 0.13 119,008 tok/s eta 7.96h
+step 12580/19073 loss 1.9844 lr 1.20e-03 grad 0.14 118,963 tok/s eta 7.95h
+step 12590/19073 loss 2.0190 lr 1.20e-03 grad 0.14 118,952 tok/s eta 7.94h
+step 12600/19073 loss 1.9207 lr 1.20e-03 grad 0.13 118,964 tok/s eta 7.92h
+step 12610/19073 loss 1.9342 lr 1.20e-03 grad 0.13 118,996 tok/s eta 7.91h
+step 12620/19073 loss 1.9760 lr 1.20e-03 grad 0.15 118,989 tok/s eta 7.90h
+step 12630/19073 loss 2.0852 lr 1.20e-03 grad 0.14 119,012 tok/s eta 7.88h
+step 12640/19073 loss 2.0180 lr 1.20e-03 grad 0.14 119,010 tok/s eta 7.87h
+step 12650/19073 loss 2.0220 lr 1.20e-03 grad 0.14 119,010 tok/s eta 7.86h
+step 12660/19073 loss 2.0197 lr 1.20e-03 grad 0.15 119,015 tok/s eta 7.85h
+step 12670/19073 loss 2.0591 lr 1.20e-03 grad 0.14 119,017 tok/s eta 7.84h
+step 12680/19073 loss 1.9597 lr 1.20e-03 grad 0.13 119,002 tok/s eta 7.82h
+step 12690/19073 loss 1.9732 lr 1.20e-03 grad 0.14 119,004 tok/s eta 7.81h
+step 12700/19073 loss 1.9150 lr 1.20e-03 grad 0.15 118,854 tok/s eta 7.81h
+step 12710/19073 loss 1.9261 lr 1.20e-03 grad 0.14 119,006 tok/s eta 7.79h
+step 12720/19073 loss 1.9831 lr 1.20e-03 grad 0.15 119,001 tok/s eta 7.77h
+step 12730/19073 loss 2.0661 lr 1.20e-03 grad 0.14 119,008 tok/s eta 7.76h
+step 12740/19073 loss 2.0249 lr 1.20e-03 grad 0.14 118,982 tok/s eta 7.75h
+step 12750/19073 loss 1.9649 lr 1.20e-03 grad 0.14 119,008 tok/s eta 7.74h
+step 12760/19073 loss 2.0112 lr 1.20e-03 grad 0.14 118,991 tok/s eta 7.73h
+step 12770/19073 loss 2.0313 lr 1.20e-03 grad 0.15 118,998 tok/s eta 7.71h
+step 12780/19073 loss 2.0221 lr 1.20e-03 grad 0.14 119,009 tok/s eta 7.70h
+step 12790/19073 loss 2.0514 lr 1.20e-03 grad 0.15 119,004 tok/s eta 7.69h
+step 12800/19073 loss 2.1057 lr 1.20e-03 grad 0.13 118,998 tok/s eta 7.68h
+step 12810/19073 loss 1.9266 lr 1.20e-03 grad 0.13 119,011 tok/s eta 7.66h
+step 12820/19073 loss 1.9446 lr 1.20e-03 grad 0.13 119,011 tok/s eta 7.65h
+step 12830/19073 loss 2.0072 lr 1.20e-03 grad 0.13 119,014 tok/s eta 7.64h
+step 12840/19073 loss 1.9167 lr 1.20e-03 grad 0.13 118,984 tok/s eta 7.63h
+step 12850/19073 loss 2.0155 lr 1.20e-03 grad 0.13 118,973 tok/s eta 7.62h
+step 12860/19073 loss 1.9422 lr 1.20e-03 grad 0.14 118,982 tok/s eta 7.60h
+step 12870/19073 loss 2.0467 lr 1.20e-03 grad 0.14 119,003 tok/s eta 7.59h
+step 12880/19073 loss 2.0018 lr 1.20e-03 grad 0.13 118,988 tok/s eta 7.58h
+step 12890/19073 loss 2.0125 lr 1.20e-03 grad 0.13 118,983 tok/s eta 7.57h
+step 12900/19073 loss 1.9241 lr 1.20e-03 grad 0.14 118,981 tok/s eta 7.56h
+step 12910/19073 loss 1.9811 lr 1.20e-03 grad 0.15 119,022 tok/s eta 7.54h
+step 12920/19073 loss 1.9851 lr 1.20e-03 grad 0.14 119,018 tok/s eta 7.53h
+step 12930/19073 loss 2.0269 lr 1.20e-03 grad 0.14 118,992 tok/s eta 7.52h
+step 12940/19073 loss 1.9895 lr 1.20e-03 grad 0.13 118,974 tok/s eta 7.51h
+step 12950/19073 loss 2.0658 lr 1.20e-03 grad 0.13 118,959 tok/s eta 7.50h
+step 12960/19073 loss 1.9095 lr 1.20e-03 grad 0.13 119,022 tok/s eta 7.48h
+step 12970/19073 loss 2.0565 lr 1.20e-03 grad 0.13 119,018 tok/s eta 7.47h
+step 12980/19073 loss 2.0556 lr 1.20e-03 grad 0.14 119,009 tok/s eta 7.46h
+step 12990/19073 loss 2.0067 lr 1.20e-03 grad 0.14 119,007 tok/s eta 7.44h
+step 13000/19073 loss 1.9165 lr 1.20e-03 grad 0.14 119,020 tok/s eta 7.43h
+val step 13000: mean 1.5989 chat 1.5592 cosmopedia 1.9611 fineweb_edu 2.8763 javascript 1.1856 scratch 0.2402 stories 1.4993 typescript 1.0521 wikipedia 2.4175
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky is blue because it reflects the sun's energy and has a low density."
+  Who wrote Romeo and Juliet? -> "Romeo and Juliet were two of Shakespeare's most famous characters. They both starred in Shakespeare's plays, but they each had their unique roles and personalities.\n\nRomeo was a"
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants convert sunlight into chemical energy through chlorophyll, a green pigment found in the chloroplasts of plants. This process is essential for the survival of most living'
+  Tell me a short story about a fox. -> 'A fox walked a walk and found a warm place to rest.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple JavaScript function that returns the largest number in an array:\n\n```javascript\nfunction largest(arr) {\n    return Math.max(...arr);\n}\n```\n\nThis"
+step 13010/19073 loss 1.9566 lr 1.20e-03 grad 0.14 84,542 tok/s eta 10.44h
+step 13020/19073 loss 1.9642 lr 1.20e-03 grad 0.14 119,131 tok/s eta 7.40h
+step 13030/19073 loss 2.0156 lr 1.20e-03 grad 0.14 119,080 tok/s eta 7.39h
+step 13040/19073 loss 1.9636 lr 1.20e-03 grad 0.13 119,079 tok/s eta 7.38h
+step 13050/19073 loss 1.9635 lr 1.20e-03 grad 0.15 119,082 tok/s eta 7.37h
+step 13060/19073 loss 1.9706 lr 1.20e-03 grad 0.13 119,075 tok/s eta 7.35h
+step 13070/19073 loss 1.9797 lr 1.20e-03 grad 0.14 119,052 tok/s eta 7.34h
+step 13080/19073 loss 1.9530 lr 1.20e-03 grad 0.13 119,043 tok/s eta 7.33h
+step 13090/19073 loss 2.0025 lr 1.20e-03 grad 0.13 119,040 tok/s eta 7.32h
+step 13100/19073 loss 1.9571 lr 1.20e-03 grad 0.14 119,040 tok/s eta 7.31h
+step 13110/19073 loss 1.9997 lr 1.20e-03 grad 0.14 119,032 tok/s eta 7.30h
+step 13120/19073 loss 1.9558 lr 1.20e-03 grad 0.13 119,054 tok/s eta 7.28h
+step 13130/19073 loss 2.0588 lr 1.20e-03 grad 0.14 119,030 tok/s eta 7.27h
+step 13140/19073 loss 1.9524 lr 1.20e-03 grad 0.14 119,032 tok/s eta 7.26h
+step 13150/19073 loss 2.0876 lr 1.20e-03 grad 0.14 118,994 tok/s eta 7.25h
+step 13160/19073 loss 2.0304 lr 1.20e-03 grad 0.14 119,027 tok/s eta 7.23h
+step 13170/19073 loss 1.9901 lr 1.20e-03 grad 0.21 119,047 tok/s eta 7.22h
+step 13180/19073 loss 1.9283 lr 1.20e-03 grad 0.13 119,076 tok/s eta 7.21h
+step 13190/19073 loss 2.0249 lr 1.20e-03 grad 0.14 119,071 tok/s eta 7.20h
+step 13200/19073 loss 1.9174 lr 1.20e-03 grad 0.14 119,055 tok/s eta 7.18h
+step 13210/19073 loss 2.0126 lr 1.20e-03 grad 0.14 119,110 tok/s eta 7.17h
+step 13220/19073 loss 1.9244 lr 1.20e-03 grad 0.13 119,107 tok/s eta 7.16h
+step 13230/19073 loss 1.9969 lr 1.20e-03 grad 0.15 119,100 tok/s eta 7.14h
+step 13240/19073 loss 1.9638 lr 1.20e-03 grad 0.14 119,119 tok/s eta 7.13h
+step 13250/19073 loss 1.9676 lr 1.20e-03 grad 0.14 119,089 tok/s eta 7.12h
+step 13260/19073 loss 1.9189 lr 1.20e-03 grad 0.15 119,106 tok/s eta 7.11h
+step 13270/19073 loss 1.9786 lr 1.20e-03 grad 0.14 119,121 tok/s eta 7.09h
+step 13280/19073 loss 2.0029 lr 1.20e-03 grad 0.13 119,128 tok/s eta 7.08h
+step 13290/19073 loss 2.0597 lr 1.20e-03 grad 0.13 119,093 tok/s eta 7.07h
+step 13300/19073 loss 2.0577 lr 1.20e-03 grad 0.13 119,103 tok/s eta 7.06h
+step 13310/19073 loss 1.9579 lr 1.20e-03 grad 0.14 118,948 tok/s eta 7.06h
+step 13320/19073 loss 2.0172 lr 1.20e-03 grad 0.16 119,091 tok/s eta 7.04h
+step 13330/19073 loss 2.0754 lr 1.20e-03 grad 0.13 119,065 tok/s eta 7.02h
+step 13340/19073 loss 1.8787 lr 1.20e-03 grad 0.12 119,090 tok/s eta 7.01h
+step 13350/19073 loss 2.0105 lr 1.20e-03 grad 0.14 119,056 tok/s eta 7.00h
+step 13360/19073 loss 2.0231 lr 1.20e-03 grad 0.13 119,077 tok/s eta 6.99h
+step 13370/19073 loss 2.0124 lr 1.20e-03 grad 0.16 119,055 tok/s eta 6.98h
+step 13380/19073 loss 2.0073 lr 1.20e-03 grad 0.14 119,006 tok/s eta 6.97h
+step 13390/19073 loss 1.9880 lr 1.20e-03 grad 0.14 118,995 tok/s eta 6.96h
+step 13400/19073 loss 1.9974 lr 1.20e-03 grad 0.13 119,002 tok/s eta 6.94h
+step 13410/19073 loss 2.0555 lr 1.20e-03 grad 0.13 118,983 tok/s eta 6.93h
+step 13420/19073 loss 2.0337 lr 1.20e-03 grad 0.14 118,990 tok/s eta 6.92h
+step 13430/19073 loss 1.9593 lr 1.20e-03 grad 0.14 118,983 tok/s eta 6.91h
+step 13440/19073 loss 1.8802 lr 1.20e-03 grad 0.14 119,010 tok/s eta 6.89h
+step 13450/19073 loss 1.9866 lr 1.20e-03 grad 0.14 119,033 tok/s eta 6.88h
+step 13460/19073 loss 2.0456 lr 1.20e-03 grad 0.13 119,013 tok/s eta 6.87h
+step 13470/19073 loss 1.9826 lr 1.20e-03 grad 0.14 119,031 tok/s eta 6.86h
+step 13480/19073 loss 2.0444 lr 1.20e-03 grad 0.16 119,051 tok/s eta 6.84h
+step 13490/19073 loss 2.0465 lr 1.20e-03 grad 0.14 119,019 tok/s eta 6.83h
+step 13500/19073 loss 2.0473 lr 1.20e-03 grad 0.14 119,017 tok/s eta 6.82h
+val step 13500: mean 1.5947 chat 1.5549 cosmopedia 1.9560 fineweb_edu 2.8698 javascript 1.1850 scratch 0.2339 stories 1.4954 typescript 1.0495 wikipedia 2.4130
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is a color associated with the Earth's atmosphere. It is made up of a mixture of gases such as oxygen, nitrogen, and hydrogen. The blue color is caused by the presence of oxygen"
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a classic tale of love, heartbreak, and personal growth. The story begins with Romeo and Juliet, two young men who are torn between their families and'
+  What is photosynthesis? -> "Photosynthesis is the process by which plants convert light energy into chemical energy. It is a vital part of the Earth's ecosystem, as it provides the primary source of energy for nearly all living organisms."
+  Tell me a short story about a fox. -> 'A fox sat in a quill, its fur a rich, dark brown. The fox was a wise creature, and it had a secret to tell. It said, "If you listen to the'
+  Write a TypeScript function that returns the largest number in an array. -> 'Here is a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {\n    return arr[0] > arr['
+step 13510/19073 loss 2.0819 lr 1.20e-03 grad 0.14 83,069 tok/s eta 9.75h
+step 13520/19073 loss 1.9660 lr 1.20e-03 grad 0.12 119,128 tok/s eta 6.79h
+step 13530/19073 loss 1.9500 lr 1.20e-03 grad 0.13 119,043 tok/s eta 6.78h
+step 13540/19073 loss 1.9905 lr 1.20e-03 grad 0.13 119,028 tok/s eta 6.77h
+step 13550/19073 loss 2.0561 lr 1.20e-03 grad 0.13 118,966 tok/s eta 6.76h
+step 13560/19073 loss 1.9293 lr 1.20e-03 grad 0.14 118,992 tok/s eta 6.75h
+step 13570/19073 loss 2.0219 lr 1.20e-03 grad 0.14 119,017 tok/s eta 6.73h
+step 13580/19073 loss 2.0226 lr 1.20e-03 grad 0.13 119,007 tok/s eta 6.72h
+step 13590/19073 loss 1.9615 lr 1.20e-03 grad 0.14 119,014 tok/s eta 6.71h
+step 13600/19073 loss 1.8927 lr 1.20e-03 grad 0.13 119,022 tok/s eta 6.70h
+step 13610/19073 loss 1.9930 lr 1.20e-03 grad 0.12 119,008 tok/s eta 6.69h
+step 13620/19073 loss 1.9758 lr 1.20e-03 grad 0.13 118,842 tok/s eta 6.68h
+step 13630/19073 loss 1.9967 lr 1.20e-03 grad 0.14 119,026 tok/s eta 6.66h
+step 13640/19073 loss 1.9268 lr 1.20e-03 grad 0.14 119,007 tok/s eta 6.65h
+step 13650/19073 loss 1.9424 lr 1.20e-03 grad 0.13 119,025 tok/s eta 6.64h
+step 13660/19073 loss 2.0469 lr 1.20e-03 grad 0.13 119,017 tok/s eta 6.62h
+step 13670/19073 loss 1.9395 lr 1.20e-03 grad 0.12 119,018 tok/s eta 6.61h
+step 13680/19073 loss 2.0335 lr 1.20e-03 grad 0.14 119,051 tok/s eta 6.60h
+step 13690/19073 loss 1.9885 lr 1.20e-03 grad 0.14 119,081 tok/s eta 6.58h
+step 13700/19073 loss 1.9765 lr 1.20e-03 grad 0.13 119,115 tok/s eta 6.57h
+step 13710/19073 loss 1.9919 lr 1.20e-03 grad 0.14 119,117 tok/s eta 6.56h
+step 13720/19073 loss 2.0009 lr 1.20e-03 grad 0.15 119,083 tok/s eta 6.55h
+step 13730/19073 loss 1.9751 lr 1.20e-03 grad 0.15 119,064 tok/s eta 6.54h
+step 13740/19073 loss 1.8884 lr 1.20e-03 grad 0.13 119,090 tok/s eta 6.52h
+step 13750/19073 loss 2.0186 lr 1.20e-03 grad 0.14 119,092 tok/s eta 6.51h
+step 13760/19073 loss 1.9729 lr 1.20e-03 grad 0.13 119,061 tok/s eta 6.50h
+step 13770/19073 loss 2.0484 lr 1.20e-03 grad 0.14 119,062 tok/s eta 6.49h
+step 13780/19073 loss 1.9480 lr 1.20e-03 grad 0.13 119,073 tok/s eta 6.47h
+step 13790/19073 loss 1.9493 lr 1.20e-03 grad 0.15 119,062 tok/s eta 6.46h
+step 13800/19073 loss 1.8775 lr 1.20e-03 grad 0.14 119,068 tok/s eta 6.45h
+step 13810/19073 loss 2.0058 lr 1.20e-03 grad 0.14 119,070 tok/s eta 6.44h
+step 13820/19073 loss 2.0821 lr 1.20e-03 grad 0.14 119,071 tok/s eta 6.42h
+step 13830/19073 loss 2.0189 lr 1.20e-03 grad 0.14 119,066 tok/s eta 6.41h
+step 13840/19073 loss 1.9582 lr 1.20e-03 grad 0.14 119,068 tok/s eta 6.40h
+step 13850/19073 loss 1.9028 lr 1.20e-03 grad 0.14 119,093 tok/s eta 6.39h
+step 13860/19073 loss 2.0286 lr 1.20e-03 grad 0.13 119,067 tok/s eta 6.38h
+step 13870/19073 loss 2.0197 lr 1.20e-03 grad 0.14 119,070 tok/s eta 6.36h
+step 13880/19073 loss 2.1372 lr 1.20e-03 grad 0.14 119,077 tok/s eta 6.35h
+step 13890/19073 loss 2.0105 lr 1.20e-03 grad 0.14 119,093 tok/s eta 6.34h
+step 13900/19073 loss 2.0388 lr 1.20e-03 grad 0.14 119,045 tok/s eta 6.33h
+step 13910/19073 loss 1.9692 lr 1.20e-03 grad 0.13 119,040 tok/s eta 6.32h
+step 13920/19073 loss 1.9399 lr 1.20e-03 grad 0.14 118,823 tok/s eta 6.32h
+step 13930/19073 loss 1.9079 lr 1.20e-03 grad 0.14 119,049 tok/s eta 6.29h
+step 13940/19073 loss 2.1017 lr 1.20e-03 grad 0.14 119,035 tok/s eta 6.28h
+step 13950/19073 loss 2.0461 lr 1.20e-03 grad 0.13 119,055 tok/s eta 6.27h
+step 13960/19073 loss 1.9647 lr 1.20e-03 grad 0.13 119,026 tok/s eta 6.26h
+step 13970/19073 loss 1.9705 lr 1.20e-03 grad 0.13 119,067 tok/s eta 6.24h
+step 13980/19073 loss 1.9914 lr 1.20e-03 grad 0.13 119,055 tok/s eta 6.23h
+step 13990/19073 loss 1.9974 lr 1.20e-03 grad 0.13 119,039 tok/s eta 6.22h
+step 14000/19073 loss 2.1259 lr 1.20e-03 grad 0.26 119,018 tok/s eta 6.21h
+val step 14000: mean 1.5924 chat 1.5516 cosmopedia 1.9493 fineweb_edu 2.8650 javascript 1.1822 scratch 0.2270 stories 1.5106 typescript 1.0469 wikipedia 2.4066
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it reflects the light from the sun. The light is blue because it is all the way up to the sky.'
+  Who wrote Romeo and Juliet? -> 'Juliet was a Roman poet and a lover of Rome. She wrote the famous "Juliet" and "Juliet" poems, which are now considered lost works.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants convert light energy into chemical energy, primarily through the use of chlorophyll and other pigments in the leaves and stems of plants. This process involves the absorption of'
+  Tell me a short story about a fox. -> 'A fox sat on a lily pad and waited for a chance to eat a worm. The worm was so small that it was almost invisible. The fox was so happy to see the worm that it'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that returns the largest number in an array:\n\n```python\ndef largest_number(arr):\n    return max(arr)\n```\n\nThis function uses"
+step 14010/19073 loss 1.9992 lr 1.20e-03 grad 0.14 84,007 tok/s eta 8.78h
+step 14020/19073 loss 1.9351 lr 1.20e-03 grad 0.13 119,026 tok/s eta 6.18h
+step 14030/19073 loss 1.9496 lr 1.20e-03 grad 0.13 118,887 tok/s eta 6.18h
+step 14040/19073 loss 1.9929 lr 1.20e-03 grad 0.14 119,037 tok/s eta 6.16h
+step 14050/19073 loss 2.0158 lr 1.20e-03 grad 0.14 119,066 tok/s eta 6.14h
+step 14060/19073 loss 2.1074 lr 1.20e-03 grad 0.13 119,064 tok/s eta 6.13h
+step 14070/19073 loss 1.9642 lr 1.20e-03 grad 0.13 119,084 tok/s eta 6.12h
+step 14080/19073 loss 1.9763 lr 1.20e-03 grad 0.14 119,066 tok/s eta 6.11h
+step 14090/19073 loss 1.9713 lr 1.20e-03 grad 0.13 119,033 tok/s eta 6.10h
+step 14100/19073 loss 1.9354 lr 1.20e-03 grad 0.14 119,009 tok/s eta 6.09h
+step 14110/19073 loss 2.0296 lr 1.20e-03 grad 0.13 119,016 tok/s eta 6.07h
+step 14120/19073 loss 1.9814 lr 1.20e-03 grad 0.14 119,037 tok/s eta 6.06h
+step 14130/19073 loss 1.9776 lr 1.20e-03 grad 0.15 119,021 tok/s eta 6.05h
+step 14140/19073 loss 1.9832 lr 1.20e-03 grad 0.13 119,018 tok/s eta 6.04h
+step 14150/19073 loss 2.0668 lr 1.20e-03 grad 0.13 119,020 tok/s eta 6.02h
+step 14160/19073 loss 1.8737 lr 1.20e-03 grad 0.15 119,041 tok/s eta 6.01h
+step 14170/19073 loss 1.9712 lr 1.20e-03 grad 0.14 119,069 tok/s eta 6.00h
+step 14180/19073 loss 1.9298 lr 1.20e-03 grad 0.13 119,079 tok/s eta 5.98h
+step 14190/19073 loss 1.8413 lr 1.20e-03 grad 0.13 119,080 tok/s eta 5.97h
+step 14200/19073 loss 1.9658 lr 1.20e-03 grad 0.12 119,081 tok/s eta 5.96h
+step 14210/19073 loss 1.9827 lr 1.20e-03 grad 0.14 118,696 tok/s eta 5.97h
+step 14220/19073 loss 1.9592 lr 1.20e-03 grad 0.12 118,989 tok/s eta 5.94h
+step 14230/19073 loss 1.9652 lr 1.20e-03 grad 0.14 118,680 tok/s eta 5.94h
+step 14240/19073 loss 1.9949 lr 1.20e-03 grad 0.14 118,969 tok/s eta 5.92h
+step 14250/19073 loss 2.0654 lr 1.20e-03 grad 0.13 118,987 tok/s eta 5.90h
+step 14260/19073 loss 2.0635 lr 1.20e-03 grad 0.13 118,989 tok/s eta 5.89h
+step 14270/19073 loss 1.9902 lr 1.20e-03 grad 0.13 118,990 tok/s eta 5.88h
+step 14280/19073 loss 2.0047 lr 1.20e-03 grad 0.14 118,994 tok/s eta 5.87h
+step 14290/19073 loss 1.9309 lr 1.20e-03 grad 0.12 119,033 tok/s eta 5.85h
+step 14300/19073 loss 1.9431 lr 1.20e-03 grad 0.13 119,024 tok/s eta 5.84h
+step 14310/19073 loss 1.9931 lr 1.20e-03 grad 0.13 119,002 tok/s eta 5.83h
+step 14320/19073 loss 1.9821 lr 1.20e-03 grad 0.13 118,999 tok/s eta 5.82h
+step 14330/19073 loss 1.9311 lr 1.20e-03 grad 0.13 118,952 tok/s eta 5.81h
+step 14340/19073 loss 1.9760 lr 1.20e-03 grad 0.13 118,968 tok/s eta 5.79h
+step 14350/19073 loss 2.0422 lr 1.20e-03 grad 0.14 118,980 tok/s eta 5.78h
+step 14360/19073 loss 1.8663 lr 1.20e-03 grad 0.12 118,959 tok/s eta 5.77h
+step 14370/19073 loss 1.8917 lr 1.20e-03 grad 0.14 118,988 tok/s eta 5.76h
+step 14380/19073 loss 1.9788 lr 1.20e-03 grad 0.15 118,998 tok/s eta 5.74h
+step 14390/19073 loss 1.9454 lr 1.20e-03 grad 0.14 119,010 tok/s eta 5.73h
+step 14400/19073 loss 1.9849 lr 1.20e-03 grad 0.13 119,006 tok/s eta 5.72h
+step 14410/19073 loss 1.9441 lr 1.20e-03 grad 0.13 119,022 tok/s eta 5.71h
+step 14420/19073 loss 1.9182 lr 1.20e-03 grad 0.13 119,011 tok/s eta 5.69h
+step 14430/19073 loss 1.9913 lr 1.20e-03 grad 0.14 119,048 tok/s eta 5.68h
+step 14440/19073 loss 2.0424 lr 1.20e-03 grad 0.14 119,074 tok/s eta 5.67h
+step 14450/19073 loss 2.1022 lr 1.20e-03 grad 0.13 119,119 tok/s eta 5.65h
+step 14460/19073 loss 1.8924 lr 1.20e-03 grad 0.13 119,076 tok/s eta 5.64h
+step 14470/19073 loss 1.9344 lr 1.20e-03 grad 0.12 119,066 tok/s eta 5.63h
+step 14480/19073 loss 1.8834 lr 1.20e-03 grad 0.14 119,099 tok/s eta 5.62h
+step 14490/19073 loss 1.9507 lr 1.20e-03 grad 0.15 119,102 tok/s eta 5.60h
+step 14500/19073 loss 1.9844 lr 1.20e-03 grad 0.13 119,105 tok/s eta 5.59h
+val step 14500: mean 1.5903 chat 1.5464 cosmopedia 1.9469 fineweb_edu 2.8642 javascript 1.1799 scratch 0.2463 stories 1.4884 typescript 1.0468 wikipedia 2.4033
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is a result of the interaction of light with water vapor in the atmosphere. When sunlight reaches the Earth's atmosphere, it is scattered in all directions, including the blue part of the sky."
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a popular story that has been told for centuries. The story is set in the 16th century, and it is set in the city of Rome, Italy.'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants and other organisms convert light energy into chemical energy. It occurs in the chloroplasts of plants, where the light energy is absorbed by the chlorophyll,'
+  Tell me a short story about a fox. -> 'The sun was shining, and the sky was a bright blue. A fox was walking through the forest, his eyes wide with wonder. Suddenly, he heard a loud noise, and he turned around to'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {\n    return arr.reduce((a, b)"
+step 14510/19073 loss 2.0606 lr 1.20e-03 grad 0.15 83,774 tok/s eta 7.93h
+step 14520/19073 loss 1.9913 lr 1.20e-03 grad 0.13 119,291 tok/s eta 5.56h
+step 14530/19073 loss 1.9940 lr 1.20e-03 grad 0.13 119,085 tok/s eta 5.56h
+step 14540/19073 loss 1.9978 lr 1.20e-03 grad 0.14 119,208 tok/s eta 5.54h
+step 14550/19073 loss 1.9695 lr 1.20e-03 grad 0.14 119,183 tok/s eta 5.53h
+step 14560/19073 loss 1.9872 lr 1.20e-03 grad 0.13 119,084 tok/s eta 5.52h
+step 14570/19073 loss 2.0808 lr 1.20e-03 grad 0.14 119,102 tok/s eta 5.51h
+step 14580/19073 loss 2.0104 lr 1.20e-03 grad 0.14 119,117 tok/s eta 5.49h
+step 14590/19073 loss 1.9603 lr 1.20e-03 grad 0.15 119,108 tok/s eta 5.48h
+step 14600/19073 loss 1.8994 lr 1.20e-03 grad 0.49 119,118 tok/s eta 5.47h
+step 14610/19073 loss 1.9900 lr 1.20e-03 grad 0.14 119,117 tok/s eta 5.46h
+step 14620/19073 loss 1.9181 lr 1.20e-03 grad 0.13 119,147 tok/s eta 5.44h
+step 14630/19073 loss 1.9803 lr 1.20e-03 grad 0.14 119,130 tok/s eta 5.43h
+step 14640/19073 loss 2.0417 lr 1.20e-03 grad 0.13 119,105 tok/s eta 5.42h
+step 14650/19073 loss 1.9697 lr 1.20e-03 grad 0.14 119,091 tok/s eta 5.41h
+step 14660/19073 loss 1.9657 lr 1.20e-03 grad 0.15 119,093 tok/s eta 5.40h
+step 14670/19073 loss 2.0082 lr 1.20e-03 grad 0.14 119,107 tok/s eta 5.38h
+step 14680/19073 loss 2.0173 lr 1.20e-03 grad 0.13 119,085 tok/s eta 5.37h
+step 14690/19073 loss 1.9766 lr 1.20e-03 grad 0.14 119,083 tok/s eta 5.36h
+step 14700/19073 loss 1.9120 lr 1.20e-03 grad 0.13 119,050 tok/s eta 5.35h
+step 14710/19073 loss 1.9188 lr 1.20e-03 grad 0.15 119,066 tok/s eta 5.34h
+step 14720/19073 loss 1.9149 lr 1.20e-03 grad 0.12 119,043 tok/s eta 5.33h
+step 14730/19073 loss 1.9414 lr 1.20e-03 grad 0.13 119,030 tok/s eta 5.31h
+step 14740/19073 loss 2.0763 lr 1.20e-03 grad 0.16 119,041 tok/s eta 5.30h
+step 14750/19073 loss 2.0313 lr 1.20e-03 grad 0.13 119,037 tok/s eta 5.29h
+step 14760/19073 loss 1.9829 lr 1.20e-03 grad 0.13 119,073 tok/s eta 5.28h
+step 14770/19073 loss 1.9534 lr 1.20e-03 grad 0.13 119,029 tok/s eta 5.26h
+step 14780/19073 loss 1.9949 lr 1.20e-03 grad 0.15 119,037 tok/s eta 5.25h
+step 14790/19073 loss 1.9738 lr 1.20e-03 grad 0.13 119,065 tok/s eta 5.24h
+step 14800/19073 loss 1.9753 lr 1.20e-03 grad 0.14 119,076 tok/s eta 5.23h
+step 14810/19073 loss 1.9783 lr 1.20e-03 grad 0.12 119,057 tok/s eta 5.21h
+step 14820/19073 loss 1.9305 lr 1.20e-03 grad 0.12 119,025 tok/s eta 5.20h
+step 14830/19073 loss 1.9903 lr 1.20e-03 grad 0.14 119,035 tok/s eta 5.19h
+step 14840/19073 loss 2.0092 lr 1.20e-03 grad 0.14 118,438 tok/s eta 5.21h
+step 14850/19073 loss 1.9275 lr 1.20e-03 grad 0.13 119,084 tok/s eta 5.16h
+step 14860/19073 loss 2.1022 lr 1.20e-03 grad 0.13 119,077 tok/s eta 5.15h
+step 14870/19073 loss 1.9506 lr 1.20e-03 grad 0.14 119,062 tok/s eta 5.14h
+step 14880/19073 loss 1.9658 lr 1.20e-03 grad 0.14 119,066 tok/s eta 5.13h
+step 14890/19073 loss 1.9735 lr 1.20e-03 grad 0.13 119,095 tok/s eta 5.12h
+step 14900/19073 loss 1.9939 lr 1.20e-03 grad 0.13 119,082 tok/s eta 5.10h
+step 14910/19073 loss 1.9231 lr 1.20e-03 grad 0.13 119,069 tok/s eta 5.09h
+step 14920/19073 loss 1.9227 lr 1.20e-03 grad 0.13 119,042 tok/s eta 5.08h
+step 14930/19073 loss 1.8976 lr 1.20e-03 grad 0.13 119,034 tok/s eta 5.07h
+step 14940/19073 loss 2.0010 lr 1.20e-03 grad 0.14 119,013 tok/s eta 5.06h
+step 14950/19073 loss 2.0257 lr 1.20e-03 grad 0.13 119,028 tok/s eta 5.04h
+step 14960/19073 loss 2.0112 lr 1.20e-03 grad 0.13 119,027 tok/s eta 5.03h
+step 14970/19073 loss 2.0734 lr 1.20e-03 grad 0.14 119,017 tok/s eta 5.02h
+step 14980/19073 loss 2.0323 lr 1.20e-03 grad 0.14 119,048 tok/s eta 5.01h
+step 14990/19073 loss 1.9907 lr 1.20e-03 grad 0.13 119,044 tok/s eta 5.00h
+step 15000/19073 loss 1.9134 lr 1.20e-03 grad 0.14 119,061 tok/s eta 4.98h
+val step 15000: mean 1.5860 chat 1.5475 cosmopedia 1.9415 fineweb_edu 2.8588 javascript 1.1786 scratch 0.2321 stories 1.4855 typescript 1.0430 wikipedia 2.4009
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky blue is a result of a process called Rayleigh scattering, where light interacts with molecules in the Earth's atmosphere. This process occurs when a substance, such as water vapor or ice crystals,"
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet are two of the most well-known and enduring romances in literature. Both were written by William Shakespeare in the late 1600s and early 170'
+  What is photosynthesis? -> 'Photosynthesis is a process by which green plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into glucose and oxygen, which are essential energy sources for the plant. It occurs'
+  Tell me a short story about a fox. -> 'A fox was a chilly day.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in Python that uses a list to find the largest number in an array:\n\n```python\ndef find_largest_number(arr):\n    return max(arr)\n"
+step 15010/19073 loss 1.9791 lr 1.20e-03 grad 0.12 84,051 tok/s eta 7.04h
+step 15020/19073 loss 1.9495 lr 1.20e-03 grad 0.14 119,098 tok/s eta 4.96h
+step 15030/19073 loss 1.9873 lr 1.20e-03 grad 0.13 118,810 tok/s eta 4.96h
+step 15040/19073 loss 1.9731 lr 1.20e-03 grad 0.12 119,042 tok/s eta 4.93h
+step 15050/19073 loss 2.0779 lr 1.20e-03 grad 0.14 119,038 tok/s eta 4.92h
+step 15060/19073 loss 2.0445 lr 1.20e-03 grad 0.14 119,039 tok/s eta 4.91h
+step 15070/19073 loss 1.9081 lr 1.20e-03 grad 0.13 119,085 tok/s eta 4.90h
+step 15080/19073 loss 1.9453 lr 1.20e-03 grad 0.14 119,053 tok/s eta 4.88h
+step 15090/19073 loss 1.9732 lr 1.20e-03 grad 0.14 119,040 tok/s eta 4.87h
+step 15100/19073 loss 1.9352 lr 1.20e-03 grad 0.14 119,054 tok/s eta 4.86h
+step 15110/19073 loss 1.9750 lr 1.20e-03 grad 0.13 119,082 tok/s eta 4.85h
+step 15120/19073 loss 2.0099 lr 1.20e-03 grad 0.14 119,043 tok/s eta 4.84h
+step 15130/19073 loss 2.0403 lr 1.20e-03 grad 0.14 119,008 tok/s eta 4.83h
+step 15140/19073 loss 1.9034 lr 1.20e-03 grad 0.14 118,845 tok/s eta 4.82h
+step 15150/19073 loss 1.9959 lr 1.20e-03 grad 0.13 119,026 tok/s eta 4.80h
+step 15160/19073 loss 1.9712 lr 1.20e-03 grad 0.14 119,037 tok/s eta 4.79h
+step 15170/19073 loss 1.9867 lr 1.20e-03 grad 0.12 119,018 tok/s eta 4.78h
+step 15180/19073 loss 1.9315 lr 1.20e-03 grad 0.13 119,027 tok/s eta 4.76h
+step 15190/19073 loss 1.9444 lr 1.20e-03 grad 0.12 119,013 tok/s eta 4.75h
+step 15200/19073 loss 2.0790 lr 1.20e-03 grad 0.14 119,026 tok/s eta 4.74h
+step 15210/19073 loss 1.8907 lr 1.20e-03 grad 0.12 119,003 tok/s eta 4.73h
+step 15220/19073 loss 2.0347 lr 1.20e-03 grad 0.13 119,000 tok/s eta 4.72h
+step 15230/19073 loss 2.0404 lr 1.20e-03 grad 0.13 118,974 tok/s eta 4.70h
+step 15240/19073 loss 1.9876 lr 1.20e-03 grad 0.12 118,987 tok/s eta 4.69h
+step 15250/19073 loss 1.8942 lr 1.20e-03 grad 0.12 119,001 tok/s eta 4.68h
+step 15260/19073 loss 1.8322 lr 1.20e-03 grad 0.13 118,975 tok/s eta 4.67h decay
+step 15270/19073 loss 1.7969 lr 1.20e-03 grad 0.13 119,022 tok/s eta 4.65h decay
+step 15280/19073 loss 1.8271 lr 1.19e-03 grad 0.32 119,021 tok/s eta 4.64h decay
+step 15290/19073 loss 1.8262 lr 1.19e-03 grad 0.13 119,037 tok/s eta 4.63h decay
+step 15300/19073 loss 1.8061 lr 1.19e-03 grad 0.12 119,040 tok/s eta 4.62h decay
+step 15310/19073 loss 1.8023 lr 1.18e-03 grad 0.12 118,982 tok/s eta 4.61h decay
+step 15320/19073 loss 1.8251 lr 1.18e-03 grad 0.12 119,017 tok/s eta 4.59h decay
+step 15330/19073 loss 1.7824 lr 1.18e-03 grad 0.13 119,036 tok/s eta 4.58h decay
+step 15340/19073 loss 1.6520 lr 1.17e-03 grad 0.11 119,005 tok/s eta 4.57h decay
+step 15350/19073 loss 1.8077 lr 1.17e-03 grad 0.14 119,020 tok/s eta 4.56h decay
+step 15360/19073 loss 1.8580 lr 1.17e-03 grad 0.13 119,001 tok/s eta 4.54h decay
+step 15370/19073 loss 1.8451 lr 1.17e-03 grad 0.12 119,036 tok/s eta 4.53h decay
+step 15380/19073 loss 1.8210 lr 1.16e-03 grad 0.13 119,029 tok/s eta 4.52h decay
+step 15390/19073 loss 1.8476 lr 1.16e-03 grad 0.12 119,018 tok/s eta 4.51h decay
+step 15400/19073 loss 1.7966 lr 1.16e-03 grad 0.13 119,024 tok/s eta 4.49h decay
+step 15410/19073 loss 1.8704 lr 1.15e-03 grad 0.14 118,997 tok/s eta 4.48h decay
+step 15420/19073 loss 1.8802 lr 1.15e-03 grad 0.12 119,029 tok/s eta 4.47h decay
+step 15430/19073 loss 1.7797 lr 1.15e-03 grad 0.13 119,003 tok/s eta 4.46h decay
+step 15440/19073 loss 1.7520 lr 1.14e-03 grad 0.12 118,992 tok/s eta 4.45h decay
+step 15450/19073 loss 1.8305 lr 1.14e-03 grad 0.12 118,397 tok/s eta 4.46h decay
+step 15460/19073 loss 1.7627 lr 1.14e-03 grad 0.12 118,998 tok/s eta 4.42h decay
+step 15470/19073 loss 1.6847 lr 1.13e-03 grad 0.11 118,986 tok/s eta 4.41h decay
+step 15480/19073 loss 1.9001 lr 1.13e-03 grad 0.14 119,005 tok/s eta 4.40h decay
+step 15490/19073 loss 1.8200 lr 1.13e-03 grad 0.13 119,010 tok/s eta 4.38h decay
+step 15500/19073 loss 1.7858 lr 1.12e-03 grad 0.13 119,002 tok/s eta 4.37h decay
+val step 15500: mean 1.5715 chat 1.4929 cosmopedia 1.9269 fineweb_edu 2.8605 javascript 1.1746 scratch 0.2053 stories 1.4786 typescript 1.0384 wikipedia 2.3950
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a beautiful blue color.'
+  Who wrote Romeo and Juliet? -> "I was written and trained from Scratch. That's quite a journey."
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants convert light energy, typically from the sun, into chemical energy in the form of glucose. This process also involves the use of energy from the atmosphere, which'
+  Tell me a short story about a fox. -> 'A fox sat on a lily pad by the river. The sun was shining bright, and the birds were singing. The fox was happy, but he was also hungry. He wanted to find some'
+  Write a TypeScript function that returns the largest number in an array. -> '```typescript\nfunction findLargest(arr: number[]): number {\n    let max = arr[0];\n    for (let i = 1; i < arr.length; i++) {'
+step 15510/19073 loss 1.8431 lr 1.12e-03 grad 0.12 84,738 tok/s eta 6.12h decay
+step 15520/19073 loss 1.8294 lr 1.12e-03 grad 0.12 119,064 tok/s eta 4.35h decay
+step 15530/19073 loss 1.8049 lr 1.11e-03 grad 0.14 118,982 tok/s eta 4.34h decay
+step 15540/19073 loss 1.7692 lr 1.11e-03 grad 0.12 118,941 tok/s eta 4.33h decay
+step 15550/19073 loss 1.7651 lr 1.11e-03 grad 0.12 118,968 tok/s eta 4.31h decay
+step 15560/19073 loss 1.8089 lr 1.11e-03 grad 0.12 118,957 tok/s eta 4.30h decay
+step 15570/19073 loss 1.8367 lr 1.10e-03 grad 0.12 118,952 tok/s eta 4.29h decay
+step 15580/19073 loss 1.8895 lr 1.10e-03 grad 0.12 118,908 tok/s eta 4.28h decay
+step 15590/19073 loss 1.7923 lr 1.10e-03 grad 0.13 118,971 tok/s eta 4.26h decay
+step 15600/19073 loss 1.8703 lr 1.09e-03 grad 0.13 118,971 tok/s eta 4.25h decay
+step 15610/19073 loss 1.7290 lr 1.09e-03 grad 0.11 118,989 tok/s eta 4.24h decay
+step 15620/19073 loss 1.7589 lr 1.09e-03 grad 0.12 118,965 tok/s eta 4.23h decay
+step 15630/19073 loss 1.8192 lr 1.08e-03 grad 0.12 118,950 tok/s eta 4.22h decay
+step 15640/19073 loss 1.8092 lr 1.08e-03 grad 0.12 118,948 tok/s eta 4.20h decay
+step 15650/19073 loss 1.7543 lr 1.08e-03 grad 0.12 118,946 tok/s eta 4.19h decay
+step 15660/19073 loss 1.7828 lr 1.07e-03 grad 0.12 118,956 tok/s eta 4.18h decay
+step 15670/19073 loss 1.8393 lr 1.07e-03 grad 0.12 118,944 tok/s eta 4.17h decay
+step 15680/19073 loss 1.8295 lr 1.07e-03 grad 0.12 118,932 tok/s eta 4.15h decay
+step 15690/19073 loss 1.8753 lr 1.06e-03 grad 0.12 118,952 tok/s eta 4.14h decay
+step 15700/19073 loss 1.7959 lr 1.06e-03 grad 0.12 118,972 tok/s eta 4.13h decay
+step 15710/19073 loss 1.7751 lr 1.06e-03 grad 0.13 118,989 tok/s eta 4.12h decay
+step 15720/19073 loss 1.7585 lr 1.05e-03 grad 0.12 118,962 tok/s eta 4.10h decay
+step 15730/19073 loss 1.8185 lr 1.05e-03 grad 0.11 118,608 tok/s eta 4.10h decay
+step 15740/19073 loss 1.7915 lr 1.05e-03 grad 0.11 118,986 tok/s eta 4.08h decay
+step 15750/19073 loss 1.7907 lr 1.05e-03 grad 0.11 118,633 tok/s eta 4.08h decay
+step 15760/19073 loss 1.8639 lr 1.04e-03 grad 0.12 119,077 tok/s eta 4.05h decay
+step 15770/19073 loss 1.8343 lr 1.04e-03 grad 0.12 119,085 tok/s eta 4.04h decay
+step 15780/19073 loss 1.8387 lr 1.04e-03 grad 0.12 119,037 tok/s eta 4.03h decay
+step 15790/19073 loss 1.8112 lr 1.03e-03 grad 0.12 119,078 tok/s eta 4.02h decay
+step 15800/19073 loss 1.8079 lr 1.03e-03 grad 0.12 119,060 tok/s eta 4.00h decay
+step 15810/19073 loss 1.8022 lr 1.03e-03 grad 0.12 119,076 tok/s eta 3.99h decay
+step 15820/19073 loss 1.7951 lr 1.02e-03 grad 0.12 119,060 tok/s eta 3.98h decay
+step 15830/19073 loss 1.7713 lr 1.02e-03 grad 0.12 119,053 tok/s eta 3.97h decay
+step 15840/19073 loss 1.7933 lr 1.02e-03 grad 0.12 119,056 tok/s eta 3.95h decay
+step 15850/19073 loss 1.7464 lr 1.01e-03 grad 0.12 119,068 tok/s eta 3.94h decay
+step 15860/19073 loss 1.7821 lr 1.01e-03 grad 0.12 119,086 tok/s eta 3.93h decay
+step 15870/19073 loss 1.8857 lr 1.01e-03 grad 0.12 119,047 tok/s eta 3.92h decay
+step 15880/19073 loss 1.8114 lr 1.00e-03 grad 0.12 119,070 tok/s eta 3.91h decay
+step 15890/19073 loss 1.8366 lr 1.00e-03 grad 0.11 119,080 tok/s eta 3.89h decay
+step 15900/19073 loss 1.7840 lr 9.98e-04 grad 0.12 119,085 tok/s eta 3.88h decay
+step 15910/19073 loss 1.8198 lr 9.95e-04 grad 0.12 119,094 tok/s eta 3.87h decay
+step 15920/19073 loss 1.8134 lr 9.92e-04 grad 0.12 119,081 tok/s eta 3.86h decay
+step 15930/19073 loss 1.7613 lr 9.89e-04 grad 0.12 119,063 tok/s eta 3.84h decay
+step 15940/19073 loss 1.8418 lr 9.86e-04 grad 0.11 119,027 tok/s eta 3.83h decay
+step 15950/19073 loss 1.7649 lr 9.83e-04 grad 0.12 119,018 tok/s eta 3.82h decay
+step 15960/19073 loss 1.7479 lr 9.80e-04 grad 0.12 119,063 tok/s eta 3.81h decay
+step 15970/19073 loss 1.7541 lr 9.76e-04 grad 0.12 119,087 tok/s eta 3.79h decay
+step 15980/19073 loss 1.7423 lr 9.73e-04 grad 0.12 119,045 tok/s eta 3.78h decay
+step 15990/19073 loss 1.7160 lr 9.70e-04 grad 0.12 118,991 tok/s eta 3.77h decay
+step 16000/19073 loss 1.7414 lr 9.67e-04 grad 0.12 119,028 tok/s eta 3.76h decay
+val step 16000: mean 1.5583 chat 1.4506 cosmopedia 1.9057 fineweb_edu 2.8495 javascript 1.1648 scratch 0.2310 stories 1.4610 typescript 1.0266 wikipedia 2.3774
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue color is a result of water molecules interacting with a molecule called oxygen.'
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a well-known play written by William Shakespeare. The play is set in ancient Rome, where the two families live together, and the two families are deeply in love'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants, algae, and certain bacteria convert light energy from the sun into chemical energy in the form of glucose. This process is crucial for the survival of most organisms'
+  Tell me a short story about a fox. -> 'A fox sat in a quiet corner, and the sun was just beginning to peek through the clouds. The fox was lost in thought, and the story began. The fox wandered through the woods,'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that uses the built-in `Math.max` function to find the largest number in an array:\n\n```typescript\nfunction largestNumber(numbers: number[]):"
+step 16010/19073 loss 1.7818 lr 9.64e-04 grad 0.12 83,227 tok/s eta 5.36h decay
+step 16020/19073 loss 1.8292 lr 9.61e-04 grad 0.12 119,173 tok/s eta 3.73h decay
+step 16030/19073 loss 1.7975 lr 9.57e-04 grad 0.12 119,113 tok/s eta 3.72h decay
+step 16040/19073 loss 1.9072 lr 9.54e-04 grad 0.12 119,094 tok/s eta 3.71h decay
+step 16050/19073 loss 1.7553 lr 9.51e-04 grad 0.13 119,109 tok/s eta 3.70h decay
+step 16060/19073 loss 1.7406 lr 9.48e-04 grad 0.12 118,921 tok/s eta 3.69h decay
+step 16070/19073 loss 1.7559 lr 9.45e-04 grad 0.12 119,059 tok/s eta 3.67h decay
+step 16080/19073 loss 1.7118 lr 9.42e-04 grad 0.12 119,082 tok/s eta 3.66h decay
+step 16090/19073 loss 1.7770 lr 9.39e-04 grad 0.12 119,093 tok/s eta 3.65h decay
+step 16100/19073 loss 1.8734 lr 9.35e-04 grad 0.11 119,087 tok/s eta 3.64h decay
+step 16110/19073 loss 1.8449 lr 9.32e-04 grad 0.12 119,038 tok/s eta 3.63h decay
+step 16120/19073 loss 1.6980 lr 9.29e-04 grad 0.11 119,056 tok/s eta 3.61h decay
+step 16130/19073 loss 1.7570 lr 9.26e-04 grad 0.12 119,042 tok/s eta 3.60h decay
+step 16140/19073 loss 1.8241 lr 9.23e-04 grad 0.11 119,051 tok/s eta 3.59h decay
+step 16150/19073 loss 1.7751 lr 9.20e-04 grad 0.12 119,055 tok/s eta 3.58h decay
+step 16160/19073 loss 1.7899 lr 9.17e-04 grad 0.11 119,044 tok/s eta 3.56h decay
+step 16170/19073 loss 1.7451 lr 9.13e-04 grad 0.11 119,074 tok/s eta 3.55h decay
+step 16180/19073 loss 1.8278 lr 9.10e-04 grad 0.11 119,120 tok/s eta 3.54h decay
+step 16190/19073 loss 1.8356 lr 9.07e-04 grad 0.12 119,046 tok/s eta 3.53h decay
+step 16200/19073 loss 1.8524 lr 9.04e-04 grad 0.11 119,072 tok/s eta 3.51h decay
+step 16210/19073 loss 1.8360 lr 9.01e-04 grad 0.12 119,070 tok/s eta 3.50h decay
+step 16220/19073 loss 1.7880 lr 8.98e-04 grad 0.11 119,085 tok/s eta 3.49h decay
+step 16230/19073 loss 1.7930 lr 8.95e-04 grad 0.12 119,071 tok/s eta 3.48h decay
+step 16240/19073 loss 1.7057 lr 8.91e-04 grad 0.11 119,069 tok/s eta 3.47h decay
+step 16250/19073 loss 1.8630 lr 8.88e-04 grad 0.11 119,060 tok/s eta 3.45h decay
+step 16260/19073 loss 1.8322 lr 8.85e-04 grad 0.11 119,029 tok/s eta 3.44h decay
+step 16270/19073 loss 1.7739 lr 8.82e-04 grad 0.11 119,055 tok/s eta 3.43h decay
+step 16280/19073 loss 1.7536 lr 8.79e-04 grad 0.11 119,023 tok/s eta 3.42h decay
+step 16290/19073 loss 1.8478 lr 8.76e-04 grad 0.11 119,015 tok/s eta 3.41h decay
+step 16300/19073 loss 1.7730 lr 8.73e-04 grad 0.11 119,006 tok/s eta 3.39h decay
+step 16310/19073 loss 1.7979 lr 8.69e-04 grad 0.12 119,012 tok/s eta 3.38h decay
+step 16320/19073 loss 1.8935 lr 8.66e-04 grad 0.12 119,022 tok/s eta 3.37h decay
+step 16330/19073 loss 1.7028 lr 8.63e-04 grad 0.11 119,014 tok/s eta 3.36h decay
+step 16340/19073 loss 1.8396 lr 8.60e-04 grad 0.12 118,977 tok/s eta 3.35h decay
+step 16350/19073 loss 1.7853 lr 8.57e-04 grad 0.11 119,018 tok/s eta 3.33h decay
+step 16360/19073 loss 1.7881 lr 8.54e-04 grad 0.12 118,965 tok/s eta 3.32h decay
+step 16370/19073 loss 1.7836 lr 8.51e-04 grad 0.11 119,070 tok/s eta 3.31h decay
+step 16380/19073 loss 1.8860 lr 8.47e-04 grad 0.12 119,058 tok/s eta 3.29h decay
+step 16390/19073 loss 1.6726 lr 8.44e-04 grad 0.12 119,056 tok/s eta 3.28h decay
+step 16400/19073 loss 1.7637 lr 8.41e-04 grad 0.11 119,068 tok/s eta 3.27h decay
+step 16410/19073 loss 1.7771 lr 8.38e-04 grad 0.12 119,118 tok/s eta 3.26h decay
+step 16420/19073 loss 1.7960 lr 8.35e-04 grad 0.11 119,106 tok/s eta 3.24h decay
+step 16430/19073 loss 1.7397 lr 8.32e-04 grad 0.12 119,107 tok/s eta 3.23h decay
+step 16440/19073 loss 1.7097 lr 8.29e-04 grad 0.12 119,059 tok/s eta 3.22h decay
+step 16450/19073 loss 1.8006 lr 8.25e-04 grad 0.12 119,074 tok/s eta 3.21h decay
+step 16460/19073 loss 1.8062 lr 8.22e-04 grad 0.12 119,081 tok/s eta 3.20h decay
+step 16470/19073 loss 1.8527 lr 8.19e-04 grad 0.11 119,079 tok/s eta 3.18h decay
+step 16480/19073 loss 1.8740 lr 8.16e-04 grad 0.12 119,093 tok/s eta 3.17h decay
+step 16490/19073 loss 1.8471 lr 8.13e-04 grad 0.11 119,080 tok/s eta 3.16h decay
+step 16500/19073 loss 1.7407 lr 8.10e-04 grad 0.12 119,072 tok/s eta 3.15h decay
+val step 16500: mean 1.5530 chat 1.4232 cosmopedia 1.8817 fineweb_edu 2.8333 javascript 1.1528 scratch 0.3121 stories 1.4452 typescript 1.0148 wikipedia 2.3610
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky blue is a question that has puzzled humans for centuries.'
+  Who wrote Romeo and Juliet? -> 'No.'
+  What is photosynthesis? -> 'Photosynthesis is a process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, also known as glucose. This process occurs in'
+  Tell me a short story about a fox. -> 'A fox sat on a lily pad and watched the birds.'
+  Write a TypeScript function that returns the largest number in an array. -> '```typescript\nfunction largestNumber(arr: number[]): number {\n    return Math.max(...arr);\n}\n\n// Example usage:\nconst numbers = [12, 45,'
+step 16510/19073 loss 1.8706 lr 8.07e-04 grad 0.11 85,665 tok/s eta 4.36h decay
+step 16520/19073 loss 1.7368 lr 8.03e-04 grad 0.11 119,272 tok/s eta 3.12h decay
+step 16530/19073 loss 1.8208 lr 8.00e-04 grad 0.11 119,199 tok/s eta 3.11h decay
+step 16540/19073 loss 1.6893 lr 7.97e-04 grad 0.11 119,205 tok/s eta 3.09h decay
+step 16550/19073 loss 1.7397 lr 7.94e-04 grad 0.11 119,233 tok/s eta 3.08h decay
+step 16560/19073 loss 1.7784 lr 7.91e-04 grad 0.12 119,216 tok/s eta 3.07h decay
+step 16570/19073 loss 1.7497 lr 7.88e-04 grad 0.11 119,210 tok/s eta 3.06h decay
+step 16580/19073 loss 1.7423 lr 7.84e-04 grad 0.11 119,191 tok/s eta 3.05h decay
+step 16590/19073 loss 1.8957 lr 7.81e-04 grad 0.11 119,167 tok/s eta 3.03h decay
+step 16600/19073 loss 1.7539 lr 7.78e-04 grad 0.11 119,208 tok/s eta 3.02h decay
+step 16610/19073 loss 1.7823 lr 7.75e-04 grad 0.12 119,179 tok/s eta 3.01h decay
+step 16620/19073 loss 1.7094 lr 7.72e-04 grad 0.10 119,188 tok/s eta 3.00h decay
+step 16630/19073 loss 1.7923 lr 7.69e-04 grad 0.11 119,170 tok/s eta 2.99h decay
+step 16640/19073 loss 1.7639 lr 7.66e-04 grad 0.12 119,185 tok/s eta 2.97h decay
+step 16650/19073 loss 1.8147 lr 7.62e-04 grad 0.12 119,198 tok/s eta 2.96h decay
+step 16660/19073 loss 1.8102 lr 7.59e-04 grad 0.12 119,041 tok/s eta 2.95h decay
+step 16670/19073 loss 1.7789 lr 7.56e-04 grad 0.12 119,185 tok/s eta 2.94h decay
+step 16680/19073 loss 1.7950 lr 7.53e-04 grad 0.11 119,200 tok/s eta 2.92h decay
+step 16690/19073 loss 1.7050 lr 7.50e-04 grad 0.11 119,184 tok/s eta 2.91h decay
+step 16700/19073 loss 1.7829 lr 7.47e-04 grad 0.11 119,200 tok/s eta 2.90h decay
+step 16710/19073 loss 1.7350 lr 7.44e-04 grad 0.11 119,192 tok/s eta 2.89h decay
+step 16720/19073 loss 1.7230 lr 7.40e-04 grad 0.11 119,196 tok/s eta 2.87h decay
+step 16730/19073 loss 1.7358 lr 7.37e-04 grad 0.11 119,184 tok/s eta 2.86h decay
+step 16740/19073 loss 1.7251 lr 7.34e-04 grad 0.11 119,192 tok/s eta 2.85h decay
+step 16750/19073 loss 1.7707 lr 7.31e-04 grad 0.10 119,220 tok/s eta 2.84h decay
+step 16760/19073 loss 1.7728 lr 7.28e-04 grad 0.11 119,232 tok/s eta 2.83h decay
+step 16770/19073 loss 1.7541 lr 7.25e-04 grad 0.11 119,226 tok/s eta 2.81h decay
+step 16780/19073 loss 1.6930 lr 7.22e-04 grad 0.11 119,206 tok/s eta 2.80h decay
+step 16790/19073 loss 1.7386 lr 7.18e-04 grad 0.12 119,221 tok/s eta 2.79h decay
+step 16800/19073 loss 1.7277 lr 7.15e-04 grad 0.11 119,150 tok/s eta 2.78h decay
+step 16810/19073 loss 1.7434 lr 7.12e-04 grad 0.11 119,249 tok/s eta 2.76h decay
+step 16820/19073 loss 1.6933 lr 7.09e-04 grad 0.11 119,234 tok/s eta 2.75h decay
+step 16830/19073 loss 1.8362 lr 7.06e-04 grad 0.12 119,253 tok/s eta 2.74h decay
+step 16840/19073 loss 1.6798 lr 7.03e-04 grad 0.10 119,251 tok/s eta 2.73h decay
+step 16850/19073 loss 1.7379 lr 7.00e-04 grad 0.11 119,255 tok/s eta 2.71h decay
+step 16860/19073 loss 1.7487 lr 6.96e-04 grad 0.11 119,238 tok/s eta 2.70h decay
+step 16870/19073 loss 1.7072 lr 6.93e-04 grad 0.11 119,227 tok/s eta 2.69h decay
+step 16880/19073 loss 1.7030 lr 6.90e-04 grad 0.12 119,253 tok/s eta 2.68h decay
+step 16890/19073 loss 1.7730 lr 6.87e-04 grad 0.11 119,186 tok/s eta 2.67h decay
+step 16900/19073 loss 1.8366 lr 6.84e-04 grad 0.11 119,246 tok/s eta 2.65h decay
+step 16910/19073 loss 1.7650 lr 6.81e-04 grad 0.11 119,268 tok/s eta 2.64h decay
+step 16920/19073 loss 1.7570 lr 6.78e-04 grad 0.11 119,263 tok/s eta 2.63h decay
+step 16930/19073 loss 1.6752 lr 6.74e-04 grad 0.11 119,265 tok/s eta 2.62h decay
+step 16940/19073 loss 1.7093 lr 6.71e-04 grad 0.11 119,283 tok/s eta 2.60h decay
+step 16950/19073 loss 1.8047 lr 6.68e-04 grad 0.11 119,256 tok/s eta 2.59h decay
+step 16960/19073 loss 1.7728 lr 6.65e-04 grad 0.11 119,247 tok/s eta 2.58h decay
+step 16970/19073 loss 1.8165 lr 6.62e-04 grad 0.11 119,090 tok/s eta 2.57h decay
+step 16980/19073 loss 1.7564 lr 6.59e-04 grad 0.11 119,246 tok/s eta 2.56h decay
+step 16990/19073 loss 1.6873 lr 6.56e-04 grad 0.10 119,238 tok/s eta 2.54h decay
+step 17000/19073 loss 1.7434 lr 6.52e-04 grad 0.11 119,198 tok/s eta 2.53h decay
+val step 17000: mean 1.5381 chat 1.3946 cosmopedia 1.8551 fineweb_edu 2.8135 javascript 1.1413 scratch 0.3289 stories 1.4285 typescript 1.0041 wikipedia 2.3390
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it has a border of puffy clouds.'
+  Who wrote Romeo and Juliet? -> "Romeo and Juliet, the titular heroes of Shakespeare's play, were written by the same author."
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds. This process is crucial for the survival of most'
+  Tell me a short story about a fox. -> 'A fox sat in a quiet tree and watched the birds.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {\n    return Math.max(...arr);\n}"
+step 17010/19073 loss 1.8176 lr 6.49e-04 grad 0.10 85,497 tok/s eta 3.51h decay
+step 17020/19073 loss 1.6815 lr 6.46e-04 grad 0.11 119,303 tok/s eta 2.51h decay
+step 17030/19073 loss 1.8646 lr 6.43e-04 grad 0.11 119,259 tok/s eta 2.49h decay
+step 17040/19073 loss 1.8039 lr 6.40e-04 grad 0.12 119,253 tok/s eta 2.48h decay
+step 17050/19073 loss 1.7691 lr 6.37e-04 grad 0.11 119,246 tok/s eta 2.47h decay
+step 17060/19073 loss 1.7735 lr 6.33e-04 grad 0.11 119,260 tok/s eta 2.46h decay
+step 17070/19073 loss 1.7786 lr 6.30e-04 grad 0.11 119,275 tok/s eta 2.45h decay
+step 17080/19073 loss 1.8423 lr 6.27e-04 grad 0.11 119,285 tok/s eta 2.43h decay
+step 17090/19073 loss 1.7956 lr 6.24e-04 grad 0.11 119,274 tok/s eta 2.42h decay
+step 17100/19073 loss 1.6744 lr 6.21e-04 grad 0.10 119,258 tok/s eta 2.41h decay
+step 17110/19073 loss 1.7585 lr 6.18e-04 grad 0.11 119,279 tok/s eta 2.40h decay
+step 17120/19073 loss 1.7769 lr 6.15e-04 grad 0.11 119,272 tok/s eta 2.38h decay
+step 17130/19073 loss 1.7230 lr 6.11e-04 grad 0.11 119,272 tok/s eta 2.37h decay
+step 17140/19073 loss 1.7306 lr 6.08e-04 grad 0.11 119,252 tok/s eta 2.36h decay
+step 17150/19073 loss 1.7403 lr 6.05e-04 grad 0.11 119,222 tok/s eta 2.35h decay
+step 17160/19073 loss 1.7543 lr 6.02e-04 grad 0.11 119,211 tok/s eta 2.34h decay
+step 17170/19073 loss 1.7186 lr 5.99e-04 grad 0.11 119,166 tok/s eta 2.33h decay
+step 17180/19073 loss 1.7288 lr 5.96e-04 grad 0.10 119,239 tok/s eta 2.31h decay
+step 17190/19073 loss 1.7203 lr 5.93e-04 grad 0.10 119,237 tok/s eta 2.30h decay
+step 17200/19073 loss 1.7209 lr 5.89e-04 grad 0.11 119,167 tok/s eta 2.29h decay
+step 17210/19073 loss 1.7249 lr 5.86e-04 grad 0.11 119,254 tok/s eta 2.28h decay
+step 17220/19073 loss 1.7175 lr 5.83e-04 grad 0.11 119,227 tok/s eta 2.26h decay
+step 17230/19073 loss 1.7673 lr 5.80e-04 grad 0.11 119,232 tok/s eta 2.25h decay
+step 17240/19073 loss 1.7138 lr 5.77e-04 grad 0.11 119,246 tok/s eta 2.24h decay
+step 17250/19073 loss 1.7436 lr 5.74e-04 grad 0.11 118,861 tok/s eta 2.23h decay
+step 17260/19073 loss 1.7664 lr 5.71e-04 grad 0.12 119,304 tok/s eta 2.21h decay
+step 17270/19073 loss 1.6803 lr 5.67e-04 grad 0.10 118,703 tok/s eta 2.21h decay
+step 17280/19073 loss 1.7398 lr 5.64e-04 grad 0.11 119,240 tok/s eta 2.19h decay
+step 17290/19073 loss 1.7463 lr 5.61e-04 grad 0.11 119,257 tok/s eta 2.18h decay
+step 17300/19073 loss 1.7392 lr 5.58e-04 grad 0.11 119,237 tok/s eta 2.17h decay
+step 17310/19073 loss 1.6518 lr 5.55e-04 grad 0.11 119,240 tok/s eta 2.15h decay
+step 17320/19073 loss 1.6865 lr 5.52e-04 grad 0.11 119,261 tok/s eta 2.14h decay
+step 17330/19073 loss 1.8088 lr 5.49e-04 grad 0.11 119,249 tok/s eta 2.13h decay
+step 17340/19073 loss 1.8159 lr 5.45e-04 grad 0.11 119,210 tok/s eta 2.12h decay
+step 17350/19073 loss 1.7275 lr 5.42e-04 grad 0.11 119,242 tok/s eta 2.10h decay
+step 17360/19073 loss 1.7455 lr 5.39e-04 grad 0.11 119,249 tok/s eta 2.09h decay
+step 17370/19073 loss 1.8152 lr 5.36e-04 grad 0.11 119,268 tok/s eta 2.08h decay
+step 17380/19073 loss 1.7680 lr 5.33e-04 grad 0.11 119,271 tok/s eta 2.07h decay
+step 17390/19073 loss 1.7104 lr 5.30e-04 grad 0.11 119,256 tok/s eta 2.06h decay
+step 17400/19073 loss 1.8043 lr 5.27e-04 grad 0.11 119,247 tok/s eta 2.04h decay
+step 17410/19073 loss 1.7385 lr 5.23e-04 grad 0.11 119,193 tok/s eta 2.03h decay
+step 17420/19073 loss 1.7461 lr 5.20e-04 grad 0.11 119,259 tok/s eta 2.02h decay
+step 17430/19073 loss 1.6938 lr 5.17e-04 grad 0.11 119,269 tok/s eta 2.01h decay
+step 17440/19073 loss 1.7969 lr 5.14e-04 grad 0.11 119,260 tok/s eta 1.99h decay
+step 17450/19073 loss 1.7329 lr 5.11e-04 grad 0.11 119,248 tok/s eta 1.98h decay
+step 17460/19073 loss 1.7692 lr 5.08e-04 grad 0.11 119,250 tok/s eta 1.97h decay
+step 17470/19073 loss 1.7568 lr 5.05e-04 grad 0.11 119,282 tok/s eta 1.96h decay
+step 17480/19073 loss 1.8560 lr 5.01e-04 grad 0.11 119,255 tok/s eta 1.95h decay
+step 17490/19073 loss 1.7510 lr 4.98e-04 grad 0.11 119,267 tok/s eta 1.93h decay
+step 17500/19073 loss 1.7425 lr 4.95e-04 grad 0.11 119,269 tok/s eta 1.92h decay
+val step 17500: mean 1.5211 chat 1.3714 cosmopedia 1.8284 fineweb_edu 2.7951 javascript 1.1301 scratch 0.3264 stories 1.4057 typescript 0.9914 wikipedia 2.3201
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue.'
+  Who wrote Romeo and Juliet? -> 'Sir Richard, the most famous writer in all of literature, wrote Romeo and Juliet in 1610.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy. This process involves the absorption of carbon dioxide from the air and water from the'
+  Tell me a short story about a fox. -> 'A fox sat on a wall and watched the birds.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction largestOfArray(arr: number[]): number {\n    return Math.max(...arr);\n"
+step 17510/19073 loss 1.6997 lr 4.92e-04 grad 0.11 84,668 tok/s eta 2.69h decay
+step 17520/19073 loss 1.7890 lr 4.89e-04 grad 0.11 119,330 tok/s eta 1.90h decay
+step 17530/19073 loss 1.7976 lr 4.86e-04 grad 0.11 119,279 tok/s eta 1.88h decay
+step 17540/19073 loss 1.6680 lr 4.83e-04 grad 0.10 119,243 tok/s eta 1.87h decay
+step 17550/19073 loss 1.7738 lr 4.79e-04 grad 0.11 119,256 tok/s eta 1.86h decay
+step 17560/19073 loss 1.6572 lr 4.76e-04 grad 0.11 119,246 tok/s eta 1.85h decay
+step 17570/19073 loss 1.7219 lr 4.73e-04 grad 0.10 119,258 tok/s eta 1.84h decay
+step 17580/19073 loss 1.7561 lr 4.70e-04 grad 0.10 119,077 tok/s eta 1.83h decay
+step 17590/19073 loss 1.7415 lr 4.67e-04 grad 0.10 119,263 tok/s eta 1.81h decay
+step 17600/19073 loss 1.7267 lr 4.64e-04 grad 0.11 119,251 tok/s eta 1.80h decay
+step 17610/19073 loss 1.7832 lr 4.60e-04 grad 0.11 119,209 tok/s eta 1.79h decay
+step 17620/19073 loss 1.7557 lr 4.57e-04 grad 0.10 119,265 tok/s eta 1.77h decay
+step 17630/19073 loss 1.7464 lr 4.54e-04 grad 0.11 119,257 tok/s eta 1.76h decay
+step 17640/19073 loss 1.7039 lr 4.51e-04 grad 0.11 119,255 tok/s eta 1.75h decay
+step 17650/19073 loss 1.6864 lr 4.48e-04 grad 0.11 119,249 tok/s eta 1.74h decay
+step 17660/19073 loss 1.6915 lr 4.45e-04 grad 0.11 119,238 tok/s eta 1.73h decay
+step 17670/19073 loss 1.7541 lr 4.42e-04 grad 0.11 119,247 tok/s eta 1.71h decay
+step 17680/19073 loss 1.6789 lr 4.38e-04 grad 0.11 119,260 tok/s eta 1.70h decay
+step 17690/19073 loss 1.7711 lr 4.35e-04 grad 0.11 119,266 tok/s eta 1.69h decay
+step 17700/19073 loss 1.7645 lr 4.32e-04 grad 0.11 119,265 tok/s eta 1.68h decay
+step 17710/19073 loss 1.7985 lr 4.29e-04 grad 0.11 119,246 tok/s eta 1.66h decay
+step 17720/19073 loss 1.7993 lr 4.26e-04 grad 0.11 119,225 tok/s eta 1.65h decay
+step 17730/19073 loss 1.6642 lr 4.23e-04 grad 0.11 119,235 tok/s eta 1.64h decay
+step 17740/19073 loss 1.6906 lr 4.20e-04 grad 0.10 119,239 tok/s eta 1.63h decay
+step 17750/19073 loss 1.7605 lr 4.16e-04 grad 0.11 119,248 tok/s eta 1.62h decay
+step 17760/19073 loss 1.6553 lr 4.13e-04 grad 0.11 119,226 tok/s eta 1.60h decay
+step 17770/19073 loss 1.6537 lr 4.10e-04 grad 0.11 119,232 tok/s eta 1.59h decay
+step 17780/19073 loss 1.7679 lr 4.07e-04 grad 0.11 119,249 tok/s eta 1.58h decay
+step 17790/19073 loss 1.7137 lr 4.04e-04 grad 0.11 119,304 tok/s eta 1.57h decay
+step 17800/19073 loss 1.7461 lr 4.01e-04 grad 0.10 119,279 tok/s eta 1.55h decay
+step 17810/19073 loss 1.8433 lr 3.98e-04 grad 0.11 119,295 tok/s eta 1.54h decay
+step 17820/19073 loss 1.5994 lr 3.94e-04 grad 0.10 119,308 tok/s eta 1.53h decay
+step 17830/19073 loss 1.7176 lr 3.91e-04 grad 0.10 119,267 tok/s eta 1.52h decay
+step 17840/19073 loss 1.7252 lr 3.88e-04 grad 0.10 119,297 tok/s eta 1.51h decay
+step 17850/19073 loss 1.7593 lr 3.85e-04 grad 0.10 119,283 tok/s eta 1.49h decay
+step 17860/19073 loss 1.6722 lr 3.82e-04 grad 0.10 119,067 tok/s eta 1.48h decay
+step 17870/19073 loss 1.7214 lr 3.79e-04 grad 0.10 119,052 tok/s eta 1.47h decay
+step 17880/19073 loss 1.6265 lr 3.76e-04 grad 0.11 119,091 tok/s eta 1.46h decay
+step 17890/19073 loss 1.7171 lr 3.72e-04 grad 0.10 119,289 tok/s eta 1.44h decay
+step 17900/19073 loss 1.6004 lr 3.69e-04 grad 0.10 119,272 tok/s eta 1.43h decay
+step 17910/19073 loss 1.8079 lr 3.66e-04 grad 0.11 119,283 tok/s eta 1.42h decay
+step 17920/19073 loss 1.7672 lr 3.63e-04 grad 0.11 119,252 tok/s eta 1.41h decay
+step 17930/19073 loss 1.6484 lr 3.60e-04 grad 0.10 119,254 tok/s eta 1.40h decay
+step 17940/19073 loss 1.7828 lr 3.57e-04 grad 0.11 119,176 tok/s eta 1.38h decay
+step 17950/19073 loss 1.7973 lr 3.54e-04 grad 0.11 119,228 tok/s eta 1.37h decay
+step 17960/19073 loss 1.6580 lr 3.50e-04 grad 0.10 119,196 tok/s eta 1.36h decay
+step 17970/19073 loss 1.6876 lr 3.47e-04 grad 0.10 119,231 tok/s eta 1.35h decay
+step 17980/19073 loss 1.7510 lr 3.44e-04 grad 0.10 119,224 tok/s eta 1.34h decay
+step 17990/19073 loss 1.7186 lr 3.41e-04 grad 0.11 119,194 tok/s eta 1.32h decay
+step 18000/19073 loss 1.7446 lr 3.38e-04 grad 0.11 119,207 tok/s eta 1.31h decay
+val step 18000: mean 1.5075 chat 1.3478 cosmopedia 1.8037 fineweb_edu 2.7750 javascript 1.1177 scratch 0.3455 stories 1.3907 typescript 0.9800 wikipedia 2.2993
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky is blue because the light in the Earth's atmosphere is green, and the gas in the air is tiny water molecules."
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a well-known play written by William Shakespeare. They are both famous plays that have been performed and enjoyed by people for centuries.'
+  What is photosynthesis? -> 'Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process occurs in'
+  Tell me a short story about a fox. -> 'A fox curled into a ball and waited.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that uses the built-in `max()` function to find the largest number in an array:\n\n```typescript\nfunction largestNumber(arr: number[]): number {"
+step 18010/19073 loss 1.6602 lr 3.35e-04 grad 0.10 85,030 tok/s eta 1.82h decay
+step 18020/19073 loss 1.6516 lr 3.32e-04 grad 0.10 119,098 tok/s eta 1.29h decay
+step 18030/19073 loss 1.6276 lr 3.28e-04 grad 0.10 119,054 tok/s eta 1.28h decay
+step 18040/19073 loss 1.6498 lr 3.25e-04 grad 0.10 119,011 tok/s eta 1.26h decay
+step 18050/19073 loss 1.6774 lr 3.22e-04 grad 0.10 119,061 tok/s eta 1.25h decay
+step 18060/19073 loss 1.6203 lr 3.19e-04 grad 0.10 119,158 tok/s eta 1.24h decay
+step 18070/19073 loss 1.8273 lr 3.16e-04 grad 0.11 119,170 tok/s eta 1.23h decay
+step 18080/19073 loss 1.7284 lr 3.13e-04 grad 0.11 119,193 tok/s eta 1.21h decay
+step 18090/19073 loss 1.6697 lr 3.10e-04 grad 0.11 119,169 tok/s eta 1.20h decay
+step 18100/19073 loss 1.6620 lr 3.06e-04 grad 0.10 119,177 tok/s eta 1.19h decay
+step 18110/19073 loss 1.7153 lr 3.03e-04 grad 0.10 119,183 tok/s eta 1.18h decay
+step 18120/19073 loss 1.6455 lr 3.00e-04 grad 0.10 119,166 tok/s eta 1.16h decay
+step 18130/19073 loss 1.7082 lr 2.97e-04 grad 0.11 119,157 tok/s eta 1.15h decay
+step 18140/19073 loss 1.7173 lr 2.94e-04 grad 0.10 119,241 tok/s eta 1.14h decay
+step 18150/19073 loss 1.7648 lr 2.91e-04 grad 0.10 119,241 tok/s eta 1.13h decay
+step 18160/19073 loss 1.7094 lr 2.87e-04 grad 0.10 119,209 tok/s eta 1.12h decay
+step 18170/19073 loss 1.8374 lr 2.84e-04 grad 0.11 119,174 tok/s eta 1.10h decay
+step 18180/19073 loss 1.8170 lr 2.81e-04 grad 0.10 119,203 tok/s eta 1.09h decay
+step 18190/19073 loss 1.6651 lr 2.78e-04 grad 0.10 119,032 tok/s eta 1.08h decay
+step 18200/19073 loss 1.7669 lr 2.75e-04 grad 0.10 119,183 tok/s eta 1.07h decay
+step 18210/19073 loss 1.6954 lr 2.72e-04 grad 0.10 119,201 tok/s eta 1.05h decay
+step 18220/19073 loss 1.6816 lr 2.69e-04 grad 0.10 119,149 tok/s eta 1.04h decay
+step 18230/19073 loss 1.7435 lr 2.65e-04 grad 0.10 119,080 tok/s eta 1.03h decay
+step 18240/19073 loss 1.7349 lr 2.62e-04 grad 0.11 119,094 tok/s eta 1.02h decay
+step 18250/19073 loss 1.6099 lr 2.59e-04 grad 0.10 119,099 tok/s eta 1.01h decay
+step 18260/19073 loss 1.7108 lr 2.56e-04 grad 0.10 119,096 tok/s eta 0.99h decay
+step 18270/19073 loss 1.7644 lr 2.53e-04 grad 0.10 119,087 tok/s eta 0.98h decay
+step 18280/19073 loss 1.8448 lr 2.50e-04 grad 0.10 119,049 tok/s eta 0.97h decay
+step 18290/19073 loss 1.7231 lr 2.47e-04 grad 0.10 119,072 tok/s eta 0.96h decay
+step 18300/19073 loss 1.7332 lr 2.43e-04 grad 0.10 119,039 tok/s eta 0.95h decay
+step 18310/19073 loss 1.6986 lr 2.40e-04 grad 0.10 118,995 tok/s eta 0.93h decay
+step 18320/19073 loss 1.7892 lr 2.37e-04 grad 0.10 119,033 tok/s eta 0.92h decay
+step 18330/19073 loss 1.6910 lr 2.34e-04 grad 0.10 119,048 tok/s eta 0.91h decay
+step 18340/19073 loss 1.7161 lr 2.31e-04 grad 0.10 119,038 tok/s eta 0.90h decay
+step 18350/19073 loss 1.7260 lr 2.28e-04 grad 0.10 119,057 tok/s eta 0.88h decay
+step 18360/19073 loss 1.7142 lr 2.25e-04 grad 0.10 119,088 tok/s eta 0.87h decay
+step 18370/19073 loss 1.6383 lr 2.21e-04 grad 0.10 119,070 tok/s eta 0.86h decay
+step 18380/19073 loss 1.7290 lr 2.18e-04 grad 0.10 119,083 tok/s eta 0.85h decay
+step 18390/19073 loss 1.7062 lr 2.15e-04 grad 0.09 119,071 tok/s eta 0.84h decay
+step 18400/19073 loss 1.7345 lr 2.12e-04 grad 0.10 119,061 tok/s eta 0.82h decay
+step 18410/19073 loss 1.5920 lr 2.09e-04 grad 0.10 119,091 tok/s eta 0.81h decay
+step 18420/19073 loss 1.7321 lr 2.06e-04 grad 0.11 119,082 tok/s eta 0.80h decay
+step 18430/19073 loss 1.6905 lr 2.03e-04 grad 0.10 119,116 tok/s eta 0.79h decay
+step 18440/19073 loss 1.6331 lr 1.99e-04 grad 0.10 119,076 tok/s eta 0.77h decay
+step 18450/19073 loss 1.6758 lr 1.96e-04 grad 0.10 119,104 tok/s eta 0.76h decay
+step 18460/19073 loss 1.6158 lr 1.93e-04 grad 0.10 119,102 tok/s eta 0.75h decay
+step 18470/19073 loss 1.7925 lr 1.90e-04 grad 0.11 119,078 tok/s eta 0.74h decay
+step 18480/19073 loss 1.7060 lr 1.87e-04 grad 0.10 119,084 tok/s eta 0.73h decay
+step 18490/19073 loss 1.6964 lr 1.84e-04 grad 0.10 118,960 tok/s eta 0.71h decay
+step 18500/19073 loss 1.7063 lr 1.81e-04 grad 0.10 119,107 tok/s eta 0.70h decay
+val step 18500: mean 1.4925 chat 1.3276 cosmopedia 1.7807 fineweb_edu 2.7569 javascript 1.1075 scratch 0.3470 stories 1.3695 typescript 0.9701 wikipedia 2.2807
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it reflects light back into space.'
+  Who wrote Romeo and Juliet? -> 'The original text is: "As she walked through the streets of her hometown, she saw the people she loved, and she felt the warmth of their smiles on her face."\n\nI would suggest'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of glucose. This process occurs in specialized organelles called chloroplast'
+  Tell me a short story about a fox. -> 'A fox curled into a ball and waited.'
+  Write a TypeScript function that returns the largest number in an array. -> '```typescript\nfunction largestNumber(arr: number[]): number {\n    return Math.max(...arr);\n}\n```\n\nThis function uses the `Math.max` method from the `'
+step 18510/19073 loss 1.6623 lr 1.77e-04 grad 0.10 85,017 tok/s eta 0.96h decay
+step 18520/19073 loss 1.7147 lr 1.74e-04 grad 0.10 119,192 tok/s eta 0.68h decay
+step 18530/19073 loss 1.6945 lr 1.71e-04 grad 0.10 119,229 tok/s eta 0.66h decay
+step 18540/19073 loss 1.7306 lr 1.68e-04 grad 0.10 119,186 tok/s eta 0.65h decay
+step 18550/19073 loss 1.6360 lr 1.65e-04 grad 0.10 119,173 tok/s eta 0.64h decay
+step 18560/19073 loss 1.6322 lr 1.62e-04 grad 0.10 119,142 tok/s eta 0.63h decay
+step 18570/19073 loss 1.6777 lr 1.59e-04 grad 0.11 119,066 tok/s eta 0.62h decay
+step 18580/19073 loss 1.7115 lr 1.55e-04 grad 0.10 119,058 tok/s eta 0.60h decay
+step 18590/19073 loss 1.7117 lr 1.52e-04 grad 0.10 119,079 tok/s eta 0.59h decay
+step 18600/19073 loss 1.6384 lr 1.49e-04 grad 0.10 119,085 tok/s eta 0.58h decay
+step 18610/19073 loss 1.6792 lr 1.46e-04 grad 0.10 119,078 tok/s eta 0.57h decay
+step 18620/19073 loss 1.7054 lr 1.43e-04 grad 0.10 119,016 tok/s eta 0.55h decay
+step 18630/19073 loss 1.6839 lr 1.40e-04 grad 0.10 119,027 tok/s eta 0.54h decay
+step 18640/19073 loss 1.6306 lr 1.37e-04 grad 0.10 119,050 tok/s eta 0.53h decay
+step 18650/19073 loss 1.6991 lr 1.33e-04 grad 0.10 119,020 tok/s eta 0.52h decay
+step 18660/19073 loss 1.6911 lr 1.30e-04 grad 0.10 119,027 tok/s eta 0.51h decay
+step 18670/19073 loss 1.6059 lr 1.27e-04 grad 0.10 119,003 tok/s eta 0.49h decay
+step 18680/19073 loss 1.6692 lr 1.24e-04 grad 0.10 119,009 tok/s eta 0.48h decay
+step 18690/19073 loss 1.6509 lr 1.21e-04 grad 0.10 118,999 tok/s eta 0.47h decay
+step 18700/19073 loss 1.7059 lr 1.18e-04 grad 0.10 118,992 tok/s eta 0.46h decay
+step 18710/19073 loss 1.6549 lr 1.14e-04 grad 0.10 119,003 tok/s eta 0.44h decay
+step 18720/19073 loss 1.6925 lr 1.11e-04 grad 0.10 118,992 tok/s eta 0.43h decay
+step 18730/19073 loss 1.7697 lr 1.08e-04 grad 0.10 119,002 tok/s eta 0.42h decay
+step 18740/19073 loss 1.7044 lr 1.05e-04 grad 0.10 118,982 tok/s eta 0.41h decay
+step 18750/19073 loss 1.5577 lr 1.02e-04 grad 0.09 118,999 tok/s eta 0.40h decay
+step 18760/19073 loss 1.6629 lr 9.88e-05 grad 0.09 118,994 tok/s eta 0.38h decay
+step 18770/19073 loss 1.7846 lr 9.56e-05 grad 0.10 118,987 tok/s eta 0.37h decay
+step 18780/19073 loss 1.6301 lr 9.25e-05 grad 0.10 119,011 tok/s eta 0.36h decay
+step 18790/19073 loss 1.7437 lr 8.93e-05 grad 0.10 119,000 tok/s eta 0.35h decay
+step 18800/19073 loss 1.6894 lr 8.62e-05 grad 0.10 118,891 tok/s eta 0.33h decay
+step 18810/19073 loss 1.7307 lr 8.30e-05 grad 0.10 119,005 tok/s eta 0.32h decay
+step 18820/19073 loss 1.6131 lr 7.99e-05 grad 0.10 119,005 tok/s eta 0.31h decay
+step 18830/19073 loss 1.6868 lr 7.67e-05 grad 0.10 118,974 tok/s eta 0.30h decay
+step 18840/19073 loss 1.7623 lr 7.36e-05 grad 0.10 118,979 tok/s eta 0.29h decay
+step 18850/19073 loss 1.7000 lr 7.05e-05 grad 0.10 118,999 tok/s eta 0.27h decay
+step 18860/19073 loss 1.7843 lr 6.73e-05 grad 0.10 118,994 tok/s eta 0.26h decay
+step 18870/19073 loss 1.7484 lr 6.42e-05 grad 0.10 119,014 tok/s eta 0.25h decay
+step 18880/19073 loss 1.6923 lr 6.10e-05 grad 0.10 119,004 tok/s eta 0.24h decay
+step 18890/19073 loss 1.7104 lr 5.79e-05 grad 0.10 119,023 tok/s eta 0.22h decay
+step 18900/19073 loss 1.7581 lr 5.47e-05 grad 0.10 119,020 tok/s eta 0.21h decay
+step 18910/19073 loss 1.6798 lr 5.16e-05 grad 0.10 119,003 tok/s eta 0.20h decay
+step 18920/19073 loss 1.7067 lr 4.84e-05 grad 0.10 119,002 tok/s eta 0.19h decay
+step 18930/19073 loss 1.7123 lr 4.53e-05 grad 0.10 119,003 tok/s eta 0.18h decay
+step 18940/19073 loss 1.6990 lr 4.21e-05 grad 0.10 118,996 tok/s eta 0.16h decay
+step 18950/19073 loss 1.6652 lr 3.90e-05 grad 0.09 118,988 tok/s eta 0.15h decay
+step 18960/19073 loss 1.7258 lr 3.59e-05 grad 0.62 118,993 tok/s eta 0.14h decay
+step 18970/19073 loss 1.6830 lr 3.27e-05 grad 0.09 119,011 tok/s eta 0.13h decay
+step 18980/19073 loss 1.6717 lr 2.96e-05 grad 0.10 119,024 tok/s eta 0.11h decay
+step 18990/19073 loss 1.6179 lr 2.64e-05 grad 0.10 119,060 tok/s eta 0.10h decay
+step 19000/19073 loss 1.6760 lr 2.33e-05 grad 0.10 119,033 tok/s eta 0.09h decay
+val step 19000: mean 1.4827 chat 1.3136 cosmopedia 1.7637 fineweb_edu 2.7442 javascript 1.0995 scratch 0.3546 stories 1.3570 typescript 0.9626 wikipedia 2.2667
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it reflects light.'
+  Who wrote Romeo and Juliet? -> 'The original text was written in Italian.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process is crucial for'
+  Tell me a short story about a fox. -> 'A fox sat on a lily pad and waited.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction findLargest(arr: number[]): number {\n    return Math.max(...arr);"
+step 19010/19073 loss 1.6999 lr 2.01e-05 grad 0.10 84,546 tok/s eta 0.11h decay
+step 19020/19073 loss 1.6166 lr 1.70e-05 grad 0.10 119,228 tok/s eta 0.06h decay
+step 19030/19073 loss 1.7299 lr 1.38e-05 grad 0.10 119,159 tok/s eta 0.05h decay
+step 19040/19073 loss 1.6279 lr 1.07e-05 grad 0.10 119,078 tok/s eta 0.04h decay
+step 19050/19073 loss 1.6585 lr 7.55e-06 grad 0.09 119,061 tok/s eta 0.03h decay
+step 19060/19073 loss 1.6786 lr 4.40e-06 grad 0.09 119,070 tok/s eta 0.02h decay
+step 19070/19073 loss 1.7079 lr 1.26e-06 grad 0.09 119,089 tok/s eta 0.00h decay
+step 19073/19073 loss 1.6849 lr 3.15e-07 grad 0.09 118,983 tok/s eta 0.00h decay
+val step 19073: mean 1.4824 chat 1.3129 cosmopedia 1.7629 fineweb_edu 2.7435 javascript 1.0991 scratch 0.3568 stories 1.3559 typescript 0.9623 wikipedia 2.2661
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because it reflects light.'
+  Who wrote Romeo and Juliet? -> 'The original text was written in Italian.'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process is crucial for'
+  Tell me a short story about a fox. -> 'A fox sat on a lily pad and waited.'
+  Write a TypeScript function that returns the largest number in an array. -> "Here's a simple function in TypeScript that returns the largest number in an array:\n\n```typescript\nfunction findLargest(arr: number[]): number {\n    return Math.max(...arr);"
+PRETRAIN EXIT 0 Sat Dec  5 02:34:18 UTC 2026

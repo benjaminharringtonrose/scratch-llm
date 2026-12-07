@@ -37,15 +37,17 @@ def load(path: Path) -> list[dict]:
 def main() -> None:
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    entries = {entry["messageId"]: entry for entry in load(FLAGGED)}
+    # Message ids restart in every chat, so a reply is its chat and its id together.
+    entries = {(entry.get("chatId"), entry["messageId"]): entry for entry in load(FLAGGED)}
     added = 0
     for name in sys.argv[1:]:
         for entry in load(Path(name)):
             thread = entry.get("thread") or []
             if not thread or thread[-1].get("role") != "bot":
                 continue
-            added += entry["messageId"] not in entries
-            entries[entry["messageId"]] = entry  # a later export may carry a reason picked afterwards
+            key = (entry.get("chatId"), entry["messageId"])
+            added += key not in entries
+            entries[key] = entry  # a later export may carry a reason picked afterwards
     flagged = sorted(entries.values(), key=lambda entry: entry["at"])
     OUT.mkdir(parents=True, exist_ok=True)
     FLAGGED.write_text("".join(json.dumps(entry, ensure_ascii=False) + "\n" for entry in flagged), encoding="utf-8")

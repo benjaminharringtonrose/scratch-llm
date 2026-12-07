@@ -1,0 +1,22 @@
+1 parts on 4 workers
+claude part 0: 17,125 docs, 4,068,337 train tokens in 9s
+scratch: 5,839 docs, 0.3M train tokens
+code_alpaca: 18,041 docs, 2.7M train tokens
+math: 200,000 docs, 8.7M train tokens
+code: 48,124 docs, 15.8M train tokens
+wikipedia: 1,875,462 docs, 1,508.0M train tokens
+stories: 529,875 docs, 117.2M train tokens
+chat: 459,725 docs, 394.5M train tokens
+cosmopedia: 1,505,156 docs, 1,104.5M train tokens
+typescript: 4,243,062 docs, 2,557.4M train tokens
+fineweb_edu: 4,399,000 docs, 4,630.8M train tokens
+javascript: 4,351,272 docs, 3,136.4M train tokens
+ts_chat: 476 docs, 0.1M train tokens
+magicoder_ts: 4,700 docs, 2.5M train tokens
+story_chat: 22,899 docs, 4.7M train tokens
+ts_practice: 283 docs, 0.1M train tokens
+dialogue: 40,000 docs, 2.5M train tokens
+everyday: 2,258 docs, 0.4M train tokens
+oasst: 4,753 docs, 1.8M train tokens
+wildchat: 95,802 docs, 40.2M train tokens
+claude: 17,125 docs, 4.1M train tokens

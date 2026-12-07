@@ -1,0 +1,127 @@
+{
+ "dtype": "uint16",
+ "vocabSize": 32768,
+ "valEvery": 100,
+ "sources": {
+  "scratch": {
+   "docs": 5839,
+   "train": 283797,
+   "val": 3121,
+   "parts": 1
+  },
+  "code_alpaca": {
+   "docs": 18041,
+   "train": 2652086,
+   "val": 26366,
+   "parts": 1
+  },
+  "math": {
+   "docs": 200000,
+   "train": 8697887,
+   "val": 87344,
+   "parts": 1
+  },
+  "code": {
+   "docs": 48124,
+   "train": 15816238,
+   "val": 163327,
+   "parts": 1
+  },
+  "wikipedia": {
+   "docs": 1875462,
+   "train": 1508001746,
+   "val": 15553675,
+   "parts": 12
+  },
+  "stories": {
+   "docs": 529875,
+   "train": 117226387,
+   "val": 1186341,
+   "parts": 1
+  },
+  "chat": {
+   "docs": 459725,
+   "train": 394485562,
+   "val": 3839581,
+   "parts": 4
+  },
+  "cosmopedia": {
+   "docs": 1505156,
+   "train": 1104507217,
+   "val": 11125446,
+   "parts": 4
+  },
+  "typescript": {
+   "docs": 4243062,
+   "train": 2557362887,
+   "val": 25805049,
+   "parts": 34
+  },
+  "fineweb_edu": {
+   "docs": 4399000,
+   "train": 4630797653,
+   "val": 47181839,
+   "parts": 6
+  },
+  "javascript": {
+   "docs": 4351272,
+   "train": 3136411357,
+   "val": 31910135,
+   "parts": 35
+  },
+  "ts_chat": {
+   "docs": 476,
+   "train": 133901,
+   "val": 1499,
+   "parts": 1
+  },
+  "magicoder_ts": {
+   "docs": 4700,
+   "train": 2459307,
+   "val": 23844,
+   "parts": 1
+  },
+  "story_chat": {
+   "docs": 22899,
+   "train": 4682159,
+   "val": 45878,
+   "parts": 1
+  },
+  "ts_practice": {
+   "docs": 283,
+   "train": 51199,
+   "val": 530,
+   "parts": 1
+  },
+  "dialogue": {
+   "docs": 40000,
+   "train": 2510590,
+   "val": 24967,
+   "parts": 1
+  },
+  "everyday": {
+   "docs": 2258,
+   "train": 362924,
+   "val": 4017,
+   "parts": 1
+  },
+  "oasst": {
+   "docs": 4753,
+   "train": 1782786,
+   "val": 15806,
+   "parts": 1
+  },
+  "wildchat": {
+   "docs": 95802,
+   "train": 40183348,
+   "val": 407414,
+   "parts": 14
+  },
+  "claude": {
+   "docs": 18436,
+   "train": 4332279,
+   "val": 44770,
+   "parts": 1
+  }
+ }
+}

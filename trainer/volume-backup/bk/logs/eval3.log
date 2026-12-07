@@ -1,0 +1,1 @@
+checkpoints/sft-ts3/final.pt: knowledge 73% (73/100), conversation 89% (16/18), dialogue 62% (25/40), math 90% (36/40), code 95% (19/20), typescript 13% (72/545) in 1563s

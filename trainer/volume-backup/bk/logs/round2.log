@@ -1,0 +1,191 @@
+1 parts on 1 workers
+ts_practice part 0: 283 docs, 51,199 train tokens in 0s
+scratch: 5,839 docs, 0.3M train tokens
+code_alpaca: 18,041 docs, 2.7M train tokens
+math: 200,000 docs, 8.7M train tokens
+code: 48,124 docs, 15.8M train tokens
+wikipedia: 1,875,462 docs, 1,508.0M train tokens
+stories: 529,875 docs, 117.2M train tokens
+chat: 459,725 docs, 394.5M train tokens
+cosmopedia: 1,505,156 docs, 1,104.5M train tokens
+typescript: 4,243,062 docs, 2,557.4M train tokens
+fineweb_edu: 4,399,000 docs, 4,630.8M train tokens
+javascript: 4,351,272 docs, 3,136.4M train tokens
+ts_chat: 476 docs, 0.1M train tokens
+magicoder_ts: 4,700 docs, 2.5M train tokens
+story_chat: 22,899 docs, 4.7M train tokens
+ts_practice: 283 docs, 0.1M train tokens
+starting sft-ts2 Sat Dec  5 05:17:31 UTC 2026
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+sft-ts2: from large-ts/final.pt (step 19073), 1144 steps of 64 rows; chat 455,125, math 198,000, code 47,642, code_alpaca 17,860, scratch 5,780, magicoder_ts 4,653, ts_chat 471, story_chat 22,670, ts_practice 280
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+step 10/1144 loss 1.1944 lr 5.00e-05 grad 0.28 37.3s
+step 20/1144 loss 1.1951 lr 9.99e-05 grad 0.32 13.0s
+step 30/1144 loss 1.2908 lr 1.50e-04 grad 0.37 13.0s
+step 40/1144 loss 1.0738 lr 1.50e-04 grad 0.30 13.0s
+step 50/1144 loss 1.3004 lr 1.49e-04 grad 0.32 13.0s
+step 60/1144 loss 1.1190 lr 1.49e-04 grad 0.29 13.0s
+step 70/1144 loss 1.2617 lr 1.49e-04 grad 0.29 13.0s
+step 80/1144 loss 1.2139 lr 1.48e-04 grad 0.29 13.0s
+step 90/1144 loss 1.2630 lr 1.48e-04 grad 0.29 13.0s
+step 100/1144 loss 1.1500 lr 1.47e-04 grad 0.28 13.0s
+step 110/1144 loss 1.2413 lr 1.47e-04 grad 0.29 13.1s
+step 120/1144 loss 1.0764 lr 1.46e-04 grad 0.27 13.1s
+step 130/1144 loss 1.1295 lr 1.45e-04 grad 0.26 13.1s
+step 140/1144 loss 1.1247 lr 1.45e-04 grad 0.24 13.1s
+step 150/1144 loss 1.2425 lr 1.44e-04 grad 0.29 13.1s
+step 160/1144 loss 1.2058 lr 1.43e-04 grad 0.27 13.1s
+step 170/1144 loss 1.2022 lr 1.42e-04 grad 0.26 13.1s
+step 180/1144 loss 1.2051 lr 1.41e-04 grad 0.26 13.1s
+step 190/1144 loss 1.1195 lr 1.40e-04 grad 0.25 13.1s
+step 200/1144 loss 1.1684 lr 1.39e-04 grad 0.29 13.1s
+val step 200: 1.0765
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky is blue because of a process called Rayleigh scattering. When sunlight reaches Earth, it is scattered in all directions. Blue light has a shorter wavelength, which is scattered more easily than other colors. This is why we see the sky as blue.'
+  Who wrote Romeo and Juliet? -> 'The original text provided does not contain any information about the person who wrote Romeo and Juliet. However, I can provide some general information about the play.\n\nThe play is set in the 16th century and is set in the Italian city of Rome, Italy. It is a tragic'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of glucose. This process occurs in plants, algae, and some bacteria, using the energy from the sun as a source of energy.\n\nThe process begins with'
+  Tell me a short story about a fox. -> 'Once upon a time, there was a fox. The fox was very hungry. He wanted to find some food. He walked and walked until he found a big, juicy apple. The fox was very happy.\nThe fox wanted to eat the apple, but it was too high up. He tried'
+  Write a TypeScript function that returns the largest number in an array. -> 'Use `reduce` with a `key` function that returns the largest number from the array.\n\n```typescript\nfunction largestOfThree(numbers: number[]): number {\n  return numbers.reduce((largest, current) => current > largest ? current : largest, numbers[0]);\n}'
+step 210/1144 loss 1.1733 lr 1.38e-04 grad 0.26 30.7s
+step 220/1144 loss 1.0806 lr 1.37e-04 grad 0.24 13.1s
+step 230/1144 loss 1.2869 lr 1.36e-04 grad 0.28 13.1s
+step 240/1144 loss 1.2328 lr 1.34e-04 grad 0.27 13.1s
+step 250/1144 loss 1.2167 lr 1.33e-04 grad 0.26 13.1s
+step 260/1144 loss 1.2239 lr 1.32e-04 grad 0.25 13.1s
+step 270/1144 loss 1.2317 lr 1.30e-04 grad 0.26 13.1s
+step 280/1144 loss 1.2672 lr 1.29e-04 grad 0.25 13.1s
+step 290/1144 loss 1.0808 lr 1.27e-04 grad 0.24 13.1s
+step 300/1144 loss 1.2237 lr 1.26e-04 grad 0.28 13.1s
+step 310/1144 loss 1.1819 lr 1.24e-04 grad 0.25 13.1s
+step 320/1144 loss 1.0927 lr 1.23e-04 grad 0.24 13.1s
+step 330/1144 loss 1.2410 lr 1.21e-04 grad 0.24 13.1s
+step 340/1144 loss 1.1957 lr 1.20e-04 grad 0.25 13.1s
+step 350/1144 loss 1.2574 lr 1.18e-04 grad 0.26 13.1s
+step 360/1144 loss 1.1715 lr 1.16e-04 grad 0.23 13.1s
+step 370/1144 loss 1.0789 lr 1.15e-04 grad 0.25 13.1s
+step 380/1144 loss 1.2336 lr 1.13e-04 grad 0.24 13.1s
+step 390/1144 loss 1.2330 lr 1.11e-04 grad 0.24 13.1s
+step 400/1144 loss 1.2184 lr 1.09e-04 grad 0.26 13.1s
+val step 400: 1.0675
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> 'The sky appears blue because of a process called Rayleigh scattering. When the sun is high in the sky, it scatters the shorter wavelengths of light, such as blue and violet, more than the longer wavelengths, like red and orange. This is because the shorter wavelengths, such as'
+  Who wrote Romeo and Juliet? -> "The writing of Romeo and Juliet is a timeless classic that has captivated audiences for centuries. The story is attributed to William Shakespeare, although the play's author, William Shakespeare, is often credited with its composition. The play's plot revolves around the titular characters, Romeo and Jul"
+  What is photosynthesis? -> 'Photosynthesis is a vital process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of glucose. This process occurs in specialized organelles called chloroplasts, which contain the green pigment chlorophyll.\n\nChlorophyll absorbs sunlight,'
+  Tell me a short story about a fox. -> 'Once upon a time, there was a fox named Fluffy. Fluffy was very intelligent and loved to play with his friends. One day, Fluffy and his friends were playing hide and seek. Fluffy was hiding behind a big tree when he heard a loud noise. He peeked out from behind the tree and'
+  Write a TypeScript function that returns the largest number in an array. -> '```typescript\nfunction largestOf(numbers: number[]): number {\n  return Math.max(...numbers);\n}\n```\n\n`Math.max` takes an array of numbers and returns the largest one. `...` is a common shorthand to unpack the array into separate arguments.'
+step 410/1144 loss 1.2507 lr 1.07e-04 grad 0.24 20.1s
+step 420/1144 loss 1.1796 lr 1.05e-04 grad 0.25 13.1s
+step 430/1144 loss 1.1630 lr 1.04e-04 grad 0.24 13.1s
+step 440/1144 loss 1.2098 lr 1.02e-04 grad 0.24 13.1s
+step 450/1144 loss 1.0878 lr 9.97e-05 grad 0.23 13.1s
+step 460/1144 loss 1.1319 lr 9.77e-05 grad 0.24 13.1s
+step 470/1144 loss 1.2468 lr 9.57e-05 grad 0.25 13.1s
+step 480/1144 loss 1.2789 lr 9.37e-05 grad 0.24 13.1s
+step 490/1144 loss 1.2553 lr 9.17e-05 grad 0.24 13.1s
+step 500/1144 loss 1.2307 lr 8.97e-05 grad 0.25 13.1s
+step 510/1144 loss 1.2359 lr 8.77e-05 grad 0.23 13.1s
+step 520/1144 loss 1.1554 lr 8.57e-05 grad 0.23 13.1s
+step 530/1144 loss 1.1100 lr 8.36e-05 grad 0.23 13.1s
+step 540/1144 loss 1.1719 lr 8.16e-05 grad 0.24 13.1s
+step 550/1144 loss 1.1218 lr 7.95e-05 grad 0.24 13.1s
+step 560/1144 loss 1.1769 lr 7.75e-05 grad 0.24 13.1s
+step 570/1144 loss 1.1096 lr 7.54e-05 grad 0.23 13.1s
+step 580/1144 loss 1.1713 lr 7.34e-05 grad 0.23 13.1s
+step 590/1144 loss 1.0923 lr 7.13e-05 grad 0.23 13.1s
+step 600/1144 loss 1.2513 lr 6.92e-05 grad 0.23 13.1s
+val step 600: 1.0556
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky appears blue because of a process called scattering. When sunlight enters the Earth's atmosphere, it is scattered in all directions. This scattered light is what we see as the blues and purples of the sky. The tiny molecules in the air scatter the shorter wavelengths of light, such as blue and v"
+  Who wrote Romeo and Juliet? -> 'The story of Romeo and Juliet is a timeless classic that has captivated audiences for centuries. The play was written by William Shakespeare in 1613, and it has been performed numerous times, with some of the most iconic performances being the ones that have been performed in theaters and the'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of glucose. This process occurs in specialized organelles called chloroplasts, which contain the pigment chlorophyll. The process involves the absorption of carbon dioxide from the atmosphere'
+  Tell me a short story about a fox. -> 'Once upon a time, there was a fox. He was very happy. He liked to play in the forest. One day, he saw a big tree. He wanted to climb the tree.\nThe fox was very careful. He did not want to fall. He climbed the tree very carefully.'
+  Write a TypeScript function that returns the largest number in an array. -> 'Use `reduce`, starting the total at `0`:\n\n```typescript\nfunction largestOfArray(numbers: number[]): number {\n  return numbers.reduce((max, n) => Math.max(max, n), 0);\n}\n```\n\nThe `0` at the'
+step 610/1144 loss 1.3025 lr 6.72e-05 grad 0.22 20.1s
+step 620/1144 loss 1.1872 lr 6.51e-05 grad 0.22 13.1s
+step 630/1144 loss 1.1773 lr 6.31e-05 grad 0.23 13.1s
+step 640/1144 loss 1.2177 lr 6.11e-05 grad 0.23 13.1s
+step 650/1144 loss 1.2250 lr 5.91e-05 grad 0.22 13.1s
+step 660/1144 loss 1.1231 lr 5.71e-05 grad 0.22 13.1s
+step 670/1144 loss 1.1989 lr 5.51e-05 grad 0.22 13.1s
+step 680/1144 loss 1.1421 lr 5.31e-05 grad 0.23 13.1s
+step 690/1144 loss 1.2464 lr 5.11e-05 grad 0.24 13.1s
+step 700/1144 loss 1.1526 lr 4.92e-05 grad 0.23 13.1s
+step 710/1144 loss 1.1915 lr 4.73e-05 grad 0.23 13.1s
+step 720/1144 loss 1.2177 lr 4.54e-05 grad 0.23 13.1s
+step 730/1144 loss 1.0411 lr 4.35e-05 grad 0.21 13.1s
+step 740/1144 loss 1.2201 lr 4.16e-05 grad 0.23 13.1s
+step 750/1144 loss 1.1640 lr 3.98e-05 grad 0.21 13.1s
+step 760/1144 loss 0.9939 lr 3.80e-05 grad 0.21 13.1s
+step 770/1144 loss 1.1341 lr 3.62e-05 grad 0.22 13.1s
+step 780/1144 loss 1.2376 lr 3.45e-05 grad 0.22 13.1s
+step 790/1144 loss 1.1367 lr 3.27e-05 grad 0.21 13.1s
+step 800/1144 loss 1.1349 lr 3.10e-05 grad 0.21 13.1s
+val step 800: 1.0443
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky appears blue because of a process called Rayleigh scattering. When sunlight enters the Earth's atmosphere, it is scattered in all directions, including the way it travels. Blue light has shorter wavelengths, which are scattered more easily than other colors, such as red or orange.\n\nIn the atmosphere"
+  Who wrote Romeo and Juliet? -> 'Romeo and Juliet is a well-known play written by William Shakespeare. They are both famous tragedies that have been performed and studied for centuries. The play is set in ancient Rome during the time of the Roman Republic, and it tells the story of two young lovers, Romeo and'
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process occurs in specialized organelles called chloroplasts, which contain the pigment chlorophyll.\n\nChlorophyll is'
+  Tell me a short story about a fox. -> 'Once upon a time, there was a fox. He was very happy and loved to play. One day, he saw a big, red ball. He wanted to play with it, but it was too big for him. He tried to push it, but it was too heavy.\nThe fox'
+  Write a TypeScript function that returns the largest number in an array. -> 'Use `Math.max` with the spread operator:\n\n```typescript\nfunction largestOfThree(numbers: number[]): number {\n  return Math.max(...numbers);\n}\n```\n\nThe `Math.max` returns the largest of the numbers in the array. If the array'
+step 810/1144 loss 1.1536 lr 2.94e-05 grad 0.21 20.1s
+step 820/1144 loss 1.1652 lr 2.78e-05 grad 0.22 13.1s
+step 830/1144 loss 1.0754 lr 2.62e-05 grad 0.21 13.1s
+step 840/1144 loss 1.1671 lr 2.47e-05 grad 0.21 13.1s
+step 850/1144 loss 1.0944 lr 2.31e-05 grad 0.19 13.1s
+step 860/1144 loss 1.0937 lr 2.17e-05 grad 0.20 13.1s
+step 870/1144 loss 1.1332 lr 2.02e-05 grad 0.21 13.1s
+step 880/1144 loss 1.1377 lr 1.89e-05 grad 0.21 13.1s
+step 890/1144 loss 1.2617 lr 1.75e-05 grad 0.22 13.1s
+step 900/1144 loss 1.1223 lr 1.62e-05 grad 0.21 13.1s
+step 910/1144 loss 1.1272 lr 1.50e-05 grad 0.20 13.1s
+step 920/1144 loss 1.2613 lr 1.37e-05 grad 0.20 13.1s
+step 930/1144 loss 1.1381 lr 1.26e-05 grad 0.20 13.1s
+step 940/1144 loss 1.2707 lr 1.15e-05 grad 0.21 13.1s
+step 950/1144 loss 1.1662 lr 1.04e-05 grad 0.20 13.1s
+step 960/1144 loss 1.1356 lr 9.37e-06 grad 0.20 13.1s
+step 970/1144 loss 1.1972 lr 8.40e-06 grad 0.20 13.1s
+step 980/1144 loss 1.1161 lr 7.48e-06 grad 0.19 13.1s
+step 990/1144 loss 1.1784 lr 6.61e-06 grad 0.20 13.1s
+step 1000/1144 loss 1.1341 lr 5.79e-06 grad 0.19 13.1s
+val step 1000: 1.0387
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky appears blue because of a process called Rayleigh scattering. When sunlight enters the Earth's atmosphere, it is scattered in all directions, including the way it reaches our eyes. This scattered light is what we perceive as the colors of the sky.\n\nAbout 100 million miles away in"
+  Who wrote Romeo and Juliet? -> "Romeo and Juliet is a well-known play written by William Shakespeare. The play was first performed in 1604 and is considered one of Shakespeare's most iconic works. The play tells the story of two young lovers, Romeo and Juliet, who fall in love and ultimately"
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process occurs in specialized organelles called chloroplasts, which contain the pigment chlorophyll.\n\nChlorophyll absor'
+  Tell me a short story about a fox. -> 'Once upon a time, there was a fox. He was very hungry and wanted to eat something. He looked around and saw a big, juicy apple. He was so excited! He quickly ran to the apple and started to eat it.\nThe apple was so juicy and sweet. The fox was'
+  Write a TypeScript function that returns the largest number in an array. -> 'Use `Math.max` with the spread operator (`[].concat(...args)`):\n\n```typescript\nfunction largestOfThree(numbers: number[]): number {\n  return Math.max(...numbers);\n}\n```\n\nThe `Math.max` call takes an array of numbers'
+step 1010/1144 loss 1.0401 lr 5.02e-06 grad 0.19 20.4s
+step 1020/1144 loss 1.0984 lr 4.31e-06 grad 0.19 13.1s
+step 1030/1144 loss 1.2190 lr 3.65e-06 grad 0.20 13.1s
+step 1040/1144 loss 1.1734 lr 3.04e-06 grad 0.19 13.1s
+step 1050/1144 loss 1.0818 lr 2.48e-06 grad 0.19 13.0s
+step 1060/1144 loss 1.2198 lr 1.99e-06 grad 0.20 13.0s
+step 1070/1144 loss 1.2077 lr 1.54e-06 grad 0.19 13.1s
+step 1080/1144 loss 1.1448 lr 1.16e-06 grad 0.19 13.1s
+step 1090/1144 loss 1.0755 lr 8.23e-07 grad 0.20 13.1s
+step 1100/1144 loss 1.0873 lr 5.47e-07 grad 0.20 13.1s
+step 1110/1144 loss 1.1731 lr 3.27e-07 grad 0.20 13.1s
+step 1120/1144 loss 1.1707 lr 1.63e-07 grad 0.20 13.1s
+step 1130/1144 loss 1.1347 lr 5.54e-08 grad 0.20 13.1s
+step 1140/1144 loss 1.0648 lr 4.52e-09 grad 0.20 13.1s
+step 1144/1144 loss 1.2255 lr 0.00e+00 grad 0.19 5.2s
+val step 1144: 1.0377
+  What is the capital of France? -> 'The capital of France is Paris.'
+  Why is the sky blue? -> "The sky appears blue because of a process called Rayleigh scattering. When sunlight enters the Earth's atmosphere, it is scattered in all directions, including the way it reaches our eyes. This scattered light is what we perceive as the colors of the sky.\n\nAbout 100 million miles away in"
+  Who wrote Romeo and Juliet? -> "Romeo and Juliet is a well-known play written by William Shakespeare. They are both famous tragedies that have been performed and studied for centuries. The play was written in 1604 and is considered one of Shakespeare's greatest works.\n\nRomeo and Juliet is"
+  What is photosynthesis? -> 'Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process occurs in specialized organelles called chloroplasts, which contain the green pigment chlorophyll.\n\nChlorophyll'
+  Tell me a short story about a fox. -> 'Once upon a time, there was a fox. The fox was very hungry. He wanted to find something to eat. He looked around and saw a big tree. He thought it would be a good place to eat.\nThe fox climbed the tree and found a big juicy apple. He was so'
+  Write a TypeScript function that returns the largest number in an array. -> 'Use `Math.max` with the spread operator (`[].concat(...args)`):\n\n```typescript\nfunction largestOfThree(numbers: number[]): number {\n  return Math.max(...numbers);\n}\n```\n\nThe `Math.max` call takes an array of numbers'
+SFT EXIT 0 Sat Dec  5 05:44:02 UTC 2026
+tail: option used in invalid context -- 4
+PIPELINE DONE Sat Dec  5 06:06:22 UTC 2026

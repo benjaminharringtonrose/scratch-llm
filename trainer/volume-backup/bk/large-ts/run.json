@@ -1,0 +1,48 @@
+{
+ "preset": "large",
+ "seqLen": 2048,
+ "tokens": 10000000000.0,
+ "batchTokens": 524288,
+ "microBatch": 8,
+ "lr": 0.0012,
+ "weightDecay": 0.1,
+ "warmupSteps": 400,
+ "decayFraction": 0.2,
+ "evalEvery": 500,
+ "evalSequences": 256,
+ "logEvery": 10,
+ "mix": {
+  "typescript": 0.25,
+  "javascript": 0.12,
+  "fineweb_edu": 0.364,
+  "wikipedia": 0.1,
+  "cosmopedia": 0.1,
+  "chat": 0.05,
+  "stories": 0.015,
+  "scratch": 0.001
+ },
+ "decayMix": {
+  "typescript": 0.28,
+  "javascript": 0.1,
+  "fineweb_edu": 0.25,
+  "wikipedia": 0.1,
+  "cosmopedia": 0.1,
+  "chat": 0.15,
+  "stories": 0.015,
+  "scratch": 0.005
+ },
+ "config": {
+  "vocabSize": 32768,
+  "dModel": 1024,
+  "nLayers": 24,
+  "nHeads": 16,
+  "nKvHeads": 4,
+  "dFf": 2816,
+  "maxSeq": 2048,
+  "ropeTheta": 10000.0,
+  "normEps": 1e-05
+ },
+ "world": 4,
+ "tokensPerStep": 524288,
+ "steps": 19073
+}

@@ -1,0 +1,138 @@
+100 parts on 32 workers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+scratch part 0: 5,839 docs, 284,379 train tokens in 5s
+code_alpaca part 0: 18,041 docs, 2,652,086 train tokens in 12s
+math part 0: 200,000 docs, 8,697,887 train tokens in 28s
+code part 0: 48,124 docs, 15,816,238 train tokens in 240s
+wikipedia part 9: 156,288 docs, 101,128,084 train tokens in 305s
+wikipedia part 7: 156,288 docs, 102,271,645 train tokens in 313s
+wikipedia part 11: 156,288 docs, 103,806,348 train tokens in 313s
+wikipedia part 10: 156,288 docs, 103,541,814 train tokens in 316s
+stories part 0: 529,875 docs, 117,226,387 train tokens in 325s
+wikipedia part 8: 156,288 docs, 109,883,938 train tokens in 329s
+wikipedia part 5: 156,289 docs, 110,631,341 train tokens in 336s
+wikipedia part 6: 156,288 docs, 120,093,462 train tokens in 355s
+wikipedia part 4: 156,289 docs, 134,563,941 train tokens in 395s
+wikipedia part 3: 156,289 docs, 144,904,754 train tokens in 415s
+wikipedia part 2: 156,289 docs, 143,088,151 train tokens in 415s
+wikipedia part 1: 156,289 docs, 153,565,692 train tokens in 436s
+chat part 3: 114,949 docs, 99,482,808 train tokens in 443s
+chat part 0: 114,932 docs, 97,996,350 train tokens in 445s
+chat part 1: 114,920 docs, 98,360,597 train tokens in 450s
+chat part 2: 114,924 docs, 98,645,807 train tokens in 457s
+wikipedia part 0: 156,289 docs, 180,522,576 train tokens in 509s
+cosmopedia part 1: 376,289 docs, 275,986,773 train tokens in 741s
+cosmopedia part 3: 376,289 docs, 276,141,519 train tokens in 761s
+cosmopedia part 2: 376,289 docs, 276,299,005 train tokens in 766s
+cosmopedia part 0: 376,289 docs, 276,079,920 train tokens in 770s
+typescript part 0: 126,573 docs, 76,441,183 train tokens in 1094s
+typescript part 2: 126,583 docs, 75,985,291 train tokens in 1135s
+typescript part 1: 126,637 docs, 76,756,364 train tokens in 1143s
+typescript part 3: 126,569 docs, 76,027,704 train tokens in 1362s
+fineweb_edu part 0: 726,000 docs, 773,719,715 train tokens in 1856s
+fineweb_edu part 3: 734,000 docs, 769,811,428 train tokens in 1858s
+fineweb_edu part 4: 745,000 docs, 770,172,675 train tokens in 1873s
+fineweb_edu part 2: 727,000 docs, 771,964,866 train tokens in 1997s
+fineweb_edu part 1: 729,000 docs, 772,048,795 train tokens in 2002s
+fineweb_edu part 5: 738,000 docs, 773,080,174 train tokens in 2003s
+typescript part 4: 126,533 docs, 76,802,651 train tokens in 2027s
+typescript part 6: 126,536 docs, 76,517,638 train tokens in 2099s
+typescript part 9: 126,644 docs, 76,233,188 train tokens in 2166s
+typescript part 8: 126,646 docs, 75,848,880 train tokens in 2190s
+typescript part 5: 126,659 docs, 76,515,606 train tokens in 2238s
+typescript part 11: 126,660 docs, 76,246,746 train tokens in 2215s
+typescript part 10: 126,560 docs, 76,554,694 train tokens in 2233s
+typescript part 7: 126,577 docs, 76,637,202 train tokens in 2280s
+typescript part 12: 126,617 docs, 76,829,780 train tokens in 2276s
+typescript part 13: 126,619 docs, 76,545,321 train tokens in 2265s
+typescript part 14: 126,604 docs, 76,494,455 train tokens in 2247s
+typescript part 16: 126,617 docs, 75,952,743 train tokens in 2275s
+typescript part 17: 126,614 docs, 75,865,250 train tokens in 2276s
+typescript part 18: 126,525 docs, 76,404,692 train tokens in 2294s
+typescript part 15: 126,531 docs, 75,723,320 train tokens in 2331s
+typescript part 21: 126,605 docs, 76,254,333 train tokens in 2264s
+typescript part 19: 126,564 docs, 76,180,858 train tokens in 2324s
+typescript part 20: 126,626 docs, 76,115,549 train tokens in 2380s
+typescript part 25: 126,605 docs, 75,942,218 train tokens in 2359s
+typescript part 23: 126,533 docs, 76,713,032 train tokens in 2436s
+typescript part 22: 126,578 docs, 75,895,310 train tokens in 2473s
+typescript part 24: 126,583 docs, 76,573,294 train tokens in 2477s
+typescript part 33: 65,596 docs, 39,617,842 train tokens in 1355s
+typescript part 28: 126,540 docs, 76,314,015 train tokens in 2442s
+typescript part 26: 126,606 docs, 76,179,091 train tokens in 2561s
+typescript part 27: 126,597 docs, 76,232,324 train tokens in 2568s
+typescript part 29: 126,515 docs, 75,673,651 train tokens in 2515s
+typescript part 31: 126,598 docs, 76,089,917 train tokens in 2640s
+typescript part 30: 126,613 docs, 76,913,395 train tokens in 2642s
+typescript part 32: 126,599 docs, 76,285,350 train tokens in 2626s
+javascript part 0: 126,057 docs, 90,361,188 train tokens in 2555s
+javascript part 1: 126,032 docs, 90,294,994 train tokens in 2604s
+javascript part 2: 126,086 docs, 90,929,577 train tokens in 2516s
+javascript part 3: 126,007 docs, 90,663,332 train tokens in 2594s
+javascript part 5: 126,168 docs, 91,315,370 train tokens in 2514s
+javascript part 7: 126,109 docs, 91,360,686 train tokens in 2483s
+javascript part 4: 126,021 docs, 91,201,413 train tokens in 2572s
+javascript part 6: 126,097 docs, 90,252,175 train tokens in 2566s
+javascript part 9: 126,109 docs, 90,563,909 train tokens in 2540s
+javascript part 10: 126,084 docs, 90,560,196 train tokens in 2520s
+javascript part 8: 126,096 docs, 91,284,549 train tokens in 2600s
+javascript part 13: 126,075 docs, 91,258,019 train tokens in 2486s
+javascript part 12: 126,061 docs, 90,943,960 train tokens in 2550s
+javascript part 11: 126,133 docs, 90,782,028 train tokens in 2551s
+javascript part 15: 126,159 docs, 91,228,894 train tokens in 2519s
+javascript part 16: 126,040 docs, 91,374,966 train tokens in 2517s
+javascript part 19: 126,031 docs, 90,366,365 train tokens in 2470s
+javascript part 14: 126,107 docs, 91,256,210 train tokens in 2599s
+javascript part 17: 126,106 docs, 91,220,516 train tokens in 2545s
+javascript part 18: 126,136 docs, 90,876,260 train tokens in 2546s
+javascript part 21: 126,035 docs, 91,020,140 train tokens in 2288s
+javascript part 20: 126,051 docs, 91,038,119 train tokens in 2357s
+javascript part 22: 125,990 docs, 90,247,316 train tokens in 2345s
+javascript part 23: 126,067 docs, 91,036,732 train tokens in 2345s
+javascript part 24: 126,157 docs, 91,437,694 train tokens in 2253s
+javascript part 34: 64,826 docs, 46,613,522 train tokens in 849s
+javascript part 26: 126,035 docs, 90,810,230 train tokens in 2026s
+javascript part 25: 126,093 docs, 90,857,968 train tokens in 2091s
+javascript part 27: 125,983 docs, 90,571,503 train tokens in 2006s
+javascript part 28: 126,157 docs, 91,219,576 train tokens in 1864s
+javascript part 31: 126,039 docs, 91,094,626 train tokens in 1355s
+javascript part 29: 126,026 docs, 90,127,642 train tokens in 1360s
+javascript part 32: 126,044 docs, 91,111,039 train tokens in 1321s
+javascript part 30: 126,009 docs, 90,606,427 train tokens in 1386s
+javascript part 33: 126,046 docs, 90,524,216 train tokens in 1285s
+scratch: 5,839 docs, 0.3M train tokens
+code_alpaca: 18,041 docs, 2.7M train tokens
+math: 200,000 docs, 8.7M train tokens
+code: 48,124 docs, 15.8M train tokens
+wikipedia: 1,875,462 docs, 1,508.0M train tokens
+stories: 529,875 docs, 117.2M train tokens
+chat: 459,725 docs, 394.5M train tokens
+cosmopedia: 1,505,156 docs, 1,104.5M train tokens
+typescript: 4,243,062 docs, 2,557.4M train tokens
+fineweb_edu: 4,399,000 docs, 4,630.8M train tokens
+javascript: 4,351,272 docs, 3,136.4M train tokens

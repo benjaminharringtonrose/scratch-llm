@@ -1,0 +1,32 @@
+7 parts on 16 workers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+everyday part 0: 2,258 docs, 362,924 train tokens in 3s
+oasst part 0: 4,753 docs, 1,782,786 train tokens in 11s
+wildchat part 2: 6,778 docs, 2,845,330 train tokens in 14s
+wildchat part 3: 5,891 docs, 2,441,644 train tokens in 15s
+wildchat part 0: 6,813 docs, 3,018,992 train tokens in 17s
+wildchat part 1: 7,634 docs, 3,399,430 train tokens in 17s
+scratch: 5,839 docs, 0.3M train tokens
+code_alpaca: 18,041 docs, 2.7M train tokens
+math: 200,000 docs, 8.7M train tokens
+code: 48,124 docs, 15.8M train tokens
+wikipedia: 1,875,462 docs, 1,508.0M train tokens
+stories: 529,875 docs, 117.2M train tokens
+chat: 459,725 docs, 394.5M train tokens
+cosmopedia: 1,505,156 docs, 1,104.5M train tokens
+typescript: 4,243,062 docs, 2,557.4M train tokens
+fineweb_edu: 4,399,000 docs, 4,630.8M train tokens
+javascript: 4,351,272 docs, 3,136.4M train tokens
+ts_chat: 476 docs, 0.1M train tokens
+magicoder_ts: 4,700 docs, 2.5M train tokens
+story_chat: 22,899 docs, 4.7M train tokens
+ts_practice: 283 docs, 0.1M train tokens
+dialogue: 40,000 docs, 2.5M train tokens
+everyday: 2,258 docs, 0.4M train tokens
+oasst: 4,753 docs, 1.8M train tokens
+wildchat: 27,116 docs, 11.7M train tokens

@@ -20,7 +20,7 @@ export function ReplyFeedbackBar({
   /** The messages up to and including this reply. */
   thread: () => Message[];
 }) {
-  const feedback = useFeedback(messageId);
+  const feedback = useFeedback(messageId, chatId);
   const flagged = feedback !== undefined;
   // Reasons show right after flagging, and close once one is picked.
   const [asking, setAsking] = useState(false);
@@ -56,7 +56,7 @@ export function ReplyFeedbackBar({
             <Pressable
               key={reason.id}
               onPress={() => {
-                setReason(messageId, reason.id);
+                setReason(messageId, chatId, reason.id);
                 setAsking(false);
               }}
               style={styles.chip}

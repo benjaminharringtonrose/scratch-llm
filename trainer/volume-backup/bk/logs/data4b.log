@@ -1,0 +1,38 @@
+14 parts on 16 workers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+wildchat part 7: 7,728 docs, 3,240,437 train tokens in 15s
+wildchat part 5: 6,662 docs, 2,819,215 train tokens in 15s
+wildchat part 12: 5,396 docs, 2,346,550 train tokens in 15s
+wildchat part 10: 5,451 docs, 2,514,702 train tokens in 16s
+wildchat part 4: 6,828 docs, 2,899,379 train tokens in 16s
+wildchat part 6: 7,999 docs, 3,362,539 train tokens in 16s
+wildchat part 13: 5,174 docs, 2,231,559 train tokens in 16s
+wildchat part 8: 10,434 docs, 3,307,592 train tokens in 16s
+wildchat part 11: 5,603 docs, 2,478,172 train tokens in 17s
+wildchat part 9: 7,411 docs, 3,277,807 train tokens in 17s
+scratch: 5,839 docs, 0.3M train tokens
+code_alpaca: 18,041 docs, 2.7M train tokens
+math: 200,000 docs, 8.7M train tokens
+code: 48,124 docs, 15.8M train tokens
+wikipedia: 1,875,462 docs, 1,508.0M train tokens
+stories: 529,875 docs, 117.2M train tokens
+chat: 459,725 docs, 394.5M train tokens
+cosmopedia: 1,505,156 docs, 1,104.5M train tokens
+typescript: 4,243,062 docs, 2,557.4M train tokens
+fineweb_edu: 4,399,000 docs, 4,630.8M train tokens
+javascript: 4,351,272 docs, 3,136.4M train tokens
+ts_chat: 476 docs, 0.1M train tokens
+magicoder_ts: 4,700 docs, 2.5M train tokens
+story_chat: 22,899 docs, 4.7M train tokens
+ts_practice: 283 docs, 0.1M train tokens
+dialogue: 40,000 docs, 2.5M train tokens
+everyday: 2,258 docs, 0.4M train tokens
+oasst: 4,753 docs, 1.8M train tokens
+wildchat: 95,802 docs, 40.2M train tokens
