@@ -1,8 +1,11 @@
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { useCallback } from "react";
+import { useCallback, useRef, useState } from "react";
 import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -13,6 +16,7 @@ import { Flow } from "@/components/Flow";
 import { MlpDiagram } from "@/components/MlpDiagram";
 import { ModelDiagram } from "@/components/ModelDiagram";
 import { Section } from "@/components/Section";
+import { SectionNav, type SectionLink } from "@/components/SectionNav";
 import { Table } from "@/components/Table";
 import manifestJson from "@/llm/manifest.json";
 import type { Manifest } from "@/llm/model";
@@ -20,6 +24,25 @@ import { colors } from "@/theme";
 
 const manifest = manifestJson as unknown as Manifest;
 const config = manifest.config;
+/** float32 keys and values for every layer at a full window. */
+const cacheBytes = config.nLayers * 2 * config.maxSeq * config.nKvHeads * (config.dModel / config.nHeads) * 4;
+
+const SECTIONS: SectionLink[] = [
+  { id: "send", label: "Sending" },
+  { id: "tokens", label: "Tokens" },
+  { id: "context", label: "Context window" },
+  { id: "forward", label: "Forward pass" },
+  { id: "model", label: "This model" },
+  { id: "sampling", label: "Next piece" },
+  { id: "math", label: "Arithmetic" },
+  { id: "code", label: "Code" },
+  { id: "phone", label: "On the phone" },
+  { id: "data", label: "Training data" },
+  { id: "distill", label: "Distillation" },
+  { id: "evals", label: "Testing" },
+];
+/** Space left above a section's title after jumping to it. */
+const JUMP_MARGIN = 16;
 
 export function HowItWorksScreen() {
   const navigation = useNavigation();
@@ -27,6 +50,32 @@ export function HowItWorksScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const columnWidth = Math.min(width, 760);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const sectionY = useRef<Record<string, number>>({});
+  const [active, setActive] = useState(SECTIONS[0].id);
+
+  const place = (id: string, y: number) => {
+    sectionY.current[id] = y;
+  };
+
+  const jump = (id: string) => {
+    const y = sectionY.current[id];
+    if (y === undefined) return;
+    setActive(id);
+    scroll.current?.scrollTo({ y: Math.max(0, y - JUMP_MARGIN), animated: true });
+  };
+
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, layoutMeasurement, contentSize } = event.nativeEvent;
+    const atBottom = contentOffset.y + layoutMeasurement.height >= contentSize.height - 4;
+    let current = SECTIONS[0].id;
+    for (const section of SECTIONS) {
+      const y = sectionY.current[section.id];
+      if (y !== undefined && y <= contentOffset.y + JUMP_MARGIN * 2) current = section.id;
+    }
+    if (atBottom) current = SECTIONS[SECTIONS.length - 1].id;
+    setActive((previous) => (previous === current ? previous : current));
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -38,14 +87,19 @@ export function HowItWorksScreen() {
 
   return (
     <View style={styles.root}>
-      <View style={[styles.column, { width: columnWidth }]}>
+      <View style={[styles.column, { width: columnWidth, paddingTop: headerHeight }]}>
+        <View style={styles.nav}>
+          <SectionNav sections={SECTIONS} active={active} onSelect={jump} />
+        </View>
         <ScrollView
+          ref={scroll}
+          onScroll={onScroll}
+          scrollEventThrottle={32}
           contentInsetAdjustmentBehavior="never"
-          scrollIndicatorInsets={{ top: headerHeight }}
           contentContainerStyle={[
             styles.body,
             {
-              paddingTop: headerHeight + 20,
+              paddingTop: 20,
               paddingBottom: Math.max(insets.bottom, 24),
             },
           ]}
@@ -59,7 +113,7 @@ export function HowItWorksScreen() {
             time.
           </Text>
 
-          <Section title="What happens when you send a message">
+          <Section title="What happens when you send a message" id="send" onPlace={place}>
             <Text style={styles.paragraph}>
               The visible thread is the whole prompt. The model reads it once,
               keeping what it computed for every token in a cache. Each new
@@ -91,7 +145,7 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="Text becomes tokens">
+          <Section title="Text becomes tokens" id="tokens" onPlace={place}>
             <Text style={styles.paragraph}>
               The tokenizer is byte-level BPE with a vocabulary learned from the
               training text. Text is split into words with their leading space,
@@ -123,7 +177,42 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="One forward pass">
+          <Section title="The context window" id="context" onPlace={place}>
+            <Text style={styles.paragraph}>
+              The model can look at {config.maxSeq.toLocaleString()} tokens at
+              once. Everything it reads for a reply has to fit: the thread, the
+              user and bot markers, and the reply as it is written. That limit
+              comes from training, where every row was{" "}
+              {config.maxSeq.toLocaleString()} tokens long, so the model never
+              learned positions past it.
+            </Text>
+            <Table
+              headers={["", "Fits in the window"]}
+              rows={[
+                ["English", `About ${Math.round((config.maxSeq * 0.79) / 100) * 100} words`],
+                ["TypeScript", `About ${Math.round((config.maxSeq * 0.097) / 10) * 10} lines`],
+                ["Cache on the phone", `${Math.round(cacheBytes / 1e6)} MB of keys and values when full`],
+              ]}
+            />
+            <Text style={styles.paragraph}>
+              Code costs more than prose: about 3.4 characters per token against
+              4.6 for English, measured with this tokenizer on the app&apos;s own
+              text and code. A long pasted file and a code answer can fill the
+              window between them, so code training uses short functions and
+              small modules that fit whole.
+            </Text>
+            <Text style={styles.paragraph}>
+              When a chat outgrows the window, its oldest turns are dropped and
+              Scratch no longer sees them. A name given at the start of a very
+              long chat can be forgotten that way. Large hosted models such as
+              Claude read hundreds of thousands of tokens at once; that size
+              belongs to those models and does not carry over to Scratch.
+              Lengthening Scratch&apos;s window would mean training on longer
+              rows and a bigger cache in the phone&apos;s memory.
+            </Text>
+          </Section>
+
+          <Section title="One forward pass" id="forward" onPlace={place}>
             <Text style={styles.paragraph}>
               Each token id looks up a learned vector. The vector passes through
               a stack of identical blocks, each adding the result of attention
@@ -157,7 +246,7 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="The model loaded by this app">
+          <Section title="The model loaded by this app" id="model" onPlace={place}>
             <Text style={styles.paragraph}>
               These figures are read from the manifest written with the weights.
               A training run can use a different shape. The app keeps showing the
@@ -181,7 +270,7 @@ export function HowItWorksScreen() {
             />
           </Section>
 
-          <Section title="Picking the next piece">
+          <Section title="Picking the next piece" id="sampling" onPlace={place}>
             <Text style={styles.paragraph}>
               The model returns one score per vocabulary piece. Pad, bos, user,
               and unk are set to negative infinity, so the reply cannot start a
@@ -200,7 +289,7 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="Arithmetic">
+          <Section title="Arithmetic" id="math" onPlace={place}>
             <Text style={styles.paragraph}>
               A model this small cannot reliably add 156 and 289 digit by digit,
               so Scratch does not try. It writes the calculation between two
@@ -228,7 +317,7 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="Code in replies">
+          <Section title="Code in replies" id="code" onPlace={place}>
             <Text style={styles.paragraph}>
               Text between triple backticks is shown as code: a dark block in a
               monospace font, labeled with its language, that scrolls sideways
@@ -248,7 +337,7 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="TypeScript and the phone">
+          <Section title="TypeScript and the phone" id="phone" onPlace={place}>
             <Text style={styles.paragraph}>
               The chat screen asks one function for the scores after the current
               thread. Which function that is depends on the platform. The
@@ -281,7 +370,7 @@ export function HowItWorksScreen() {
             />
           </Section>
 
-          <Section title="What it learned from">
+          <Section title="What it learned from" id="data" onPlace={place}>
             <Text style={styles.paragraph}>
               Pretraining read 10 billion tokens, predicting every next token:
               educational web pages from FineWeb-Edu (36%), TypeScript and
@@ -314,7 +403,7 @@ export function HowItWorksScreen() {
             </Text>
           </Section>
 
-          <Section title="Learning from a larger model">
+          <Section title="Learning from a larger model" id="distill" onPlace={place}>
             <Text style={styles.paragraph}>
               Open datasets taught Scratch to answer questions but not to hold a
               conversation: it lost track of names, did not understand “What?”,
@@ -366,12 +455,12 @@ export function HowItWorksScreen() {
             <Text style={styles.paragraph}>
               The requests go through Anthropic’s Message Batches API, which
               costs half as much and returns within a day. The current set is
-              about 17,000 conversations, written by Claude Opus and Claude
+              about 18,400 conversations, written by Claude Opus and Claude
               Sonnet, and makes up a tenth of the fine-tuning mix.
             </Text>
           </Section>
 
-          <Section title="How it is measured">
+          <Section title="How it is measured" id="evals" onPlace={place}>
             <Text style={styles.paragraph}>
               Every fine-tuning run is scored on the same fixed tests, answered
               with the single most likely piece at each step so results do not
@@ -417,6 +506,10 @@ const styles = StyleSheet.create({
   column: {
     flex: 1,
     maxWidth: 760,
+  },
+  nav: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.hairline,
   },
   body: {
     paddingHorizontal: 20,
