@@ -26,7 +26,13 @@ function filesystemPath(uri: string): string {
  */
 function modelFile(): File {
   const bundled = new File(Paths.bundle, 'scratch.pte');
-  if (Platform.OS === 'ios') return bundled;
+  if (Platform.OS === 'ios') {
+    const expected = manifest.files['scratch.pte'].bytes;
+    if (bundled.exists && bundled.size !== expected) {
+      throw new Error(`The bundled scratch.pte is ${bundled.size} bytes but manifest.json expects ${expected}. Run npm run model:pull, then rebuild.`);
+    }
+    return bundled;
+  }
   const dir = new Directory(Paths.document, 'model');
   const local = new File(dir, `scratch-${manifest.files['scratch.pte'].sha256.slice(0, 12)}.pte`);
   if (local.exists && local.size === manifest.files['scratch.pte'].bytes) return local;
